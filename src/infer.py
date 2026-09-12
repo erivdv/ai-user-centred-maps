@@ -39,28 +39,73 @@ class Ollama:
         r.raise_for_status()
         return [m.get("name", "") for m in r.json().get("models", [])]
 
-    def generate(self, model: str, prompt: str, cfg: dict[str, Any]) -> str:
+    def _model_available(self, model: str) -> bool:
         available = self.list_models()
-        # Exact or tag prefix match (ollama list may show llama3.2:3b or llama3.2:3b-...)
-        if not any(name == model or name.startswith(model + "-") or name.startswith(model + ":") for name in available):
-            if model not in available:
-                raise RuntimeError(
-                    f"Model '{model}' not found in Ollama. Available: {available or '(none)'}. "
-                    f"Run: ollama pull {model}"
-                )
+        return any(
+            name == model or name.startswith(model + "-")
+            for name in available
+        )
+
+    def generate(self, model: str, prompt: str, cfg: dict[str, Any]) -> str:
+        """Call Ollama. Prefer /api/chat (Instruct models); fall back to /api/generate."""
+        if not self._model_available(model):
+            available = self.list_models()
+            raise RuntimeError(
+                f"Model '{model}' not found in Ollama. Available: {available or '(none)'}. "
+                f"Run: ollama pull {model}"
+            )
 
         gen = cfg["generation"]
+        options = {
+            "temperature": gen["temperature"],
+            "top_p": gen["top_p"],
+            "num_predict": gen["max_tokens"],
+        }
+
+        # Chat API — correct path for Llama 3.2 Instruct / Qwen Instruct
+        r = requests.post(
+            f"{self.host}/api/chat",
+            json={
+                "model": model,
+                "messages": [{"role": "user", "content": prompt}],
+                "stream": False,
+                "options": options,
+            },
+            timeout=self.timeout,
+        )
+        if r.status_code == 404:
+            # Older Ollama: fall back to generate
+            return self._generate_completion(model, prompt, options)
+
+        r.raise_for_status()
+        payload = r.json()
+        if payload.get("error"):
+            raise RuntimeError(f"Ollama error: {payload['error']}")
+
+        text = (payload.get("message") or {}).get("content") or ""
+        text = text.strip()
+        if text:
+            return text
+
+        # Chat returned empty — try generate once
+        text = self._generate_completion(model, prompt, options)
+        if text:
+            return text
+
+        raise RuntimeError(
+            f"Ollama returned an empty response for '{model}'. "
+            f"Chat payload keys={list(payload.keys())}. "
+            f"Test manually: ollama run {model} \"Say hello\""
+        )
+
+    def _generate_completion(self, model: str, prompt: str, options: dict[str, Any]) -> str:
         r = requests.post(
             f"{self.host}/api/generate",
             json={
                 "model": model,
                 "prompt": prompt,
                 "stream": False,
-                "options": {
-                    "temperature": gen["temperature"],
-                    "top_p": gen["top_p"],
-                    "num_predict": gen["max_tokens"],
-                },
+                "options": options,
             },
             timeout=self.timeout,
         )
@@ -68,13 +113,7 @@ class Ollama:
         payload = r.json()
         if payload.get("error"):
             raise RuntimeError(f"Ollama error: {payload['error']}")
-        text = (payload.get("response") or "").strip()
-        if not text:
-            raise RuntimeError(
-                f"Ollama returned an empty response for '{model}'. "
-                f"Try: ollama run {model} \"Say hello\"  |  payload keys={list(payload.keys())}"
-            )
-        return text
+        return (payload.get("response") or "").strip()
 
 
 def extract_query(text: str) -> str:
