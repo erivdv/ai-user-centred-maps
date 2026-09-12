@@ -11,7 +11,7 @@ set -euo pipefail
 MODEL=${1:?Usage: ./submit.sh <model> [split]}
 SPLIT=${2:-dev}
 
-# Slurm opens the log file at submit time — create the folder first
+# Slurm opens the log file at submit time â€” create the folder first
 mkdir -p logs
 
 case "$MODEL" in
