@@ -33,12 +33,17 @@ def cmd_demo(args: argparse.Namespace) -> None:
     scores = score_prediction(pred, services, run_execution=True)
 
     print(f"\nNL: {pred.nl}")
-    print(f"\nGenerated:\n{pred.pred_query or '(empty)'}")
+    print(f"\nRaw model output:\n{pred.raw_output or '(empty)'}")
+    print(f"\nGenerated (parsed):\n{pred.pred_query or '(empty)'}")
     print(f"\nGold:\n{pred.gold_query}")
     print("\nScores:", {k: round(v, 3) if isinstance(v, float) else v for k, v in scores.to_dict().items()})
 
     ex_result = services.execute_pair(pred.gold_query, pred.pred_query, pred.bbox)
     print(f"\nExecution: gold={ex_result['ref_num']} pred={ex_result['out_num']}")
+    if ex_result.get("out_error"):
+        print(f"Model query prep error: {ex_result['out_error']}")
+    if isinstance(ex_result.get("out_results"), str):
+        print(f"Model execution status: {ex_result['out_results']}")
     services.save_caches()
 
 

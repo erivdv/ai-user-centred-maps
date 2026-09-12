@@ -34,7 +34,21 @@ class Ollama:
         except requests.RequestException:
             return False
 
+    def list_models(self) -> list[str]:
+        r = requests.get(f"{self.host}/api/tags", timeout=10)
+        r.raise_for_status()
+        return [m.get("name", "") for m in r.json().get("models", [])]
+
     def generate(self, model: str, prompt: str, cfg: dict[str, Any]) -> str:
+        available = self.list_models()
+        # Exact or tag prefix match (ollama list may show llama3.2:3b or llama3.2:3b-...)
+        if not any(name == model or name.startswith(model + "-") or name.startswith(model + ":") for name in available):
+            if model not in available:
+                raise RuntimeError(
+                    f"Model '{model}' not found in Ollama. Available: {available or '(none)'}. "
+                    f"Run: ollama pull {model}"
+                )
+
         gen = cfg["generation"]
         r = requests.post(
             f"{self.host}/api/generate",
@@ -51,7 +65,16 @@ class Ollama:
             timeout=self.timeout,
         )
         r.raise_for_status()
-        return r.json().get("response", "").strip()
+        payload = r.json()
+        if payload.get("error"):
+            raise RuntimeError(f"Ollama error: {payload['error']}")
+        text = (payload.get("response") or "").strip()
+        if not text:
+            raise RuntimeError(
+                f"Ollama returned an empty response for '{model}'. "
+                f"Try: ollama run {model} \"Say hello\"  |  payload keys={list(payload.keys())}"
+            )
+        return text
 
 
 def extract_query(text: str) -> str:
