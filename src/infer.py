@@ -11,6 +11,12 @@ import requests
 from .config import safe_model_name
 from .data import Example
 
+SYSTEM_PROMPT = (
+    "You are an expert in OpenStreetMap and OverpassQL. "
+    "Given a natural language request, output ONLY a valid OverpassQL query. "
+    "Do not include explanations or markdown."
+)
+
 
 @dataclass
 class Prediction:
@@ -41,13 +47,10 @@ class Ollama:
 
     def _model_available(self, model: str) -> bool:
         available = self.list_models()
-        return any(
-            name == model or name.startswith(model + "-")
-            for name in available
-        )
+        return any(name == model or name.startswith(model + "-") for name in available)
 
     def generate(self, model: str, prompt: str, cfg: dict[str, Any]) -> str:
-        """Call Ollama. Prefer /api/chat (Instruct models); fall back to /api/generate."""
+        """Call Ollama chat API (Instruct models). Fall back to /api/generate."""
         if not self._model_available(model):
             available = self.list_models()
             raise RuntimeError(
@@ -56,57 +59,61 @@ class Ollama:
             )
 
         gen = cfg["generation"]
+        # temperature 0 can make some Ollama builds emit immediate EOS; use a tiny epsilon
+        temperature = gen.get("temperature", 0)
+        if temperature == 0:
+            temperature = 0.01
+
         options = {
-            "temperature": gen["temperature"],
-            "top_p": gen["top_p"],
-            "num_predict": gen["max_tokens"],
+            "temperature": temperature,
+            "top_p": gen.get("top_p", 1.0),
+            "num_predict": gen.get("max_tokens", 512),
         }
 
-        # Chat API — correct path for Llama 3.2 Instruct / Qwen Instruct
+        user_content = prompt.strip()
+        messages = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user_content},
+        ]
+
         r = requests.post(
             f"{self.host}/api/chat",
-            json={
-                "model": model,
-                "messages": [{"role": "user", "content": prompt}],
-                "stream": False,
-                "options": options,
-            },
+            json={"model": model, "messages": messages, "stream": False, "options": options},
             timeout=self.timeout,
         )
         if r.status_code == 404:
-            # Older Ollama: fall back to generate
-            return self._generate_completion(model, prompt, options)
+            return self._generate_completion(
+                model, f"{SYSTEM_PROMPT}\n\n{user_content}", options
+            )
 
         r.raise_for_status()
         payload = r.json()
         if payload.get("error"):
             raise RuntimeError(f"Ollama error: {payload['error']}")
 
-        text = (payload.get("message") or {}).get("content") or ""
-        text = text.strip()
+        text = ((payload.get("message") or {}).get("content") or "").strip()
         if text:
             return text
 
-        # Chat returned empty — try generate once
-        text = self._generate_completion(model, prompt, options)
+        # Retry once via /api/generate (some builds mishandle chat templates)
+        text = self._generate_completion(
+            model, f"{SYSTEM_PROMPT}\n\n{user_content}\n", options
+        )
         if text:
             return text
 
         raise RuntimeError(
             f"Ollama returned an empty response for '{model}'. "
-            f"Chat payload keys={list(payload.keys())}. "
-            f"Test manually: ollama run {model} \"Say hello\""
+            f"done_reason={payload.get('done_reason')!r} "
+            f"eval_count={payload.get('eval_count')!r} "
+            f"message={payload.get('message')!r}. "
+            f"Test: ollama run {model} \"Say hello\""
         )
 
     def _generate_completion(self, model: str, prompt: str, options: dict[str, Any]) -> str:
         r = requests.post(
             f"{self.host}/api/generate",
-            json={
-                "model": model,
-                "prompt": prompt,
-                "stream": False,
-                "options": options,
-            },
+            json={"model": model, "prompt": prompt, "stream": False, "options": options},
             timeout=self.timeout,
         )
         r.raise_for_status()
@@ -132,7 +139,7 @@ def extract_query(text: str) -> str:
     if m:
         return m.group(1).strip()
 
-    if text.startswith(("(", "node", "way", "relation", "area")):
+    if text.startswith(("(", "node", "way", "relation", "area", "[")):
         return text
 
     return text.splitlines()[0].strip()
