@@ -14,8 +14,13 @@ set -euo pipefail
 MODEL=${1:?Usage: sbatch infer.sh <model> [split]}
 SPLIT=${2:-dev}
 
-# Repo directory = where this script lives (works for $HOME or /scratch)
-ROOT="$(cd "$(dirname "$0")" && pwd)"
+# Slurm copies this script to a spool path, so $0 is NOT the repo.
+# SLURM_SUBMIT_DIR is the directory where ./submit.sh was run.
+if [[ -n "${SLURM_SUBMIT_DIR:-}" ]]; then
+  ROOT="$SLURM_SUBMIT_DIR"
+else
+  ROOT="$(cd "$(dirname "$0")" && pwd)"
+fi
 cd "$ROOT"
 
 export OLLAMA_MODELS=/scratch/users/$USER/ollama_models
@@ -25,6 +30,10 @@ export OLLAMA_LOAD_TIMEOUT=30m
 mkdir -p "$OLLAMA_MODELS"
 mkdir -p logs
 
+if [[ ! -f "$ROOT/.venv/bin/activate" ]]; then
+  echo "ERROR: missing venv at $ROOT/.venv (cwd=$(pwd))"
+  exit 1
+fi
 source "$ROOT/.venv/bin/activate"
 
 pkill ollama 2>/dev/null || true
