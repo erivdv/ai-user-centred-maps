@@ -19,9 +19,15 @@ from src.infer import Ollama, append_prediction, done_indices, load_predictions,
 from src.overpass import OverpassServices
 
 
+def _ollama_host(args: argparse.Namespace, cfg: dict) -> str:
+    if getattr(args, "host", None):
+        return args.host.rstrip("/")
+    return env_config(cfg, args.env)["ollama_host"]
+
+
 def cmd_demo(args: argparse.Namespace) -> None:
     cfg = load_settings()
-    host = env_config(cfg, args.env)["ollama_host"]
+    host = _ollama_host(args, cfg)
     ollama = Ollama(host)
     if not ollama.up():
         sys.exit("Ollama is not running. Start it and pull a model first.")
@@ -49,7 +55,7 @@ def cmd_demo(args: argparse.Namespace) -> None:
 
 def cmd_infer(args: argparse.Namespace) -> None:
     cfg = load_settings()
-    host = env_config(cfg, args.env)["ollama_host"]
+    host = _ollama_host(args, cfg)
     ollama = Ollama(host)
     if not ollama.up():
         sys.exit("Ollama is not running.")
@@ -106,6 +112,7 @@ def main() -> None:
 
     d = sub.add_parser("demo", help="Run and score one dataset example")
     d.add_argument("--env", default="local", choices=["local", "alan"])
+    d.add_argument("--host", default=None, help="Override Ollama base URL (e.g. http://127.0.0.1:11435)")
     d.add_argument("--split", default="dev", choices=["dev", "test"])
     d.add_argument("--model", default="llama3.2:3b")
     d.add_argument("--index", type=int, default=0, help="Example index in the split")
@@ -113,6 +120,7 @@ def main() -> None:
 
     i = sub.add_parser("infer", help="Generate queries for a split, save jsonl")
     i.add_argument("--env", default="local", choices=["local", "alan"])
+    i.add_argument("--host", default=None, help="Override Ollama base URL (e.g. http://127.0.0.1:11435)")
     i.add_argument("--split", default="dev", choices=["dev", "test"])
     i.add_argument("--model", default=None, help="Ollama model (default from settings.yaml)")
     i.add_argument("--limit", type=int, default=None, help="Max number of examples")
