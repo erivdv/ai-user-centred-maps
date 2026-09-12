@@ -1,0 +1,8 @@
+cache/
+results/
+.venv/
+__pycache__/
+*.pyc
+logs/*.out
+docs/
+dataset/

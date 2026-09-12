@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""OverpassNL benchmark CLI."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from tqdm import tqdm
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+
+from src.config import env_config, load_settings
+from src.data import load_split
+from src.evaluate import mean_scores, save_summary, score_prediction
+from src.infer import Ollama, append_prediction, done_indices, load_predictions, output_path, predict
+from src.overpass import OverpassServices
+
+
+def cmd_demo(args: argparse.Namespace) -> None:
+    cfg = load_settings()
+    host = env_config(cfg, args.env)["ollama_host"]
+    ollama = Ollama(host)
+    if not ollama.up():
+        sys.exit("Ollama is not running. Start it and pull a model first.")
+
+    examples = load_split(cfg["dataset_path"], args.split)
+    ex = examples[args.index]
+    services = OverpassServices(cfg)
+    pred = predict(ex, args.model, ollama, cfg)
+    scores = score_prediction(pred, services, run_execution=True)
+
+    print(f"\nNL: {pred.nl}")
+    print(f"\nGenerated:\n{pred.pred_query or '(empty)'}")
+    print(f"\nGold:\n{pred.gold_query}")
+    print("\nScores:", {k: round(v, 3) if isinstance(v, float) else v for k, v in scores.to_dict().items()})
+
+    ex_result = services.execute_pair(pred.gold_query, pred.pred_query, pred.bbox)
+    print(f"\nExecution: gold={ex_result['ref_num']} pred={ex_result['out_num']}")
+    services.save_caches()
+
+
+def cmd_infer(args: argparse.Namespace) -> None:
+    cfg = load_settings()
+    host = env_config(cfg, args.env)["ollama_host"]
+    ollama = Ollama(host)
+    if not ollama.up():
+        sys.exit("Ollama is not running.")
+
+    model = args.model or cfg["default_model"]
+    examples = load_split(cfg["dataset_path"], args.split)
+    if args.limit:
+        examples = examples[: args.limit]
+
+    path = output_path(cfg, model, args.split)
+    done = done_indices(path) if args.resume else set()
+
+    for ex in tqdm(examples, desc=f"infer {model}"):
+        if ex.index in done:
+            continue
+        append_prediction(path, predict(ex, model, ollama, cfg))
+
+    print(f"Saved: {path}")
+
+
+def cmd_eval(args: argparse.Namespace) -> None:
+    cfg = load_settings()
+    model = args.model or cfg["default_model"]
+    path = output_path(cfg, model, args.split)
+    if not path.exists():
+        sys.exit(f"File not found: {path}")
+
+    preds = load_predictions(path)
+    if args.limit:
+        preds = preds[: args.limit]
+
+    services = OverpassServices(cfg)
+    rows, scores_list = [], []
+
+    for pred in tqdm(preds, desc="eval"):
+        s = score_prediction(pred, services, run_execution=not args.no_execution)
+        scores_list.append(s)
+        rows.append({"index": pred.index, "nl": pred.nl, "pred_query": pred.pred_query, **s.to_dict()})
+
+    summary = mean_scores(scores_list)
+    out = save_summary(cfg, model, args.split, summary, rows)
+
+    print("\nSummary:")
+    for k, v in summary.items():
+        mark = " <<" if k == "OQS" else ""
+        print(f"  {k}: {v:.1f}{mark}")
+    print(f"\nSaved: {out}")
+    services.save_caches()
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description="OverpassNL benchmark")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    d = sub.add_parser("demo", help="Run and score one dataset example")
+    d.add_argument("--env", default="local", choices=["local", "alan"])
+    d.add_argument("--split", default="dev", choices=["dev", "test"])
+    d.add_argument("--model", default="llama3.2:3b")
+    d.add_argument("--index", type=int, default=0, help="Example index in the split")
+    d.set_defaults(func=cmd_demo)
+
+    i = sub.add_parser("infer", help="Generate queries for a split, save jsonl")
+    i.add_argument("--env", default="local", choices=["local", "alan"])
+    i.add_argument("--split", default="dev", choices=["dev", "test"])
+    i.add_argument("--model", default=None, help="Ollama model (default from settings.yaml)")
+    i.add_argument("--limit", type=int, default=None, help="Max number of examples")
+    i.add_argument("--resume", action="store_true", help="Skip indices already in the jsonl")
+    i.set_defaults(func=cmd_infer)
+
+    e = sub.add_parser("eval", help="Score a saved inference jsonl")
+    e.add_argument("--split", default="dev", choices=["dev", "test"])
+    e.add_argument("--model", default="llama3.2:3b")
+    e.add_argument("--limit", type=int, default=None, help="Score only the first N predictions")
+    e.add_argument("--no-execution", action="store_true", help="Skip EX/EXSOFT (Tier-A metrics only)")
+    e.set_defaults(func=cmd_eval)
+
+    args = p.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()
