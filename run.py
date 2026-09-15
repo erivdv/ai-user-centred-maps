@@ -42,6 +42,8 @@ def cmd_demo(args: argparse.Namespace) -> None:
     print(f"\nRaw model output:\n{pred.raw_output or '(empty)'}")
     print(f"\nGenerated (parsed):\n{pred.pred_query or '(empty)'}")
     print(f"\nGold:\n{pred.gold_query}")
+    if pred.inference_seconds is not None:
+        print(f"\nInference time: {pred.inference_seconds:.2f}s")
     print("\nScores:", {k: round(v, 3) if isinstance(v, float) else v for k, v in scores.to_dict().items()})
 
     ex_result = services.execute_pair(pred.gold_query, pred.pred_query, pred.bbox)
@@ -93,15 +95,26 @@ def cmd_eval(args: argparse.Namespace) -> None:
     for pred in tqdm(preds, desc="eval"):
         s = score_prediction(pred, services, run_execution=not args.no_execution)
         scores_list.append(s)
-        rows.append({"index": pred.index, "nl": pred.nl, "pred_query": pred.pred_query, **s.to_dict()})
+        row = {"index": pred.index, "nl": pred.nl, "pred_query": pred.pred_query, **s.to_dict()}
+        if pred.inference_seconds is not None:
+            row["inference_seconds"] = pred.inference_seconds
+        rows.append(row)
 
-    summary = mean_scores(scores_list)
+    times = [p.inference_seconds for p in preds if p.inference_seconds is not None]
+    summary = mean_scores(scores_list, inference_seconds=times)
     out = save_summary(cfg, model, args.split, summary, rows)
 
     print("\nSummary:")
     for k, v in summary.items():
         mark = " <<" if k == "OQS" else ""
-        print(f"  {k}: {v:.1f}{mark}")
+        if k in ("mean_inference_seconds", "total_inference_seconds"):
+            print(f"  {k}: {v:.2f}s")
+        elif k == "#Errors":
+            print(f"  {k}: {int(v)}")
+        else:
+            print(f"  {k}: {v:.1f}{mark}")
+    if not times:
+        print("  (no inference_seconds in jsonl — re-run infer to record timings)")
     print(f"\nSaved: {out}")
     services.save_caches()
 

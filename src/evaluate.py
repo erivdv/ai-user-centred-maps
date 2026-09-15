@@ -86,10 +86,10 @@ def score_prediction(pred: Prediction, services: OverpassServices, run_execution
     return s
 
 
-def mean_scores(rows: list[Scores]) -> dict[str, float]:
+def mean_scores(rows: list[Scores], inference_seconds: list[float] | None = None) -> dict[str, float]:
     if not rows:
         return {}
-    return {
+    out: dict[str, float] = {
         "EM": np.mean([r.EM for r in rows]) * 100,
         "chrF": np.mean([r.chrF for r in rows]) * 100,
         "KVS": np.mean([r.KVS for r in rows]) * 100,
@@ -97,8 +97,12 @@ def mean_scores(rows: list[Scores]) -> dict[str, float]:
         "OQS": np.mean([r.OQS for r in rows]) * 100,
         "EX": np.mean([r.EX for r in rows]) * 100,
         "EXSOFT": np.mean([r.EXSOFT for r in rows]) * 100,
-        "#Errors": sum(1 for r in rows if r.error),
+        "#Errors": float(sum(1 for r in rows if r.error)),
     }
+    if inference_seconds:
+        out["mean_inference_seconds"] = float(np.mean(inference_seconds))
+        out["total_inference_seconds"] = float(np.sum(inference_seconds))
+    return out
 
 
 def save_summary(cfg: dict[str, Any], model: str, split: str, summary: dict, rows: list[dict]) -> Path:

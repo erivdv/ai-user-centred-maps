@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -27,6 +28,7 @@ class Prediction:
     raw_output: str
     pred_query: str
     model: str
+    inference_seconds: float | None = None
 
 
 class Ollama:
@@ -151,7 +153,9 @@ def build_prompt(nl: str, cfg: dict[str, Any]) -> str:
 
 
 def predict(example: Example, model: str, ollama: Ollama, cfg: dict[str, Any]) -> Prediction:
+    t0 = time.perf_counter()
     raw = ollama.generate(model, build_prompt(example.nl, cfg), cfg)
+    elapsed = time.perf_counter() - t0
     return Prediction(
         index=example.index,
         nl=example.nl,
@@ -160,6 +164,7 @@ def predict(example: Example, model: str, ollama: Ollama, cfg: dict[str, Any]) -
         raw_output=raw,
         pred_query=extract_query(raw),
         model=model,
+        inference_seconds=round(elapsed, 4),
     )
 
 
@@ -183,6 +188,7 @@ def append_prediction(path: Path, pred: Prediction) -> None:
         "raw_output": pred.raw_output,
         "pred_query": pred.pred_query,
         "model": pred.model,
+        "inference_seconds": pred.inference_seconds,
     }
     with path.open("a", encoding="utf-8") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -195,5 +201,16 @@ def load_predictions(path: Path) -> list[Prediction]:
             if not line.strip():
                 continue
             row = json.loads(line)
-            preds.append(Prediction(**row))
+            preds.append(
+                Prediction(
+                    index=row["index"],
+                    nl=row["nl"],
+                    gold_query=row["gold_query"],
+                    bbox=row["bbox"],
+                    raw_output=row["raw_output"],
+                    pred_query=row["pred_query"],
+                    model=row["model"],
+                    inference_seconds=row.get("inference_seconds"),
+                )
+            )
     return preds

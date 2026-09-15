@@ -65,7 +65,8 @@ Each line is one JSON object:
   "bbox": "...",
   "raw_output": "...",
   "pred_query": "...",
-  "model": "llama3.2:3b"
+  "model": "llama3.2:3b",
+  "inference_seconds": 1.234
 }
 ```
 
