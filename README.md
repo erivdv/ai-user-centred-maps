@@ -104,17 +104,26 @@ python run.py eval --split dev --no-execution
 
 ## ALAN (sbatch)
 
-Model list lives in `settings.yaml` → `environments.alan.models`.
+Model list: `settings.yaml` → `environments.alan.models`.
 
 ```bash
-chmod +x submit.sh infer.sh submit_all.sh
+cd ~/ai-user-centred-maps
+git pull
+chmod +x submit.sh infer.sh submit_all.sh pull_all.sh
+sed -i 's/\r$//' submit.sh infer.sh submit_all.sh pull_all.sh
 
-# one model
-./submit.sh qwen2.5-coder:32b dev
-
-# every alan model on the full split (1,000 examples)
-./submit_all.sh dev
-
-# skip models that already have ≥1000 jsonl lines
+./pull_all.sh
+source .venv/bin/activate
 SKIP_DONE=1 ./submit_all.sh dev
+squeue -u $USER
 ```
+
+One model: `./submit.sh qwen2.5-coder:32b dev`
+
+| Size pattern | Partition | Memory | Time |
+|--------------|-----------|--------|------|
+| ≤3B / phi4-mini | `1080ti` | 16G | 6h |
+| 7B–9B | `1080ti` | 24G | 6h |
+| 14B–32B | `tesla` | 32G | 10h |
+
+`infer.sh`: per-job Ollama → pull → `infer --resume` → `eval --no-execution`.
