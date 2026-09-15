@@ -6,7 +6,11 @@ generation:
   temperature: 0
   top_p: 1.0
   max_tokens: 512
-  ollama_timeout_seconds: 300
+  # Hard wall-clock per example (streaming). Do NOT set this huge — hung
+  # non-stream calls previously queued behind each other for hours.
+  ollama_timeout_seconds: 90
+  # Max wait for first streamed token (also urllib3 read timeout between chunks).
+  ollama_first_token_seconds: 30
 
 overpass:
   interpreter_url: https://overpass-api.de/api/interpreter

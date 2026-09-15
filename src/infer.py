@@ -32,14 +32,33 @@ class Prediction:
 
 
 class Ollama:
-    def __init__(self, host: str, timeout: int = 1800):
+    """Ollama client with streaming + hard deadlines.
+
+    Non-streaming requests are dangerous on ALAN: if the client times out, the
+    server often keeps generating and blocks the next example for another full
+    timeout → multi-hour jobs on tiny models. Streaming lets us close the
+    connection and abort generation.
+    """
+
+    def __init__(
+        self,
+        host: str,
+        timeout: int = 90,
+        first_token_timeout: int = 30,
+    ):
         self.host = host.rstrip("/")
         self.timeout = timeout
+        self.first_token_timeout = first_token_timeout
+        self._available_cache: list[str] | None = None
 
     @classmethod
     def from_cfg(cls, host: str, cfg: dict[str, Any]) -> "Ollama":
-        timeout = int(cfg.get("generation", {}).get("ollama_timeout_seconds", 1800))
-        return cls(host, timeout=timeout)
+        gen = cfg.get("generation", {})
+        return cls(
+            host,
+            timeout=int(gen.get("ollama_timeout_seconds", 90)),
+            first_token_timeout=int(gen.get("ollama_first_token_seconds", 30)),
+        )
 
     def up(self) -> bool:
         try:
@@ -47,26 +66,38 @@ class Ollama:
         except requests.RequestException:
             return False
 
-    def list_models(self) -> list[str]:
+    def list_models(self, refresh: bool = False) -> list[str]:
+        if self._available_cache is not None and not refresh:
+            return self._available_cache
         r = requests.get(f"{self.host}/api/tags", timeout=10)
         r.raise_for_status()
-        return [m.get("name", "") for m in r.json().get("models", [])]
+        self._available_cache = [m.get("name", "") for m in r.json().get("models", [])]
+        return self._available_cache
 
     def _model_available(self, model: str) -> bool:
         available = self.list_models()
-        return any(name == model or name.startswith(model + "-") for name in available)
+        return any(name == model or name.startswith(model + ":") or name.startswith(model + "-") for name in available)
+
+    def unload(self, model: str) -> None:
+        """Best-effort unload so a hung runner does not block the next example."""
+        try:
+            requests.post(
+                f"{self.host}/api/generate",
+                json={"model": model, "keep_alive": 0},
+                timeout=10,
+            )
+        except requests.RequestException:
+            pass
 
     def generate(self, model: str, prompt: str, cfg: dict[str, Any]) -> str:
-        """Call Ollama chat API (Instruct models). Fall back to /api/generate."""
         if not self._model_available(model):
-            available = self.list_models()
+            available = self.list_models(refresh=True)
             raise RuntimeError(
                 f"Model '{model}' not found in Ollama. Available: {available or '(none)'}. "
                 f"Run: ollama pull {model}"
             )
 
         gen = cfg["generation"]
-        # temperature 0 can make some Ollama builds emit immediate EOS; use a tiny epsilon
         temperature = gen.get("temperature", 0)
         if temperature == 0:
             temperature = 0.01
@@ -86,66 +117,90 @@ class Ollama:
         last_err: Exception | None = None
         for attempt in range(2):
             try:
-                r = requests.post(
-                    f"{self.host}/api/chat",
-                    json={
-                        "model": model,
-                        "messages": messages,
-                        "stream": False,
-                        "options": options,
-                    },
-                    timeout=self.timeout,
-                )
-                if r.status_code == 404:
-                    return self._generate_completion(
-                        model, f"{SYSTEM_PROMPT}\n\n{user_content}", options
-                    )
-
-                r.raise_for_status()
-                payload = r.json()
-                if payload.get("error"):
-                    raise RuntimeError(f"Ollama error: {payload['error']}")
-
-                text = ((payload.get("message") or {}).get("content") or "").strip()
+                text = self._stream_chat(model, messages, options)
                 if text:
                     return text
-
-                # Retry once via /api/generate (some builds mishandle chat templates)
+                # Empty chat content: one short non-stream fallback (not another long hang).
                 text = self._generate_completion(
-                    model, f"{SYSTEM_PROMPT}\n\n{user_content}\n", options
+                    model, f"{SYSTEM_PROMPT}\n\n{user_content}\n", options, timeout=min(45, self.timeout)
                 )
                 if text:
                     return text
-
-                raise RuntimeError(
-                    f"Ollama returned an empty response for '{model}'. "
-                    f"done_reason={payload.get('done_reason')!r} "
-                    f"eval_count={payload.get('eval_count')!r} "
-                    f"message={payload.get('message')!r}. "
-                    f"Test: ollama run {model} \"Say hello\""
-                )
+                raise RuntimeError(f"Ollama returned an empty response for '{model}'.")
             except (
                 requests.exceptions.ReadTimeout,
                 requests.exceptions.ConnectTimeout,
                 requests.exceptions.ConnectionError,
+                TimeoutError,
             ) as exc:
                 last_err = exc
+                self.unload(model)
+                time.sleep(1)
                 if attempt == 0:
-                    # Brief pause; hung generations rarely recover, but reconnects sometimes do.
-                    time.sleep(2)
                     continue
                 raise RuntimeError(
-                    f"Ollama timed out after {self.timeout}s ×2 for '{model}' "
-                    f"(host={self.host}). Likely a hung generation — this example "
-                    f"should be skipped by the infer loop, not fixed by raising the timeout."
+                    f"Ollama timed out after {self.timeout}s for '{model}' "
+                    f"(host={self.host}). Generation aborted; example should be skipped."
                 ) from exc
         raise RuntimeError(str(last_err))
 
-    def _generate_completion(self, model: str, prompt: str, options: dict[str, Any]) -> str:
+    def _stream_chat(self, model: str, messages: list[dict[str, str]], options: dict[str, Any]) -> str:
+        """Stream tokens; abort by closing the connection if deadlines are exceeded."""
+        t0 = time.perf_counter()
+        last_token_at: float | None = None
+        parts: list[str] = []
+        # Between tokens: if quiet this long, abort (stuck sampler).
+        idle_limit = max(15, min(60, self.first_token_timeout))
+
+        with requests.post(
+            f"{self.host}/api/chat",
+            json={
+                "model": model,
+                "messages": messages,
+                "stream": True,
+                "keep_alive": "10m",
+                "options": options,
+            },
+            stream=True,
+            # (connect timeout, read timeout between chunks)
+            timeout=(10, self.first_token_timeout),
+        ) as r:
+            r.raise_for_status()
+            for line in r.iter_lines(decode_unicode=True):
+                now = time.perf_counter()
+                if now - t0 > self.timeout:
+                    r.close()
+                    raise TimeoutError(f"total generation exceeded {self.timeout}s")
+                if last_token_at is not None and now - last_token_at > idle_limit:
+                    r.close()
+                    raise TimeoutError(f"no new tokens for {idle_limit}s")
+
+                if not line:
+                    continue
+                try:
+                    payload = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if payload.get("error"):
+                    raise RuntimeError(f"Ollama error: {payload['error']}")
+
+                delta = ((payload.get("message") or {}).get("content") or "")
+                if delta:
+                    parts.append(delta)
+                    last_token_at = now
+
+                if payload.get("done"):
+                    break
+
+        return "".join(parts).strip()
+
+    def _generate_completion(
+        self, model: str, prompt: str, options: dict[str, Any], timeout: int | None = None
+    ) -> str:
         r = requests.post(
             f"{self.host}/api/generate",
             json={"model": model, "prompt": prompt, "stream": False, "options": options},
-            timeout=self.timeout,
+            timeout=timeout or self.timeout,
         )
         r.raise_for_status()
         payload = r.json()
@@ -221,6 +276,7 @@ def append_prediction(path: Path, pred: Prediction) -> None:
     }
     with path.open("a", encoding="utf-8") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        f.flush()
 
 
 def load_predictions(path: Path) -> list[Prediction]:

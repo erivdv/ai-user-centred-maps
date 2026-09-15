@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import time
 from pathlib import Path
 
 from tqdm import tqdm
@@ -79,14 +80,34 @@ def cmd_infer(args: argparse.Namespace) -> None:
     done = done_indices(path) if args.resume else set()
 
     n_fail = 0
+    n_done = len(done)
+    t_job = time.perf_counter()
     for ex in tqdm(examples, desc=f"infer {model}"):
         if ex.index in done:
             continue
+        t0 = time.perf_counter()
         try:
-            append_prediction(path, predict(ex, model, ollama, cfg))
+            pred = predict(ex, model, ollama, cfg)
+            append_prediction(path, pred)
+            n_done += 1
+            print(
+                f"ok idx={ex.index} {pred.inference_seconds:.2f}s "
+                f"({n_done}/{len(examples)} done)",
+                flush=True,
+            )
         except Exception as exc:  # noqa: BLE001 — keep job alive on single-example Ollama faults
             n_fail += 1
-            print(f"WARN: example {ex.index} failed ({type(exc).__name__}: {exc})", flush=True)
+            n_done += 1
+            elapsed = time.perf_counter() - t0
+            print(
+                f"WARN: example {ex.index} failed after {elapsed:.1f}s "
+                f"({type(exc).__name__}: {exc})",
+                flush=True,
+            )
+            try:
+                ollama.unload(model)
+            except Exception:
+                pass
             append_prediction(
                 path,
                 Prediction(
@@ -101,6 +122,7 @@ def cmd_infer(args: argparse.Namespace) -> None:
                 ),
             )
 
+    print(f"Job wall time: {time.perf_counter() - t_job:.1f}s")
     if n_fail:
         print(f"Completed with {n_fail} failed example(s) (empty pred_query).")
     print(f"Saved: {path}")
