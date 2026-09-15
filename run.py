@@ -15,7 +15,15 @@ sys.path.insert(0, str(ROOT))
 from src.config import env_config, load_settings
 from src.data import load_split
 from src.evaluate import mean_scores, save_summary, score_prediction
-from src.infer import Ollama, append_prediction, done_indices, load_predictions, output_path, predict
+from src.infer import (
+    Ollama,
+    Prediction,
+    append_prediction,
+    done_indices,
+    load_predictions,
+    output_path,
+    predict,
+)
 from src.overpass import OverpassServices
 
 
@@ -70,11 +78,31 @@ def cmd_infer(args: argparse.Namespace) -> None:
     path = output_path(cfg, model, args.split)
     done = done_indices(path) if args.resume else set()
 
+    n_fail = 0
     for ex in tqdm(examples, desc=f"infer {model}"):
         if ex.index in done:
             continue
-        append_prediction(path, predict(ex, model, ollama, cfg))
+        try:
+            append_prediction(path, predict(ex, model, ollama, cfg))
+        except Exception as exc:  # noqa: BLE001 — keep job alive on single-example Ollama faults
+            n_fail += 1
+            print(f"WARN: example {ex.index} failed ({type(exc).__name__}: {exc})", flush=True)
+            append_prediction(
+                path,
+                Prediction(
+                    index=ex.index,
+                    nl=ex.nl,
+                    gold_query=ex.gold_query,
+                    bbox=ex.bbox,
+                    raw_output=f"<<INFER_ERROR: {type(exc).__name__}: {exc}>>",
+                    pred_query="",
+                    model=model,
+                    inference_seconds=None,
+                ),
+            )
 
+    if n_fail:
+        print(f"Completed with {n_fail} failed example(s) (empty pred_query).")
     print(f"Saved: {path}")
 
 

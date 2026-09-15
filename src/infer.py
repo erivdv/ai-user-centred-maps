@@ -124,15 +124,20 @@ class Ollama:
                     f"message={payload.get('message')!r}. "
                     f"Test: ollama run {model} \"Say hello\""
                 )
-            except (requests.exceptions.ReadTimeout, requests.exceptions.ConnectionError) as exc:
+            except (
+                requests.exceptions.ReadTimeout,
+                requests.exceptions.ConnectTimeout,
+                requests.exceptions.ConnectionError,
+            ) as exc:
                 last_err = exc
                 if attempt == 0:
-                    time.sleep(5)
+                    # Brief pause; hung generations rarely recover, but reconnects sometimes do.
+                    time.sleep(2)
                     continue
                 raise RuntimeError(
-                    f"Ollama timed out after {self.timeout}s for '{model}' "
-                    f"(host={self.host}). First load can be slow; raise "
-                    f"generation.ollama_timeout_seconds in settings.yaml."
+                    f"Ollama timed out after {self.timeout}s ×2 for '{model}' "
+                    f"(host={self.host}). Likely a hung generation — this example "
+                    f"should be skipped by the infer loop, not fixed by raising the timeout."
                 ) from exc
         raise RuntimeError(str(last_err))
 
