@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import sys
-import time
 from pathlib import Path
 
 from tqdm import tqdm
@@ -16,15 +15,7 @@ sys.path.insert(0, str(ROOT))
 from src.config import env_config, load_settings
 from src.data import load_split
 from src.evaluate import mean_scores, save_summary, score_prediction
-from src.infer import (
-    Ollama,
-    Prediction,
-    append_prediction,
-    done_indices,
-    load_predictions,
-    output_path,
-    predict,
-)
+from src.infer import Ollama, append_prediction, done_indices, load_predictions, output_path, predict
 from src.overpass import OverpassServices
 
 
@@ -79,52 +70,11 @@ def cmd_infer(args: argparse.Namespace) -> None:
     path = output_path(cfg, model, args.split)
     done = done_indices(path) if args.resume else set()
 
-    n_fail = 0
-    n_done = len(done)
-    t_job = time.perf_counter()
     for ex in tqdm(examples, desc=f"infer {model}"):
         if ex.index in done:
             continue
-        t0 = time.perf_counter()
-        try:
-            pred = predict(ex, model, ollama, cfg)
-            append_prediction(path, pred)
-            n_done += 1
-            print(
-                f"ok idx={ex.index} {pred.inference_seconds:.2f}s "
-                f"({n_done}/{len(examples)} done)",
-                flush=True,
-            )
-        except Exception as exc:  # noqa: BLE001 — keep job alive on single-example Ollama faults
-            n_fail += 1
-            n_done += 1
-            elapsed = time.perf_counter() - t0
-            print(
-                f"WARN: example {ex.index} failed after {elapsed:.1f}s "
-                f"({type(exc).__name__}: {exc})",
-                flush=True,
-            )
-            try:
-                ollama.unload(model)
-            except Exception:
-                pass
-            append_prediction(
-                path,
-                Prediction(
-                    index=ex.index,
-                    nl=ex.nl,
-                    gold_query=ex.gold_query,
-                    bbox=ex.bbox,
-                    raw_output=f"<<INFER_ERROR: {type(exc).__name__}: {exc}>>",
-                    pred_query="",
-                    model=model,
-                    inference_seconds=None,
-                ),
-            )
+        append_prediction(path, predict(ex, model, ollama, cfg))
 
-    print(f"Job wall time: {time.perf_counter() - t_job:.1f}s")
-    if n_fail:
-        print(f"Completed with {n_fail} failed example(s) (empty pred_query).")
     print(f"Saved: {path}")
 
 

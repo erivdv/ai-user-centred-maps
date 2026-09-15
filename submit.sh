@@ -25,22 +25,22 @@ case "$M" in
     TIME=10:00:00
     ;;
   *9b*)
-    PARTITION=1080ti
+    PARTITION=2080ti
     MEM=24G
     TIME=06:00:00
     ;;
   *7b*|*8b*)
-    PARTITION=1080ti
+    PARTITION=2080ti
     MEM=24G
     TIME=06:00:00
     ;;
   *3.8b*|*3b*|*1.7b*|*1.5b*|*1b*)
-    PARTITION=1080ti
+    PARTITION=2080ti
     MEM=16G
     TIME=06:00:00
     ;;
   *)
-    PARTITION=1080ti
+    PARTITION=2080ti
     MEM=24G
     TIME=06:00:00
     ;;
