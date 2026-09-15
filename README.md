@@ -104,20 +104,17 @@ python run.py eval --split dev --no-execution
 
 ## ALAN (sbatch)
 
-Picks partition/memory from the model name and creates `logs/` before Slurm opens the log file:
+Model list lives in `settings.yaml` → `environments.alan.models`.
 
 ```bash
-chmod +x submit.sh infer.sh
-./submit.sh llama3.2:3b dev
-./submit.sh qwen2.5-coder:7b dev
-./submit.sh llama3.1:8b dev
-./submit.sh qwen2.5-coder:14b dev
+chmod +x submit.sh infer.sh submit_all.sh
+
+# one model
+./submit.sh qwen2.5-coder:32b dev
+
+# every alan model on the full split (1,000 examples)
+./submit_all.sh dev
+
+# skip models that already have ≥1000 jsonl lines
+SKIP_DONE=1 ./submit_all.sh dev
 ```
-
-| Model | Partition | Memory | Time |
-|-------|-----------|--------|------|
-| 3B | `1080ti` | 16G | 6h |
-| 7B / 8B | `1080ti` | 24G | 6h |
-| 14B+ | `tesla` | 32G | 8h |
-
-`infer.sh` then: starts Ollama, waits until ready, `ollama pull`s the model, runs `infer --resume`, then `eval --no-execution` (Tier-A only; no slow EX/EXSOFT).

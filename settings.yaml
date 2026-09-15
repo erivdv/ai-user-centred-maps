@@ -20,7 +20,28 @@ environments:
     models: [llama3.2:3b]
   alan:
     ollama_host: http://localhost:11434
-    models: [llama3.2:3b, qwen2.5-coder:7b, llama3.1:8b, qwen2.5-coder:14b]
+    models:
+      - gemma3:1b
+      - qwen2.5-coder:1.5b
+      - qwen3:1.7b
+      - llama3.2:3b
+      - qwen2.5-coder:3b
+      - phi4-mini:3.8b
+      - olmo-3:7b
+      - openchat:7b
+      - qwen2.5-coder:7b
+      - starcoder2:7b
+      - llama3.1:8b
+      - MichelRosselli/apertus:8b-instruct-2509-q4_k_m
+      - opencoder:8b
+      - qwen3.5:9b
+      - qwen2.5-coder:14b
+      - starcoder2:15b
+      - deepseek-coder-v2:16b
+      - gpt-oss:20b
+      - qwen3-coder:30b
+      - olmo-3.1:32b
+      - qwen2.5-coder:32b
 
 reference_baselines: # Found in the OverpassNL analysis article
   OverpassT5: {chrF: 74.9, KVS: 66.1, TreeS: 72.7, OQS: 71.2, Errors: 23, EM: 20.7, EX: 33.9, EXSOFT: 46.3}
