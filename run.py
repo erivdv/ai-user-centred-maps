@@ -28,7 +28,7 @@ def _ollama_host(args: argparse.Namespace, cfg: dict) -> str:
 def cmd_demo(args: argparse.Namespace) -> None:
     cfg = load_settings()
     host = _ollama_host(args, cfg)
-    ollama = Ollama(host)
+    ollama = Ollama.from_cfg(host, cfg)
     if not ollama.up():
         sys.exit("Ollama is not running. Start it and pull a model first.")
 
@@ -58,7 +58,7 @@ def cmd_demo(args: argparse.Namespace) -> None:
 def cmd_infer(args: argparse.Namespace) -> None:
     cfg = load_settings()
     host = _ollama_host(args, cfg)
-    ollama = Ollama(host)
+    ollama = Ollama.from_cfg(host, cfg)
     if not ollama.up():
         sys.exit("Ollama is not running.")
 

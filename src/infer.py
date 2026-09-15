@@ -32,9 +32,14 @@ class Prediction:
 
 
 class Ollama:
-    def __init__(self, host: str, timeout: int = 300):
+    def __init__(self, host: str, timeout: int = 1800):
         self.host = host.rstrip("/")
         self.timeout = timeout
+
+    @classmethod
+    def from_cfg(cls, host: str, cfg: dict[str, Any]) -> "Ollama":
+        timeout = int(cfg.get("generation", {}).get("ollama_timeout_seconds", 1800))
+        return cls(host, timeout=timeout)
 
     def up(self) -> bool:
         try:
@@ -78,39 +83,58 @@ class Ollama:
             {"role": "user", "content": user_content},
         ]
 
-        r = requests.post(
-            f"{self.host}/api/chat",
-            json={"model": model, "messages": messages, "stream": False, "options": options},
-            timeout=self.timeout,
-        )
-        if r.status_code == 404:
-            return self._generate_completion(
-                model, f"{SYSTEM_PROMPT}\n\n{user_content}", options
-            )
+        last_err: Exception | None = None
+        for attempt in range(2):
+            try:
+                r = requests.post(
+                    f"{self.host}/api/chat",
+                    json={
+                        "model": model,
+                        "messages": messages,
+                        "stream": False,
+                        "options": options,
+                    },
+                    timeout=self.timeout,
+                )
+                if r.status_code == 404:
+                    return self._generate_completion(
+                        model, f"{SYSTEM_PROMPT}\n\n{user_content}", options
+                    )
 
-        r.raise_for_status()
-        payload = r.json()
-        if payload.get("error"):
-            raise RuntimeError(f"Ollama error: {payload['error']}")
+                r.raise_for_status()
+                payload = r.json()
+                if payload.get("error"):
+                    raise RuntimeError(f"Ollama error: {payload['error']}")
 
-        text = ((payload.get("message") or {}).get("content") or "").strip()
-        if text:
-            return text
+                text = ((payload.get("message") or {}).get("content") or "").strip()
+                if text:
+                    return text
 
-        # Retry once via /api/generate (some builds mishandle chat templates)
-        text = self._generate_completion(
-            model, f"{SYSTEM_PROMPT}\n\n{user_content}\n", options
-        )
-        if text:
-            return text
+                # Retry once via /api/generate (some builds mishandle chat templates)
+                text = self._generate_completion(
+                    model, f"{SYSTEM_PROMPT}\n\n{user_content}\n", options
+                )
+                if text:
+                    return text
 
-        raise RuntimeError(
-            f"Ollama returned an empty response for '{model}'. "
-            f"done_reason={payload.get('done_reason')!r} "
-            f"eval_count={payload.get('eval_count')!r} "
-            f"message={payload.get('message')!r}. "
-            f"Test: ollama run {model} \"Say hello\""
-        )
+                raise RuntimeError(
+                    f"Ollama returned an empty response for '{model}'. "
+                    f"done_reason={payload.get('done_reason')!r} "
+                    f"eval_count={payload.get('eval_count')!r} "
+                    f"message={payload.get('message')!r}. "
+                    f"Test: ollama run {model} \"Say hello\""
+                )
+            except (requests.exceptions.ReadTimeout, requests.exceptions.ConnectionError) as exc:
+                last_err = exc
+                if attempt == 0:
+                    time.sleep(5)
+                    continue
+                raise RuntimeError(
+                    f"Ollama timed out after {self.timeout}s for '{model}' "
+                    f"(host={self.host}). First load can be slow; raise "
+                    f"generation.ollama_timeout_seconds in settings.yaml."
+                ) from exc
+        raise RuntimeError(str(last_err))
 
     def _generate_completion(self, model: str, prompt: str, options: dict[str, Any]) -> str:
         r = requests.post(

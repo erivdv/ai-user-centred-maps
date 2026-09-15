@@ -67,6 +67,14 @@ fi
 
 ollama pull "$MODEL"
 
+# Warm up: load model into VRAM before the timed infer loop (avoids first-call timeout).
+echo "Warming up $MODEL ..."
+curl -sf "http://127.0.0.1:${PORT}/api/chat" \
+  -d "{\"model\":\"$MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"stream\":false,\"options\":{\"num_predict\":8}}" \
+  -o /tmp/ollama-warmup-${SLURM_JOB_ID:-local}.json \
+  --max-time 1800 \
+  || echo "WARN: warmup failed (continuing)"
+
 python run.py infer --env alan --split "$SPLIT" --model "$MODEL" --resume --host "http://127.0.0.1:${PORT}"
 python run.py eval --split "$SPLIT" --model "$MODEL" --no-execution
 

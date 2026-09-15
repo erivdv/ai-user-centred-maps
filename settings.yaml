@@ -6,6 +6,8 @@ generation:
   temperature: 0
   top_p: 1.0
   max_tokens: 512
+  # Wall-clock HTTP timeout per Ollama call (first load can be very slow on ALAN)
+  ollama_timeout_seconds: 1800
 
 overpass:
   interpreter_url: https://overpass-api.de/api/interpreter
