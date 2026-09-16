@@ -22,17 +22,17 @@ case "$M" in
   *32b*|*30b*|*20b*|*16b*|*15b*|*14b*)
     PARTITION=tesla
     MEM=32G
-    TIME=10:00:00
+    TIME=14:00:00
     ;;
   *9b*)
     PARTITION=2080ti
     MEM=24G
-    TIME=06:00:00
+    TIME=12:00:00
     ;;
   *7b*|*8b*)
     PARTITION=2080ti
     MEM=24G
-    TIME=06:00:00
+    TIME=12:00:00
     ;;
   *3.8b*|*3b*|*1.7b*|*1.5b*|*1b*)
     PARTITION=2080ti
@@ -42,7 +42,7 @@ case "$M" in
   *)
     PARTITION=2080ti
     MEM=24G
-    TIME=06:00:00
+    TIME=12:00:00
     ;;
 esac
 

@@ -124,7 +124,7 @@ One model: `./submit.sh qwen2.5-coder:32b dev`
 | Size pattern | Partition | Memory | Time |
 |--------------|-----------|--------|------|
 | ≤3B / phi4-mini | `2080ti` | 16G | 6h |
-| 7B–9B | `2080ti` | 24G | 6h |
-| 14B–32B | `tesla` | 32G | 10h |
+| 7B–9B | `2080ti` | 24G | 12h |
+| 14B–32B | `tesla` | 32G | 14h |
 
 `infer.sh`: per-job Ollama → pull → warmup → `infer --resume` → `eval --no-execution`.

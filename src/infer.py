@@ -81,12 +81,15 @@ class Ollama:
             {"role": "user", "content": user_content},
         ]
 
+        # think=false: thinking models (qwen3.5, etc.) otherwise spend num_predict
+        # on hidden chain-of-thought and return empty content.
         r = requests.post(
             f"{self.host}/api/chat",
             json={
                 "model": model,
                 "messages": messages,
                 "stream": False,
+                "think": False,
                 "options": options,
             },
             timeout=self.timeout,
@@ -101,20 +104,21 @@ class Ollama:
         if payload.get("error"):
             raise RuntimeError(f"Ollama error: {payload['error']}")
 
-        text = ((payload.get("message") or {}).get("content") or "").strip()
+        msg = payload.get("message") or {}
+        text = (msg.get("content") or "").strip()
+        if text:
+            return text
+
+        # Some builds put the answer only in thinking when think was forced on.
+        text = (msg.get("thinking") or "").strip()
         if text:
             return text
 
         text = self._generate_completion(
             model, f"{SYSTEM_PROMPT}\n\n{user_content}\n", options
         )
-        if text:
-            return text
-
-        raise RuntimeError(
-            f"Ollama returned an empty response for '{model}'. "
-            f"done_reason={payload.get('done_reason')!r}"
-        )
+        # Empty is a valid (failed) prediction — do not crash the whole job.
+        return text
 
     def _generate_completion(self, model: str, prompt: str, options: dict[str, Any]) -> str:
         r = requests.post(
@@ -130,16 +134,20 @@ class Ollama:
 
 
 def extract_query(text: str) -> str:
-    text = text.strip()
+    text = (text or "").strip()
     if not text:
         return ""
 
     m = re.search(r"```(?:overpass(?:ql)?|sql)?\s*([\s\S]*?)```", text, re.I)
     if m:
         text = m.group(1).strip()
+        if not text:
+            return ""
 
     if "OverpassQL:" in text:
         text = text.split("OverpassQL:", 1)[1].strip()
+        if not text:
+            return ""
 
     m = re.search(r"(\[out:[^\]]+\][\s\S]*)", text)
     if m:
@@ -148,7 +156,8 @@ def extract_query(text: str) -> str:
     if text.startswith(("(", "node", "way", "relation", "area", "[")):
         return text
 
-    return text.splitlines()[0].strip()
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    return lines[0] if lines else ""
 
 
 def build_prompt(nl: str, cfg: dict[str, Any]) -> str:
