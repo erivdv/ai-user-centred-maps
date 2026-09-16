@@ -105,26 +105,46 @@ python run.py eval --split dev --no-execution
 
 ## ALAN (sbatch)
 
-Model list: `settings.yaml` → `environments.alan.models`.
+Model list: `settings.yaml` → `environments.alan.models`.  
+Thinking ablation list: `settings.yaml` → `thinking_models`.
+
+Results:
+
+- no think (default): `results/raw/{model}_{split}.jsonl`
+- think: `results/raw/{model}_{split}_think.jsonl`
+
+Each prediction row stores `think`, `think_api`, and `had_thinking`.
 
 ```bash
 cd ~/ai-user-centred-maps
 git pull
-chmod +x submit.sh infer.sh submit_all.sh pull_all.sh
-sed -i 's/\r$//' submit.sh infer.sh submit_all.sh pull_all.sh
+chmod +x submit.sh infer.sh submit_all.sh submit_think_ablation.sh pull_all.sh
+sed -i 's/\r$//' submit.sh infer.sh submit_all.sh submit_think_ablation.sh pull_all.sh
 
 ./pull_all.sh
 source .venv/bin/activate
+
+# Standard benchmark (no thinking) — same filenames as before
 SKIP_DONE=1 ./submit_all.sh dev
+
+# Think vs no-think for models in thinking_models
+./submit_think_ablation.sh dev
+
 squeue -u $USER
 ```
 
-One model: `./submit.sh qwen2.5-coder:32b dev`
+One model:
+
+```bash
+./submit.sh qwen3.5:9b dev nothink    # -> qwen3_5_9b_dev.jsonl
+./submit.sh qwen3.5:9b dev think      # -> qwen3_5_9b_dev_think.jsonl
+./submit.sh qwen2.5-coder:32b dev
+```
 
 | Size pattern | Partition | Memory | Time |
 |--------------|-----------|--------|------|
-| ≤3B / phi4-mini | `2080ti` | 16G | 6h |
+| ≤3B / phi4-mini | `2080ti` | 16G | 6h (10h if think) |
 | 7B–9B | `2080ti` | 24G | 12h |
 | 14B–32B | `tesla` | 32G | 14h |
 
-`infer.sh`: per-job Ollama → pull → warmup → `infer --resume` → `eval --no-execution`.
+`infer.sh`: per-job Ollama → pull → warmup → `infer --resume --think|--no-think` → `eval --no-execution`.

@@ -5,8 +5,21 @@ default_model: llama3.2:3b
 generation:
   temperature: 0
   top_p: 1.0
-  max_tokens: 512
-  ollama_timeout_seconds: 300
+  # Same budget for think and nothink (fair ablation).
+  max_tokens: 2048
+  # Default for jobs that omit --think/--no-think (prefer explicit flags).
+  think: false
+  think_level: medium   # gpt-oss only when think=true (low|medium|high)
+  ollama_timeout_seconds: 600
+
+# Models that support Ollama thinking — run both conditions via submit_think_ablation.sh
+thinking_models:
+  - qwen3:1.7b
+  - qwen3.5:9b
+  - qwen3-coder:30b
+  - gpt-oss:20b
+  - olmo-3:7b
+  - olmo-3.1:32b
 
 overpass:
   interpreter_url: https://overpass-api.de/api/interpreter

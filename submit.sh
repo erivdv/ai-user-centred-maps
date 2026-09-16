@@ -2,13 +2,24 @@
 # Submit an ALAN job with partition/memory matched to the model size.
 #
 # Usage:
+#   ./submit.sh <model> [split] [think|nothink]
 #   ./submit.sh llama3.2:3b
-#   ./submit.sh qwen2.5-coder:14b test
+#   ./submit.sh qwen3.5:9b dev think
+#   ./submit.sh qwen3.5:9b dev nothink
 
 set -euo pipefail
 
-MODEL=${1:?Usage: ./submit.sh <model> [split]}
+MODEL=${1:?Usage: ./submit.sh <model> [split] [think|nothink]}
 SPLIT=${2:-dev}
+THINK_MODE=${3:-nothink}
+
+case "$THINK_MODE" in
+  think|nothink) ;;
+  *)
+    echo "ERROR: think mode must be 'think' or 'nothink' (got: $THINK_MODE)"
+    exit 1
+    ;;
+esac
 
 mkdir -p logs
 
@@ -37,7 +48,12 @@ case "$M" in
   *3.8b*|*3b*|*1.7b*|*1.5b*|*1b*)
     PARTITION=2080ti
     MEM=16G
-    TIME=06:00:00
+    # thinking runs are slower — give more wall time
+    if [[ "$THINK_MODE" == "think" ]]; then
+      TIME=10:00:00
+    else
+      TIME=06:00:00
+    fi
     ;;
   *)
     PARTITION=2080ti
@@ -46,10 +62,10 @@ case "$M" in
     ;;
 esac
 
-JOB_NAME="overpass-${MODEL//[:\/]/-}"
+JOB_NAME="overpass-${MODEL//[:\/]/-}-${THINK_MODE}"
 JOB_NAME="${JOB_NAME:0:64}"
 
-echo "Submitting: model=$MODEL split=$SPLIT partition=$PARTITION mem=$MEM time=$TIME"
+echo "Submitting: model=$MODEL split=$SPLIT think=$THINK_MODE partition=$PARTITION mem=$MEM time=$TIME"
 
 sbatch \
   --partition="$PARTITION" \
@@ -58,4 +74,4 @@ sbatch \
   --time="$TIME" \
   --job-name="$JOB_NAME" \
   --output="logs/%x_%j.out" \
-  infer.sh "$MODEL" "$SPLIT"
+  infer.sh "$MODEL" "$SPLIT" "$THINK_MODE"

@@ -105,12 +105,24 @@ def mean_scores(rows: list[Scores], inference_seconds: list[float] | None = None
     return out
 
 
-def save_summary(cfg: dict[str, Any], model: str, split: str, summary: dict, rows: list[dict]) -> Path:
-    path = cfg["results_path"] / "raw" / f"{safe_model_name(model)}_{split}_summary.json"
+def save_summary(
+    cfg: dict[str, Any],
+    model: str,
+    split: str,
+    summary: dict,
+    rows: list[dict],
+    think: bool,
+) -> Path:
+    from .infer import result_suffix, think_condition
+
+    suffix = result_suffix(think)
+    path = cfg["results_path"] / "raw" / f"{safe_model_name(model)}_{split}{suffix}_summary.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "model": model,
         "split": split,
+        "think": think,
+        "condition": think_condition(think),
         "summary": summary,
         "rows": rows,
         "reference_baselines": cfg.get("reference_baselines", {}),

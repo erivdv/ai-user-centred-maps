@@ -23,6 +23,8 @@ from src.infer import (
     load_predictions,
     output_path,
     predict,
+    resolve_think_flag,
+    think_condition,
 )
 from src.overpass import OverpassServices
 
@@ -33,8 +35,17 @@ def _ollama_host(args: argparse.Namespace, cfg: dict) -> str:
     return env_config(cfg, args.env)["ollama_host"]
 
 
+def _think_from_args(args: argparse.Namespace, cfg: dict) -> bool:
+    if getattr(args, "think", None) is not None:
+        return bool(args.think)
+    if getattr(args, "no_think", False):
+        return False
+    return resolve_think_flag(None, cfg)
+
+
 def cmd_demo(args: argparse.Namespace) -> None:
     cfg = load_settings()
+    think = _think_from_args(args, cfg)
     host = _ollama_host(args, cfg)
     ollama = Ollama.from_cfg(host, cfg)
     if not ollama.up():
@@ -43,10 +54,11 @@ def cmd_demo(args: argparse.Namespace) -> None:
     examples = load_split(cfg["dataset_path"], args.split)
     ex = examples[args.index]
     services = OverpassServices(cfg)
-    pred = predict(ex, args.model, ollama, cfg)
+    pred = predict(ex, args.model, ollama, cfg, think=think)
     scores = score_prediction(pred, services, run_execution=True)
 
     print(f"\nNL: {pred.nl}")
+    print(f"\nthink={pred.think} think_api={pred.think_api!r} had_thinking={pred.had_thinking}")
     print(f"\nRaw model output:\n{pred.raw_output or '(empty)'}")
     print(f"\nGenerated (parsed):\n{pred.pred_query or '(empty)'}")
     print(f"\nGold:\n{pred.gold_query}")
@@ -65,6 +77,7 @@ def cmd_demo(args: argparse.Namespace) -> None:
 
 def cmd_infer(args: argparse.Namespace) -> None:
     cfg = load_settings()
+    think = _think_from_args(args, cfg)
     host = _ollama_host(args, cfg)
     ollama = Ollama.from_cfg(host, cfg)
     if not ollama.up():
@@ -75,15 +88,16 @@ def cmd_infer(args: argparse.Namespace) -> None:
     if args.limit:
         examples = examples[: args.limit]
 
-    path = output_path(cfg, model, args.split)
+    path = output_path(cfg, model, args.split, think=think)
     done = done_indices(path) if args.resume else set()
+    print(f"Condition: {think_condition(think)} (think={think}) -> {path}", flush=True)
 
     n_fail = 0
-    for ex in tqdm(examples, desc=f"infer {model}"):
+    for ex in tqdm(examples, desc=f"infer {model} [{think_condition(think)}]"):
         if ex.index in done:
             continue
         try:
-            append_prediction(path, predict(ex, model, ollama, cfg))
+            append_prediction(path, predict(ex, model, ollama, cfg, think=think))
         except Exception as exc:  # keep job alive on one bad example / Ollama drop
             n_fail += 1
             print(f"WARN: example {ex.index}: {type(exc).__name__}: {exc}", flush=True)
@@ -98,6 +112,9 @@ def cmd_infer(args: argparse.Namespace) -> None:
                     pred_query="",
                     model=model,
                     inference_seconds=None,
+                    think=think,
+                    think_api=None,
+                    had_thinking=False,
                 ),
             )
 
@@ -108,8 +125,9 @@ def cmd_infer(args: argparse.Namespace) -> None:
 
 def cmd_eval(args: argparse.Namespace) -> None:
     cfg = load_settings()
+    think = _think_from_args(args, cfg)
     model = args.model or cfg["default_model"]
-    path = output_path(cfg, model, args.split)
+    path = output_path(cfg, model, args.split, think=think)
     if not path.exists():
         sys.exit(f"File not found: {path}")
 
@@ -120,23 +138,36 @@ def cmd_eval(args: argparse.Namespace) -> None:
     services = OverpassServices(cfg)
     rows, scores_list = [], []
 
-    for pred in tqdm(preds, desc="eval"):
+    for pred in tqdm(preds, desc=f"eval [{think_condition(think)}]"):
         s = score_prediction(pred, services, run_execution=not args.no_execution)
         scores_list.append(s)
-        row = {"index": pred.index, "nl": pred.nl, "pred_query": pred.pred_query, **s.to_dict()}
+        row = {
+            "index": pred.index,
+            "nl": pred.nl,
+            "pred_query": pred.pred_query,
+            "think": pred.think,
+            "think_api": pred.think_api,
+            "had_thinking": pred.had_thinking,
+            **s.to_dict(),
+        }
         if pred.inference_seconds is not None:
             row["inference_seconds"] = pred.inference_seconds
         rows.append(row)
 
     times = [p.inference_seconds for p in preds if p.inference_seconds is not None]
     summary = mean_scores(scores_list, inference_seconds=times)
-    out = save_summary(cfg, model, args.split, summary, rows)
+    n_had = sum(1 for p in preds if p.had_thinking)
+    summary["had_thinking_frac"] = float(n_had) / max(len(preds), 1)
+    out = save_summary(cfg, model, args.split, summary, rows, think=think)
 
+    print(f"\nCondition: {think_condition(think)}")
     print("\nSummary:")
     for k, v in summary.items():
         mark = " <<" if k == "OQS" else ""
         if k in ("mean_inference_seconds", "total_inference_seconds"):
             print(f"  {k}: {v:.2f}s")
+        elif k == "had_thinking_frac":
+            print(f"  {k}: {v:.3f}")
         elif k == "#Errors":
             print(f"  {k}: {int(v)}")
         else:
@@ -145,6 +176,23 @@ def cmd_eval(args: argparse.Namespace) -> None:
         print("  (no inference_seconds in jsonl — re-run infer to record timings)")
     print(f"\nSaved: {out}")
     services.save_caches()
+
+
+def _add_think_flags(parser: argparse.ArgumentParser) -> None:
+    g = parser.add_mutually_exclusive_group()
+    g.add_argument(
+        "--think",
+        dest="think",
+        action="store_true",
+        default=None,
+        help="Enable thinking (writes *_think.jsonl)",
+    )
+    g.add_argument(
+        "--no-think",
+        dest="no_think",
+        action="store_true",
+        help="Disable thinking (default filenames: *_dev.jsonl)",
+    )
 
 
 def main() -> None:
@@ -157,6 +205,7 @@ def main() -> None:
     d.add_argument("--split", default="dev", choices=["dev", "test"])
     d.add_argument("--model", default="llama3.2:3b")
     d.add_argument("--index", type=int, default=0, help="Example index in the split")
+    _add_think_flags(d)
     d.set_defaults(func=cmd_demo)
 
     i = sub.add_parser("infer", help="Generate queries for a split, save jsonl")
@@ -166,6 +215,7 @@ def main() -> None:
     i.add_argument("--model", default=None, help="Ollama model (default from settings.yaml)")
     i.add_argument("--limit", type=int, default=None, help="Max number of examples")
     i.add_argument("--resume", action="store_true", help="Skip indices already in the jsonl")
+    _add_think_flags(i)
     i.set_defaults(func=cmd_infer)
 
     e = sub.add_parser("eval", help="Score a saved inference jsonl")
@@ -173,6 +223,7 @@ def main() -> None:
     e.add_argument("--model", default="llama3.2:3b")
     e.add_argument("--limit", type=int, default=None, help="Score only the first N predictions")
     e.add_argument("--no-execution", action="store_true", help="Skip EX/EXSOFT (Tier-A metrics only)")
+    _add_think_flags(e)
     e.set_defaults(func=cmd_eval)
 
     args = p.parse_args()

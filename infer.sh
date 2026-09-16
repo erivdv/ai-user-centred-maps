@@ -1,6 +1,6 @@
 #!/bin/bash
 # Job script: run one model inference + Tier-A eval on ALAN.
-# Prefer: ./submit.sh <model> [split]
+# Prefer: ./submit.sh <model> [split] [think|nothink]
 
 #SBATCH --job-name=overpass-infer
 #SBATCH --partition=2080ti
@@ -11,8 +11,18 @@
 
 set -euo pipefail
 
-MODEL=${1:?Usage: sbatch infer.sh <model> [split]}
+MODEL=${1:?Usage: sbatch infer.sh <model> [split] [think|nothink]}
 SPLIT=${2:-dev}
+THINK_MODE=${3:-nothink}
+
+case "$THINK_MODE" in
+  think) THINK_FLAG=--think ;;
+  nothink) THINK_FLAG=--no-think ;;
+  *)
+    echo "ERROR: think mode must be 'think' or 'nothink' (got: $THINK_MODE)"
+    exit 1
+    ;;
+esac
 
 # Slurm copies this script to a spool path; use submit directory.
 if [[ -n "${SLURM_SUBMIT_DIR:-}" ]]; then
@@ -48,7 +58,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-echo "Starting ollama on $OLLAMA_HOST (job=${SLURM_JOB_ID:-local} model=$MODEL)"
+echo "Starting ollama on $OLLAMA_HOST (job=${SLURM_JOB_ID:-local} model=$MODEL think=$THINK_MODE)"
 ollama serve &
 OLLAMA_PID=$!
 
@@ -67,12 +77,12 @@ ollama pull "$MODEL"
 
 echo "Warming up $MODEL ..."
 curl -sf "http://127.0.0.1:${PORT}/api/chat" \
-  -d "{\"model\":\"$MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"stream\":false,\"options\":{\"num_predict\":8}}" \
+  -d "{\"model\":\"$MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"stream\":false,\"think\":false,\"options\":{\"num_predict\":8}}" \
   -o /tmp/ollama-warmup-${SLURM_JOB_ID:-local}.json \
   --max-time 300 \
   || echo "WARN: warmup failed (continuing)"
 
-python run.py infer --env alan --split "$SPLIT" --model "$MODEL" --resume --host "http://127.0.0.1:${PORT}"
-python run.py eval --split "$SPLIT" --model "$MODEL" --no-execution
+python run.py infer --env alan --split "$SPLIT" --model "$MODEL" --resume $THINK_FLAG --host "http://127.0.0.1:${PORT}"
+python run.py eval --split "$SPLIT" --model "$MODEL" --no-execution $THINK_FLAG
 
-echo "Done: model=$MODEL split=$SPLIT"
+echo "Done: model=$MODEL split=$SPLIT think=$THINK_MODE"

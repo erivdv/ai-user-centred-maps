@@ -29,6 +29,41 @@ class Prediction:
     pred_query: str
     model: str
     inference_seconds: float | None = None
+    think: bool = False
+    think_api: bool | str | None = None
+    had_thinking: bool = False
+
+
+@dataclass
+class GenResult:
+    content: str
+    think_api: bool | str
+    had_thinking: bool
+
+
+def think_condition(think: bool) -> str:
+    """Label for logs/summaries: 'think' or 'baseline' (no-think, default filenames)."""
+    return "think" if think else "baseline"
+
+
+def result_suffix(think: bool) -> str:
+    """Filename suffix: '' for no-think, '_think' when thinking is on."""
+    return "_think" if think else ""
+
+
+def resolve_think_flag(think: bool | None, cfg: dict[str, Any]) -> bool:
+    if think is None:
+        return bool(cfg.get("generation", {}).get("think", False))
+    return bool(think)
+
+
+def think_api_value(model: str, think: bool, cfg: dict[str, Any]) -> bool | str:
+    """Value passed to Ollama's top-level think field."""
+    if not think:
+        return False
+    if "gpt-oss" in model.lower():
+        return cfg.get("generation", {}).get("think_level", "medium")
+    return True
 
 
 class Ollama:
@@ -56,7 +91,7 @@ class Ollama:
         available = self.list_models()
         return any(name == model or name.startswith(model + ":") for name in available)
 
-    def generate(self, model: str, prompt: str, cfg: dict[str, Any]) -> str:
+    def generate(self, model: str, prompt: str, cfg: dict[str, Any], think: bool) -> GenResult:
         if not self._model_available(model):
             available = self.list_models()
             raise RuntimeError(
@@ -72,8 +107,9 @@ class Ollama:
         options = {
             "temperature": temperature,
             "top_p": gen.get("top_p", 1.0),
-            "num_predict": gen.get("max_tokens", 512),
+            "num_predict": gen.get("max_tokens", 2048),
         }
+        api_think = think_api_value(model, think, cfg)
 
         user_content = prompt.strip()
         messages = [
@@ -81,23 +117,22 @@ class Ollama:
             {"role": "user", "content": user_content},
         ]
 
-        # think=false: thinking models (qwen3.5, etc.) otherwise spend num_predict
-        # on hidden chain-of-thought and return empty content.
         r = requests.post(
             f"{self.host}/api/chat",
             json={
                 "model": model,
                 "messages": messages,
                 "stream": False,
-                "think": False,
+                "think": api_think,
                 "options": options,
             },
             timeout=self.timeout,
         )
         if r.status_code == 404:
-            return self._generate_completion(
+            text = self._generate_completion(
                 model, f"{SYSTEM_PROMPT}\n\n{user_content}", options
             )
+            return GenResult(content=text, think_api=api_think, had_thinking=False)
 
         r.raise_for_status()
         payload = r.json()
@@ -105,20 +140,16 @@ class Ollama:
             raise RuntimeError(f"Ollama error: {payload['error']}")
 
         msg = payload.get("message") or {}
+        thinking = (msg.get("thinking") or "").strip()
         text = (msg.get("content") or "").strip()
         if text:
-            return text
+            return GenResult(content=text, think_api=api_think, had_thinking=bool(thinking))
 
-        # Some builds put the answer only in thinking when think was forced on.
-        text = (msg.get("thinking") or "").strip()
-        if text:
-            return text
-
+        # Empty final answer — do not score thinking as OverpassQL.
         text = self._generate_completion(
             model, f"{SYSTEM_PROMPT}\n\n{user_content}\n", options
         )
-        # Empty is a valid (failed) prediction — do not crash the whole job.
-        return text
+        return GenResult(content=text, think_api=api_think, had_thinking=bool(thinking))
 
     def _generate_completion(self, model: str, prompt: str, options: dict[str, Any]) -> str:
         r = requests.post(
@@ -165,30 +196,46 @@ def build_prompt(nl: str, cfg: dict[str, Any]) -> str:
     return template.format(nl_input=nl)
 
 
-def predict(example: Example, model: str, ollama: Ollama, cfg: dict[str, Any]) -> Prediction:
+def predict(
+    example: Example,
+    model: str,
+    ollama: Ollama,
+    cfg: dict[str, Any],
+    think: bool,
+) -> Prediction:
     t0 = time.perf_counter()
-    raw = ollama.generate(model, build_prompt(example.nl, cfg), cfg)
+    gen = ollama.generate(model, build_prompt(example.nl, cfg), cfg, think=think)
     elapsed = time.perf_counter() - t0
     return Prediction(
         index=example.index,
         nl=example.nl,
         gold_query=example.gold_query,
         bbox=example.bbox,
-        raw_output=raw,
-        pred_query=extract_query(raw),
+        raw_output=gen.content,
+        pred_query=extract_query(gen.content),
         model=model,
         inference_seconds=round(elapsed, 4),
+        think=think,
+        think_api=gen.think_api,
+        had_thinking=gen.had_thinking,
     )
 
 
-def output_path(cfg: dict[str, Any], model: str, split: str) -> Path:
-    return cfg["results_path"] / "raw" / f"{safe_model_name(model)}_{split}.jsonl"
+def output_path(cfg: dict[str, Any], model: str, split: str, think: bool) -> Path:
+    # Default (no think): model_dev.jsonl
+    # Think:              model_dev_think.jsonl
+    suffix = result_suffix(think)
+    return cfg["results_path"] / "raw" / f"{safe_model_name(model)}_{split}{suffix}.jsonl"
 
 
 def done_indices(path: Path) -> set[int]:
     if not path.exists():
         return set()
-    return {json.loads(line)["index"] for line in path.read_text(encoding="utf-8").splitlines() if line.strip()}
+    return {
+        json.loads(line)["index"]
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    }
 
 
 def append_prediction(path: Path, pred: Prediction) -> None:
@@ -202,6 +249,9 @@ def append_prediction(path: Path, pred: Prediction) -> None:
         "pred_query": pred.pred_query,
         "model": pred.model,
         "inference_seconds": pred.inference_seconds,
+        "think": pred.think,
+        "think_api": pred.think_api,
+        "had_thinking": pred.had_thinking,
     }
     with path.open("a", encoding="utf-8") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -224,6 +274,9 @@ def load_predictions(path: Path) -> list[Prediction]:
                     pred_query=row["pred_query"],
                     model=row["model"],
                     inference_seconds=row.get("inference_seconds"),
+                    think=bool(row.get("think", False)),
+                    think_api=row.get("think_api"),
+                    had_thinking=bool(row.get("had_thinking", False)),
                 )
             )
     return preds
