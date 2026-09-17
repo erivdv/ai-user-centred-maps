@@ -13,6 +13,20 @@ MODEL=${1:?Usage: ./submit.sh <model> [split] [think|nothink]}
 SPLIT=${2:-dev}
 THINK_MODE=${3:-nothink}
 
+case "$SPLIT" in
+  think|nothink)
+    echo "ERROR: second arg is the dataset split (dev|test), not think mode."
+    echo "Usage: ./submit.sh <model> [dev|test] [think|nothink]"
+    echo "Example: ./submit.sh $MODEL dev nothink"
+    exit 1
+    ;;
+  dev|test) ;;
+  *)
+    echo "ERROR: split must be 'dev' or 'test' (got: $SPLIT)"
+    exit 1
+    ;;
+esac
+
 case "$THINK_MODE" in
   think|nothink) ;;
   *)
