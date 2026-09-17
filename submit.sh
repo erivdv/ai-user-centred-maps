@@ -38,27 +38,26 @@ case "$M" in
   *9b*)
     PARTITION=2080ti
     MEM=24G
-    TIME=12:00:00
+    TIME=14:00:00
     ;;
   *7b*|*8b*)
     PARTITION=2080ti
     MEM=24G
-    TIME=12:00:00
+    TIME=14:00:00
     ;;
   *3.8b*|*3b*|*1.7b*|*1.5b*|*1b*)
     PARTITION=2080ti
     MEM=16G
-    # thinking runs are slower — give more wall time
     if [[ "$THINK_MODE" == "think" ]]; then
-      TIME=10:00:00
+      TIME=12:00:00
     else
-      TIME=06:00:00
+      TIME=10:00:00
     fi
     ;;
   *)
     PARTITION=2080ti
     MEM=24G
-    TIME=12:00:00
+    TIME=14:00:00
     ;;
 esac
 

@@ -7,6 +7,7 @@ import argparse
 import sys
 from pathlib import Path
 
+import requests
 from tqdm import tqdm
 
 ROOT = Path(__file__).resolve().parent
@@ -98,7 +99,16 @@ def cmd_infer(args: argparse.Namespace) -> None:
             continue
         try:
             append_prediction(path, predict(ex, model, ollama, cfg, think=think))
-        except Exception as exc:  # keep job alive on one bad example / Ollama drop
+        except requests.exceptions.ConnectionError as exc:
+            # Ollama likely died (Slurm time limit / crash). Stop — do not fill
+            # the rest of the jsonl with empty error rows that block --resume.
+            print(
+                f"FATAL: Ollama connection lost at example {ex.index}: {exc}\n"
+                f"Progress saved up to previous examples. Re-submit with --resume.",
+                flush=True,
+            )
+            raise SystemExit(2) from exc
+        except Exception as exc:  # keep job alive on one bad example
             n_fail += 1
             print(f"WARN: example {ex.index}: {type(exc).__name__}: {exc}", flush=True)
             append_prediction(

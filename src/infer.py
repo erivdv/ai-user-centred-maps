@@ -70,6 +70,7 @@ class Ollama:
     def __init__(self, host: str, timeout: int = 300):
         self.host = host.rstrip("/")
         self.timeout = timeout
+        self._models_checked: set[str] = set()
 
     @classmethod
     def from_cfg(cls, host: str, cfg: dict[str, Any]) -> "Ollama":
@@ -87,17 +88,20 @@ class Ollama:
         r.raise_for_status()
         return [m.get("name", "") for m in r.json().get("models", [])]
 
-    def _model_available(self, model: str) -> bool:
+    def _ensure_model(self, model: str) -> None:
+        if model in self._models_checked:
+            return
         available = self.list_models()
-        return any(name == model or name.startswith(model + ":") for name in available)
-
-    def generate(self, model: str, prompt: str, cfg: dict[str, Any], think: bool) -> GenResult:
-        if not self._model_available(model):
-            available = self.list_models()
+        ok = any(name == model or name.startswith(model + ":") for name in available)
+        if not ok:
             raise RuntimeError(
                 f"Model '{model}' not found in Ollama. Available: {available or '(none)'}. "
                 f"Run: ollama pull {model}"
             )
+        self._models_checked.add(model)
+
+    def generate(self, model: str, prompt: str, cfg: dict[str, Any], think: bool) -> GenResult:
+        self._ensure_model(model)
 
         gen = cfg["generation"]
         temperature = gen.get("temperature", 0)
