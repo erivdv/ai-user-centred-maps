@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +19,27 @@ def load_settings() -> dict[str, Any]:
     cfg["cache_path"] = ROOT / "cache"
     cfg["results_path"] = ROOT / "results"
     cfg["prompt_path"] = ROOT / "prompt.txt"
+
+    # Optional named Overpass backends (public | paper). Env OVERPASS_BACKEND wins.
+    overpass = dict(cfg.get("overpass") or {})
+    backends = overpass.pop("backends", None) or {}
+    backend_name = (
+        os.environ.get("OVERPASS_BACKEND")
+        or overpass.pop("backend", None)
+        or "public"
+    )
+    if backends:
+        if backend_name not in backends:
+            raise ValueError(
+                f"Unknown overpass.backend '{backend_name}'. Options: {list(backends)}"
+            )
+        merged = {**overpass, **(backends.get(backend_name) or {})}
+        merged["backend"] = backend_name
+        cfg["overpass"] = merged
+    else:
+        overpass["backend"] = backend_name
+        cfg["overpass"] = overpass
+
     return cfg
 
 

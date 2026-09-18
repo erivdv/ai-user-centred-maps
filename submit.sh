@@ -47,31 +47,39 @@ case "$M" in
   *32b*|*30b*|*20b*|*16b*|*15b*|*14b*)
     PARTITION=tesla
     MEM=32G
-    TIME=14:00:00
+    TIME=24:00:00
     ;;
   *9b*)
     PARTITION=2080ti
     MEM=24G
-    TIME=14:00:00
+    if [[ "$THINK_MODE" == "think" ]]; then
+      TIME=24:00:00
+    else
+      TIME=16:00:00
+    fi
     ;;
   *7b*|*8b*)
     PARTITION=2080ti
     MEM=24G
-    TIME=14:00:00
+    if [[ "$THINK_MODE" == "think" ]]; then
+      TIME=24:00:00
+    else
+      TIME=20:00:00
+    fi
     ;;
   *3.8b*|*3b*|*1.7b*|*1.5b*|*1b*)
     PARTITION=2080ti
     MEM=16G
     if [[ "$THINK_MODE" == "think" ]]; then
-      TIME=12:00:00
+      TIME=24:00:00
     else
-      TIME=10:00:00
+      TIME=12:00:00
     fi
     ;;
   *)
     PARTITION=2080ti
     MEM=24G
-    TIME=14:00:00
+    TIME=20:00:00
     ;;
 esac
 

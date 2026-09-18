@@ -22,11 +22,20 @@ thinking_models:
   - olmo-3.1:32b
 
 overpass:
-  interpreter_url: https://overpass-api.de/api/interpreter
+  # Which backend to use: public | paper
+  # Override at runtime:  set OVERPASS_BACKEND=paper
+  backend: paper
   convert_url: https://overpass-api.de/api/convert
   nominatim_url: https://nominatim.openstreetmap.org/search.php
-  request_delay_seconds: 1.5
   timeout_seconds: 300
+  backends:
+    public:
+      interpreter_url: https://overpass-api.de/api/interpreter
+      request_delay_seconds: 1.5
+    # Frozen OverpassNL dump via scripts/start_paper_overpass.ps1 (port 12346)
+    paper:
+      interpreter_url: http://127.0.0.1:12346/api/interpreter
+      request_delay_seconds: 0.05
 
 environments:
   local:
