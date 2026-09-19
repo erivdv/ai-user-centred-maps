@@ -1,15 +1,14 @@
-# OverpassNL frozen OSM dump (paper EX / EXSOFT).
-# Host path: set OVERPASS_PAPER_DB to the folder that CONTAINS `db/`
-# (i.e. .../overpass_clone_db). Default matches extract script on D:.
+# Paper OverpassNL dump — EX/EXSOFT (port 12345)
+# Volume must be the folder that CONTAINS `db/` (i.e. D:/osm/overpass-paper).
 
 services:
   overpass:
-    container_name: overpassnl-paper
+    container_name: overpass-paper
     build: .
     ports:
-      - "12346:80"
+      - "12345:80"
     volumes:
-      - ${OVERPASS_PAPER_DB:-D:/overpassnl/overpass_clone_db}:/db
+      - ${OVERPASS_PAPER_DB:-D:/osm/overpass-paper}:/db
     environment:
       - OVERPASS_META=attic
       - OVERPASS_USE_AREAS=true
