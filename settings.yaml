@@ -5,35 +5,31 @@ default_model: llama3.2:3b
 generation:
   temperature: 0
   top_p: 1.0
-  # Same budget for think and nothink (fair ablation).
   max_tokens: 2048
-  # Default for jobs that omit --think/--no-think (prefer explicit flags).
   think: false
   think_level: medium   # gpt-oss only when think=true (low|medium|high)
   ollama_timeout_seconds: 600
 
-# Models that support Ollama thinking — run both conditions via submit_think_ablation.sh
+# Models that support Ollama thinking
 thinking_models:
   - qwen3:1.7b
   - qwen3.5:9b
-  - qwen3-coder:30b
   - gpt-oss:20b
   - olmo-3:7b
   - olmo-3.1:32b
 
 overpass:
-  # paper  = frozen OverpassNL dump → thesis EX / EXSOFT (port 12345)
-  # planet = full-world clone with minute diffs → live tests (port 12346)
+  # paper  =  OverpassNL dump for EX / EXSOFT (port 12345)
   backend: paper
   convert_url: https://overpass-api.de/api/convert
   nominatim_url: https://nominatim.openstreetmap.org/search.php
-  timeout_seconds: 300
+  timeout_seconds: 60
+  pred_timeout_seconds: 25
+  http_timeout_seconds: 75
+  skip_unbounded_preds: true   # skip Overpass call if pred has no area/bbox/around/id to limit the search duration
   backends:
     paper:
       interpreter_url: http://127.0.0.1:12345/api/interpreter
-      request_delay_seconds: 0.05
-    planet:
-      interpreter_url: http://127.0.0.1:12346/api/interpreter
       request_delay_seconds: 0.05
 
 osm_disk:
