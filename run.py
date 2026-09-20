@@ -134,6 +134,10 @@ def cmd_infer(args: argparse.Namespace) -> None:
 
 
 def cmd_eval(args: argparse.Namespace) -> None:
+    if getattr(args, "backend", None):
+        import os
+
+        os.environ["OVERPASS_BACKEND"] = args.backend
     cfg = load_settings()
     think = _think_from_args(args, cfg)
     model = args.model or cfg["default_model"]
@@ -144,6 +148,12 @@ def cmd_eval(args: argparse.Namespace) -> None:
     preds = load_predictions(path)
     if args.limit:
         preds = preds[: args.limit]
+
+    print(
+        f"Overpass backend={cfg['overpass'].get('backend')} "
+        f"url={cfg['overpass'].get('interpreter_url')}",
+        flush=True,
+    )
 
     services = OverpassServices(cfg)
     rows, scores_list = [], []
@@ -168,6 +178,7 @@ def cmd_eval(args: argparse.Namespace) -> None:
     summary = mean_scores(scores_list, inference_seconds=times)
     n_had = sum(1 for p in preds if p.had_thinking)
     summary["had_thinking_frac"] = float(n_had) / max(len(preds), 1)
+    summary["overpass_backend"] = cfg["overpass"].get("backend")
     out = save_summary(cfg, model, args.split, summary, rows, think=think)
 
     print(f"\nCondition: {think_condition(think)}")
@@ -180,12 +191,24 @@ def cmd_eval(args: argparse.Namespace) -> None:
             print(f"  {k}: {v:.3f}")
         elif k == "#Errors":
             print(f"  {k}: {int(v)}")
+        elif k == "overpass_backend":
+            print(f"  {k}: {v}")
         else:
             print(f"  {k}: {v:.1f}{mark}")
     if not times:
         print("  (no inference_seconds in jsonl — re-run infer to record timings)")
     print(f"\nSaved: {out}")
     services.save_caches()
+
+
+def cmd_viz(args: argparse.Namespace) -> None:
+    if getattr(args, "backend", None):
+        import os
+
+        os.environ["OVERPASS_BACKEND"] = args.backend
+    from viz.server import run_viz_server
+
+    run_viz_server(host=args.host, port=args.port, open_browser=not args.no_browser)
 
 
 def _add_think_flags(parser: argparse.ArgumentParser) -> None:
@@ -233,8 +256,26 @@ def main() -> None:
     e.add_argument("--model", default="llama3.2:3b")
     e.add_argument("--limit", type=int, default=None, help="Score only the first N predictions")
     e.add_argument("--no-execution", action="store_true", help="Skip EX/EXSOFT (Tier-A metrics only)")
+    e.add_argument(
+        "--backend",
+        default=None,
+        choices=["public", "paper", "planet"],
+        help="Overpass backend (default: settings.yaml / OVERPASS_BACKEND)",
+    )
     _add_think_flags(e)
     e.set_defaults(func=cmd_eval)
+
+    v = sub.add_parser("viz", help="MapLibre viewer: gold vs pred on OpenFreeMap")
+    v.add_argument("--host", default="127.0.0.1")
+    v.add_argument("--port", type=int, default=8765)
+    v.add_argument("--no-browser", action="store_true")
+    v.add_argument(
+        "--backend",
+        default=None,
+        choices=["public", "paper", "planet"],
+        help="Overpass backend for geometry (default: settings.yaml)",
+    )
+    v.set_defaults(func=cmd_viz)
 
     args = p.parse_args()
     args.func(args)

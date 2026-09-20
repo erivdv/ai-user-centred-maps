@@ -317,6 +317,31 @@ def adjust_timeout(query: str, timeout: int = 300) -> str:
     return query
 
 
+# Preds without a spatial/id constraint often scan the whole planet dump (minutes).
+_BBOX_RE = re.compile(
+    r"\(\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*\)"
+)
+_AREA_RE = re.compile(r"\barea\s*(?:\(|\[|\.|->)", re.I)
+_AROUND_RE = re.compile(r"\baround\s*:", re.I)
+_ELEMENT_ID_RE = re.compile(r"\b(?:node|way|relation|nw|nr|wr|nwr)\s*\(\s*\d+", re.I)
+_UID_CHANGED_RE = re.compile(r"\(\s*uid\s*:", re.I)
+_POLY_RE = re.compile(r"\bpoly\s*:", re.I)
+
+
+def is_geographically_bounded(query: str) -> bool:
+    """True if the query is unlikely to scan the entire OSM DB."""
+    if not query or not query.strip():
+        return False
+    return bool(
+        _BBOX_RE.search(query)
+        or _AREA_RE.search(query)
+        or _AROUND_RE.search(query)
+        or _ELEMENT_ID_RE.search(query)
+        or _UID_CHANGED_RE.search(query)
+        or _POLY_RE.search(query)
+    )
+
+
 def prepare_query(
     query: str,
     nominatim: Nominatim,
@@ -485,8 +510,12 @@ class OverpassServices:
         self.converter = OverpassXMLConverter(overpass_cfg["convert_url"], cache_dir)
         self.nominatim = Nominatim(overpass_cfg["nominatim_url"], cache_dir)
         self.overpass = Overpass(overpass_cfg["interpreter_url"], cache_dir)
-        self.timeout = overpass_cfg.get("timeout_seconds", 300)
-        self.request_delay = overpass_cfg.get("request_delay_seconds", 1.5)
+        self.timeout = int(overpass_cfg.get("timeout_seconds", 60))
+        self.pred_timeout = int(overpass_cfg.get("pred_timeout_seconds", self.timeout))
+        # HTTP client wait slightly above QL timeout so the server can return "timed out"
+        self.http_timeout = int(overpass_cfg.get("http_timeout_seconds", max(self.timeout, self.pred_timeout) + 15))
+        self.request_delay = float(overpass_cfg.get("request_delay_seconds", 0.05))
+        self.skip_unbounded_preds = bool(overpass_cfg.get("skip_unbounded_preds", True))
 
     def save_caches(self) -> None:
         self.converter.save_cache()
@@ -495,7 +524,9 @@ class OverpassServices:
 
     def execute_pair(self, ref_query: str, out_query: str, bbox: str) -> dict[str, Any]:
         ref_prepared, ref_error = prepare_query(ref_query, self.nominatim, bbox=bbox, timeout=self.timeout)
-        out_prepared, out_error = prepare_query(out_query, self.nominatim, bbox=bbox, timeout=self.timeout)
+        out_prepared, out_error = prepare_query(
+            out_query, self.nominatim, bbox=bbox, timeout=self.pred_timeout
+        )
 
         result: dict[str, Any] = {
             "ref_error": ref_error,
@@ -513,10 +544,16 @@ class OverpassServices:
             result["error"] = True
             return result
 
+        # Fail fast: unbounded model preds would otherwise burn minutes on a planet-sized DB
+        if self.skip_unbounded_preds and not is_geographically_bounded(out_prepared):
+            result["out_error"] = {"unbounded": "skipped_unbounded_pred"}
+            # EX/EXSOFT stay 0; do not inflate #Errors (pred is simply wrong/unusable)
+            return result
+
         time.sleep(self.request_delay)
-        ref_results, ref_num = self.overpass.query(ref_prepared, timeout=self.timeout)
+        ref_results, ref_num = self.overpass.query(ref_prepared, timeout=self.http_timeout)
         time.sleep(self.request_delay)
-        out_results, out_num = self.overpass.query(out_prepared, timeout=self.timeout)
+        out_results, out_num = self.overpass.query(out_prepared, timeout=self.http_timeout)
 
         result["ref_results"] = ref_results
         result["out_results"] = out_results
