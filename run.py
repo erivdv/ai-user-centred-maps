@@ -15,7 +15,15 @@ sys.path.insert(0, str(ROOT))
 
 from src.config import env_config, load_settings
 from src.data import load_split
-from src.evaluate import mean_scores, save_summary, score_prediction
+from src.evaluate import (
+    load_summary_payload,
+    mean_scores,
+    merge_execution_scores,
+    save_summary,
+    score_execution_only,
+    score_prediction,
+    summary_path,
+)
 from src.infer import (
     Ollama,
     Prediction,
@@ -144,6 +152,9 @@ def cmd_eval(args: argparse.Namespace) -> None:
         import os
 
         os.environ["OVERPASS_BACKEND"] = args.backend
+    if args.no_execution and getattr(args, "execution_only", False):
+        sys.exit("Use either --no-execution or --execution-only, not both.")
+
     cfg = load_settings()
     think = _think_from_args(args, cfg)
     model = args.model or cfg["default_model"]
@@ -160,35 +171,54 @@ def cmd_eval(args: argparse.Namespace) -> None:
         f"url={cfg['overpass'].get('interpreter_url')}",
         flush=True,
     )
+    if getattr(args, "execution_only", False):
+        print("Mode: execution-only (EX/EXSOFT); Tier-A metrics preserved from prior summary if present")
 
     services = OverpassServices(cfg)
-    rows, scores_list = [], []
 
-    for pred in tqdm(preds, desc=f"eval [{think_condition(think)}]"):
-        s = score_prediction(pred, services, run_execution=not args.no_execution)
-        scores_list.append(s)
-        row = {
-            "index": pred.index,
-            "nl": pred.nl,
-            "pred_query": pred.pred_query,
-            "think": pred.think,
-            "think_api": pred.think_api,
-            "had_thinking": pred.had_thinking,
-            "gpu": pred.gpu,
-            **s.to_dict(),
-        }
-        if pred.inference_seconds is not None:
-            row["inference_seconds"] = pred.inference_seconds
-        rows.append(row)
+    if getattr(args, "execution_only", False):
+        exec_by_index: dict[int, dict] = {}
+        for pred in tqdm(preds, desc=f"EX [{think_condition(think)}]"):
+            exec_by_index[pred.index] = score_execution_only(pred, services)
+        existing = load_summary_payload(summary_path(cfg, model, args.split, think))
+        summary, rows = merge_execution_scores(
+            preds,
+            exec_by_index,
+            existing,
+            overpass_backend=cfg["overpass"].get("backend"),
+        )
+        gpu = majority_gpu(preds) or (summary.get("gpu") if summary else None)
+        if gpu:
+            summary["gpu"] = gpu
+        times = [p.inference_seconds for p in preds if p.inference_seconds is not None]
+    else:
+        rows, scores_list = [], []
+        for pred in tqdm(preds, desc=f"eval [{think_condition(think)}]"):
+            s = score_prediction(pred, services, run_execution=not args.no_execution)
+            scores_list.append(s)
+            row = {
+                "index": pred.index,
+                "nl": pred.nl,
+                "pred_query": pred.pred_query,
+                "think": pred.think,
+                "think_api": pred.think_api,
+                "had_thinking": pred.had_thinking,
+                "gpu": pred.gpu,
+                **s.to_dict(),
+            }
+            if pred.inference_seconds is not None:
+                row["inference_seconds"] = pred.inference_seconds
+            rows.append(row)
 
-    times = [p.inference_seconds for p in preds if p.inference_seconds is not None]
-    summary = mean_scores(scores_list, inference_seconds=times)
-    n_had = sum(1 for p in preds if p.had_thinking)
-    summary["had_thinking_frac"] = float(n_had) / max(len(preds), 1)
-    summary["overpass_backend"] = cfg["overpass"].get("backend")
-    gpu = majority_gpu(preds)
-    if gpu:
-        summary["gpu"] = gpu
+        times = [p.inference_seconds for p in preds if p.inference_seconds is not None]
+        summary = mean_scores(scores_list, inference_seconds=times)
+        n_had = sum(1 for p in preds if p.had_thinking)
+        summary["had_thinking_frac"] = float(n_had) / max(len(preds), 1)
+        summary["overpass_backend"] = cfg["overpass"].get("backend")
+        gpu = majority_gpu(preds)
+        if gpu:
+            summary["gpu"] = gpu
+
     out = save_summary(cfg, model, args.split, summary, rows, think=think)
 
     print(f"\nCondition: {think_condition(think)}")
@@ -310,6 +340,11 @@ def main() -> None:
     e.add_argument("--model", default="llama3.2:3b")
     e.add_argument("--limit", type=int, default=None, help="Score only the first N predictions")
     e.add_argument("--no-execution", action="store_true", help="Skip EX/EXSOFT (Tier-A metrics only)")
+    e.add_argument(
+        "--execution-only",
+        action="store_true",
+        help="Only compute EX/EXSOFT; keep EM/chrF/KVS/TreeS/OQS from existing summary if present",
+    )
     e.add_argument(
         "--backend",
         default=None,

@@ -86,6 +86,7 @@ python run.py eval --split dev --model llama3.2:3b --limit 100
 | `--model` | `llama3.2:3b` | Must match the inference file name |
 | `--limit` | all | Score only the first N rows |
 | `--no-execution` | off | Skip EX/EXSOFT (faster, Tier-A only) |
+| `--execution-only` | off | Only EX/EXSOFT; keep Tier-A from prior summary |
 
 **Input file:** `results/raw/{model}_{split}.jsonl`  
 **Output file:** `results/raw/{model}_{split}_summary.json`

@@ -65,6 +65,7 @@ python run.py eval \
   --split "$SPLIT" \
   --model "$MODEL" \
   --backend paper \
+  --execution-only \
   $THINK_FLAG
 
 python run.py check-cache --repair
