@@ -1,5 +1,6 @@
 # Paper OverpassNL dump - EX/EXSOFT (port 12345)
-# Volume must be the folder that CONTAINS db/ (i.e. D:/osm/overpass-paper).
+# Volume must be the folder that CONTAINS db/ (e.g. /scratch/.../overpass-paper).
+# Set OVERPASS_PAPER_DB before up (compose 1.x cannot use D:/ paths in ${VAR:-default}).
 
 services:
   overpass:
@@ -8,7 +9,7 @@ services:
     ports:
       - "12345:80"
     volumes:
-      - ${OVERPASS_PAPER_DB:-D:/osm/overpass-paper}:/db
+      - ${OVERPASS_PAPER_DB}:/db
     environment:
       OVERPASS_META: attic
       OVERPASS_USE_AREAS: "true"
