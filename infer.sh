@@ -59,6 +59,10 @@ cleanup() {
 trap cleanup EXIT
 
 echo "Starting ollama on $OLLAMA_HOST (job=${SLURM_JOB_ID:-local} model=$MODEL think=$THINK_MODE)"
+# Record which ALAN partition / GPU class this job used (tesla vs 2080ti)
+export INFERENCE_GPU="${SLURM_JOB_PARTITION:-unknown}"
+echo "Inference GPU partition: $INFERENCE_GPU"
+
 ollama serve &
 OLLAMA_PID=$!
 

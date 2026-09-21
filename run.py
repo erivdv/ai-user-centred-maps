@@ -20,8 +20,11 @@ from src.infer import (
     Ollama,
     Prediction,
     append_prediction,
+    backfill_gpu_in_jsonl,
+    detect_inference_gpu,
     done_indices,
     load_predictions,
+    majority_gpu,
     output_path,
     predict,
     resolve_think_flag,
@@ -91,14 +94,16 @@ def cmd_infer(args: argparse.Namespace) -> None:
 
     path = output_path(cfg, model, args.split, think=think)
     done = done_indices(path) if args.resume else set()
+    gpu = detect_inference_gpu(model)
     print(f"Condition: {think_condition(think)} (think={think}) -> {path}", flush=True)
+    print(f"Inference GPU: {gpu}", flush=True)
 
     n_fail = 0
     for ex in tqdm(examples, desc=f"infer {model} [{think_condition(think)}]"):
         if ex.index in done:
             continue
         try:
-            append_prediction(path, predict(ex, model, ollama, cfg, think=think))
+            append_prediction(path, predict(ex, model, ollama, cfg, think=think, gpu=gpu))
         except requests.exceptions.ConnectionError as exc:
             # Ollama likely died (Slurm time limit / crash). Stop — do not fill
             # the rest of the jsonl with empty error rows that block --resume.
@@ -125,6 +130,7 @@ def cmd_infer(args: argparse.Namespace) -> None:
                     think=think,
                     think_api=None,
                     had_thinking=False,
+                    gpu=gpu,
                 ),
             )
 
@@ -168,6 +174,7 @@ def cmd_eval(args: argparse.Namespace) -> None:
             "think": pred.think,
             "think_api": pred.think_api,
             "had_thinking": pred.had_thinking,
+            "gpu": pred.gpu,
             **s.to_dict(),
         }
         if pred.inference_seconds is not None:
@@ -179,6 +186,9 @@ def cmd_eval(args: argparse.Namespace) -> None:
     n_had = sum(1 for p in preds if p.had_thinking)
     summary["had_thinking_frac"] = float(n_had) / max(len(preds), 1)
     summary["overpass_backend"] = cfg["overpass"].get("backend")
+    gpu = majority_gpu(preds)
+    if gpu:
+        summary["gpu"] = gpu
     out = save_summary(cfg, model, args.split, summary, rows, think=think)
 
     print(f"\nCondition: {think_condition(think)}")
@@ -191,7 +201,7 @@ def cmd_eval(args: argparse.Namespace) -> None:
             print(f"  {k}: {v:.3f}")
         elif k == "#Errors":
             print(f"  {k}: {int(v)}")
-        elif k == "overpass_backend":
+        elif k in ("overpass_backend", "gpu"):
             print(f"  {k}: {v}")
         else:
             print(f"  {k}: {v:.1f}{mark}")
@@ -199,6 +209,50 @@ def cmd_eval(args: argparse.Namespace) -> None:
         print("  (no inference_seconds in jsonl — re-run infer to record timings)")
     print(f"\nSaved: {out}")
     services.save_caches()
+
+
+def cmd_backfill_gpu(args: argparse.Namespace) -> None:
+    """Stamp gpu=tesla|2080ti on existing jsonl/summary files (submit.sh size rules)."""
+    cfg = load_settings()
+    raw = cfg["results_path"] / "raw"
+    files = sorted(raw.glob("*.jsonl"))
+    if args.model:
+        from src.config import safe_model_name
+
+        stem = safe_model_name(args.model)
+        files = [p for p in files if p.name.startswith(stem + "_")]
+    files = [p for p in files if ".bak" not in p.name]
+    if not files:
+        print("No jsonl files found.")
+        return
+    for path in files:
+        n, gpu = backfill_gpu_in_jsonl(path, gpu=args.gpu, force=args.force)
+        print(f"{path.name}: gpu={gpu} updated_rows~={n}")
+    print("Done.")
+
+
+def cmd_check_cache(args: argparse.Namespace) -> None:
+    """Verify Overpass result pickle; optionally quarantine if corrupt."""
+    from src.overpass import check_overpass_cache
+
+    cfg = load_settings()
+    status = check_overpass_cache(cfg["cache_path"], repair=args.repair)
+    size_mb = (status.get("size_bytes") or 0) / (1024 * 1024)
+    if status.get("error") == "missing":
+        print(f"OK: no cache yet ({status['path']})")
+        raise SystemExit(0)
+    if status.get("ok"):
+        print(
+            f"OK: overpass cache intact — {status['entries']} entries, "
+            f"{size_mb:.1f} MB — {status['path']}"
+        )
+        raise SystemExit(0)
+    print(f"CORRUPT: {status.get('error')} — {status['path']} ({size_mb:.1f} MB)")
+    if status.get("repaired"):
+        print(f"Repaired: quarantined -> {status.get('quarantine')}; next eval starts cold.")
+        raise SystemExit(0)
+    print("Re-run with: python run.py check-cache --repair")
+    raise SystemExit(1)
 
 
 def cmd_viz(args: argparse.Namespace) -> None:
@@ -264,6 +318,26 @@ def main() -> None:
     )
     _add_think_flags(e)
     e.set_defaults(func=cmd_eval)
+
+    b = sub.add_parser(
+        "backfill-gpu",
+        help="Add gpu=tesla|2080ti to existing results/raw jsonl + summaries",
+    )
+    b.add_argument("--model", default=None, help="Only this model (optional)")
+    b.add_argument("--gpu", default=None, help="Force label (tesla|2080ti); default: from model size")
+    b.add_argument("--force", action="store_true", help="Overwrite existing gpu fields")
+    b.set_defaults(func=cmd_backfill_gpu)
+
+    c = sub.add_parser(
+        "check-cache",
+        help="Verify Overpass EX cache pickle (detect corruption before/between evals)",
+    )
+    c.add_argument(
+        "--repair",
+        action="store_true",
+        help="Quarantine corrupt pickle so the next eval starts with an empty cache",
+    )
+    c.set_defaults(func=cmd_check_cache)
 
     v = sub.add_parser("viz", help="MapLibre viewer: gold vs pred on OpenFreeMap")
     v.add_argument("--host", default="127.0.0.1")

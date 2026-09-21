@@ -66,7 +66,8 @@ Each line is one JSON object:
   "raw_output": "...",
   "pred_query": "...",
   "model": "llama3.2:3b",
-  "inference_seconds": 1.234
+  "inference_seconds": 1.234,
+  "gpu": "2080ti"
 }
 ```
 
@@ -90,9 +91,15 @@ python run.py eval --split dev --model llama3.2:3b --limit 100
 **Output file:** `results/raw/{model}_{split}_summary.json`
 
 The summary contains:
-- `summary` — mean EM, chrF, KVS, TreeS, OQS, EX, EXSOFT, #Errors
-- `rows` — per-example scores
+- `summary` — mean EM, chrF, KVS, TreeS, OQS, EX, EXSOFT, #Errors, `gpu`
+- `rows` — per-example scores (includes `gpu`)
 - `reference_baselines` — OverpassT5 / GPT-4 numbers from the paper
+
+Stamp GPU on existing ALAN jsonls (uses the same size→partition rules as `submit.sh`):
+
+```bash
+python run.py backfill-gpu
+```
 
 Typical workflow:
 

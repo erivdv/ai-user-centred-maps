@@ -4,6 +4,6 @@ __pycache__/
 *.pyc
 logs/*.out
 docs/
-scripts/
+*.ps1
 overpass/
 viz/

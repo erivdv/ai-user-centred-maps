@@ -123,6 +123,7 @@ def save_summary(
         "split": split,
         "think": think,
         "condition": think_condition(think),
+        "gpu": summary.get("gpu"),
         "summary": summary,
         "rows": rows,
         "reference_baselines": cfg.get("reference_baselines", {}),

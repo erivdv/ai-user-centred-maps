@@ -40,6 +40,11 @@ def load_settings() -> dict[str, Any]:
         overpass["backend"] = backend_name
         cfg["overpass"] = overpass
 
+    # Optional absolute interpreter URL (ALAN shared paper Overpass host)
+    interp = os.environ.get("OVERPASS_INTERPRETER_URL")
+    if interp:
+        cfg["overpass"]["interpreter_url"] = interp.rstrip("/")
+
     return cfg
 
 

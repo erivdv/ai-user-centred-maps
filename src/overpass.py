@@ -107,9 +107,15 @@ class Overpass:
         cache_dir.mkdir(parents=True, exist_ok=True)
         self.cache_file = cache_dir / f"{cache_filename}.pickle"
         self.cache: dict[str, tuple[Any, int]] = {}
-        if self.cache_file.exists():
-            with self.cache_file.open("rb") as handle:
-                self.cache = pickle.load(handle)
+        status = load_overpass_cache_file(self.cache_file, repair=True)
+        if status.get("cache") is not None:
+            self.cache = status["cache"]
+        if status.get("repaired"):
+            print(
+                f"WARN: Overpass cache was corrupt ({status.get('error')}); "
+                f"quarantined and starting empty -> {self.cache_file}",
+                flush=True,
+            )
         self.save_frequency = save_frequency
         self.cache_modified = 0
         self.num_url_requests = 0
@@ -118,9 +124,15 @@ class Overpass:
     def save_cache(self) -> None:
         if self.cache_modified == 0:
             return
-        with self.cache_file.open("wb") as handle:
-            pickle.dump(self.cache, handle)
-        shutil.copyfile(self.cache_file, self.cache_file.with_name(self.cache_file.name + "_backup"))
+        # Atomic write so a crash mid-dump cannot leave a truncated pickle
+        tmp = self.cache_file.with_suffix(".pickle.tmp")
+        with tmp.open("wb") as handle:
+            pickle.dump(self.cache, handle, protocol=pickle.HIGHEST_PROTOCOL)
+            handle.flush()
+            os.fsync(handle.fileno())
+        tmp.replace(self.cache_file)
+        backup = self.cache_file.with_name(self.cache_file.name + "_backup")
+        shutil.copyfile(self.cache_file, backup)
         self.cache_modified = 0
 
     def add_cache(self, key: str, value: tuple[Any, int]) -> None:
@@ -144,6 +156,14 @@ class Overpass:
             result = ("connection_error", -1)
         except Exception:
             result = ("unknown_error", -2)
+
+        # Do not persist transient transport failures (poison later runs)
+        if isinstance(result[0], str) and result[0] in {
+            "connection_error",
+            "server_error_timeout",
+            "unknown_error",
+        }:
+            return result
 
         self.add_cache(query, result)
         return result
@@ -180,6 +200,80 @@ class Overpass:
 
         types_ids = sorted(f"{element['type']}_{element['id']}" for element in elements)
         return types_ids, len(types_ids)
+
+
+def _validate_cache_dict(cache: Any) -> None:
+    if not isinstance(cache, dict):
+        raise TypeError(f"cache root must be dict, got {type(cache).__name__}")
+    # Spot-check a few entries for shape (result, count)
+    for i, (key, value) in enumerate(cache.items()):
+        if i >= 50:
+            break
+        if not isinstance(key, str):
+            raise TypeError(f"cache key must be str, got {type(key).__name__}")
+        if not (isinstance(value, tuple) and len(value) == 2):
+            raise TypeError(f"cache value must be (result, int) tuple, got {type(value).__name__}")
+        if not isinstance(value[1], int):
+            raise TypeError(f"cache count must be int, got {type(value[1]).__name__}")
+
+
+def load_overpass_cache_file(cache_file: Path, *, repair: bool = False) -> dict[str, Any]:
+    """Load and validate overpass_cache.pickle. Optionally quarantine a corrupt file."""
+    out: dict[str, Any] = {
+        "ok": True,
+        "path": str(cache_file),
+        "entries": 0,
+        "size_bytes": 0,
+        "error": None,
+        "repaired": False,
+        "cache": {},
+    }
+    if not cache_file.exists():
+        out["error"] = "missing"
+        return out
+
+    out["size_bytes"] = cache_file.stat().st_size
+    if out["size_bytes"] == 0:
+        out["ok"] = False
+        out["error"] = "empty_file"
+    else:
+        try:
+            with cache_file.open("rb") as handle:
+                cache = pickle.load(handle)
+            _validate_cache_dict(cache)
+            out["cache"] = cache
+            out["entries"] = len(cache)
+        except Exception as exc:  # noqa: BLE001 — any load failure = corrupt
+            out["ok"] = False
+            out["error"] = f"{type(exc).__name__}: {exc}"
+            out["cache"] = None
+
+    if out["ok"]:
+        return out
+
+    if repair:
+        stamp = time.strftime("%Y%m%d-%H%M%S")
+        quarantine = cache_file.with_name(f"{cache_file.name}.corrupt.{stamp}")
+        try:
+            cache_file.replace(quarantine)
+        except OSError:
+            cache_file.unlink(missing_ok=True)
+            quarantine = None
+        backup = cache_file.with_name(cache_file.name + "_backup")
+        if backup.exists():
+            try:
+                backup.replace(backup.with_name(f"{backup.name}.corrupt.{stamp}"))
+            except OSError:
+                backup.unlink(missing_ok=True)
+        out["repaired"] = True
+        out["quarantine"] = str(quarantine) if quarantine else None
+        out["cache"] = {}
+    return out
+
+
+def check_overpass_cache(cache_dir: Path, *, repair: bool = False) -> dict[str, Any]:
+    """CLI/helper: verify cache/overpass_cache.pickle integrity."""
+    return load_overpass_cache_file(cache_dir / "overpass_cache.pickle", repair=repair)
 
 
 def replace_variables(query: str) -> str:
