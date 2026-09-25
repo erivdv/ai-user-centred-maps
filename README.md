@@ -52,7 +52,8 @@ python scripts/score_oqs.py --model llama3.2:3b --source generations
 python scripts/score_oqs.py --model llama3.2:3b --source formalized
 
 # 4. EX / EXSOFT (requires docker compose Overpass) — merges into the same summary
-python scripts/score_ex.py --model llama3.2:3b --source generations
+python scripts/score_ex.py --source formalized          # all models
+python scripts/score_ex.py --model llama3.2:3b --source formalized
 
 # 5. MapLibre: paste a custom OverpassQL query
 python scripts/maplibre.py
