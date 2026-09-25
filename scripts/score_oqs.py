@@ -33,8 +33,6 @@ from src.overpass import OverpassServices
 
 
 def _inputs(cfg: dict, args: argparse.Namespace, split: str) -> list[Path]:
-    if args.input:
-        return [Path(args.input)]
     if args.source == "formalized":
         base = formalized_dir(cfg, args.method)
         if args.model:
@@ -60,8 +58,6 @@ def main() -> None:
         choices=["generations", "formalized"],
         help="Which query folder to score",
     )
-    p.add_argument("--input", default=None)
-    p.add_argument("--limit", type=int, default=None)
     args = p.parse_args()
 
     cfg = load_settings()
@@ -77,8 +73,6 @@ def main() -> None:
             print(f"SKIP missing: {src}")
             continue
         preds = load_predictions(src)
-        if args.limit is not None:
-            preds = preds[: args.limit]
         if not preds:
             print(f"SKIP empty: {src}")
             continue

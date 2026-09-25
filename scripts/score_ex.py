@@ -47,7 +47,6 @@ def _score_one(
     results_path: Path,
     split: str,
     model_hint: str | None,
-    limit: int | None,
     services,
     url: str,
     abort_after: int,
@@ -62,8 +61,6 @@ def _score_one(
             return
 
     preds = load_predictions(qpath)
-    if limit is not None:
-        preds = preds[:limit]
     if not preds:
         print(f"SKIP empty: {qpath}", file=sys.stderr)
         return
@@ -132,16 +129,7 @@ def main() -> None:
         default="generations",
         choices=["generations", "formalized"],
     )
-    p.add_argument(
-        "--results",
-        default=None,
-        help="Path to existing OQS summary JSON (only with --model)",
-    )
-    p.add_argument("--limit", type=int, default=None)
     args = p.parse_args()
-
-    if args.results and not args.model:
-        sys.exit("--results requires --model")
 
     cfg = load_settings()
     split = str(cfg.get("default_split", "dev"))
@@ -167,7 +155,7 @@ def main() -> None:
         if not model:
             print(f"SKIP cannot resolve model: {qpath}", file=sys.stderr)
             continue
-        results_path = Path(args.results) if args.results else summary_json_path(
+        results_path = summary_json_path(
             cfg, model, split, source=args.source, method=args.method
         )
         _score_one(
@@ -175,7 +163,6 @@ def main() -> None:
             results_path=results_path,
             split=split,
             model_hint=model,
-            limit=args.limit,
             services=services,
             url=url,
             abort_after=abort_after,

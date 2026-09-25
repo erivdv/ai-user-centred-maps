@@ -29,25 +29,20 @@ from src.infer import (
 def main() -> None:
     p = argparse.ArgumentParser(description="Generate OverpassQL queries with Ollama")
     p.add_argument("--env", default="local", choices=["local", "alan"])
-    p.add_argument("--host", default=None, help="Override Ollama base URL")
     p.add_argument("--split", default="dev", choices=["dev", "test"])
     p.add_argument("--model", default=None, help="Ollama model (default from settings.yaml)")
     p.add_argument("--method", default="zero_shot", help="Prompt/method folder name")
-    p.add_argument("--limit", type=int, default=None)
     p.add_argument("--resume", action="store_true", help="Skip indices already in the jsonl")
-    p.add_argument("--gpu", default=None, help="GPU label stamped on rows (default: auto-detect)")
     args = p.parse_args()
 
     cfg = load_settings()
-    host = (args.host or env_config(cfg, args.env)["ollama_host"]).rstrip("/")
+    host = env_config(cfg, args.env)["ollama_host"].rstrip("/")
     ollama = Ollama.from_cfg(host, cfg)
     if not ollama.up():
         sys.exit("Ollama is not running.")
 
     model = args.model or cfg["default_model"]
     examples = load_split(cfg["dataset_path"], args.split)
-    if args.limit:
-        examples = examples[: args.limit]
 
     jsonl = generation_jsonl_path(cfg, model, args.split, method=args.method)
     json_out = generation_json_path(cfg, model, args.split, method=args.method)
@@ -58,7 +53,7 @@ def main() -> None:
         if json_out.exists():
             done |= done_indices(json_out)
 
-    gpu = args.gpu or detect_inference_gpu(model)
+    gpu = detect_inference_gpu(model)
 
     n_fail = 0
     for ex in tqdm(examples, desc=f"infer {model}"):

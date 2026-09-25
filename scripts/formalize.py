@@ -26,8 +26,6 @@ from src.infer import load_predictions, prediction_to_generation
 
 def _resolve_inputs(cfg: dict, args: argparse.Namespace, split: str) -> list[Path]:
     gen_dir = generations_dir(cfg, args.method)
-    if args.input:
-        return [Path(args.input)]
     if args.model:
         return [generation_json_path(cfg, args.model, split, method=args.method)]
     return sorted(
@@ -41,8 +39,6 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Formalize predicted OverpassQL queries")
     p.add_argument("--model", default=None)
     p.add_argument("--method", default="zero_shot")
-    p.add_argument("--input", default=None, help="Path to a generations JSON/JSONL file")
-    p.add_argument("--limit", type=int, default=None)
     args = p.parse_args()
 
     cfg = load_settings()
@@ -57,8 +53,6 @@ def main() -> None:
             continue
 
         preds = load_predictions(src)
-        if args.limit is not None:
-            preds = preds[: args.limit]
         if not preds:
             print(f"SKIP empty: {src}")
             continue
