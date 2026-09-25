@@ -1,0 +1,40 @@
+{
+  "entries": [
+    {
+      "file": "olmo-3_1_32b_dev.json",
+      "model": "olmo-3.1:32b",
+      "split": "dev",
+      "think": false,
+      "gpu": "tesla",
+      "n": 59,
+      "mean_inference_seconds": 851.93
+    },
+    {
+      "file": "olmo-3_7b_dev.json",
+      "model": "olmo-3:7b",
+      "split": "dev",
+      "think": false,
+      "gpu": "2080ti",
+      "n": 82,
+      "mean_inference_seconds": 517.6
+    },
+    {
+      "file": "opencoder_8b_dev.json",
+      "model": "opencoder:8b",
+      "split": "dev",
+      "think": false,
+      "gpu": "2080ti",
+      "n": 175,
+      "mean_inference_seconds": 286.18
+    },
+    {
+      "file": "gpt-oss_20b_dev.json",
+      "model": "gpt-oss:20b",
+      "split": "dev",
+      "think": false,
+      "gpu": "tesla",
+      "n": 181,
+      "mean_inference_seconds": 272.77
+    }
+  ]
+}

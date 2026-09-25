@@ -1,0 +1,140 @@
+{
+  "entries": [
+    {
+      "file": "starcoder2_7b_dev.json",
+      "model": "starcoder2:7b",
+      "split": "dev",
+      "gpu": "2080ti",
+      "n": 1000,
+      "mean_inference_seconds": 169.83
+    },
+    {
+      "file": "starcoder2_15b_dev.json",
+      "model": "starcoder2:15b",
+      "split": "dev",
+      "gpu": "tesla",
+      "n": 1000,
+      "mean_inference_seconds": 110.21
+    },
+    {
+      "file": "MichelRosselli_apertus_8b-instruct-2509-q4_k_m_dev.json",
+      "model": "MichelRosselli/apertus:8b-instruct-2509-q4_k_m",
+      "split": "dev",
+      "gpu": "2080ti",
+      "n": 1000,
+      "mean_inference_seconds": 103.4
+    },
+    {
+      "file": "openchat_7b_dev.json",
+      "model": "openchat:7b",
+      "split": "dev",
+      "gpu": "2080ti",
+      "n": 1000,
+      "mean_inference_seconds": 43.88
+    },
+    {
+      "file": "llama3_2_3b_dev.json",
+      "model": "llama3.2:3b",
+      "split": "dev",
+      "gpu": "2080ti",
+      "n": 1000,
+      "mean_inference_seconds": 34.29
+    },
+    {
+      "file": "qwen3_1_7b_dev.json",
+      "model": "qwen3:1.7b",
+      "split": "dev",
+      "gpu": "2080ti",
+      "n": 1000,
+      "mean_inference_seconds": 32.05
+    },
+    {
+      "file": "qwen2_5-coder_14b_dev.json",
+      "model": "qwen2.5-coder:14b",
+      "split": "dev",
+      "gpu": "tesla",
+      "n": 1000,
+      "mean_inference_seconds": 27.37
+    },
+    {
+      "file": "qwen2_5-coder_32b_dev.json",
+      "model": "qwen2.5-coder:32b",
+      "split": "dev",
+      "gpu": "tesla",
+      "n": 1000,
+      "mean_inference_seconds": 27.3
+    },
+    {
+      "file": "llama3_1_8b_dev.json",
+      "model": "llama3.1:8b",
+      "split": "dev",
+      "gpu": "2080ti",
+      "n": 1000,
+      "mean_inference_seconds": 26.41
+    },
+    {
+      "file": "qwen3_5_9b_dev.json",
+      "model": "qwen3.5:9b",
+      "split": "dev",
+      "gpu": "2080ti",
+      "n": 1000,
+      "mean_inference_seconds": 24.28
+    },
+    {
+      "file": "qwen2_5-coder_7b_dev.json",
+      "model": "qwen2.5-coder:7b",
+      "split": "dev",
+      "gpu": "2080ti",
+      "n": 1000,
+      "mean_inference_seconds": 23.92
+    },
+    {
+      "file": "qwen3-coder_30b_dev.json",
+      "model": "qwen3-coder:30b",
+      "split": "dev",
+      "gpu": "tesla",
+      "n": 1000,
+      "mean_inference_seconds": 23.77
+    },
+    {
+      "file": "phi4-mini_3_8b_dev.json",
+      "model": "phi4-mini:3.8b",
+      "split": "dev",
+      "gpu": "2080ti",
+      "n": 1000,
+      "mean_inference_seconds": 22.72
+    },
+    {
+      "file": "qwen2_5-coder_1_5b_dev.json",
+      "model": "qwen2.5-coder:1.5b",
+      "split": "dev",
+      "gpu": "2080ti",
+      "n": 1000,
+      "mean_inference_seconds": 21.34
+    },
+    {
+      "file": "qwen2_5-coder_3b_dev.json",
+      "model": "qwen2.5-coder:3b",
+      "split": "dev",
+      "gpu": "2080ti",
+      "n": 1000,
+      "mean_inference_seconds": 16.79
+    },
+    {
+      "file": "deepseek-coder-v2_16b_dev.json",
+      "model": "deepseek-coder-v2:16b",
+      "split": "dev",
+      "gpu": "tesla",
+      "n": 1000,
+      "mean_inference_seconds": 14.38
+    },
+    {
+      "file": "gemma3_1b_dev.json",
+      "model": "gemma3:1b",
+      "split": "dev",
+      "gpu": "2080ti",
+      "n": 1000,
+      "mean_inference_seconds": 11.1
+    }
+  ]
+}
