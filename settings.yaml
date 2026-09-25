@@ -6,37 +6,29 @@ generation:
   temperature: 0
   top_p: 1.0
   max_tokens: 2048
-  think: false
-  think_level: medium   # gpt-oss only when think=true (low|medium|high)
   ollama_timeout_seconds: 600
 
-# Models that support Ollama thinking
-thinking_models:
-  - qwen3:1.7b
-  - qwen3.5:9b
-  - gpt-oss:20b
-  - olmo-3:7b
-  - olmo-3.1:32b
-
 overpass:
-  # paper  =  OverpassNL dump for EX / EXSOFT (port 12345)
   backend: paper
   convert_url: https://overpass-api.de/api/convert
   nominatim_url: https://nominatim.openstreetmap.org/search.php
   timeout_seconds: 60
   pred_timeout_seconds: 25
   http_timeout_seconds: 75
-  skip_unbounded_preds: true   # skip Overpass call if pred has no area/bbox/around/id to limit the search duration
+  skip_unbounded_preds: true
+  transport_fail_abort_after: 3
+  health_check_every: 25
   backends:
     paper:
       interpreter_url: http://127.0.0.1:12345/api/interpreter
       request_delay_seconds: 0.05
 
+formalize:
+  timeout_seconds: 25
+
 osm_disk:
   root: "D:/osm"
-  paper_db: "D:/osm/overpass-paper"      # contains db/
-  planet_db: "D:/osm/overpass-planet"    # contains db/ after clone
-  downloads: "D:/osm/downloads"
+  paper_db: "D:/osm/overpass-paper"
 
 environments:
   local:
@@ -51,22 +43,14 @@ environments:
       - llama3.2:3b
       - qwen2.5-coder:3b
       - phi4-mini:3.8b
-      - olmo-3:7b
       - openchat:7b
       - qwen2.5-coder:7b
       - starcoder2:7b
       - llama3.1:8b
       - MichelRosselli/apertus:8b-instruct-2509-q4_k_m
-      - opencoder:8b
       - qwen3.5:9b
       - qwen2.5-coder:14b
       - starcoder2:15b
       - deepseek-coder-v2:16b
-      - gpt-oss:20b
       - qwen3-coder:30b
-      - olmo-3.1:32b
       - qwen2.5-coder:32b
-
-reference_baselines: # Found in the OverpassNL analysis article
-  OverpassT5: {chrF: 74.9, KVS: 66.1, TreeS: 72.7, OQS: 71.2, Errors: 23, EM: 20.7, EX: 33.9, EXSOFT: 46.3}
-  GPT-4:      {chrF: 73.6, KVS: 68.6, TreeS: 72.0, OQS: 71.4, Errors: 34, EM: 20.7, EX: 38.9, EXSOFT: 53.0}

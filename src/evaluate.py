@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -9,35 +10,51 @@ from typing import Any
 import numpy as np
 from sacrebleu import CHRF as ChrFMetric
 
-from .config import safe_model_name
+from .config import OQS_KEYS, SCORE_KEYS
 from .infer import Prediction
 from .overpass import OverpassServices
 
-_chrf_scorer = ChrFMetric(ChrFMetric.CHAR_ORDER, ChrFMetric.WORD_ORDER, ChrFMetric.BETA, lowercase=False, whitespace=False, eps_smoothing=False)
+_chrf_scorer = ChrFMetric(
+    ChrFMetric.CHAR_ORDER,
+    ChrFMetric.WORD_ORDER,
+    ChrFMetric.BETA,
+    lowercase=False,
+    whitespace=False,
+    eps_smoothing=False,
+)
+
+
+def _nan() -> float:
+    return float("nan")
 
 
 @dataclass
 class Scores:
-    EM: float
     chrF: float
     KVS: float
     TreeS: float
     OQS: float
+    EM: float
     error: bool
-    EX: int = 0
-    EXSOFT: float = 0.0
+    EX: float | None = None
+    EXSOFT: float | None = None
 
-    def to_dict(self) -> dict[str, float | int | bool]:
-        return {
-            "EM": self.EM,
+    def to_dict(self, *, include_execution: bool = True) -> dict[str, Any]:
+        out: dict[str, Any] = {
             "chrF": self.chrF,
             "KVS": self.KVS,
             "TreeS": self.TreeS,
             "OQS": self.OQS,
+            "EM": self.EM,
             "error": self.error,
-            "EX": self.EX,
-            "EXSOFT": self.EXSOFT,
         }
+        if include_execution:
+            out["EX"] = self.EX if self.EX is not None else None
+            out["EXSOFT"] = self.EXSOFT if self.EXSOFT is not None else None
+        else:
+            out["EX"] = None
+            out["EXSOFT"] = None
+        return out
 
 
 def _normalize(query: str) -> str:
@@ -71,10 +88,12 @@ def score_query_pair(pred: str, gold: str, services: OverpassServices) -> Scores
         kvs, trees, err = 0.0, 0.0, True
 
     oqs = float(np.mean([chrf, kvs, trees]))
-    return Scores(em, chrf, kvs, trees, oqs, err)
+    return Scores(chrF=chrf, KVS=kvs, TreeS=trees, OQS=oqs, EM=em, error=err)
 
 
-def score_prediction(pred: Prediction, services: OverpassServices, run_execution: bool = True) -> Scores:
+def score_prediction(
+    pred: Prediction, services: OverpassServices, run_execution: bool = False
+) -> Scores:
     s = score_query_pair(pred.pred_query, pred.gold_query, services)
     if not run_execution or not pred.gold_query:
         return s
@@ -87,41 +106,132 @@ def score_prediction(pred: Prediction, services: OverpassServices, run_execution
 
 
 def score_execution_only(pred: Prediction, services: OverpassServices) -> dict[str, Any]:
-    """Run Overpass EX/EXSOFT only (no EM/chrF/KVS/TreeS/OQS)."""
+    """Run Overpass EX/EXSOFT only (no OQS metrics)."""
     if not pred.gold_query:
-        return {"EX": 0, "EXSOFT": 0.0, "error": False}
+        return {"EX": 0, "EXSOFT": 0.0, "error": False, "transport_error": False}
     ex = services.execute_pair(pred.gold_query, pred.pred_query, pred.bbox)
     return {
         "EX": int(ex["EX"]),
         "EXSOFT": float(ex["EXSOFT"]),
         "error": bool(ex["error"]),
+        "transport_error": bool(ex.get("transport_error")),
     }
 
 
-def mean_scores(rows: list[Scores], inference_seconds: list[float] | None = None) -> dict[str, float]:
+def _mean_or_none(values: list[float | None], scale: float = 100.0) -> float | None:
+    valid = [v for v in values if v is not None and not (isinstance(v, float) and math.isnan(v))]
+    if not valid:
+        return None
+    return float(np.mean(valid)) * scale
+
+
+def mean_scores(
+    rows: list[Scores],
+    inference_seconds: list[float] | None = None,
+    *,
+    include_execution: bool = False,
+) -> dict[str, Any]:
+    """Aggregate OQS metrics (+ optional EX) into percent means. Missing EX → null."""
     if not rows:
-        return {}
-    out: dict[str, float] = {
-        "EM": np.mean([r.EM for r in rows]) * 100,
-        "chrF": np.mean([r.chrF for r in rows]) * 100,
-        "KVS": np.mean([r.KVS for r in rows]) * 100,
-        "TreeS": np.mean([r.TreeS for r in rows]) * 100,
-        "OQS": np.mean([r.OQS for r in rows]) * 100,
-        "EX": np.mean([r.EX for r in rows]) * 100,
-        "EXSOFT": np.mean([r.EXSOFT for r in rows]) * 100,
-        "#Errors": float(sum(1 for r in rows if r.error)),
+        return {k: None for k in SCORE_KEYS}
+
+    scores: dict[str, Any] = {
+        "chrF": float(np.mean([r.chrF for r in rows]) * 100),
+        "KVS": float(np.mean([r.KVS for r in rows]) * 100),
+        "TreeS": float(np.mean([r.TreeS for r in rows]) * 100),
+        "OQS": float(np.mean([r.OQS for r in rows]) * 100),
+        "EM": float(np.mean([r.EM for r in rows]) * 100),
+        "EX": _mean_or_none([r.EX for r in rows]) if include_execution else None,
+        "EXSOFT": _mean_or_none([r.EXSOFT for r in rows]) if include_execution else None,
     }
-    if inference_seconds:
-        out["mean_inference_seconds"] = float(np.mean(inference_seconds))
-        out["total_inference_seconds"] = float(np.sum(inference_seconds))
+    return scores
+
+
+def ordered_score_dict(raw: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Return scores in canonical order; missing → null."""
+    raw = raw or {}
+    out: dict[str, Any] = {}
+    for k in SCORE_KEYS:
+        v = raw.get(k, None)
+        if v is None or (isinstance(v, float) and math.isnan(v)):
+            out[k] = None
+        else:
+            out[k] = v
     return out
 
 
-def summary_path(cfg: dict[str, Any], model: str, split: str, think: bool) -> Path:
-    from .infer import result_suffix
+def build_summary_payload(
+    *,
+    model: str,
+    split: str,
+    gpu: str | None,
+    mean_inference_seconds: float | None,
+    errors: int,
+    scores: dict[str, Any],
+    rows: list[dict[str, Any]],
+) -> dict[str, Any]:
+    return {
+        "model": model,
+        "split": split,
+        "gpu": gpu,
+        "mean_inference_seconds": (
+            round(float(mean_inference_seconds), 2) if mean_inference_seconds is not None else None
+        ),
+        "errors": int(errors),
+        "scores": ordered_score_dict(scores),
+        "rows": [normalize_row(r) for r in rows],
+    }
 
-    suffix = result_suffix(think)
-    return cfg["results_path"] / "raw" / f"{safe_model_name(model)}_{split}{suffix}_summary.json"
+
+def normalize_row(row: dict[str, Any]) -> dict[str, Any]:
+    """Canonical row field order for summaries."""
+    scores = {k: row.get(k) for k in SCORE_KEYS}
+    for k in SCORE_KEYS:
+        v = scores[k]
+        if v is None or (isinstance(v, float) and math.isnan(v)):
+            scores[k] = None
+        elif k == "EX" and v is not None:
+            scores[k] = int(v) if not isinstance(v, float) or v == int(v) else v
+    return {
+        "index": int(row["index"]),
+        "nl": row.get("nl"),
+        "gold_query": row.get("gold_query"),
+        "raw_output": row.get("raw_output"),
+        "pred_query": row.get("pred_query"),
+        "bbox": row.get("bbox"),
+        "inference_seconds": row.get("inference_seconds"),
+        "error": bool(row.get("error", False)),
+        **scores,
+    }
+
+
+class _NanToNullEncoder(json.JSONEncoder):
+    def default(self, o: Any) -> Any:
+        if isinstance(o, float) and math.isnan(o):
+            return None
+        return super().default(o)
+
+    def encode(self, o: Any) -> str:
+        return super().encode(self._scrub(o))
+
+    def _scrub(self, o: Any) -> Any:
+        if isinstance(o, float) and math.isnan(o):
+            return None
+        if isinstance(o, dict):
+            return {k: self._scrub(v) for k, v in o.items()}
+        if isinstance(o, list):
+            return [self._scrub(v) for v in o]
+        return o
+
+
+def dumps_summary(payload: dict[str, Any]) -> str:
+    return json.dumps(payload, indent=2, ensure_ascii=False, cls=_NanToNullEncoder) + "\n"
+
+
+def save_summary(path: Path, payload: dict[str, Any]) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(dumps_summary(payload), encoding="utf-8")
+    return path
 
 
 def load_summary_payload(path: Path) -> dict[str, Any] | None:
@@ -137,14 +247,13 @@ def merge_execution_scores(
     preds: list[Prediction],
     exec_by_index: dict[int, dict[str, Any]],
     existing: dict[str, Any] | None,
-    overpass_backend: str | None,
-) -> tuple[dict[str, Any], list[dict]]:
+) -> dict[str, Any]:
     """
-    Patch EX/EXSOFT into an existing Tier-A summary when present.
-    Preserves EM/chrF/KVS/TreeS/OQS and inference timing fields.
+    Patch EX/EXSOFT into an existing OQS summary.
+    Preserves OQS metrics and inference timing.
     """
     old_rows = {int(r["index"]): r for r in (existing or {}).get("rows") or [] if "index" in r}
-    old_summary = dict((existing or {}).get("summary") or {})
+    old_scores = dict((existing or {}).get("scores") or {})
 
     rows: list[dict] = []
     for pred in preds:
@@ -154,11 +263,10 @@ def merge_execution_scores(
             {
                 "index": pred.index,
                 "nl": pred.nl,
+                "gold_query": pred.gold_query,
+                "raw_output": pred.raw_output,
                 "pred_query": pred.pred_query,
-                "think": pred.think,
-                "think_api": pred.think_api,
-                "had_thinking": pred.had_thinking,
-                "gpu": pred.gpu if pred.gpu is not None else base.get("gpu"),
+                "bbox": pred.bbox,
                 "EX": ex["EX"],
                 "EXSOFT": ex["EXSOFT"],
                 "error": bool(base.get("error", False)) or bool(ex["error"]),
@@ -166,53 +274,27 @@ def merge_execution_scores(
         )
         if pred.inference_seconds is not None:
             base["inference_seconds"] = pred.inference_seconds
-        # Keep prior Tier-A fields if missing (first EX-only run without prior summary → 0)
-        for k, default in (("EM", 0.0), ("chrF", 0.0), ("KVS", 0.0), ("TreeS", 0.0), ("OQS", 0.0)):
-            base.setdefault(k, default)
+        for k in OQS_KEYS:
+            base.setdefault(k, old_rows.get(pred.index, {}).get(k))
         rows.append(base)
 
-    summary: dict[str, Any] = {
-        "EM": float(old_summary.get("EM", np.mean([r["EM"] for r in rows]) * 100)),
-        "chrF": float(old_summary.get("chrF", np.mean([r["chrF"] for r in rows]) * 100)),
-        "KVS": float(old_summary.get("KVS", np.mean([r["KVS"] for r in rows]) * 100)),
-        "TreeS": float(old_summary.get("TreeS", np.mean([r["TreeS"] for r in rows]) * 100)),
-        "OQS": float(old_summary.get("OQS", np.mean([r["OQS"] for r in rows]) * 100)),
-        "EX": float(np.mean([r["EX"] for r in rows]) * 100),
-        "EXSOFT": float(np.mean([r["EXSOFT"] for r in rows]) * 100),
-        "#Errors": float(sum(1 for r in rows if r.get("error"))),
-    }
-    for k in ("mean_inference_seconds", "total_inference_seconds", "had_thinking_frac", "gpu"):
-        if k in old_summary:
-            summary[k] = old_summary[k]
-    if "had_thinking_frac" not in summary:
-        n_had = sum(1 for p in preds if p.had_thinking)
-        summary["had_thinking_frac"] = float(n_had) / max(len(preds), 1)
-    if overpass_backend:
-        summary["overpass_backend"] = overpass_backend
-    return summary, rows
+    scores = ordered_score_dict(
+        {
+            **{k: old_scores.get(k) for k in OQS_KEYS},
+            "EX": float(np.mean([r["EX"] for r in rows]) * 100),
+            "EXSOFT": float(np.mean([r["EXSOFT"] for r in rows]) * 100),
+        }
+    )
+    errors = int(sum(1 for r in rows if r.get("error")))
+    times = [p.inference_seconds for p in preds if p.inference_seconds is not None]
+    mean_t = float(np.mean(times)) if times else (existing or {}).get("mean_inference_seconds")
 
-
-def save_summary(
-    cfg: dict[str, Any],
-    model: str,
-    split: str,
-    summary: dict,
-    rows: list[dict],
-    think: bool,
-) -> Path:
-    from .infer import think_condition
-
-    path = summary_path(cfg, model, split, think)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    payload = {
-        "model": model,
-        "split": split,
-        "think": think,
-        "condition": think_condition(think),
-        "gpu": summary.get("gpu"),
-        "summary": summary,
-        "rows": rows,
-        "reference_baselines": cfg.get("reference_baselines", {}),
-    }
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    return path
+    return build_summary_payload(
+        model=(existing or {}).get("model") or (preds[0].model if preds else ""),
+        split=(existing or {}).get("split") or "dev",
+        gpu=(existing or {}).get("gpu"),
+        mean_inference_seconds=mean_t,
+        errors=errors,
+        scores=scores,
+        rows=rows,
+    )

@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import json
 import os
-import re
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -10,13 +9,29 @@ from typing import Any
 
 import requests
 
-from .config import safe_model_name
+from .config import (
+    generation_json_path,
+    generation_jsonl_path,
+    safe_model_name,
+)
 from .data import Example
 
 SYSTEM_PROMPT = (
     "You are an expert in OpenStreetMap and OverpassQL. "
     "Given a natural language request, output ONLY a valid OverpassQL query. "
     "Do not include explanations or markdown."
+)
+
+GENERATION_KEYS = (
+    "index",
+    "nl",
+    "gold_query",
+    "raw_output",
+    "pred_query",
+    "bbox",
+    "model",
+    "gpu",
+    "inference_seconds",
 )
 
 
@@ -30,21 +45,16 @@ class Prediction:
     pred_query: str
     model: str
     inference_seconds: float | None = None
-    think: bool = False
-    think_api: bool | str | None = None
-    had_thinking: bool = False
     gpu: str | None = None
 
 
 @dataclass
 class GenResult:
     content: str
-    think_api: bool | str
-    had_thinking: bool
 
 
 def gpu_for_model(model: str) -> str:
-    """Same size→partition rules as submit.sh (for backfill / local fallback)."""
+    """Same size→partition rules as submit.sh."""
     m = model.lower()
     if any(tag in m for tag in ("70b", "120b", "480b")):
         return "multi-gpu"
@@ -70,31 +80,6 @@ def detect_inference_gpu(model: str | None = None) -> str:
     if model:
         return gpu_for_model(model)
     return "unknown"
-
-
-def think_condition(think: bool) -> str:
-    """Label for logs/summaries: 'think' or 'baseline' (no-think, default filenames)."""
-    return "think" if think else "baseline"
-
-
-def result_suffix(think: bool) -> str:
-    """Filename suffix: '' for no-think, '_think' when thinking is on."""
-    return "_think" if think else ""
-
-
-def resolve_think_flag(think: bool | None, cfg: dict[str, Any]) -> bool:
-    if think is None:
-        return bool(cfg.get("generation", {}).get("think", False))
-    return bool(think)
-
-
-def think_api_value(model: str, think: bool, cfg: dict[str, Any]) -> bool | str:
-    """Value passed to Ollama's top-level think field."""
-    if not think:
-        return False
-    if "gpt-oss" in model.lower():
-        return cfg.get("generation", {}).get("think_level", "medium")
-    return True
 
 
 class Ollama:
@@ -131,7 +116,7 @@ class Ollama:
             )
         self._models_checked.add(model)
 
-    def generate(self, model: str, prompt: str, cfg: dict[str, Any], think: bool) -> GenResult:
+    def generate(self, model: str, prompt: str, cfg: dict[str, Any]) -> GenResult:
         self._ensure_model(model)
 
         gen = cfg["generation"]
@@ -144,7 +129,6 @@ class Ollama:
             "top_p": gen.get("top_p", 1.0),
             "num_predict": gen.get("max_tokens", 2048),
         }
-        api_think = think_api_value(model, think, cfg)
 
         user_content = prompt.strip()
         messages = [
@@ -158,7 +142,6 @@ class Ollama:
                 "model": model,
                 "messages": messages,
                 "stream": False,
-                "think": api_think,
                 "options": options,
             },
             timeout=self.timeout,
@@ -167,7 +150,7 @@ class Ollama:
             text = self._generate_completion(
                 model, f"{SYSTEM_PROMPT}\n\n{user_content}", options
             )
-            return GenResult(content=text, think_api=api_think, had_thinking=False)
+            return GenResult(content=text)
 
         r.raise_for_status()
         payload = r.json()
@@ -175,16 +158,14 @@ class Ollama:
             raise RuntimeError(f"Ollama error: {payload['error']}")
 
         msg = payload.get("message") or {}
-        thinking = (msg.get("thinking") or "").strip()
         text = (msg.get("content") or "").strip()
         if text:
-            return GenResult(content=text, think_api=api_think, had_thinking=bool(thinking))
+            return GenResult(content=text)
 
-        # Empty final answer — do not score thinking as OverpassQL.
         text = self._generate_completion(
             model, f"{SYSTEM_PROMPT}\n\n{user_content}\n", options
         )
-        return GenResult(content=text, think_api=api_think, had_thinking=bool(thinking))
+        return GenResult(content=text)
 
     def _generate_completion(self, model: str, prompt: str, options: dict[str, Any]) -> str:
         r = requests.post(
@@ -200,6 +181,8 @@ class Ollama:
 
 
 def extract_query(text: str) -> str:
+    import re
+
     text = (text or "").strip()
     if not text:
         return ""
@@ -226,8 +209,11 @@ def extract_query(text: str) -> str:
     return lines[0] if lines else ""
 
 
-def build_prompt(nl: str, cfg: dict[str, Any]) -> str:
-    template = cfg["prompt_path"].read_text(encoding="utf-8")
+def build_prompt(nl: str, cfg: dict[str, Any], method: str = "zero_shot") -> str:
+    prompt_file = cfg["root"] / "prompts" / f"{method}.txt"
+    if not prompt_file.exists():
+        prompt_file = cfg["prompt_path"]
+    template = prompt_file.read_text(encoding="utf-8")
     return template.format(nl_input=nl)
 
 
@@ -236,11 +222,11 @@ def predict(
     model: str,
     ollama: Ollama,
     cfg: dict[str, Any],
-    think: bool,
     gpu: str | None = None,
+    method: str = "zero_shot",
 ) -> Prediction:
     t0 = time.perf_counter()
-    gen = ollama.generate(model, build_prompt(example.nl, cfg), cfg, think=think)
+    gen = ollama.generate(model, build_prompt(example.nl, cfg, method=method), cfg)
     elapsed = time.perf_counter() - t0
     return Prediction(
         index=example.index,
@@ -251,74 +237,139 @@ def predict(
         pred_query=extract_query(gen.content),
         model=model,
         inference_seconds=round(elapsed, 4),
-        think=think,
-        think_api=gen.think_api,
-        had_thinking=gen.had_thinking,
         gpu=gpu if gpu is not None else detect_inference_gpu(model),
     )
 
 
-def output_path(cfg: dict[str, Any], model: str, split: str, think: bool) -> Path:
-    # Default (no think): model_dev.jsonl
-    # Think:              model_dev_think.jsonl
-    suffix = result_suffix(think)
-    return cfg["results_path"] / "raw" / f"{safe_model_name(model)}_{split}{suffix}.jsonl"
+def prediction_to_generation(pred: Prediction) -> dict[str, Any]:
+    return {
+        "index": pred.index,
+        "nl": pred.nl,
+        "gold_query": pred.gold_query,
+        "raw_output": pred.raw_output,
+        "pred_query": pred.pred_query,
+        "bbox": pred.bbox,
+        "model": pred.model,
+        "gpu": pred.gpu,
+        "inference_seconds": pred.inference_seconds,
+    }
+
+
+def generation_to_prediction(row: dict[str, Any]) -> Prediction:
+    return Prediction(
+        index=int(row["index"]),
+        nl=row.get("nl") or "",
+        gold_query=row.get("gold_query") or "",
+        bbox=row.get("bbox") or "",
+        raw_output=row.get("raw_output") or "",
+        pred_query=row.get("pred_query") or "",
+        model=row.get("model") or "",
+        inference_seconds=row.get("inference_seconds"),
+        gpu=row.get("gpu"),
+    )
+
+
+def append_prediction(path: Path, pred: Prediction) -> None:
+    """Append one generation row to the incremental jsonl."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(prediction_to_generation(pred), ensure_ascii=False) + "\n")
+
+
+def _generation_rows(payload: Any) -> list[dict[str, Any]]:
+    """Accept a bare array or a wrapped {rows: [...], mean_inference_seconds: ...} file."""
+    if isinstance(payload, list):
+        return payload
+    if isinstance(payload, dict):
+        rows = payload.get("rows")
+        if isinstance(rows, list):
+            return rows
+    raise ValueError("generation file must be a JSON array or an object with a 'rows' array")
 
 
 def done_indices(path: Path) -> set[int]:
     if not path.exists():
         return set()
+    text = path.read_text(encoding="utf-8").strip()
+    if not text:
+        return set()
+    if path.suffix == ".json" or text.startswith("[") or text.startswith("{"):
+        try:
+            rows = _generation_rows(json.loads(text))
+            return {int(r["index"]) for r in rows if "index" in r}
+        except (json.JSONDecodeError, ValueError, TypeError, KeyError):
+            return set()
     return {
         json.loads(line)["index"]
-        for line in path.read_text(encoding="utf-8").splitlines()
+        for line in text.splitlines()
         if line.strip()
     }
 
 
-def append_prediction(path: Path, pred: Prediction) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    row = {
-        "index": pred.index,
-        "nl": pred.nl,
-        "gold_query": pred.gold_query,
-        "bbox": pred.bbox,
-        "raw_output": pred.raw_output,
-        "pred_query": pred.pred_query,
-        "model": pred.model,
-        "inference_seconds": pred.inference_seconds,
-        "think": pred.think,
-        "think_api": pred.think_api,
-        "had_thinking": pred.had_thinking,
-        "gpu": pred.gpu,
-    }
-    with path.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(row, ensure_ascii=False) + "\n")
-
-
 def load_predictions(path: Path) -> list[Prediction]:
+    """Load from jsonl, JSON array, or wrapped generation object with rows."""
+    if not path.exists():
+        return []
+    text = path.read_text(encoding="utf-8").strip()
+    if not text:
+        return []
+    if path.suffix == ".json" or text.startswith("[") or text.startswith("{"):
+        rows = _generation_rows(json.loads(text))
+        return [generation_to_prediction(r) for r in rows]
     preds = []
-    with path.open(encoding="utf-8") as f:
-        for line in f:
-            if not line.strip():
-                continue
-            row = json.loads(line)
-            preds.append(
-                Prediction(
-                    index=row["index"],
-                    nl=row["nl"],
-                    gold_query=row["gold_query"],
-                    bbox=row["bbox"],
-                    raw_output=row["raw_output"],
-                    pred_query=row["pred_query"],
-                    model=row["model"],
-                    inference_seconds=row.get("inference_seconds"),
-                    think=bool(row.get("think", False)),
-                    think_api=row.get("think_api"),
-                    had_thinking=bool(row.get("had_thinking", False)),
-                    gpu=row.get("gpu"),
-                )
-            )
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        preds.append(generation_to_prediction(json.loads(line)))
     return preds
+
+
+def build_generation_payload(preds: list[Prediction]) -> dict[str, Any]:
+    """Wrapped generation file with mean_inference_seconds at the top level."""
+    rows = [prediction_to_generation(p) for p in sorted(preds, key=lambda p: p.index)]
+    times = [p.inference_seconds for p in preds if p.inference_seconds is not None]
+    mean = round(float(sum(times) / len(times)), 2) if times else None
+    model = preds[0].model if preds else None
+    return {
+        "model": model,
+        "split": None,  # filled by caller when known
+        "gpu": majority_gpu(preds),
+        "n": len(rows),
+        "mean_inference_seconds": mean,
+        "rows": rows,
+    }
+
+
+def finalize_generations(
+    jsonl_path: Path,
+    json_path: Path,
+    *,
+    expected_count: int | None = None,
+    split: str | None = None,
+) -> Path:
+    """
+    Convert incremental jsonl → final wrapped JSON and delete the jsonl
+    when the run is complete.
+    """
+    preds = load_predictions(jsonl_path)
+    if not preds and json_path.exists():
+        return json_path
+    if expected_count is not None and len(preds) < expected_count:
+        return jsonl_path
+
+    payload = build_generation_payload(preds)
+    if split:
+        payload["split"] = split
+    elif json_path.stem.endswith("_dev"):
+        payload["split"] = "dev"
+    elif json_path.stem.endswith("_test"):
+        payload["split"] = "test"
+
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if jsonl_path.exists() and jsonl_path.resolve() != json_path.resolve():
+        jsonl_path.unlink()
+    return json_path
 
 
 def majority_gpu(preds: list[Prediction]) -> str | None:
@@ -330,42 +381,3 @@ def majority_gpu(preds: list[Prediction]) -> str | None:
     if not counts:
         return None
     return max(counts.items(), key=lambda kv: kv[1])[0]
-
-
-def backfill_gpu_in_jsonl(path: Path, gpu: str | None = None, force: bool = False) -> tuple[int, str]:
-    """Rewrite jsonl so every row has gpu. Returns (n_updated, gpu_used)."""
-    if not path.exists():
-        return 0, ""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    rows: list[dict[str, Any]] = []
-    model = None
-    for line in lines:
-        if not line.strip():
-            continue
-        row = json.loads(line)
-        model = model or row.get("model")
-        rows.append(row)
-    if not rows:
-        return 0, ""
-    label = gpu or (rows[0].get("gpu") if not force else None) or gpu_for_model(str(model or ""))
-    label = normalize_gpu_label(str(label))
-    n = 0
-    for row in rows:
-        if force or not row.get("gpu"):
-            if row.get("gpu") != label:
-                n += 1
-            row["gpu"] = label
-    path.write_text(
-        "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
-        encoding="utf-8",
-    )
-    summary = path.with_name(path.stem + "_summary.json")
-    if summary.exists():
-        payload = json.loads(summary.read_text(encoding="utf-8"))
-        payload["gpu"] = label
-        payload.setdefault("summary", {})["gpu"] = label
-        for row in payload.get("rows") or []:
-            if force or not row.get("gpu"):
-                row["gpu"] = label
-        summary.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    return n, label

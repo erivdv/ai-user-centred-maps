@@ -114,12 +114,10 @@ class Overpass:
             print(
                 f"WARN: Overpass cache was corrupt ({status.get('error')}); "
                 f"quarantined and starting empty -> {self.cache_file}",
-                flush=True,
+                file=sys.stderr,
             )
         self.save_frequency = save_frequency
         self.cache_modified = 0
-        self.num_url_requests = 0
-        self.num_cache_hits = 0
 
     def save_cache(self) -> None:
         if self.cache_modified == 0:
@@ -145,7 +143,6 @@ class Overpass:
 
     def query(self, query: str, use_cache: bool = True, timeout: int = 300) -> tuple[Any, int]:
         if use_cache and query in self.cache:
-            self.num_cache_hits += 1
             return self.cache[query]
 
         try:
@@ -158,18 +155,13 @@ class Overpass:
             result = ("unknown_error", -2)
 
         # Do not persist transient transport failures (poison later runs)
-        if isinstance(result[0], str) and result[0] in {
-            "connection_error",
-            "server_error_timeout",
-            "unknown_error",
-        }:
+        if isinstance(result[0], str) and result[0] in TRANSPORT_FAILURES:
             return result
 
         self.add_cache(query, result)
         return result
 
     def _query(self, query: str, timeout: int = 300) -> tuple[Any, int]:
-        self.num_url_requests += 1
         response = requests.get(self.url, params={"data": query}, timeout=timeout, headers=DEFAULT_HEADERS)
         text = response.text
 
@@ -411,28 +403,36 @@ def adjust_timeout(query: str, timeout: int = 300) -> str:
     return query
 
 
-# Preds without a spatial/id constraint often scan the whole planet dump (minutes).
+# Preds without a real spatial/id constraint often scan the whole planet dump (minutes).
+# NOTE: area["tag"=...] alone is NOT a bound (global area index scan) — only (area.name) / bbox / around / id.
 _BBOX_RE = re.compile(
     r"\(\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*\)"
 )
-_AREA_RE = re.compile(r"\barea\s*(?:\(|\[|\.|->)", re.I)
+_AREA_FILTER_RE = re.compile(r"\(\s*area\s*\.", re.I)  # (area.searchArea) etc.
 _AROUND_RE = re.compile(r"\baround\s*:", re.I)
 _ELEMENT_ID_RE = re.compile(r"\b(?:node|way|relation|nw|nr|wr|nwr)\s*\(\s*\d+", re.I)
-_UID_CHANGED_RE = re.compile(r"\(\s*uid\s*:", re.I)
+_UID_CHANGED_RE = re.compile(r"\(\s*(?:uid|user)\s*:", re.I)
 _POLY_RE = re.compile(r"\bpoly\s*:", re.I)
+_GEOCODE_RE = re.compile(r"\{\{\s*geocodeArea\s*:", re.I)
+_BBOX_SHORTCUT_RE = re.compile(r"\{\{\s*bbox\s*\}\}", re.I)
+_MAX_PRED_QUERY_CHARS = 4000
 
 
 def is_geographically_bounded(query: str) -> bool:
     """True if the query is unlikely to scan the entire OSM DB."""
     if not query or not query.strip():
         return False
+    if len(query) > _MAX_PRED_QUERY_CHARS:
+        return False
     return bool(
         _BBOX_RE.search(query)
-        or _AREA_RE.search(query)
+        or _BBOX_SHORTCUT_RE.search(query)
+        or _AREA_FILTER_RE.search(query)
         or _AROUND_RE.search(query)
         or _ELEMENT_ID_RE.search(query)
         or _UID_CHANGED_RE.search(query)
         or _POLY_RE.search(query)
+        or _GEOCODE_RE.search(query)
     )
 
 
@@ -576,6 +576,39 @@ def get_xml_overlap_score(ref_xml: ET.Element, out_xml: ET.Element) -> float:
     return num_equal_subtrees / num_ref_subtrees
 
 
+TRANSPORT_FAILURES = frozenset(
+    {
+        "connection_error",
+        "server_error_timeout",
+        "unknown_error",
+    }
+)
+
+
+def is_transport_failure(value: Any) -> bool:
+    return isinstance(value, str) and value in TRANSPORT_FAILURES
+
+
+def ping_overpass(interpreter_url: str, timeout: float = 10.0) -> tuple[bool, str]:
+    """Return (ok, detail). Used to abort EX eval when the paper server dies."""
+    try:
+        response = requests.get(
+            interpreter_url,
+            params={"data": "[out:json];node(1);out;"},
+            timeout=timeout,
+            headers=DEFAULT_HEADERS,
+        )
+        if response.status_code != 200:
+            return False, f"HTTP {response.status_code}"
+        if "elements" not in response.text:
+            return False, "response missing elements"
+        return True, "ok"
+    except requests.Timeout:
+        return False, "timeout"
+    except requests.RequestException as exc:
+        return False, f"{type(exc).__name__}: {exc}"
+
+
 def compute_execution_scores(
     ref_results: Any,
     ref_num: int,
@@ -632,6 +665,7 @@ class OverpassServices:
             "EX": 0,
             "EXSOFT": 0.0,
             "error": False,
+            "transport_error": False,
         }
 
         if ref_error or out_error:
@@ -653,6 +687,11 @@ class OverpassServices:
         result["out_results"] = out_results
         result["ref_num"] = ref_num
         result["out_num"] = out_num
+
+        if is_transport_failure(ref_results) or is_transport_failure(out_results):
+            result["error"] = True
+            result["transport_error"] = True
+            return result
 
         if isinstance(ref_results, str) and (
             ref_results.endswith("_error")

@@ -13,7 +13,6 @@ if [[ -d /db/db ]] && [[ ! -f /db/init_done ]]; then
   echo "Created /db/init_done (existing paper DB)"
 fi
 
-# shellcheck disable=SC2016
 envsubst '${OVERPASS_MAX_TIMEOUT}' </etc/nginx/nginx.conf.template >/etc/nginx/nginx.conf
 rm -f /etc/nginx/conf.d/default.conf
 

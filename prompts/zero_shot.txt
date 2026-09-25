@@ -1,0 +1,3 @@
+Request: {nl_input}
+
+Output only a valid OverpassQL query. No explanations or markdown.

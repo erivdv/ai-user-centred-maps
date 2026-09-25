@@ -1,0 +1,22 @@
+# Paper OverpassNL dump for EX/EXSOFT (port 12345).
+# Set OVERPASS_PAPER_DB to the folder that CONTAINS db/ before up:
+#   export OVERPASS_PAPER_DB=/path/to/overpass-paper
+#   docker compose up -d
+#
+# Interpreter URL: http://127.0.0.1:12345/api/interpreter
+
+services:
+  overpass:
+    container_name: overpass-paper
+    build: ./overpass/paper
+    ports:
+      - "12345:80"
+    volumes:
+      - ${OVERPASS_PAPER_DB:?Set OVERPASS_PAPER_DB to the folder containing db/}:/db
+    environment:
+      OVERPASS_META: attic
+      OVERPASS_USE_AREAS: "true"
+      OVERPASS_SPACE: "68719476736"
+      OVERPASS_MAX_TIMEOUT: 1000s
+      OVERPASS_ALLOW_DUPLICATE_QUERIES: ""
+    restart: unless-stopped

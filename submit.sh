@@ -1,98 +1,174 @@
 #!/bin/bash
-# Submit an ALAN job with partition/memory matched to the model size.
+# Submit ALAN inference jobs for models that do not yet have a complete
+# generations file under queries/generations/zero_shot/.
 #
 # Usage:
-#   ./submit.sh <model> [split] [think|nothink]
-#   ./submit.sh llama3.2:3b
-#   ./submit.sh qwen3.5:9b dev think
-#   ./submit.sh qwen3.5:9b dev nothink
+#   ./submit.sh              # submit all missing models (dev)
+#   ./submit.sh test         # test split
+#   ./submit.sh --run MODEL SPLIT   # job body (used by sbatch)
+#
+# Optional:
+#   DRY_RUN=1 ./submit.sh    # print what would be submitted
 
 set -euo pipefail
 
-MODEL=${1:?Usage: ./submit.sh <model> [split] [think|nothink]}
-SPLIT=${2:-dev}
-THINK_MODE=${3:-nothink}
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT"
+mkdir -p logs
+chmod +x submit.sh 2>/dev/null || true
 
-case "$SPLIT" in
-  think|nothink)
-    echo "ERROR: second arg is the dataset split (dev|test), not think mode."
-    echo "Usage: ./submit.sh <model> [dev|test] [think|nothink]"
-    echo "Example: ./submit.sh $MODEL dev nothink"
+EXPECTED="${EXPECTED:-1000}"
+METHOD="${METHOD:-zero_shot}"
+
+# ── Job body (invoked via sbatch) ──────────────────────────────────────────
+if [[ "${1:-}" == "--run" ]]; then
+  MODEL=${2:?Usage: ./submit.sh --run <model> <split>}
+  SPLIT=${3:-dev}
+
+  if [[ -n "${SLURM_SUBMIT_DIR:-}" ]]; then
+    ROOT="$SLURM_SUBMIT_DIR"
+  fi
+  cd "$ROOT"
+
+  export OLLAMA_MODELS=/scratch/users/$USER/ollama_models
+  export PATH=$HOME/ollama/bin:$HOME/apps/ollama/bin:$PATH
+  export OLLAMA_LOAD_TIMEOUT=30m
+  export INFERENCE_GPU="${SLURM_JOB_PARTITION:-unknown}"
+
+  PORT=$((11434 + ${SLURM_JOB_ID:-$$} % 2000))
+  export OLLAMA_HOST="127.0.0.1:${PORT}"
+
+  if [[ ! -f "$ROOT/.venv/bin/activate" ]]; then
+    echo "ERROR: missing venv at $ROOT/.venv"
     exit 1
-    ;;
+  fi
+  # shellcheck disable=SC1091
+  source "$ROOT/.venv/bin/activate"
+
+  mkdir -p "$OLLAMA_MODELS" logs
+
+  cleanup() {
+    if [[ -n "${OLLAMA_PID:-}" ]]; then
+      kill "$OLLAMA_PID" 2>/dev/null || true
+      wait "$OLLAMA_PID" 2>/dev/null || true
+    fi
+  }
+  trap cleanup EXIT
+
+  echo "Starting ollama on $OLLAMA_HOST (job=${SLURM_JOB_ID:-local} model=$MODEL)"
+  ollama serve &
+  OLLAMA_PID=$!
+
+  for i in $(seq 1 90); do
+    if curl -sf "http://127.0.0.1:${PORT}/api/tags" >/dev/null 2>&1; then
+      break
+    fi
+    sleep 2
+  done
+  if ! curl -sf "http://127.0.0.1:${PORT}/api/tags" >/dev/null 2>&1; then
+    echo "Ollama did not become ready on port $PORT"
+    exit 1
+  fi
+
+  ollama pull "$MODEL"
+  curl -sf "http://127.0.0.1:${PORT}/api/chat" \
+    -d "{\"model\":\"$MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"stream\":false,\"options\":{\"num_predict\":8}}" \
+    -o /tmp/ollama-warmup-${SLURM_JOB_ID:-local}.json \
+    --max-time 300 \
+    || echo "WARN: warmup failed (continuing)"
+
+  python scripts/infer.py --env alan --split "$SPLIT" --model "$MODEL" --method "$METHOD" --resume --host "http://127.0.0.1:${PORT}"
+  python scripts/score_oqs.py --split "$SPLIT" --model "$MODEL" --method "$METHOD" --source generations
+
+  echo "Done: model=$MODEL split=$SPLIT"
+  exit 0
+fi
+
+# ── Submitter ──────────────────────────────────────────────────────────────
+SPLIT=${1:-dev}
+case "$SPLIT" in
   dev|test) ;;
   *)
-    echo "ERROR: split must be 'dev' or 'test' (got: $SPLIT)"
+    echo "Usage: ./submit.sh [dev|test]"
     exit 1
     ;;
 esac
 
-case "$THINK_MODE" in
-  think|nothink) ;;
-  *)
-    echo "ERROR: think mode must be 'think' or 'nothink' (got: $THINK_MODE)"
-    exit 1
-    ;;
-esac
+mapfile -t MODELS < <(python3 - <<'PY'
+from pathlib import Path
+import yaml
+cfg = yaml.safe_load(Path("settings.yaml").read_text(encoding="utf-8"))
+for m in cfg["environments"]["alan"]["models"]:
+    print(m)
+PY
+)
 
-mkdir -p logs
+if [[ ${#MODELS[@]} -eq 0 ]]; then
+  echo "No models in settings.yaml environments.alan.models"
+  exit 1
+fi
 
-M=$(echo "$MODEL" | tr '[:upper:]' '[:lower:]')
-case "$M" in
-  *70b*|*120b*|*480b*)
-    echo "ERROR: model '$MODEL' is too large for a single ALAN GPU job in this script."
-    echo "Use a multi-GPU setup or skip it."
-    exit 1
-    ;;
-  *32b*|*30b*|*20b*|*16b*|*15b*|*14b*)
-    PARTITION=tesla
-    MEM=32G
-    TIME=24:00:00
-    ;;
-  *9b*)
-    PARTITION=2080ti
-    MEM=24G
-    if [[ "$THINK_MODE" == "think" ]]; then
-      TIME=24:00:00
-    else
-      TIME=16:00:00
-    fi
-    ;;
-  *7b*|*8b*)
-    PARTITION=2080ti
-    MEM=24G
-    if [[ "$THINK_MODE" == "think" ]]; then
-      TIME=24:00:00
-    else
-      TIME=20:00:00
-    fi
-    ;;
-  *3.8b*|*3b*|*1.7b*|*1.5b*|*1b*)
-    PARTITION=2080ti
-    MEM=16G
-    if [[ "$THINK_MODE" == "think" ]]; then
-      TIME=24:00:00
-    else
-      TIME=12:00:00
-    fi
-    ;;
-  *)
-    PARTITION=2080ti
-    MEM=24G
-    TIME=20:00:00
-    ;;
-esac
+echo "Checking ${#MODELS[@]} models for missing $METHOD generations (split=$SPLIT, expected>=$EXPECTED)"
+echo "----------------------------------------------"
 
-JOB_NAME="overpass-${MODEL//[:\/]/-}-${THINK_MODE}"
-JOB_NAME="${JOB_NAME:0:64}"
+for MODEL in "${MODELS[@]}"; do
+  SAFE=$(echo "$MODEL" | sed 's/[:\/.]/_/g')
+  OUT="queries/generations/${METHOD}/${SAFE}_${SPLIT}.json"
+  JSONL="queries/generations/${METHOD}/${SAFE}_${SPLIT}.jsonl"
 
-echo "Submitting: model=$MODEL split=$SPLIT think=$THINK_MODE partition=$PARTITION mem=$MEM time=$TIME"
+  N=0
+  if [[ -f "$OUT" ]]; then
+    N=$(python3 -c "import json,sys; print(len(json.load(open(sys.argv[1],encoding='utf-8'))))" "$OUT")
+  elif [[ -f "$JSONL" ]]; then
+    N=$(wc -l < "$JSONL" | tr -d ' ')
+  fi
 
-sbatch \
-  --partition="$PARTITION" \
-  --gres=gpu:1 \
-  --mem="$MEM" \
-  --time="$TIME" \
-  --job-name="$JOB_NAME" \
-  --output="logs/%x_%j.out" \
-  infer.sh "$MODEL" "$SPLIT" "$THINK_MODE"
+  if [[ "$N" -ge "$EXPECTED" ]]; then
+    echo "SKIP (complete $N): $MODEL"
+    continue
+  fi
+
+  M=$(echo "$MODEL" | tr '[:upper:]' '[:lower:]')
+  case "$M" in
+    *70b*|*120b*|*480b*)
+      echo "SKIP (too large): $MODEL"
+      continue
+      ;;
+    *32b*|*30b*|*20b*|*16b*|*15b*|*14b*)
+      PARTITION=tesla; MEM=32G; TIME=24:00:00
+      ;;
+    *9b*)
+      PARTITION=2080ti; MEM=24G; TIME=16:00:00
+      ;;
+    *7b*|*8b*)
+      PARTITION=2080ti; MEM=24G; TIME=20:00:00
+      ;;
+    *3.8b*|*3b*|*1.7b*|*1.5b*|*1b*)
+      PARTITION=2080ti; MEM=16G; TIME=12:00:00
+      ;;
+    *)
+      PARTITION=2080ti; MEM=24G; TIME=20:00:00
+      ;;
+  esac
+
+  JOB_NAME="overpass-${MODEL//[:\/]/-}"
+  JOB_NAME="${JOB_NAME:0:64}"
+
+  echo "SUBMIT: model=$MODEL partition=$PARTITION mem=$MEM time=$TIME (have $N/$EXPECTED)"
+  if [[ "${DRY_RUN:-0}" == "1" ]]; then
+    continue
+  fi
+
+  sbatch \
+    --partition="$PARTITION" \
+    --gres=gpu:1 \
+    --mem="$MEM" \
+    --time="$TIME" \
+    --job-name="$JOB_NAME" \
+    --output="logs/%x_%j.out" \
+    "$ROOT/submit.sh" --run "$MODEL" "$SPLIT"
+  sleep 1
+done
+
+echo "----------------------------------------------"
+echo "Done. Check queue: squeue -u \$USER"

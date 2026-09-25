@@ -1,9 +1,5 @@
 cache/
 .venv/
-__pycache__/
+**/__pycache__/
 *.pyc
-logs/*.out
 docs/
-*.ps1
-overpass/
-viz/

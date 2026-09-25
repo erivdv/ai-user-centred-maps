@@ -1,158 +1,120 @@
 # AI for User-Centred Digital Maps
 
-Text-to-OverpassQL benchmark using Ollama and the [OverpassNL](https://github.com/raphael-sch/OverpassNL) dataset.
+Text-to-OverpassQL benchmark on the [OverpassNL](https://github.com/raphael-sch/OverpassNL) dataset, using Ollama for generation and a local paper Overpass server for execution metrics.
+
+## Layout
+
+```
+prompts/                 # prompt templates (zero_shot.txt, …)
+queries/
+  generations/{method}/  # model outputs (wrapped JSON; gitignored except means)
+  formalized/{method}/   # post-processed preds
+  not_pursued/           # abandoned / incomplete runs
+results/
+  generations/{method}/  # scored summaries (OQS + EX)
+  formalized/{method}/
+cache/                   # Overpass / Nominatim caches (gitignored)
+scripts/                 # CLIs
+src/                     # shared library
+docker-compose.yml       # paper Overpass on :12345
+submit.sh                # ALAN: submit jobs for missing generations
+docs/                    # OVERPASS.md, BASELINES.md
+```
+
+Full generation payloads under `queries/generations/` and `queries/not_pursued/` are **local/cluster artifacts** (gitignored). Tracked: `mean_inference_summary.json` in those folders, plus scored `results/`.
 
 ## Setup
 
-```powershell
+```bash
 pip install -r requirements.txt
 ollama pull llama3.2:3b
+
+# Paper Overpass (EX/EXSOFT) — set path to the folder that CONTAINS db/
+export OVERPASS_PAPER_DB=/path/to/overpass-paper
+docker compose up -d
 ```
 
-## Commands
+On Windows PowerShell: `$env:OVERPASS_PAPER_DB="D:\osm\overpass-paper"`.
 
-### `demo` — one example, printed to the terminal
+Details: [docs/OVERPASS.md](docs/OVERPASS.md). Paper baselines: [docs/BASELINES.md](docs/BASELINES.md).
 
-```powershell
-python run.py demo --index 29
-python run.py demo --index 0 --model llama3.2:3b
+## Pipeline
+
+```bash
+# 1. Infer → queries/generations/zero_shot/{model}_{split}.json
+python scripts/infer.py --model llama3.2:3b --split dev --resume
+
+# 2. Formalize → queries/formalized/zero_shot/
+python scripts/formalize.py --model llama3.2:3b --split dev
+
+# 3. OQS scores (chrF, KVS, TreeS, OQS, EM) → results/...
+python scripts/score_oqs.py --model llama3.2:3b --source generations
+python scripts/score_oqs.py --model llama3.2:3b --source formalized
+
+# 4. EX / EXSOFT (requires docker compose Overpass) — merges into the same summary
+python scripts/score_ex.py --model llama3.2:3b --source generations
+
+# 5. MapLibre: paste a custom OverpassQL query
+python scripts/maplibre.py
 ```
 
-| Option | Default | Meaning |
-|--------|---------|---------|
-| `--index` | `0` | Example number in the split |
-| `--split` | `dev` | `dev` or `test` |
-| `--model` | `llama3.2:3b` | Ollama model name |
-| `--env` | `local` | `local` or `alan` (Ollama host from settings) |
+ALAN — submit inference only for models in `settings.yaml` that still lack a complete generations file:
 
-**Output (terminal only):**
-- Natural language input
-- Generated OverpassQL
-- Gold OverpassQL
-- Scores: EM, chrF, KVS, TreeS, OQS, EX, EXSOFT
-- Execution counts (how many OSM elements gold vs model returned)
-
-No file is written.
-
----
-
-### `infer` — generate queries for a split
-
-```powershell
-python run.py infer --split dev --limit 50 --resume
-python run.py infer --split dev --model qwen2.5-coder:7b --env alan
+```bash
+./submit.sh          # dev
+./submit.sh test
+DRY_RUN=1 ./submit.sh
 ```
 
-| Option | Default | Meaning |
-|--------|---------|---------|
-| `--split` | `dev` | `dev` or `test` |
-| `--model` | from `settings.yaml` | Ollama model |
-| `--limit` | all | Max number of examples |
-| `--resume` | off | Skip examples already in the output file |
-| `--env` | `local` | `local` or `alan` |
+## Generation file
 
-**Output file:** `results/raw/{model}_{split}.jsonl`
-
-Example: `llama3.2:3b` + `dev` → `results/raw/llama3_2_3b_dev.jsonl`
-
-Each line is one JSON object:
+`queries/generations/zero_shot/{model}_{split}.json`:
 
 ```json
 {
-  "index": 0,
-  "nl": "castle in Deutschland",
-  "gold_query": "...",
-  "bbox": "...",
-  "raw_output": "...",
-  "pred_query": "...",
-  "model": "llama3.2:3b",
-  "inference_seconds": 1.234,
-  "gpu": "2080ti"
+  "model": "deepseek-coder-v2:16b",
+  "split": "dev",
+  "gpu": "tesla",
+  "n": 1000,
+  "mean_inference_seconds": 14.38,
+  "rows": [
+    {
+      "index": 0,
+      "nl": "...",
+      "gold_query": "...",
+      "raw_output": "...",
+      "pred_query": "...",
+      "bbox": "...",
+      "model": "deepseek-coder-v2:16b",
+      "gpu": "tesla",
+      "inference_seconds": 6.8488
+    }
+  ]
 }
 ```
 
----
+Means overview: `queries/generations/zero_shot/mean_inference_summary.json`.
 
-### `eval` — score a saved jsonl
+## Summary schema
 
-```powershell
-python run.py eval --split dev --model llama3.2:3b --no-execution
-python run.py eval --split dev --model llama3.2:3b --limit 100
+```json
+{
+  "model": "qwen3:1.7b",
+  "split": "dev",
+  "gpu": "2080ti",
+  "mean_inference_seconds": 84.69,
+  "errors": 331,
+  "scores": {
+    "chrF": 17.26,
+    "KVS": 18.37,
+    "TreeS": 14.82,
+    "OQS": 16.81,
+    "EM": 0.0,
+    "EX": null,
+    "EXSOFT": null
+  },
+  "rows": [ ... ]
+}
 ```
 
-| Option | Default | Meaning |
-|--------|---------|---------|
-| `--split` | `dev` | Which jsonl to load |
-| `--model` | `llama3.2:3b` | Must match the inference file name |
-| `--limit` | all | Score only the first N rows |
-| `--no-execution` | off | Skip EX/EXSOFT (faster, Tier-A only) |
-| `--execution-only` | off | Only EX/EXSOFT; keep Tier-A from prior summary |
-
-**Input file:** `results/raw/{model}_{split}.jsonl`  
-**Output file:** `results/raw/{model}_{split}_summary.json`
-
-The summary contains:
-- `summary` — mean EM, chrF, KVS, TreeS, OQS, EX, EXSOFT, #Errors, `gpu`
-- `rows` — per-example scores (includes `gpu`)
-- `reference_baselines` — OverpassT5 / GPT-4 numbers from the paper
-
-Stamp GPU on existing ALAN jsonls (uses the same size→partition rules as `submit.sh`):
-
-```bash
-python run.py backfill-gpu
-```
-
-Typical workflow:
-
-```powershell
-python run.py infer --split dev --limit 50 --resume
-python run.py eval --split dev --no-execution
-```
-
----
-
-## ALAN (sbatch)
-
-Model list: `settings.yaml` → `environments.alan.models`.  
-Thinking ablation list: `settings.yaml` → `thinking_models`.
-
-Results:
-
-- no think (default): `results/raw/{model}_{split}.jsonl`
-- think: `results/raw/{model}_{split}_think.jsonl`
-
-Each prediction row stores `think`, `think_api`, and `had_thinking`.
-
-```bash
-cd ~/ai-user-centred-maps
-git pull
-chmod +x submit.sh infer.sh submit_all.sh submit_think_ablation.sh pull_all.sh
-sed -i 's/\r$//' submit.sh infer.sh submit_all.sh submit_think_ablation.sh pull_all.sh
-
-./pull_all.sh
-source .venv/bin/activate
-
-# Standard benchmark (no thinking) — same filenames as before
-SKIP_DONE=1 ./submit_all.sh dev
-
-# Think vs no-think for models in thinking_models
-./submit_think_ablation.sh dev
-
-squeue -u $USER
-```
-
-One model:
-
-```bash
-./submit.sh qwen3.5:9b dev nothink    # -> qwen3_5_9b_dev.jsonl
-./submit.sh qwen3.5:9b dev think      # -> qwen3_5_9b_dev_think.jsonl
-./submit.sh qwen2.5-coder:32b dev
-```
-
-| Size pattern | Partition | Memory | Time |
-|--------------|-----------|--------|------|
-| ≤3B / phi4-mini | `2080ti` | 16G | 6h (10h if think) |
-| 7B–9B | `2080ti` | 24G | 12h |
-| 14B–32B | `tesla` | 32G | 14h |
-
-`infer.sh`: per-job Ollama → pull → warmup → `infer --resume --think|--no-think` → `eval --no-execution`.
+Score order: chrF → KVS → TreeS → OQS → EM → EX → EXSOFT. Missing scores are JSON `null`.

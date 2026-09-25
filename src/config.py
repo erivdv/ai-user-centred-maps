@@ -8,6 +8,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 
+SCORE_KEYS = ("chrF", "KVS", "TreeS", "OQS", "EM", "EX", "EXSOFT")
+OQS_KEYS = ("chrF", "KVS", "TreeS", "OQS", "EM")
+
 
 def load_settings() -> dict[str, Any]:
     with (ROOT / "settings.yaml").open(encoding="utf-8") as f:
@@ -18,21 +21,17 @@ def load_settings() -> dict[str, Any]:
     cfg["dataset_path"] = (ROOT / dataset_dir).resolve()
     cfg["cache_path"] = ROOT / "cache"
     cfg["results_path"] = ROOT / "results"
-    cfg["prompt_path"] = ROOT / "prompt.txt"
+    cfg["queries_path"] = ROOT / "queries"
+    cfg["prompt_path"] = ROOT / "prompts" / "zero_shot.txt"
 
-    # Optional named Overpass backends (public | paper). Env OVERPASS_BACKEND wins.
     overpass = dict(cfg.get("overpass") or {})
     backends = overpass.pop("backends", None) or {}
-    backend_name = (
-        os.environ.get("OVERPASS_BACKEND")
-        or overpass.pop("backend", None)
-        or "public"
-    )
+    # Scoring always uses the paper Overpass backend (no CLI switch).
+    backend_name = os.environ.get("OVERPASS_BACKEND") or overpass.pop("backend", None) or "paper"
     if backends:
         if backend_name not in backends:
-            raise ValueError(
-                f"Unknown overpass.backend '{backend_name}'. Options: {list(backends)}"
-            )
+            # Fall back to paper if present, else first backend
+            backend_name = "paper" if "paper" in backends else next(iter(backends))
         merged = {**overpass, **(backends.get(backend_name) or {})}
         merged["backend"] = backend_name
         cfg["overpass"] = merged
@@ -40,7 +39,6 @@ def load_settings() -> dict[str, Any]:
         overpass["backend"] = backend_name
         cfg["overpass"] = overpass
 
-    # Optional absolute interpreter URL (ALAN shared paper Overpass host)
     interp = os.environ.get("OVERPASS_INTERPRETER_URL")
     if interp:
         cfg["overpass"]["interpreter_url"] = interp.rstrip("/")
@@ -57,3 +55,46 @@ def env_config(cfg: dict[str, Any], env: str) -> dict[str, Any]:
     if env not in environments:
         raise ValueError(f"Unknown env '{env}'. Options: {list(environments)}")
     return environments[env]
+
+
+def generations_dir(cfg: dict[str, Any], method: str = "zero_shot") -> Path:
+    return cfg["queries_path"] / "generations" / method
+
+
+def formalized_dir(cfg: dict[str, Any], method: str = "zero_shot") -> Path:
+    return cfg["queries_path"] / "formalized" / method
+
+
+def results_dir(cfg: dict[str, Any], source: str, method: str = "zero_shot") -> Path:
+    """source: 'generations' | 'formalized'."""
+    return cfg["results_path"] / source / method
+
+
+def generation_json_path(
+    cfg: dict[str, Any], model: str, split: str, method: str = "zero_shot"
+) -> Path:
+    return generations_dir(cfg, method) / f"{safe_model_name(model)}_{split}.json"
+
+
+def generation_jsonl_path(
+    cfg: dict[str, Any], model: str, split: str, method: str = "zero_shot"
+) -> Path:
+    """Temp incremental file during infer; deleted once the full JSON array is written."""
+    return generations_dir(cfg, method) / f"{safe_model_name(model)}_{split}.jsonl"
+
+
+def formalized_json_path(
+    cfg: dict[str, Any], model: str, split: str, method: str = "zero_shot"
+) -> Path:
+    return formalized_dir(cfg, method) / f"{safe_model_name(model)}_{split}.json"
+
+
+def summary_json_path(
+    cfg: dict[str, Any],
+    model: str,
+    split: str,
+    *,
+    source: str = "generations",
+    method: str = "zero_shot",
+) -> Path:
+    return results_dir(cfg, source, method) / f"{safe_model_name(model)}_{split}.json"

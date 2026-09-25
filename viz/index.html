@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OverpassQL · MapLibre</title>
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <style>
+    :root {
+      --bg: #1a1f1c;
+      --panel: #243028;
+      --text: #e8efe9;
+      --muted: #9aab9e;
+      --accent: #7cb89a;
+      --line: #3d9a5f;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    #app { display: grid; grid-template-columns: 420px 1fr; height: 100%; }
+    aside {
+      padding: 1rem 1.1rem; overflow: auto; background: var(--panel);
+      border-right: 1px solid #35443a;
+      display: flex; flex-direction: column; gap: 0.6rem;
+    }
+    h1 { font-size: 1.05rem; margin: 0; font-weight: 650; letter-spacing: 0.02em; }
+    label { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.4rem; }
+    input, textarea, button {
+      width: 100%; padding: 0.45rem 0.55rem; border-radius: 6px;
+      border: 1px solid #3d5246; background: #1c2420; color: var(--text);
+      font: inherit;
+    }
+    textarea { min-height: 220px; resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; }
+    button {
+      margin-top: 0.4rem; cursor: pointer; background: #2f5a42; border-color: #3f7a58;
+      font-weight: 600;
+    }
+    button:hover { background: #3a6d50; }
+    .meta { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+    .status { font-size: 0.8rem; color: var(--accent); min-height: 1.2em; }
+    .err { color: #f0a0a0; }
+    #map { width: 100%; height: 100%; }
+    @media (max-width: 860px) {
+      #app { grid-template-columns: 1fr; grid-template-rows: auto 55vh; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <aside>
+      <h1>Custom OverpassQL</h1>
+      <p class="meta">Basemap: OpenFreeMap Liberty. Geometry from local Overpass.</p>
+
+      <label>Bounding box (optional, south,west,north,east)</label>
+      <input id="bbox" type="text" placeholder="46.23,7.46,46.62,8.05" />
+
+      <label>Query</label>
+      <textarea id="query" spellcheck="false" placeholder='[out:json][timeout:25];
+node["amenity"="cafe"]({{bbox}});
+out;'></textarea>
+
+      <button id="run" type="button">Run query</button>
+      <div class="status" id="status"></div>
+      <p class="meta" id="health"></p>
+    </aside>
+    <div id="map"></div>
+  </div>
+  <script>
+    const map = new maplibregl.Map({
+      container: "map",
+      style: "https://tiles.openfreemap.org/styles/liberty",
+      center: [8.5, 47.4],
+      zoom: 7,
+    });
+    map.addControl(new maplibregl.NavigationControl(), "top-right");
+
+    const statusEl = document.getElementById("status");
+    const queryEl = document.getElementById("query");
+    const bboxEl = document.getElementById("bbox");
+
+    function setStatus(msg, isErr) {
+      statusEl.textContent = msg || "";
+      statusEl.className = "status" + (isErr ? " err" : "");
+    }
+
+    function ensureLayers(fc) {
+      const srcId = "custom-query";
+      if (map.getSource(srcId)) {
+        map.getSource(srcId).setData(fc);
+      } else {
+        map.addSource(srcId, { type: "geojson", data: fc });
+        map.addLayer({
+          id: "custom-fill",
+          type: "fill",
+          source: srcId,
+          filter: ["==", "$type", "Polygon"],
+          paint: { "fill-color": "#3d9a5f", "fill-opacity": 0.25 },
+        });
+        map.addLayer({
+          id: "custom-line",
+          type: "line",
+          source: srcId,
+          paint: { "line-color": "#3d9a5f", "line-width": 2 },
+        });
+        map.addLayer({
+          id: "custom-point",
+          type: "circle",
+          source: srcId,
+          filter: ["==", "$type", "Point"],
+          paint: { "circle-radius": 5, "circle-color": "#3d9a5f" },
+        });
+      }
+      const coords = [];
+      for (const f of fc.features || []) {
+        const g = f.geometry;
+        if (!g) continue;
+        if (g.type === "Point") coords.push(g.coordinates);
+        else if (g.type === "LineString") coords.push(...g.coordinates);
+        else if (g.type === "Polygon") coords.push(...g.coordinates[0]);
+        else if (g.type === "MultiPoint") coords.push(...g.coordinates);
+        else if (g.type === "MultiLineString") g.coordinates.forEach(c => coords.push(...c));
+        else if (g.type === "MultiPolygon") g.coordinates.forEach(poly => coords.push(...poly[0]));
+      }
+      if (coords.length) {
+        const bounds = coords.reduce(
+          (b, c) => b.extend(c),
+          new maplibregl.LngLatBounds(coords[0], coords[0])
+        );
+        map.fitBounds(bounds, { padding: 48, maxZoom: 14 });
+      }
+    }
+
+    async function run() {
+      const query = queryEl.value.trim();
+      if (!query) {
+        setStatus("Enter a query.", true);
+        return;
+      }
+      setStatus("Running…");
+      try {
+        const res = await fetch("/api/geojson", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query, bbox: bboxEl.value.trim() || null }),
+        });
+        const fc = await res.json();
+        if (fc.error && !(fc.features || []).length) {
+          setStatus(fc.error, true);
+          return;
+        }
+        ensureLayers(fc);
+        setStatus(`${(fc.features || []).length} features`);
+      } catch (e) {
+        setStatus(String(e), true);
+      }
+    }
+
+    document.getElementById("run").addEventListener("click", run);
+
+    fetch("/api/health")
+      .then(r => r.json())
+      .then(h => {
+        document.getElementById("health").textContent =
+          "Overpass: " + (h.interpreter_url || "?");
+        if (h.initial_query) queryEl.value = h.initial_query;
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
