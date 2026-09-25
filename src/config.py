@@ -26,11 +26,9 @@ def load_settings() -> dict[str, Any]:
 
     overpass = dict(cfg.get("overpass") or {})
     backends = overpass.pop("backends", None) or {}
-    # Scoring always uses the paper Overpass backend (no CLI switch).
     backend_name = os.environ.get("OVERPASS_BACKEND") or overpass.pop("backend", None) or "paper"
     if backends:
         if backend_name not in backends:
-            # Fall back to paper if present, else first backend
             backend_name = "paper" if "paper" in backends else next(iter(backends))
         merged = {**overpass, **(backends.get(backend_name) or {})}
         merged["backend"] = backend_name
@@ -66,7 +64,6 @@ def formalized_dir(cfg: dict[str, Any], method: str = "zero_shot") -> Path:
 
 
 def results_dir(cfg: dict[str, Any], source: str, method: str = "zero_shot") -> Path:
-    """source: 'generations' | 'formalized'."""
     return cfg["results_path"] / source / method
 
 
@@ -79,7 +76,6 @@ def generation_json_path(
 def generation_jsonl_path(
     cfg: dict[str, Any], model: str, split: str, method: str = "zero_shot"
 ) -> Path:
-    """Temp incremental file during infer; deleted once the full JSON array is written."""
     return generations_dir(cfg, method) / f"{safe_model_name(model)}_{split}.jsonl"
 
 

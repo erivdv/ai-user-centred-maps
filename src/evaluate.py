@@ -106,7 +106,6 @@ def score_prediction(
 
 
 def score_execution_only(pred: Prediction, services: OverpassServices) -> dict[str, Any]:
-    """Run Overpass EX/EXSOFT only (no OQS metrics)."""
     if not pred.gold_query:
         return {"EX": 0, "EXSOFT": 0.0, "error": False, "transport_error": False}
     ex = services.execute_pair(pred.gold_query, pred.pred_query, pred.bbox)
@@ -127,11 +126,9 @@ def _mean_or_none(values: list[float | None], scale: float = 100.0) -> float | N
 
 def mean_scores(
     rows: list[Scores],
-    inference_seconds: list[float] | None = None,
     *,
     include_execution: bool = False,
 ) -> dict[str, Any]:
-    """Aggregate OQS metrics (+ optional EX) into percent means. Missing EX → null."""
     if not rows:
         return {k: None for k in SCORE_KEYS}
 
@@ -148,7 +145,6 @@ def mean_scores(
 
 
 def ordered_score_dict(raw: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Return scores in canonical order; missing → null."""
     raw = raw or {}
     out: dict[str, Any] = {}
     for k in SCORE_KEYS:
@@ -184,7 +180,6 @@ def build_summary_payload(
 
 
 def normalize_row(row: dict[str, Any]) -> dict[str, Any]:
-    """Canonical row field order for summaries."""
     scores = {k: row.get(k) for k in SCORE_KEYS}
     for k in SCORE_KEYS:
         v = scores[k]
@@ -248,10 +243,6 @@ def merge_execution_scores(
     exec_by_index: dict[int, dict[str, Any]],
     existing: dict[str, Any] | None,
 ) -> dict[str, Any]:
-    """
-    Patch EX/EXSOFT into an existing OQS summary.
-    Preserves OQS metrics and inference timing.
-    """
     old_rows = {int(r["index"]): r for r in (existing or {}).get("rows") or [] if "index" in r}
     old_scores = dict((existing or {}).get("scores") or {})
 

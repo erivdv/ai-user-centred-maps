@@ -1,12 +1,12 @@
 from __future__ import annotations
 
-import copy
 import html
 import json
 import os
 import pickle
 import re
 import shutil
+import sys
 import time
 from collections import defaultdict
 from datetime import date, datetime, timedelta
@@ -122,7 +122,7 @@ class Overpass:
     def save_cache(self) -> None:
         if self.cache_modified == 0:
             return
-        # Atomic write so a crash mid-dump cannot leave a truncated pickle
+        # Atomic write: crash mid-dump must not leave a truncated pickle
         tmp = self.cache_file.with_suffix(".pickle.tmp")
         with tmp.open("wb") as handle:
             pickle.dump(self.cache, handle, protocol=pickle.HIGHEST_PROTOCOL)
@@ -154,7 +154,7 @@ class Overpass:
         except Exception:
             result = ("unknown_error", -2)
 
-        # Do not persist transient transport failures (poison later runs)
+        # Don't cache transport failures (would poison later runs)
         if isinstance(result[0], str) and result[0] in TRANSPORT_FAILURES:
             return result
 
@@ -197,7 +197,6 @@ class Overpass:
 def _validate_cache_dict(cache: Any) -> None:
     if not isinstance(cache, dict):
         raise TypeError(f"cache root must be dict, got {type(cache).__name__}")
-    # Spot-check a few entries for shape (result, count)
     for i, (key, value) in enumerate(cache.items()):
         if i >= 50:
             break
@@ -210,7 +209,6 @@ def _validate_cache_dict(cache: Any) -> None:
 
 
 def load_overpass_cache_file(cache_file: Path, *, repair: bool = False) -> dict[str, Any]:
-    """Load and validate overpass_cache.pickle. Optionally quarantine a corrupt file."""
     out: dict[str, Any] = {
         "ok": True,
         "path": str(cache_file),
@@ -235,7 +233,7 @@ def load_overpass_cache_file(cache_file: Path, *, repair: bool = False) -> dict[
             _validate_cache_dict(cache)
             out["cache"] = cache
             out["entries"] = len(cache)
-        except Exception as exc:  # noqa: BLE001 — any load failure = corrupt
+        except Exception as exc:  # noqa: BLE001 — any load failure means corrupt
             out["ok"] = False
             out["error"] = f"{type(exc).__name__}: {exc}"
             out["cache"] = None
@@ -264,7 +262,6 @@ def load_overpass_cache_file(cache_file: Path, *, repair: bool = False) -> dict[
 
 
 def check_overpass_cache(cache_dir: Path, *, repair: bool = False) -> dict[str, Any]:
-    """CLI/helper: verify cache/overpass_cache.pickle integrity."""
     return load_overpass_cache_file(cache_dir / "overpass_cache.pickle", repair=repair)
 
 
@@ -372,6 +369,13 @@ def replace_nominatim(query: str, nominatim: Nominatim) -> tuple[str, dict[str, 
 
 
 def replace_overpass_turbo_shortcuts(query: str, nominatim: Nominatim, bbox: str | None = None) -> tuple[str, dict[str, str] | None]:
+    # replace_nominatim matches {{geocodeArea:…}} case-sensitively
+    query = (
+        query.replace("{{GeocodeArea:", "{{geocodeArea:")
+        .replace("{{NominatimArea:", "{{nominatimArea:")
+        .replace("{{ geocodeArea:", "{{geocodeArea:")
+        .replace("{{GeocodeArea :", "{{geocodeArea:")
+    )
     query, error = replace_nominatim(query, nominatim)
     if error is not None:
         return query, error
@@ -391,7 +395,13 @@ def adjust_maxsize(query: str, maxsize: int = 1073741824) -> str:
     return query
 
 
+# around: radii above this are noise (planet-scale); shared with formalize strip policy
+_MAX_AROUND_METERS = 500_000.0
+_MAX_QL_TIMEOUT = 180
+
+
 def adjust_timeout(query: str, timeout: int = 300) -> str:
+    timeout = min(max(int(timeout), 1), _MAX_QL_TIMEOUT)
     match = re.search(r"timeout:(\d+)", query)
     if match:
         current = match.group(1)
@@ -403,23 +413,35 @@ def adjust_timeout(query: str, timeout: int = 300) -> str:
     return query
 
 
-# Preds without a real spatial/id constraint often scan the whole planet dump (minutes).
-# NOTE: area["tag"=...] alone is NOT a bound (global area index scan) — only (area.name) / bbox / around / id.
+# Bare area["tag"=…] is not a bound (planet area scan); need (area.set) / bbox / around / id.
 _BBOX_RE = re.compile(
     r"\(\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*\)"
 )
-_AREA_FILTER_RE = re.compile(r"\(\s*area\s*\.", re.I)  # (area.searchArea) etc.
-_AROUND_RE = re.compile(r"\baround\s*:", re.I)
+_AREA_FILTER_RE = re.compile(r"\(\s*area\s*\.", re.I)
+_AROUND_RE = re.compile(
+    r"\(\s*around\s*:\s*([0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)\s*(?:,[^)]*)?\)",
+    re.I,
+)
 _ELEMENT_ID_RE = re.compile(r"\b(?:node|way|relation|nw|nr|wr|nwr)\s*\(\s*\d+", re.I)
 _UID_CHANGED_RE = re.compile(r"\(\s*(?:uid|user)\s*:", re.I)
 _POLY_RE = re.compile(r"\bpoly\s*:", re.I)
-_GEOCODE_RE = re.compile(r"\{\{\s*geocodeArea\s*:", re.I)
 _BBOX_SHORTCUT_RE = re.compile(r"\{\{\s*bbox\s*\}\}", re.I)
 _MAX_PRED_QUERY_CHARS = 4000
 
 
+def _has_reasonable_around(query: str) -> bool:
+    for m in _AROUND_RE.finditer(query):
+        try:
+            radius = float(m.group(1))
+        except ValueError:
+            continue
+        if 0 < radius <= _MAX_AROUND_METERS:
+            return True
+    return False
+
+
 def is_geographically_bounded(query: str) -> bool:
-    """True if the query is unlikely to scan the entire OSM DB."""
+    """True if unlikely to scan the whole DB. geocodeArea alone (no (area.set)) does not count."""
     if not query or not query.strip():
         return False
     if len(query) > _MAX_PRED_QUERY_CHARS:
@@ -428,11 +450,10 @@ def is_geographically_bounded(query: str) -> bool:
         _BBOX_RE.search(query)
         or _BBOX_SHORTCUT_RE.search(query)
         or _AREA_FILTER_RE.search(query)
-        or _AROUND_RE.search(query)
+        or _has_reasonable_around(query)
         or _ELEMENT_ID_RE.search(query)
         or _UID_CHANGED_RE.search(query)
         or _POLY_RE.search(query)
-        or _GEOCODE_RE.search(query)
     )
 
 
@@ -590,7 +611,6 @@ def is_transport_failure(value: Any) -> bool:
 
 
 def ping_overpass(interpreter_url: str, timeout: float = 10.0) -> tuple[bool, str]:
-    """Return (ok, detail). Used to abort EX eval when the paper server dies."""
     try:
         response = requests.get(
             interpreter_url,
@@ -639,7 +659,7 @@ class OverpassServices:
         self.overpass = Overpass(overpass_cfg["interpreter_url"], cache_dir)
         self.timeout = int(overpass_cfg.get("timeout_seconds", 60))
         self.pred_timeout = int(overpass_cfg.get("pred_timeout_seconds", self.timeout))
-        # HTTP client wait slightly above QL timeout so the server can return "timed out"
+        # HTTP wait > QL timeout so the server can return "timed out" instead of client abort
         self.http_timeout = int(overpass_cfg.get("http_timeout_seconds", max(self.timeout, self.pred_timeout) + 15))
         self.request_delay = float(overpass_cfg.get("request_delay_seconds", 0.05))
         self.skip_unbounded_preds = bool(overpass_cfg.get("skip_unbounded_preds", True))
@@ -672,10 +692,10 @@ class OverpassServices:
             result["error"] = True
             return result
 
-        # Fail fast: unbounded model preds would otherwise burn minutes on a planet-sized DB
+        # Unbounded preds would scan the planet dump for minutes
         if self.skip_unbounded_preds and not is_geographically_bounded(out_prepared):
             result["out_error"] = {"unbounded": "skipped_unbounded_pred"}
-            # EX/EXSOFT stay 0; do not inflate #Errors (pred is simply wrong/unusable)
+            # EX/EXSOFT stay 0; do not count as #Errors
             return result
 
         time.sleep(self.request_delay)

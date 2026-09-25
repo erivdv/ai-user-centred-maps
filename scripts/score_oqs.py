@@ -32,27 +32,26 @@ from src.infer import load_predictions, majority_gpu
 from src.overpass import OverpassServices
 
 
-def _inputs(cfg: dict, args: argparse.Namespace) -> list[Path]:
+def _inputs(cfg: dict, args: argparse.Namespace, split: str) -> list[Path]:
     if args.input:
         return [Path(args.input)]
     if args.source == "formalized":
         base = formalized_dir(cfg, args.method)
         if args.model:
-            return [formalized_json_path(cfg, args.model, args.split, method=args.method)]
+            return [formalized_json_path(cfg, args.model, split, method=args.method)]
     else:
         base = generations_dir(cfg, args.method)
         if args.model:
-            return [generation_json_path(cfg, args.model, args.split, method=args.method)]
+            return [generation_json_path(cfg, args.model, split, method=args.method)]
     return sorted(
         p
-        for p in base.glob(f"*_{args.split}.json")
+        for p in base.glob(f"*_{split}.json")
         if p.is_file() and "not_pursued" not in p.parts
     )
 
 
 def main() -> None:
     p = argparse.ArgumentParser(description="Score OQS metrics (chrF, KVS, TreeS, OQS, EM)")
-    p.add_argument("--split", default="dev", choices=["dev", "test"])
     p.add_argument("--model", default=None)
     p.add_argument("--method", default="zero_shot")
     p.add_argument(
@@ -66,9 +65,10 @@ def main() -> None:
     args = p.parse_args()
 
     cfg = load_settings()
-    files = _inputs(cfg, args)
+    split = str(cfg.get("default_split", "dev"))
+    files = _inputs(cfg, args, split)
     if not files:
-        sys.exit(f"No {args.source} files for method={args.method} split={args.split}")
+        sys.exit(f"No {args.source} files for method={args.method} split={split}")
 
     services = OverpassServices(cfg)
 
@@ -107,7 +107,7 @@ def main() -> None:
         errors = int(sum(1 for r in scores_list if r.error))
         payload = build_summary_payload(
             model=model,
-            split=args.split,
+            split=split,
             gpu=majority_gpu(preds),
             mean_inference_seconds=float(np.mean(times)) if times else None,
             errors=errors,
@@ -115,7 +115,7 @@ def main() -> None:
             rows=rows,
         )
         out = summary_json_path(
-            cfg, model, args.split, source=args.source, method=args.method
+            cfg, model, split, source=args.source, method=args.method
         )
         save_summary(out, payload)
         print(f"Saved: {out}")

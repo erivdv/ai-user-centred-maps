@@ -52,7 +52,6 @@ def main() -> None:
     jsonl = generation_jsonl_path(cfg, model, args.split, method=args.method)
     json_out = generation_json_path(cfg, model, args.split, method=args.method)
 
-    # Prefer resuming from jsonl; also skip if final JSON already complete
     done: set[int] = set()
     if args.resume:
         done |= done_indices(jsonl)

@@ -25,25 +25,24 @@ from src.infer import load_predictions
 from src.overpass import OverpassServices, ping_overpass
 
 
-def _inputs(cfg: dict, args: argparse.Namespace) -> list[Path]:
+def _inputs(cfg: dict, args: argparse.Namespace, split: str) -> list[Path]:
     if args.source == "formalized":
         base = formalized_dir(cfg, args.method)
         if args.model:
-            return [formalized_json_path(cfg, args.model, args.split, method=args.method)]
+            return [formalized_json_path(cfg, args.model, split, method=args.method)]
     else:
         base = generations_dir(cfg, args.method)
         if args.model:
-            return [generation_json_path(cfg, args.model, args.split, method=args.method)]
+            return [generation_json_path(cfg, args.model, split, method=args.method)]
     return sorted(
         p
-        for p in base.glob(f"*_{args.split}.json")
+        for p in base.glob(f"*_{split}.json")
         if p.is_file() and "not_pursued" not in p.parts
     )
 
 
 def _score_one(
     *,
-    cfg: dict,
     qpath: Path,
     results_path: Path,
     split: str,
@@ -126,7 +125,6 @@ def _score_one(
 
 def main() -> None:
     p = argparse.ArgumentParser(description="Score EX/EXSOFT (paper Overpass) and merge into summary")
-    p.add_argument("--split", default="dev", choices=["dev", "test"])
     p.add_argument("--model", default=None, help="One model only (default: all for --source/--method)")
     p.add_argument("--method", default="zero_shot")
     p.add_argument(
@@ -146,6 +144,7 @@ def main() -> None:
         sys.exit("--results requires --model")
 
     cfg = load_settings()
+    split = str(cfg.get("default_split", "dev"))
     ov = cfg.get("overpass") or {}
     url = ov.get("interpreter_url") or ""
     ok, detail = ping_overpass(url, timeout=15.0)
@@ -154,9 +153,9 @@ def main() -> None:
         print("Start with: docker compose up -d", file=sys.stderr)
         raise SystemExit(2)
 
-    files = _inputs(cfg, args)
+    files = _inputs(cfg, args, split)
     if not files:
-        sys.exit(f"No {args.source} files for method={args.method} split={args.split}")
+        sys.exit(f"No {args.source} files for method={args.method} split={split}")
 
     abort_after = int(ov.get("transport_fail_abort_after", 3))
     health_every = int(ov.get("health_check_every", 25))
@@ -169,13 +168,12 @@ def main() -> None:
             print(f"SKIP cannot resolve model: {qpath}", file=sys.stderr)
             continue
         results_path = Path(args.results) if args.results else summary_json_path(
-            cfg, model, args.split, source=args.source, method=args.method
+            cfg, model, split, source=args.source, method=args.method
         )
         _score_one(
-            cfg=cfg,
             qpath=qpath,
             results_path=results_path,
-            split=args.split,
+            split=split,
             model_hint=model,
             limit=args.limit,
             services=services,

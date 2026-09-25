@@ -16,9 +16,7 @@ DEFAULT_HEADERS = {
 
 
 def ensure_out_geom(query: str) -> str:
-    """Force geometry in the response for mapping."""
     q = query.strip().rstrip(";")
-    # Drop trailing out statements; append out geom;
     q = re.sub(r"(;?\s*out\b[^;]*;?\s*)$", "", q, flags=re.I)
     if not q.endswith(";"):
         q += ";"
@@ -39,7 +37,7 @@ def osm_json_to_geojson(payload: dict[str, Any]) -> dict[str, Any]:
         elif "geometry" in el and el["geometry"]:
             coords = [[p["lon"], p["lat"]] for p in el["geometry"] if "lat" in p and "lon" in p]
             if len(coords) >= 2:
-                # Closed rings → Polygon when first==last and area-like
+                # Closed ring on a way → Polygon
                 if coords[0] == coords[-1] and len(coords) >= 4 and etype == "way":
                     geom = {"type": "Polygon", "coordinates": [coords]}
                 else:
@@ -67,7 +65,6 @@ def query_to_geojson(
     bbox: str | None,
     timeout: int = 120,
 ) -> dict[str, Any]:
-    """Prepare turbo shortcuts, request geometry, return GeoJSON + meta."""
     prepared, error = prepare_query(query, nominatim, bbox=bbox, timeout=timeout)
     if error:
         return {

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -9,29 +10,12 @@ from typing import Any
 
 import requests
 
-from .config import (
-    generation_json_path,
-    generation_jsonl_path,
-    safe_model_name,
-)
 from .data import Example
 
 SYSTEM_PROMPT = (
     "You are an expert in OpenStreetMap and OverpassQL. "
     "Given a natural language request, output ONLY a valid OverpassQL query. "
     "Do not include explanations or markdown."
-)
-
-GENERATION_KEYS = (
-    "index",
-    "nl",
-    "gold_query",
-    "raw_output",
-    "pred_query",
-    "bbox",
-    "model",
-    "gpu",
-    "inference_seconds",
 )
 
 
@@ -54,7 +38,7 @@ class GenResult:
 
 
 def gpu_for_model(model: str) -> str:
-    """Same size→partition rules as submit.sh."""
+    """Size→partition heuristic (aligned with submit.sh)."""
     m = model.lower()
     if any(tag in m for tag in ("70b", "120b", "480b")):
         return "multi-gpu"
@@ -73,7 +57,6 @@ def normalize_gpu_label(raw: str) -> str:
 
 
 def detect_inference_gpu(model: str | None = None) -> str:
-    """Prefer live Slurm partition; else model-size heuristic."""
     explicit = os.environ.get("INFERENCE_GPU") or os.environ.get("SLURM_JOB_PARTITION")
     if explicit:
         return normalize_gpu_label(explicit)
@@ -181,8 +164,6 @@ class Ollama:
 
 
 def extract_query(text: str) -> str:
-    import re
-
     text = (text or "").strip()
     if not text:
         return ""
@@ -198,8 +179,18 @@ def extract_query(text: str) -> str:
         if not text:
             return ""
 
-    m = re.search(r"(\[out:[^\]]+\][\s\S]*)", text)
-    if m:
+    text = re.sub(
+        r"(?:^|\n)\s*(?:Note:|Explanation:|This query|Hope this).*$",
+        "",
+        text,
+        flags=re.I | re.S,
+    ).strip()
+    if not text:
+        return ""
+
+    for m in re.finditer(r"(\[out:[^\]]+\][\s\S]*)", text, re.I):
+        if re.search(r"https?://\S*$", text[: m.start()], re.I):
+            continue
         return m.group(1).strip()
 
     if text.startswith(("(", "node", "way", "relation", "area", "[")):
@@ -270,14 +261,12 @@ def generation_to_prediction(row: dict[str, Any]) -> Prediction:
 
 
 def append_prediction(path: Path, pred: Prediction) -> None:
-    """Append one generation row to the incremental jsonl."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as f:
         f.write(json.dumps(prediction_to_generation(pred), ensure_ascii=False) + "\n")
 
 
 def _generation_rows(payload: Any) -> list[dict[str, Any]]:
-    """Accept a bare array or a wrapped {rows: [...], mean_inference_seconds: ...} file."""
     if isinstance(payload, list):
         return payload
     if isinstance(payload, dict):
@@ -307,7 +296,6 @@ def done_indices(path: Path) -> set[int]:
 
 
 def load_predictions(path: Path) -> list[Prediction]:
-    """Load from jsonl, JSON array, or wrapped generation object with rows."""
     if not path.exists():
         return []
     text = path.read_text(encoding="utf-8").strip()
@@ -325,14 +313,13 @@ def load_predictions(path: Path) -> list[Prediction]:
 
 
 def build_generation_payload(preds: list[Prediction]) -> dict[str, Any]:
-    """Wrapped generation file with mean_inference_seconds at the top level."""
     rows = [prediction_to_generation(p) for p in sorted(preds, key=lambda p: p.index)]
     times = [p.inference_seconds for p in preds if p.inference_seconds is not None]
     mean = round(float(sum(times) / len(times)), 2) if times else None
     model = preds[0].model if preds else None
     return {
         "model": model,
-        "split": None,  # filled by caller when known
+        "split": None,
         "gpu": majority_gpu(preds),
         "n": len(rows),
         "mean_inference_seconds": mean,
@@ -347,10 +334,7 @@ def finalize_generations(
     expected_count: int | None = None,
     split: str | None = None,
 ) -> Path:
-    """
-    Convert incremental jsonl → final wrapped JSON and delete the jsonl
-    when the run is complete.
-    """
+    """Convert incremental jsonl → wrapped JSON; delete jsonl when complete."""
     preds = load_predictions(jsonl_path)
     if not preds and json_path.exists():
         return json_path

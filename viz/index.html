@@ -145,7 +145,11 @@ out;'></textarea>
         });
         const fc = await res.json();
         if (fc.error && !(fc.features || []).length) {
-          setStatus(fc.error, true);
+          const err = fc.error;
+          const msg = typeof err === "string"
+            ? err
+            : (err.message || err.type || JSON.stringify(err));
+          setStatus(msg, true);
           return;
         }
         ensureLayers(fc);

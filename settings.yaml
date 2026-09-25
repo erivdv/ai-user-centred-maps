@@ -23,9 +23,6 @@ overpass:
       interpreter_url: http://127.0.0.1:12345/api/interpreter
       request_delay_seconds: 0.05
 
-formalize:
-  timeout_seconds: 25
-
 osm_disk:
   root: "D:/osm"
   paper_db: "D:/osm/overpass-paper"

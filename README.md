@@ -45,7 +45,9 @@ Details: [docs/OVERPASS.md](docs/OVERPASS.md). Paper baselines: [docs/BASELINES.
 python scripts/infer.py --model llama3.2:3b --split dev --resume
 
 # 2. Formalize → queries/formalized/zero_shot/
-python scripts/formalize.py --model llama3.2:3b --split dev
+python scripts/formalize.py --model llama3.2:3b
+# all models with a generations file:
+python scripts/formalize.py
 
 # 3. OQS scores (chrF, KVS, TreeS, OQS, EM) → results/...
 python scripts/score_oqs.py --model llama3.2:3b --source generations
@@ -58,6 +60,10 @@ python scripts/score_ex.py --model llama3.2:3b --source formalized
 # 5. MapLibre: paste a custom OverpassQL query
 python scripts/maplibre.py
 ```
+
+### Formalize
+
+Deterministic semantic cleanup (no LLM) before OQS/EX: inject `({{bbox}})` when unbounded; soften bare `area[…]` / `(area)` and wire orphan geocode pivots; drop absurd `around:` (>500 km); reject junk. Extraction / `[out:json]` / timeout are handled by `extract_query` and `prepare_query`. Rows store `formalize_ops`. Re-run after rule changes.
 
 ALAN — submit inference only for models in `settings.yaml` that still lack a complete generations file:
 
