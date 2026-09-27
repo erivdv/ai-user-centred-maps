@@ -419,7 +419,7 @@ _BBOX_RE = re.compile(
 )
 _AREA_FILTER_RE = re.compile(r"\(\s*area\s*\.", re.I)
 _AROUND_RE = re.compile(
-    r"\(\s*around\s*:\s*([0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)\s*(?:,[^)]*)?\)",
+    r"\(\s*around\s*:\s*([0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)\s*(?:,[^)]*)?(?:\)|(?=[;\n]|$))",
     re.I,
 )
 _ELEMENT_ID_RE = re.compile(r"\b(?:node|way|relation|nw|nr|wr|nwr)\s*\(\s*\d+", re.I)
@@ -431,11 +431,16 @@ _MAX_PRED_QUERY_CHARS = 4000
 
 def _has_reasonable_around(query: str) -> bool:
     for m in _AROUND_RE.finditer(query):
+        if not m.group(0).rstrip().endswith(")"):
+            continue  # truncated → not a real bound
+        radius_s = m.group(1)
+        if re.fullmatch(r"[0-9]+", radius_s) and len(radius_s) > 6:
+            continue
         try:
-            radius = float(m.group(1))
+            radius = float(radius_s)
         except ValueError:
             continue
-        if 0 < radius <= _MAX_AROUND_METERS:
+        if 0 < radius <= _MAX_AROUND_METERS and radius != float("inf"):
             return True
     return False
 
@@ -659,7 +664,6 @@ class OverpassServices:
         self.overpass = Overpass(overpass_cfg["interpreter_url"], cache_dir)
         self.timeout = int(overpass_cfg.get("timeout_seconds", 60))
         self.pred_timeout = int(overpass_cfg.get("pred_timeout_seconds", self.timeout))
-        # HTTP wait > QL timeout so the server can return "timed out" instead of client abort
         self.http_timeout = int(overpass_cfg.get("http_timeout_seconds", max(self.timeout, self.pred_timeout) + 15))
         self.request_delay = float(overpass_cfg.get("request_delay_seconds", 0.05))
         self.skip_unbounded_preds = bool(overpass_cfg.get("skip_unbounded_preds", True))

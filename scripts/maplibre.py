@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -13,7 +14,17 @@ from viz.server import run_viz_server
 
 
 def main() -> None:
-    run_viz_server(host="127.0.0.1", port=8765, open_browser=True)
+    p = argparse.ArgumentParser(description="Launch MapLibre UI for OverpassQL")
+    p.add_argument("--host", default="127.0.0.1", help="Bind address (use 0.0.0.0 for LAN)")
+    p.add_argument("--port", type=int, default=8765)
+    p.add_argument(
+        "--open-browser",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Open the UI in a browser (default: yes; use --no-open-browser to skip)",
+    )
+    args = p.parse_args()
+    run_viz_server(host=args.host, port=args.port, open_browser=args.open_browser)
 
 
 if __name__ == "__main__":

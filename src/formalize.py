@@ -37,7 +37,8 @@ _TRAILING_OUT = re.compile(
     re.I,
 )
 _AROUND_FILTER_RE = re.compile(
-    r"\(\s*around\s*:\s*([0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)\s*(?:,[^)]*)?\)",
+    # Closed (around:R…) or truncated mid-stream (around:R without ')', common in model output
+    r"\(\s*around\s*:\s*([0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)\s*(?:,[^)]*)?(?:\)|(?=[;\n]|$))",
     re.I,
 )
 _AREA_STMT_RE = re.compile(
@@ -47,7 +48,9 @@ _AREA_NAME_TAG_RE = re.compile(
     r'\[\s*["\']name["\']\s*=\s*["\']([^"\']+)["\']\s*\]', re.I
 )
 _BARE_AREA_FILTER_RE = re.compile(r"\(\s*area\s*\)", re.I)
-_NWR_UNTETHERED_RE = re.compile(rf"\b(({_NWR})(?:\s*\[[^\]]*\])+)(?!\s*\()", re.I)
+# (?!\s*[\[(]) — do not inject mid tag-chain or before an existing filter (avoids
+# backtracking that inserted ({{bbox}}) between tags when (around:…) followed)
+_NWR_UNTETHERED_RE = re.compile(rf"\b(({_NWR})(?:\s*\[[^\]]*\])+)(?!\s*[\[(])", re.I)
 _GEOCODE_PIVOT_RE = re.compile(
     r"\{\{\s*geocodeArea\s*:[^}]+\}\}\s*->\s*\.(\w+)\s*;?", re.I
 )
@@ -366,14 +369,22 @@ def _soften_bare_area(query: str, ops: list[str]) -> str:
 def _strip_absurd_around(query: str, ops: list[str]) -> str:
     n_drop = 0
 
+    def _absurd(radius_s: str) -> bool:
+        if re.fullmatch(r"[0-9]+", radius_s) and len(radius_s) > 6:
+            return True  # > 999999 m without needing float
+        try:
+            radius = float(radius_s)
+        except ValueError:
+            return True
+        return radius <= 0 or radius > _MAX_AROUND_METERS or radius == float("inf")
+
     def _repl(m: re.Match[str]) -> str:
         nonlocal n_drop
-        try:
-            radius = float(m.group(1))
-        except ValueError:
+        if _absurd(m.group(1)):
             n_drop += 1
             return ""
-        if radius <= 0 or radius > _MAX_AROUND_METERS:
+        # Truncated match without ')': still drop if we only matched via EOL lookahead
+        if not m.group(0).rstrip().endswith(")"):
             n_drop += 1
             return ""
         return m.group(0)
