@@ -28,9 +28,9 @@
     "inference_seconds": 6.1962,
     "pred_query_raw": "[out:json][timeout:25]\n(\n  .way[highway=\"tramway\"]\n  [area=\"Magnitogorsk\"]\n  [is_yard=false]\n  [has_siding=false]\n  [has_crossover=false]\n);\nout;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:1"
+      "inject_bbox:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -360,8 +360,8 @@
     "inference_seconds": 10.266,
     "pred_query_raw": "[timeout:10000]\nout:json\narea:France;\n(way[highway]~\"rural\" or way[highway]~\"road\" or way[highway]~\"track\" or way[highway]~\"path\")[\n  .newer(\"2018-01-25\");\n  .has(\"amenity\"~\"boundary\" or has(\"name\"~\"Seignanx\"));\n  .has(\"addr:postcode\" or has(\"addr:city\"~\"Seignanx\"));\n  .has(\"canton\"~\"Seignanx\");\n  .out;\n];",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:4"
+      "inject_bbox:4",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -706,9 +706,9 @@
     "inference_seconds": 9.3876,
     "pred_query_raw": "[timeout:1000]\nout:json\narea:current;\n(._;);\nout:xml;\n(<osm:node\n    id=\"%(id)\"\n    lat=\"%(lat)\"\n    lon=\"%(lon)\"\n    tags=\"name='Zamenhof',lang='eo'\"\n/>\n(<osm:node\n    id=\"%(id)\"\n    lat=\"%(lat)\"\n    lon=\"%(lon)\"\n    tags=\"name='Esperanto'\"\n/>);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "balance_parens:+1/-0",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -999,9 +999,9 @@
     "inference_seconds": 6.8846,
     "pred_query_raw": "[out:json][timeout:25];\n(way[uid=\"10210173\"] or node[uid=\"10210173\"]) changes(\n  area:boundaries(\"Europe/London\"),\n  timestamp:~\"2019-10-22T00:00:00Z to 2019-10-22T23:59:59Z\"\n);`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:2",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1017,8 +1017,8 @@
     "inference_seconds": 9.107,
     "pred_query_raw": "[out:json][timeout:25]\n(._;way[highway=\"pedestrian zone\" or highway=\"pedestrian crossing\" or highway=\"pedestrian crossing:stop\"];\n  out:json);\n(._;way[highway=\"pedestrian zone\" or highway=\"pedestrian crossing\" or highway=\"pedestrian crossing:stop\"]\n  [sound:emitted];\n  out:json);\n(._;way[highway=\"pedestrian zone\" or highway=\"pedestrian crossing\" or highway=\"pedestrian crossing:stop\"]\n  [sound:emitted];\n  out:json);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1843,9 +1843,9 @@
     "inference_seconds": 8.0121,
     "pred_query_raw": "[out:json][timeout:25]\n(\n  .way[highway] \n  [surface] in (unpaved, gravel, fine_gravel, sand, compacted, ground, dirt, earth, grass, pebblestone, mud, woodchips, concrete)\n  or \n  (highway:motorway or highway:trunk or highway:primary) \n  and \n  (highway:grade < 1 or highway:grade = 1 and highway:motor_vehicle)\n  or \n  highway:asphalt\n);\nout;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:1"
+      "inject_bbox:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2184,9 +2184,9 @@
     "inference_seconds": 3.2987,
     "pred_query_raw": "[Waypoint: 46.3944, 6.2253] (Founex, Switzerland) (\n  .way[highway=\"school\"];\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:1",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2318,9 +2318,9 @@
     "inference_seconds": 6.8137,
     "pred_query_raw": "[out:json][timeout:25]\n(\n  .way[highway=\"platform\" and high_type=\"stop\" and name~\"(bus|trolleybus|tram)\" and amenity=\"none\" or high_type=\"stop\" and name~\"(bus|trolleybus|tram)\" and amenity=\"none\"]\n  .way\n);\nout;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:1"
+      "inject_bbox:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2336,8 +2336,8 @@
     "inference_seconds": 7.0897,
     "pred_query_raw": "[out:json][\n    \"node/way\" (\n      [amenity=\"cafe\"] (\n        [name] (\n          \"name\" (\n            \"en\" (\n              \"*\"\n            )\n          )\n        )\n      )\n    )\n  ]\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2386,8 +2386,8 @@
     "inference_seconds": 5.0834,
     "pred_query_raw": "[out:json][timeout:25]\n(\n  node[\"amenity\"] = \"supermarket\"\n  and node[\"amenity:organic\"] = null\n  and node[\"country:NL\"]\n)\n[out:json];",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2863,9 +2863,9 @@
     "pred_query_raw": "[Out:](https://overpass-turbo.eu/?map=map&layers=map%20%3A%20fuel%20%3Alpg%20%3D%20%22yes%22)\n(\n  node[\"amenity\" = \"fuel station\"][\"brand\" = \"\"][ Highway = \"\"][ country = \"AL\" ]\n);",
     "formalize_ops": [
       "strip_md_link:1",
-      "strip_unused_area_pivot",
       "inject_bbox:1",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3056,7 +3056,7 @@
     "nl": "surface, amount and lenght of roads that are not for bicycles, pedestrians or service and not under construction in Jaraguá 84,Jaraguá do Sul",
     "gold_query": "[out:csv(\"surface\",\"length\")];{{geocodeArea:\"Jaraguá 84,Jaraguá do Sul\"}}->.searchArea;way[\"highway\"][\"highway\"!~\"^(construction|cycleway|footway|path|proposed|service|track)$\"][\"surface\"](area.searchArea);for(t[\"surface\"]){make stat surface=_.val,count=count(ways),length=sum(length());out;}",
     "raw_output": "[out:json][timeout:25]\n(\n  .area[\"Jaraguá 84, Jaraguá do Sul\"](\n    .boundary\n  );\n  node[\n    highways;\n    highway != \"bicycle\";\n    highway != \"pedestrian\";\n    highway != \"service\";\n    area[\"Jaraguá 84, Jaraguá do Sul\"];\n    construction = null;\n  ];\n  relation[\n    highways;\n    highway != \"bicycle\";\n    highway != \"pedestrian\";\n    highway != \"service\";\n    area[\"Jaraguá 84, Jaraguá do Sul\"];\n    construction = null;\n  ];\n  way[\n    highway;\n    highway != \"bicycle\";\n    highway != \"pedestrian\";\n    highway != \"service\";\n    area[\"Jaraguá 84, Jaraguá do Sul\"];\n    construction = null;\n  ];\n);\nout body;\nout src = \"https://overpass-api.eu/api/interpreter\";\nout;",
-    "pred_query": "[out:json][timeout:25]\n(.(\n .boundary\n );\n  node[\n highways;\n  highway != \"bicycle\";\n  highway != \"pedestrian\";\n  highway != \"service\";\n  construction = null;\n  ]({{bbox}});\n  relation[\n highways;\n  way[\n highway;);\nout body;\nout src = \"https://overpass-api.eu/api/interpreter\";\nout; >;\nout skel qt;]];",
+    "pred_query": "[out:json][timeout:25]\n(.(\n .boundary\n );\n node[\n highways;\n highway != \"bicycle\";\n highway != \"pedestrian\";\n highway != \"service\";\n construction = null;\n ]({{bbox}});\n relation[\n highways;\n way[\n highway;);\nout body;\nout src = \"https://overpass-api.eu/api/interpreter\";\nout; >;\nout skel qt;]];",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "llama3.2:3b",
     "gpu": "2080ti",
@@ -3068,7 +3068,8 @@
       "dedupe_union:10",
       "inject_bbox:1",
       "balance_brackets:+2/-0",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3361,9 +3362,9 @@
     "inference_seconds": 8.6837,
     "pred_query_raw": "[out:json][timeout:25]\n(\n  .way[\n    highway:escape,\n    highway:trail,\n    highway:mini,\n    highway:parking_aisle,\n    highway:escalator,\n    highway:crane,\n    highway:abandoned,\n    highway:dismantled,\n    highway:planned,\n    highway:disused,\n    highway:ramp,\n    highway:access,\n    highway:virtual,\n    highway:unsurfaced,\n    highway:crossing\n  ]\n);\nout;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:1"
+      "inject_bbox:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3462,9 +3463,9 @@
     "pred_query_raw": "[Waypoint: 58.5833 11.2833](https://www.openstreetmap.org/#map=18/58.5833/11.2833) (\n  .way[amenity=\"convenience_store\"]\n  .way[amenity=\"supermarket\"]\n  .way[amenity=\"petrol_station\"]\n)\n(25m);",
     "formalize_ops": [
       "strip_md_link:1",
-      "strip_unused_area_pivot",
       "inject_bbox:3",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3625,8 +3626,8 @@
     "inference_seconds": 4.14,
     "pred_query_raw": "[out:json][timeout:25]\n(\n  .way[highway]\n  [amenity] = bus_stop\n  [amenity] = platform\n  [name:uk] = \"к\"\n)\n;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:1"
+      "inject_bbox:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4004,9 +4005,9 @@
     "inference_seconds": 15.8068,
     "pred_query_raw": "[Outbound]\n(way[embassy] or way[diplomaticoffice] or way[diplomaticmission] or way[diplomaticpost] or way[diplomaticrepresentation] or way[diplomaticmission] or way[diplomaticpost] or way[diplomaticrepresentation])[\n    !has(k='embassy') and !has(k='diplomaticoffice') and !has(k='diplomaticmission') and !has(k='diplomaticpost') and !has(k='diplomaticrepresentation')];\nout;\n(way[embassy] or way[diplomaticoffice] or way[diplomaticmission] or way[diplomaticpost] or way[diplomaticrepresentation])[\n    !has(k='embassy') and !has(k='diplomaticoffice') and !has(k='diplomaticmission') and !has(k='diplomaticpost') and !has(k='diplomaticrepresentation')];\nout;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:13"
+      "inject_bbox:13",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4039,9 +4040,9 @@
     "inference_seconds": 6.6216,
     "pred_query_raw": "[timeout:1000]\nout:json\narea:boundaries;\n(way[highway] or way[footway] or way[bikeboard] or way[bridges])[\n  .has('corridor');\n  .has('corridor:highway');\n  .has('corridor:footway');\n  .has('corridor:bikeboard');\n  .has('corridor:bridges');\n];\nout;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:4"
+      "inject_bbox:4",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4057,8 +4058,8 @@
     "inference_seconds": 3.1615,
     "pred_query_raw": "[Waypoint: 25.0333,121.5] (new Taipei City) {\n  (\"node\"[\"amenity\"=\"restaurant\"])[\n    \"count\"\n  ];\n};",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4368,8 +4369,8 @@
     "inference_seconds": 4.6845,
     "pred_query_raw": "[Way][ highway=\"motorway\" or highway=\"trunk\" or highway=\"primary\" or highway=\"secondary\" or highway=\"tertiary\" ]\n  .has(\"destination:ru\");\n  out;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5042,9 +5043,9 @@
     "inference_seconds": 6.0464,
     "pred_query_raw": "[out:xml]\n  [timeout:25]\n  [bbox:1.3521,1.1779,1.3526,1.1784]\n  [filter:\n    \"node[highway='service']\"\n  ]\n</osm>",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:1",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5924,9 +5925,9 @@
     "inference_seconds": 6.2415,
     "pred_query_raw": "[out:json][timeout:25];\n(way[uid=\"8710057\"]({time:~\"2018-10-01T00:00:00Z to 2018-10-01T23:55:59Z\"}))[\n  .way,\n  node[uid=\"8710057\"]\n];`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:1",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6622,9 +6623,9 @@
     "inference_seconds": 7.6662,
     "pred_query_raw": "[out:json][timeout:25]\n(\n  node[\n    highway = 'motorway' or highway = 'trunk' or highway = 'primary' or highway = 'secondary'\n  ],\n  way[\n    highway = 'motorway' or highway = 'trunk' or highway = 'primary' or highway = 'secondary'\n  ]\n);\nout;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6689,8 +6690,8 @@
     "inference_seconds": 7.8416,
     "pred_query_raw": "[out:json][\n    \"feature\" => {\n      \"type\" => \"way\",\n      \"amenity\" => \"workshop\"\n    },\n    \"limit\" => 1000\n  ]\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7002,7 +7003,7 @@
     "inference_seconds": 5.5225,
     "pred_query_raw": "[timeout:10000]\nout:json\narea:10;\n(._;area);\nout:xml;\n(<osm:way id=\"*\" rev=\"*\" tags=\"highway,parking_lane\" />\n  <osm:way id=\"*\" rev=\"*\" tags=\"highway,parking_lane\" />\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7367,8 +7368,8 @@
     "inference_seconds": 3.4635,
     "pred_query_raw": "[Way][highway=\"footway\" or highway=\"cycleway\"]\n  .has(\"amenity\" = \"slope\" or \"slope:inclines\" = 10);\n  out body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7646,9 +7647,9 @@
     "inference_seconds": 10.0259,
     "pred_query_raw": "[Outbound]\n(way[highway] != \"platform\" and way[highway] != \"stopover\" and\n  (node[amenity] = \"platform\" and node[modified] = \"yes\" and\n   node[modified] = \"Polyglot\" or node[modified] = \"Virgile1994\") or\n  way[highway] = \"platform\" and\n  (node[amenity] != \"platform\" or\n   node[modified] = \"yes\" and\n   node[modified] = \"Polyglot\" or node[modified] = \"Virgile1994\"));\nout;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:11"
+      "inject_bbox:11",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8025,9 +8026,9 @@
     "inference_seconds": 4.5906,
     "pred_query_raw": "[timeout: 10000]\nout:json\narea:Rhône-Alpes;\n(way[amenity=\"shop\"] or way[amenity=\"restaurant\"] or way[amenity=\"cafe\"])[\n  .[\"opening_hours\"] ? .[\"opening_hours\"] : null\n];\nout;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8297,9 +8298,9 @@
     "inference_seconds": 4.2774,
     "pred_query_raw": "[timeout:10000]\nout:json\n[timeout:10000];\n(._;);(._;);(._;);\nout:json;\n<osm:node[\n    !public_transport\n];\n>",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:1",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8777,8 +8778,8 @@
     "inference_seconds": 4.1921,
     "pred_query_raw": "[Waypoint(\"Caen\", 49.472, 0.236), \n  relation(\"hotel\"), \n  has(\"amenity\", \"hotel\"), \n  has(\"tourism\", \"yes\")];",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9152,9 +9153,9 @@
     "inference_seconds": 7.213,
     "pred_query_raw": "[out:json][timeout:25]\n(\n  .way[highway] \n  [highway]~^(primary|primary_link|secondary|secondary_link|tertiary|tertiary_link|unclassified|residential|living_street|pedestrian|track|no|private_foot|no_surface|private) \n  [highway]~^(no|private_foot|no_surface|private)\n)\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:1",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9448,9 +9449,9 @@
     "inference_seconds": 4.4885,
     "pred_query_raw": "[Waypoint query]\n(way[highway] or way[footway] or way[bike] or way[road])[\n  name\n  and\n  landuse:residential\n  and\n  area:region:sardegna\n];",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:4",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9830,9 +9831,9 @@
     "inference_seconds": 9.1836,
     "pred_query_raw": "[out:json][timeout:25]\n(\n  .way[highway] +\n  .way[traffic signal] +\n  .way[foot] +\n  .way[foot:crossing] \n  [in:ukraine] \n  [name:\"Lьвiv\" ] \n  [area:city] \n  [area:boundary] \n  [area:boundary:highway] \n  [area:boundary:highway:crossing] \n  [area:boundary:highway:crossing:tag=\"crossing\"]\n);\nout;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:4"
+      "inject_bbox:4",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10243,8 +10244,8 @@
     "inference_seconds": 5.568,
     "pred_query_raw": "[out:json][timeout:25]\n(\n  .way[platform];\n  .way[highway] != 'railway';\n  .way[amenity] = 'bus_stop';\n  .out;\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10784,9 +10785,9 @@
     "inference_seconds": 5.6236,
     "pred_query_raw": "[Waypoint: 52.0707, 4.2903] (\n  .way[highway=\"healthcare\"];\n  .way[highway=\"medical\"];\n  .way[highway=\"clinic\"];\n  .way[highway=\"police_station\"];\n  .way[building=\"hospital\"];\n  .way[building=\"police_office\"];\n);\nout;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:6"
+      "inject_bbox:6",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11456,8 +11457,8 @@
     "inference_seconds": 6.6726,
     "pred_query_raw": "[out:json][timeout:25]\n(\n  .way[highway=\"oneway\"]\n  [highway:opposite] -> .way\n  [highway:opposite:cycleway] -> .way\n  [highway:opposite:pedestrian] -> .way\n  [name] -> .way\n)\n[out:json];",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:4"
+      "inject_bbox:4",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11640,7 +11641,7 @@
     "inference_seconds": 8.3034,
     "pred_query_raw": "[way][highway];\n(  37.3839,-3.2239,37.3839,-3.2239 );\nout:highways;\n( area:Vlaanderen );\n( area:Wevelgem );\n( not:motorway );\n( not:service );\n( not:service:road );\n( not:service:track );",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12750,9 +12751,9 @@
     "inference_seconds": 8.0277,
     "pred_query_raw": "[out:json][timeout:25]\n(\n  .way[\n    highway = \"path\" or highway = \"cycleway\" or highway = \"footway\"\n  ],\n  .way[\n    surface = \"paved\" or surface = \"asphalt\" or surface = \"concrete\" or surface = \"compacted\" or surface = \"unpaved\"\n  ],\n  (._;).way\n)\n[timeout:25]",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:2",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13512,9 +13513,9 @@
     "inference_seconds": 5.6086,
     "pred_query_raw": "[out:json][timeout:25];\n(way[uid=\"8484109\"]({time:~\"2018-11-21T00:00:00Z to 2018-11-21T23:55:59Z\"}))[\n  .way,\n  node[uid=\"8484109\"]\n];`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:1",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13546,8 +13547,8 @@
     "inference_seconds": 4.4708,
     "pred_query_raw": "[Waypoint](way/8710004) (\n  [timestamp:in](way/8710004) (2019-03-05T00:00:00Z, 2019-03-05T23:57:59Z)\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14584,9 +14585,9 @@
     "inference_seconds": 4.8145,
     "pred_query_raw": "[out:json][timeout:25]\n(\n  .way[highway=aeroway]\n  -> .tag[\"parking\"] -> .tag[\"taxilane\"] -> .tag[\"taxiway\"] -> .tag[\"apron\"] -> .tag[\"runway\"]\n);\nout;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:1"
+      "inject_bbox:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14934,9 +14935,9 @@
     "inference_seconds": 5.4015,
     "pred_query_raw": "[out:json][timeout:25]\n(\n  .way[highway=\"tunnel\"]\n  [highway:side] = \"sidewalk\"\n  [highway:foot] = \"footway\"\n);\nout;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:1"
+      "inject_bbox:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15581,8 +15582,8 @@
     "inference_seconds": 8.0621,
     "pred_query_raw": "[out:json][\n    \"feature\" : \"way\",\n    \"filter\" : [\n      \"rel\" : \"bank\" or \"amenity\" : \"atm\"\n    ],\n    \"bbox\" : [5.25, 50.95, 5.35, 50.99]\n  ]\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15712,7 +15713,7 @@
     "inference_seconds": 7.8211,
     "pred_query_raw": "[timeout:600]\nout:json\n[timeout:600]\nrel[admin_level=6];\nout:json;\n> [timeout:600]\n    <osm:relation id=\"relation_id\" timestamp=\"2015-10-01T06:55:00Z\" changeset_id=\"changeset_id\">\n        <osm:tag k=\"admin_level\" v=\"6\"/>\n        <!-- ... -->\n    </osm:relation>;\n</osm:relation>;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15960,10 +15961,10 @@
     "inference_seconds": 15.3801,
     "pred_query_raw": "[Waypoint](node[\"highway\"=\"highway:ukraine: Chernihiv Oblast: Chernihiv city: Chernihiv\"])(\n  \"highway:ukraine: Chernihiv Oblast: Chernihiv city: Chernihiv\" (\n    \"highway:ukraine: Chernihiv Oblast: Chernihiv city: Chernihiv\" (\n      \"highway:ukraine: Chernihiv Oblast: Chernihiv city: Chernihiv\" (\n        \"name:en\" (\n          \"name:ru\" (\n            \"name:en\" (\n              \"name:ru\" (\n                ?->.\"name\" )\n              )\n            )\n          )\n        )\n      )\n    )\n  )\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:1",
       "balance_parens:+0/-1",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -16485,10 +16486,10 @@
     "inference_seconds": 11.2232,
     "pred_query_raw": "[out:json][timeout:25];\n  (node[\"Sachsen\" \"DE\"])[amenity=\"pharmacy\"];\n  (node[\"Sachsen\" \"DE\"])[amenity=\"pharmacy\"][^opening_hours];\n  (node[\"Sachsen\" \"DE\"])[amenity=\"pharmacy\"][^opening_hours][^website];\n  (node[\"Sachsen\" \"DE\"])[amenity=\"pharmacy\"][^opening_hours][^website]{.*website.*};\n  (node[\"Sachsen\" \"DE\"])[amenity=\"pharmacy\"][^opening_hours][^website]{.*website.*};\n  out body;\n\"]",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:5",
       "balance_brackets:+0/-1",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   }

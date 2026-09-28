@@ -28,7 +28,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"railway\"=\"tram\"](area:\"Magnitogorsk\");\n  way[\"railway\"=\"tram\"](area:\"Magnitogorsk\")[\"railway\"!=\"yard\"];\n  way[\"railway\"=\"tram\"](area:\"Magnitogorsk\")[\"railway\"!=\"spur\"];\n  way[\"railway\"=\"tram\"](area:\"Magnitogorsk\")[\"railway\"!=\"siding\"];\n  way[\"railway\"=\"tram\"](area:\"Magnitogorsk\")[\"railway\"!=\"crossover\"];\n);\nout body;\n>;bbox(36.25,51.45,36.35,51.55);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:5",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -45,7 +45,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"recycling\"][\"recycling:glass\"](area:Gironde);\n  node[\"amenity\"=\"recycling\"][\"recycling:clothes\"](area:Gironde);\n);\nout body;\n>;bbox(36.36,2.34,44.89,5.10);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:2",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -61,7 +61,7 @@
     "inference_seconds": 17.8867,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"user\"=\"7725447\"][\"timestamp\"](\"2019-02-11T00:00:00Z\",\"2019-02-11T23:55:59Z\");\n  way[\"user\"=\"7725447\"][\"timestamp\"](\"2019-02-11T00:00:00Z\",\"2019-02-11T23:55:59Z\");\n);\nout body;\n>;>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -93,7 +93,7 @@
     "inference_seconds": 13.7766,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Arrondissement Dendermonde\"]->.searchArea;\n(\n  way(area.searchArea)[\"highway\"];\n  way(area.searchArea)[\"landuse\"];\n  way(area.searchArea)[\"leisure\"];\n  way(area.searchArea)[\"natural\"];\n  way(area.searchArea)[\"boundary\"];\n  way(area.searchArea)[\"route\"];\n);\nout body;\n>;bbox(31.000,50.800,31.010,50.810);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -125,7 +125,7 @@
     "inference_seconds": 20.2523,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|service)$\"][\"bicycle\"!=\"yes\"][\"foot\"!=\"yes\"][\"construction\"!=\"yes\"](\"Czerniewicz\", \"Jaraguá do Sul\");\n  way[\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|service)$\"][\"bicycle\"!=\"yes\"][\"foot\"!=\"yes\"][\"construction\"!=\"yes\"](around:1000, \"Czerniewicz\", \"Jaraguá do Sul\");\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -221,7 +221,7 @@
     "inference_seconds": 12.751,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Budapest\"]->.budapest;\n(\n  relation(area.budapest)[\"admin_level\"=\"9\"];\n  way(area.budapest)[\"admin_level\"=\"9\"];\n  node(area.budapest)[\"admin_level\"=\"9\"];\n);\nout body;\n>;bbox(37.75,20.95,47.55,22.15);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -353,8 +353,8 @@
     "inference_seconds": 8.8865,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"canton\"=\"Seignanx\"][\"timestamp>2018-01-25T00:00:00Z\"];\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:1"
+      "inject_bbox:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -363,14 +363,15 @@
     "nl": "Ways and nodes with the uid 8610571 changed between 2018-09-05T00:00:00Z and 2018-09-05T23:50:59Z",
     "gold_query": "[out:xml][timeout:30];(way(uid:8610571)(changed:\"2018-09-05T00:00:00Z\",\"2018-09-05T23:50:59Z\");node(uid:8610571)(changed:\"2018-09-05T00:00:00Z\",\"2018-09-05T23:50:59Z\"););out meta;>;out meta qt;",
     "raw_output": "[out:json][timeout:425][date:\"2018-09-05T00:00:00Z\",\"2018-09-05T23:50:59Z\"];\n(way(8610571);node(w);way(bn);node(w););\nout body;\n>;out skel qt;",
-    "pred_query": "[out:json][timeout:425][date:\"2018-09-05T00:00:00Z\",\"2018-09-05T23:50:59Z\"];\n(way(8610571);\n  node(w);\n  way(bn););\nout body;\n>;out skel qt;",
+    "pred_query": "[out:json][timeout:425][date:\"2018-09-05T00:00:00Z\",\"2018-09-05T23:50:59Z\"];\n(way(8610571);\n node(w);\n way(bn););\nout body;\n>;out skel qt;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:7b",
     "gpu": "2080ti",
     "inference_seconds": 12.6719,
     "pred_query_raw": "[out:json][timeout:425][date:\"2018-09-05T00:00:00Z\",\"2018-09-05T23:50:59Z\"];\n(way(8610571);node(w);way(bn);node(w););\nout body;\n>;out skel qt;",
     "formalize_ops": [
-      "dedupe_union:1"
+      "dedupe_union:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -386,8 +387,8 @@
     "inference_seconds": 9.0457,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"brewery\"][\"brewery_type\"=\"microbrewery\"];\n  node[\"amenity\"=\"brewery\"][\"brewery_type\"=\"brewpub\"];\n  node[\"amenity\"=\"brewery\"];\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -419,7 +420,7 @@
     "inference_seconds": 11.5957,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Split\"]->.searchArea;\n(\n  node[\"building\"](area.searchArea);\n  way[\"building\"](area.searchArea);\n  relation[\"building\"](area.searchArea);\n);\nout body;\n>;bbox(34.225,13.25,34.235,13.265);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -435,7 +436,7 @@
     "inference_seconds": 10.0896,
     "pred_query_raw": "[out:json][timeout:425];\n// gather results\n(\n  // query part for: “All Hemes post offices in current view”\n  node[\"amenity\"=\"post_office\"][\"name\"=\"Hemes\"]({{bbox}});\n);\n// print results\nout body;\n>;>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -618,8 +619,8 @@
     "inference_seconds": 8.8115,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name\"~\"^Sitio \"][\"country\"=\"Brazil\"];\n  way[\"name\"~\"^Sitio \"][\"country\"=\"Brazil\"];\n  relation[\"name\"~\"^Sitio \"][\"country\"=\"Brazil\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -701,8 +702,8 @@
     "inference_seconds": 6.2726,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name\"=\"Zamenhof\"];\n  node[\"name\"=\"Esperanto\"];\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -718,7 +719,7 @@
     "inference_seconds": 26.5324,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"bowling_alley\"]({{bbox}});\n  node[\"amenity\"=\"bandstand\"]({{bbox}});\n  node[\"amenity\"=\"club\"]({{bbox}});\n  node[\"amenity\"=\"dance_hall\"]({{bbox}});\n  node[\"amenity\"=\"social_club\"]({{bbox}});\n  node[\"amenity\"=\"hackerspace\"]({{bbox}});\n  node[\"amenity\"=\"bar\"]({{bbox}});\n  node[\"amenity\"=\"pub\"]({{bbox}});\n  node[\"amenity\"=\"biergarten\"]({{bbox}});\n  node[\"amenity\"=\"cafe\"]({{bbox}});\n  node[\"amenity\"=\"nightclub\"]({{bbox}});\n  node[\"amenity\"=\"event_venue\"]({{bbox}});\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -802,7 +803,7 @@
     "inference_seconds": 21.6017,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way(9847941)[\"changeset\" > \"2019-06-25T00:00:00Z\"][\"changeset\" < \"2019-06-25T23:57:59Z\"];\n  node(9847941)[\"changeset\" > \"2019-06-25T00:00:00Z\"][\"changeset\" < \"2019-06-25T23:57:59Z\"];\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -950,7 +951,7 @@
     "inference_seconds": 14.0582,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"historic\"=\"castle\"](47.26650,8.82811,0.05);\n  node[\"historic\"=\"ruins\"](47.26650,8.82811,0.05);\n  node[\"historic\"=\"archaeological_site\"](47.26650,8.82811,0.05);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -998,7 +999,7 @@
     "inference_seconds": 21.0229,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way(10210173)[\"changeset\"][\"timestamp\"](\"2019-10-22T00:00:00Z\",\"2019-10-22T23:59:59Z\");\n  node(10210173)[\"changeset\"][\"timestamp\"](\"2019-10-22T00:00:00Z\",\"2019-10-22T23:59:59Z\");\n);\nout body;\n>;>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1080,7 +1081,7 @@
     "inference_seconds": 20.1802,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"user\"=\"9124230\"][\"changeset:created_at\"](\"2019-03-19T06:00:00Z\",\"2019-03-26T23:00:00Z\");\n  way[\"user\"=\"9124230\"][\"changeset:created_at\"](\"2019-03-19T06:00:00Z\",\"2019-03-26T23:00:00Z\");\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1129,7 +1130,7 @@
     "inference_seconds": 13.128,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"research\"](\"current_view\");\n  node[\"amenity\"=\"development\"](\"current_view\");\n  way[\"amenity\"=\"research\"](\"current_view\");\n  way[\"amenity\"=\"development\"](\"current_view\");\n  relation[\"amenity\"=\"research\"](\"current_view\");\n  relation[\"amenity\"=\"development\"](\"current_view\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1177,7 +1178,7 @@
     "inference_seconds": 8.8592,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"recycling\"](\"selected_window\");\n  way[\"amenity\"=\"recycling\"](\"selected_window\");\n  relation[\"amenity\"=\"recycling\"](\"selected_window\");\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1193,7 +1194,7 @@
     "inference_seconds": 10.9411,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name\"~\"^(?i).*es$\"](\"Philippines\");\n  node[\"name\"~\"^(?i).*nsh$\"](\"Philippines\");\n  node[\"name\"~\"^(?i).*shs$\"](\"Philippines\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1371,7 +1372,7 @@
     "inference_seconds": 16.2937,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Conceição dos Ouros\", \"state\"=\"Minas Gerais\", \"country\"=\"Brazil\"]->.searchArea;\n(\n  relation[\"admin_level\"=\"8\"](area.searchArea);\n  way[\"admin_level\"=\"8\"](area.searchArea);\n  node[\"admin_level\"=\"8\"](area.searchArea);\n);\nout body;\n>;bbox(36.675, -43.125, 36.675, -43.125);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1437,8 +1438,8 @@
     "inference_seconds": 11.3549,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"tourism\"=\"camp_site\"][\"service\"!=\"yes\"];\n  way[\"tourism\"=\"camp_site\"][\"service\"!=\"yes\"];\n  relation[\"tourism\"=\"camp_site\"][\"service\"!=\"yes\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1522,7 +1523,7 @@
     "inference_seconds": 22.4897,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"~\"^(primary|secondary|tertiary|unclassified|residential|service)$\"][\"name\"](around:1000,30.334641,-97.695409);\n  way[\"highway\"~\"^(primary|secondary|tertiary|unclassified|residential|service)$\"][\"name\"](around:1000,30.334641,-97.695409)[\"roundabout\"!=\"yes\"];\n);\nout body;\n>;bbox(30.334641,-97.695409,1000);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1571,7 +1572,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"generator:source\"=\"wind\"][\"generator:type\"!=\"turbine\"](france);\n  way[\"generator:source\"=\"wind\"][\"generator:type\"!=\"turbine\"](france);\n  relation[\"generator:source\"=\"wind\"][\"generator:type\"!=\"turbine\"](france);\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:3",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1635,7 +1636,7 @@
     "inference_seconds": 20.0055,
     "pred_query_raw": "[out:json][timeout:425];\n// gather results\n(\n  // query part for: \"parking lots with public transport connections\"\n  node[\"amenity\"=\"parking\"](\"current\");\n  way[\"amenity\"=\"parking\"](\"current\");\n  relation[\"amenity\"=\"parking\"](\"current\");\n  node[\"amenity\"=\"bus_stop\"](\"current\");\n  way[\"amenity\"=\"bus_stop\"](\"current\");\n  relation[\"amenity\"=\"bus_stop\"](\"current\");\n  node[\"amenity\"=\"train_station\"](\"current\");\n  way[\"amenity\"=\"train_station\"](\"current\");\n  relation[\"amenity\"=\"train_station\"](\"current\");\n);\n// print results\nout body;\n>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1813,8 +1814,8 @@
     "inference_seconds": 14.9097,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name\"=\"Dia\"];\n  node[\"name\"=\"Ed\"];\n  node[\"name\"=\"DIA\"];\n  node[\"name\"=\"ED\"];\n  way[\"name\"=\"Dia\"];\n  way[\"name\"=\"Ed\"];\n  way[\"name\"=\"DIA\"];\n  way[\"name\"=\"ED\"];\n  node[\"operator\"=\"Dia France\"];\n  way[\"operator\"=\"Dia France\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:10"
+      "inject_bbox:10",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1896,8 +1897,8 @@
     "inference_seconds": 19.9256,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"user\"=\"8710020\"][\"timestamp:lower\"=\"2018-12-27T00:00:00Z\"][\"timestamp:upper\"=\"2018-12-27T23:30:59Z\"];\n  way[\"user\"=\"8710020\"][\"timestamp:lower\"=\"2018-12-27T00:00:00Z\"][\"timestamp:upper\"=\"2018-12-27T23:30:59Z\"];\n);\nout body;\n>;>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1922,15 +1923,15 @@
     "nl": "Nodes in streets with a street name that are 10 meters around streets with no names in current view",
     "gold_query": "[out:json][timeout:250];(way[\"highway\"][\"name\"!~\".*\"]({{bbox}});)->.roads_without_names;(node[\"addr:street\"](around.roads_without_names:10);)->.nodes_with_street_names;(.nodes_with_street_names;);out;>;out skel qt;",
     "raw_output": "[out:json][timeout:425];\n// gather results\n(\n  // find the nodes in streets with a street name\n  way[\"name\"]({{bbox}});\n  node(w);\n  // find the nodes in streets with no names\n  way[\"name\"!~\".\"]({{bbox}});\n  node(w);\n);\n// print results\nout body;\n>;>;out skel qt;",
-    "pred_query": "[out:json][timeout:425];\n// gather results\n(// find the nodes in streets with a street name\n way[\"name\"]({{bbox}});\n  node(w);\n  // find the nodes in streets with no names\n way[\"name\"!~\".\"]({{bbox}}););\n// print results\nout body;\n>;>;out skel qt;",
+    "pred_query": "[out:json][timeout:425];\n// gather results\n(// find the nodes in streets with a street name\n way[\"name\"]({{bbox}});\n node(w);\n // find the nodes in streets with no names\n way[\"name\"!~\".\"]({{bbox}}););\n// print results\nout body;\n>;>;out skel qt;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:7b",
     "gpu": "2080ti",
     "inference_seconds": 10.4775,
     "pred_query_raw": "[out:json][timeout:425];\n// gather results\n(\n  // find the nodes in streets with a street name\n  way[\"name\"]({{bbox}});\n  node(w);\n  // find the nodes in streets with no names\n  way[\"name\"!~\".\"]({{bbox}});\n  node(w);\n);\n// print results\nout body;\n>;>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "dedupe_union:1"
+      "dedupe_union:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1946,7 +1947,7 @@
     "inference_seconds": 11.7719,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name\"~\"central|park\"](\"Digne-les-Bains\", France);\n  way[\"name\"~\"central|park\"](\"Digne-les-Bains\", France);\n  relation[\"name\"~\"central|park\"](\"Digne-les-Bains\", France);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1994,7 +1995,7 @@
     "inference_seconds": 8.2275,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"recycling\"](\"area\");\n  node[\"amenity\"=\"waste_disposal\"](\"area\");\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2042,7 +2043,7 @@
     "inference_seconds": 18.2223,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"parking\"](\"Groningen\");\n  way[\"amenity\"=\"parking\"](\"Groningen\");\n  relation[\"amenity\"=\"parking\"](\"Groningen\");\n  node[\"amenity\"=\"parking\"](around:1000,\"Groningen\");\n  way[\"amenity\"=\"parking\"](around:1000,\"Groningen\");\n  relation[\"amenity\"=\"parking\"](around:1000,\"Groningen\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2108,7 +2109,7 @@
     "inference_seconds": 7.31,
     "pred_query_raw": "[out:json][timeout:425];(area[\"admin_level\"=\"4\"][name];)->.searchArea;node(area.searchArea)[\"place\"=\"county\"];out body;>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "strip_unused_area_pivot:1"
     ],
     "formalize_changed": true
   },
@@ -2157,7 +2158,7 @@
     "inference_seconds": 12.7946,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"leisure\"=\"golf_course\"];\n  way[\"leisure\"=\"fairway\"];\n);\nout body;\n>;bbox(36.778259, -119.417931, 36.778259, -119.417931);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2291,7 +2292,7 @@
     "inference_seconds": 11.7699,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"pharmacy\"][\"Thüringen\"](\n    [\"website\"~\".*\"]\n    [\"opening_hours:url\"~\".*\"]\n  );\n  node[\"amenity\"=\"pharmacy\"][\"Thüringen\"](\n    [\"opening_hours\"!~\".*\"]\n  );\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2307,8 +2308,8 @@
     "inference_seconds": 8.0398,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"public_transport\"=\"platform\"][\"bus\"];\n  node[\"public_transport\"=\"platform\"][\"trolleybus\"];\n  node[\"public_transport\"=\"platform\"][\"tram\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2342,7 +2343,7 @@
     "inference_seconds": 8.5587,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"school\"](\"Vicenza\");\n  node[\"amenity\"=\"kindergarten\"](\"Vicenza\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2375,7 +2376,7 @@
     "inference_seconds": 12.7176,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"supermarket\"][\"name\"=\"Ekoplaza\"](\"Netherlands\");\n  way[\"amenity\"=\"supermarket\"][\"name\"=\"Ekoplaza\"](\"Netherlands\");\n  relation[\"amenity\"=\"supermarket\"][\"name\"=\"Ekoplaza\"](\"Netherlands\");\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2407,7 +2408,7 @@
     "inference_seconds": 10.5135,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"railway\"=\"tram\"]({{bbox}});\n  way[\"railway\"=\"light_rail\"]({{bbox}});\n  node[\"railway\"=\"tram_stop\"]({{bbox}});\n  node[\"railway\"=\"subway_stop\"]({{bbox}});\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2439,7 +2440,7 @@
     "inference_seconds": 17.0066,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"bench\"](\"current\");\n  way[\"amenity\"=\"bench\"](\"current\");\n  relation[\"amenity\"=\"bench\"](\"current\");\n);\nnode(w)[\"amenity\"=\"bench\"][!\"backrest\"];\nway(w)[\"amenity\"=\"bench\"][!\"backrest\"];\nrelation(w)[\"amenity\"=\"bench\"][!\"backrest\"];\nnode(w)[\"amenity\"=\"bench\"][!\"material\"];\nway(w)[\"amenity\"=\"bench\"][!\"material\"];\nrelation(w)[\"amenity\"=\"bench\"][!\"material\"];\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2555,7 +2556,7 @@
     "inference_seconds": 15.5458,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"waterway\"=\"ferry_terminal\"];\n  way[\"waterway\"=\"slipway\"];\n  way[\"waterway\"=\"ferry_ramp\"];\n  way[\"route\"=\"ferry\"];\n);\nout body;\n>;bbox(36.778259, -119.417931, 36.778259, -119.417931);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2653,8 +2654,8 @@
     "inference_seconds": 7.5097,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"building\"]![\"building:levels\"]![\"building:part\"];\n  relation[\"building\"]![\"building:levels\"]![\"building:part\"];\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2671,7 +2672,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"shop\"=\"marketplace\"](area[\"name\"=\"Strasbourg\"]);\n  way[\"shop\"=\"marketplace\"](area[\"name\"=\"Strasbourg\"]);\n  rel[\"shop\"=\"marketplace\"](area[\"name\"=\"Strasbourg\"]);\n);\n(\n  node[\"building\"](area[\"name\"=\"Strasbourg\"]);\n  way[\"building\"](area[\"name\"=\"Strasbourg\"]);\n  rel[\"building\"](area[\"name\"=\"Strasbourg\"]);\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
       "area_name_pivot:6",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2687,7 +2688,7 @@
     "inference_seconds": 17.7009,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way(9447075)[\"changeset\"][\"timestamp\"](\"2019-04-02T00:00:00Z\",\"2019-04-02T23:55:59Z\");\n  node(9447075)[\"changeset\"][\"timestamp\"](\"2019-04-02T00:00:00Z\",\"2019-04-02T23:55:59Z\");\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2703,7 +2704,7 @@
     "inference_seconds": 10.2105,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"parking\"][\"bicycle_parking\"=\"yes\"](\"France\");\n  node[\"amenity\"=\"parking\"][\"motorcycle_parking\"=\"yes\"](\"France\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2805,7 +2806,7 @@
     "inference_seconds": 8.3952,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Chattanooga\"]->.searchArea;\n(\n  node(area.searchArea)[\"building\"];\n  way(area.searchArea)[\"building\"];\n  relation(area.searchArea)[\"building\"];\n);\nout body;\n>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2869,7 +2870,7 @@
     "inference_seconds": 10.1812,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"recycling_centre\"](\"Germany\");\n  node[\"amenity\"=\"recycling_centre\"](\"Austria\");\n  node[\"amenity\"=\"recycling_centre\"](\"Switzerland\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2933,7 +2934,7 @@
     "inference_seconds": 18.498,
     "pred_query_raw": "[out:json][timeout:425];\narea(3600192796)->.searchArea;\n(\n  node[\"source\"=\"www.ubos.org\"][\"source:created\"=\"2010-01-01\"][\"source:created\"=\"2014-12-31\"]({{bbox}});\n  way[\"source\"=\"www.ubos.org\"][\"source:created\"=\"2010-01-01\"][\"source:created\"=\"2014-12-31\"]({{bbox}});\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2999,7 +3000,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"addr:housenumber\"](area[\"name\"=\"Kottmar\"]);\n  node(w)[\"addr:housenumber\"];\n  area[\"name\"=\"Kottmar\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
       "area_name_pivot:1",
-      "strip_unused_area_pivot"
+      "strip_unused_area_pivot:1"
     ],
     "formalize_changed": true
   },
@@ -3080,7 +3081,7 @@
     "inference_seconds": 8.9436,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"opening_hours:covid19\"](\"France\");\n  way[\"opening_hours:covid19\"](\"France\");\n  relation[\"opening_hours:covid19\"](\"France\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3096,7 +3097,7 @@
     "inference_seconds": 13.9895,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"ER Argentina\"]->.searchArea;\n(\n  relation[\"admin_level\"=\"5\"](area.searchArea);\n  way[\"admin_level\"=\"5\"](area.searchArea);\n  node[\"admin_level\"=\"5\"](area.searchArea);\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3112,7 +3113,7 @@
     "inference_seconds": 8.6975,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"cycleway\"](!width);\n  way[\"sidewalk\"](!width);\n);\nout body;\n>;bbox(360,90,-180,-90);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3128,7 +3129,7 @@
     "inference_seconds": 23.7158,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"parking\"](38.522222, -121.473333, 38.622222, -121.373333);\n  way[\"amenity\"=\"parking\"](38.522222, -121.473333, 38.622222, -121.373333);\n  relation[\"amenity\"=\"parking\"](38.522222, -121.473333, 38.622222, -121.373333);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3160,7 +3161,7 @@
     "inference_seconds": 10.6725,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"tourism\"=\"caravan_site\"](\"Bayern\");\n  way[\"tourism\"=\"caravan_site\"](\"Bayern\");\n  relation[\"tourism\"=\"caravan_site\"](\"Bayern\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3258,7 +3259,7 @@
     "inference_seconds": 10.6505,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"money_transfer\"](around:3000);\n  way[\"amenity\"=\"money_transfer\"](around:3000);\n  relation[\"amenity\"=\"money_transfer\"](around:3000);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3323,7 +3324,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"](area[\"name\"=\"Landkreis Lüneburg\"])[ref=\"L\"];\n  way[\"highway\"](area[\"name\"=\"Landkreis Lüneburg\"])[!ref];\n);\nout body;\n>;bbox(38.0,8.0,53.0,11.0);\nout skel qt;",
     "formalize_ops": [
       "area_name_pivot:2",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3339,7 +3340,7 @@
     "inference_seconds": 27.3339,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"=\"escape_road\"];\n  way[\"highway\"=\"trail\"];\n  way[\"highway\"=\"miniature_road\"];\n  way[\"highway\"=\"parking_aisle\"];\n  way[\"highway\"=\"escalator\"];\n  way[\"highway\"=\"crane\"];\n  way[\"highway\"=\"abandoned\"];\n  way[\"highway\"=\"dismantled\"];\n  way[\"highway\"=\"planned\"];\n  way[\"highway\"=\"disused\"];\n  way[\"highway\"=\"ramp\"];\n  way[\"highway\"=\"access\"];\n  way[\"highway\"=\"virtual\"];\n  way[\"highway\"=\"unsurfaced\"];\n  way[\"highway\"=\"crossing\"];\n);\nout body;\n>;bbox(360, -180, 180, 360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3373,7 +3374,7 @@
     "inference_seconds": 10.8437,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"place\"=\"city\"]({{bbox}});\n  node[\"place\"=\"town\"]({{bbox}});\n  way[\"maxspeed\"~\"40|130\"]({{bbox}});\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3405,7 +3406,7 @@
     "inference_seconds": 14.7779,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"place_of_worship\"](-90,-180,-48,180);\n  way[\"amenity\"=\"place_of_worship\"](-90,-180,-48,180);\n  relation[\"amenity\"=\"place_of_worship\"](-90,-180,-48,180);\n);\nout body;\n>;bbox(30);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3439,7 +3440,7 @@
     "inference_seconds": 11.7134,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"convenience\"](around:25,Eidskog);\n  node[\"amenity\"=\"supermarket\"](around:25,Eidskog);\n  node[\"amenity\"=\"fuel\"](around:25,Eidskog);\n);\nnode[\"building\"](around:25,[node]);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3521,8 +3522,8 @@
     "inference_seconds": 8.3685,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"fountain\"];\n  way[\"amenity\"=\"fountain\"];\n  relation[\"amenity\"=\"fountain\"];\n);\nnode(w)[\"wikidata\"];\nway(w)[\"wikidata\"];\nrelation(w)[\"wikidata\"];\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3557,7 +3558,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"aeroway\"=\"airport\"](area:3600000000);\n  node[\"amenity\"=\"fuel\"](area:3600000000);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:2",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3573,8 +3574,8 @@
     "inference_seconds": 10.6467,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name:en\"];\n  node[\"name:fr\"];\n  node[\"name:de\"];\n  node[\"name:es\"];\n  node[\"name:it\"];\n  node[\"name:pt\"];\n  node[\"name:ru\"];\n  node[\"name:zh\"];\n);\nout body;\n>;bbox(query);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:8"
+      "inject_bbox:8",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3615,14 +3616,15 @@
     "nl": "Ways and nodes with the uid 8610566 changed between 2018-11-13T00:00:00Z and 2018-11-13T23:57:59Z",
     "gold_query": "[out:xml][timeout:30];(way(uid:8610566)(changed:\"2018-11-13T00:00:00Z\",\"2018-11-13T23:57:59Z\");node(uid:8610566)(changed:\"2018-11-13T00:00:00Z\",\"2018-11-13T23:57:59Z\"););out meta;>;out meta qt;",
     "raw_output": "[out:json][timeout:425][date:\"2018-11-13T00:00:00Z\",\"2018-11-13T23:57:59Z\"];\n(way(8610566);node(w);way(bn);node(w););\nout body;\n>;out skel qt;",
-    "pred_query": "[out:json][timeout:425][date:\"2018-11-13T00:00:00Z\",\"2018-11-13T23:57:59Z\"];\n(way(8610566);\n  node(w);\n  way(bn););\nout body;\n>;out skel qt;",
+    "pred_query": "[out:json][timeout:425][date:\"2018-11-13T00:00:00Z\",\"2018-11-13T23:57:59Z\"];\n(way(8610566);\n node(w);\n way(bn););\nout body;\n>;out skel qt;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:7b",
     "gpu": "2080ti",
     "inference_seconds": 11.5988,
     "pred_query_raw": "[out:json][timeout:425][date:\"2018-11-13T00:00:00Z\",\"2018-11-13T23:57:59Z\"];\n(way(8610566);node(w);way(bn);node(w););\nout body;\n>;out skel qt;",
     "formalize_ops": [
-      "dedupe_union:1"
+      "dedupe_union:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3687,7 +3689,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n// gather results\n(\n  // query part for: “old name in brazil”\n  node[\"name:old\"](br);\n  way[\"name:old\"](br);\n  relation[\"name:old\"](br);\n);\n// print results\nout count;",
     "formalize_ops": [
       "bare_place_geocode:3",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3753,7 +3755,7 @@
     "inference_seconds": 11.7276,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Nordbayern\"]->.searchArea;\n(\n  relation[\"admin_level\"~\"^[68]$\"](area.searchArea);\n  way[\"admin_level\"~\"^[68]$\"](area.searchArea);\n  node[\"admin_level\"~\"^[68]$\"](area.searchArea);\n);\nout body;\n>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3801,7 +3803,7 @@
     "inference_seconds": 44.5919,
     "pred_query_raw": "[out:json][timeout:425][date:\"2018-09-14T00:00:00Z+8\",\"2018-09-16T20:30:00Z+8\"];\narea[\"name\"=\"Calabarzon\"] union area[\"name\"=\"Cagayan Valley\"] union area[\"name\"=\"Cordillera Administrative Region\"]->.searchArea;\n(way(area.searchArea)[\"changeset:created_at\"]>=\"2018-09-14T00:00:00Z+8\" and way(area.searchArea)[\"changeset:created_at\"]<=\"2018-09-16T20:30:00Z+8\");(node(area.searchArea)[\"changeset:created_at\"]>=\"2018-09-14T00:00:00Z+8\" and node(area.searchArea)[\"changeset:created_at\"]<=\"2018-09-16T20:30:00Z+8\");(relation(area.searchArea)[\"changeset:created_at\"]>=\"2018-09-14T00:00:00Z+8\" and relation(area.searchArea)[\"changeset:created_at\"]<=\"2018-09-16T20:30:00Z+8\");\nout body;\n>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "strip_unused_area_pivot:2"
     ],
     "formalize_changed": true
   },
@@ -3945,7 +3947,7 @@
     "inference_seconds": 8.0922,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"](around:100);\n  node(around:100)[\"amenity\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3977,8 +3979,8 @@
     "inference_seconds": 9.5858,
     "pred_query_raw": "[out:json][timeout:425];\n// gather results\n(\n  // query part for: \"embassies without diplomatic offices and which are not tagged as embassy\"\n  node[\"embassy\"=\"yes\"]!;\n  way[\"embassy\"=\"yes\"]!;\n  relation[\"embassy\"=\"yes\"]!;\n);\n// print results\nout count;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4125,8 +4127,8 @@
     "inference_seconds": 6.8326,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"natural\"=\"forest\"];\n  way[\"landuse\"=\"orchard\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4142,7 +4144,7 @@
     "inference_seconds": 9.9434,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"restaurant\"][\"name\"](\"Bath\", \"North East Somerset\");\n  node[\"amenity\"=\"cafe\"][\"name\"](\"Bath\", \"North East Somerset\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4158,7 +4160,7 @@
     "inference_seconds": 10.6327,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"veterinary\"](around:10000);\n  way[\"amenity\"=\"veterinary\"](around:10000);\n  relation[\"amenity\"=\"veterinary\"](around:10000);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4193,7 +4195,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"convenience\"](area[\"name\"=\"Grenoble\"]);\n  node[\"amenity\"=\"pastry_shop\"](area[\"name\"=\"Grenoble\"]);\n  node[\"amenity\"=\"supermarket\"](area[\"name\"=\"Grenoble\"]);\n  node[\"amenity\"=\"bakery\"](area[\"name\"=\"Grenoble\"]);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
       "area_name_pivot:4",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4209,7 +4211,7 @@
     "inference_seconds": 7.4157,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"toilet\"](around:500,52.5164,13.3777);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4225,7 +4227,7 @@
     "inference_seconds": 14.9824,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"education:level\"=\"8th\"](31.1344,121.4737,31.1344,121.4737);\n  node[\"education:level\"=\"15th\"](31.1344,121.4737,31.1344,121.4737);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4428,7 +4430,7 @@
     "inference_seconds": 18.7427,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"=\"cycleway\"][\"name\"](\"Helsinki\", \"Espoo\", \"Vantaa\", \"Kauniainen\", \"Kerava\", \"Sipoo\", \"Tuusula\", \"Kirkkinummi\", \"Suntio\");\n  relation[\"highway\"=\"cycleway\"][\"name\"](\"Helsinki\", \"Espoo\", \"Vantaa\", \"Kauniainen\", \"Kerava\", \"Sipoo\", \"Tuusula\", \"Kirkkinummi\", \"Suntio\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4460,7 +4462,7 @@
     "inference_seconds": 17.8217,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Resistencia\"]->.searchArea;\n(\n  relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"9\"](area.searchArea);\n  way[\"boundary\"=\"administrative\"][\"admin_level\"=\"9\"](area.searchArea);\n  node[\"boundary\"=\"administrative\"][\"admin_level\"=\"9\"](area.searchArea);\n);\nout body;\n>;bbox(36.1895, -58.3633, 36.1905, -58.3623);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4493,7 +4495,7 @@
     "inference_seconds": 11.8654,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"name\"=\"Reggio nell'Emilia\"]({{bbox}});\n  way[\"name\"=\"Firenze\"]({{bbox}});\n  way[\"name\"=\"Monte Cimone\"]({{bbox}});\n  way[\"name\"=\"Monte Cusna\"]({{bbox}});\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4525,7 +4527,7 @@
     "inference_seconds": 33.0097,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"=\"unclassified\"][\"surface\"=\"given_surface\"](around:1000,Cluj);\n  way[\"highway\"=\"residential\"][\"surface\"=\"given_surface\"](around:1000,Cluj);\n  way[\"highway\"=\"primary\"][\"surface\"=\"given_surface\"](around:1000,Cluj);\n  way[\"highway\"=\"secondary\"][\"surface\"=\"given_surface\"](around:1000,Cluj);\n  way[\"highway\"=\"tertiary\"][\"surface\"=\"given_surface\"](around:1000,Cluj);\n  way[\"highway\"=\"road\"][\"surface\"=\"given_surface\"](around:1000,Cluj);\n  way[\"highway\"=\"living_street\"][\"surface\"=\"given_surface\"](around:1000,Cluj);\n);\nout body;\n>;bbox(37.1686,21.0122,37.1786,21.0222);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4589,7 +4591,7 @@
     "inference_seconds": 14.1241,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Marilia\"][\"country\"=\"Brazil\"]->.mariliaArea;\n(\n  relation(area.mariliaArea)[\"admin_level\"=\"10\"];\n  way(area.mariliaArea)[\"admin_level\"=\"10\"];\n  node(area.mariliaArea)[\"admin_level\"=\"10\"];\n);\nout body;\n>;bbox(37.125, -47.125, 37.126, -47.126);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4605,7 +4607,7 @@
     "inference_seconds": 13.3414,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"Odisha\"];\narea[\"Odisha\"]->.searchArea;\n(\n  relation[\"admin_level\"=\"5\"](area.searchArea);\n  way[\"admin_level\"=\"5\"](area.searchArea);\n  node[\"admin_level\"=\"5\"](area.searchArea);\n);\nout body;\n>;bbox(36.0, 83.0, 20.0, 90.0);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "strip_unused_area_pivot:1"
     ],
     "formalize_changed": true
   },
@@ -4621,7 +4623,7 @@
     "inference_seconds": 9.0928,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Andhra Pradesh\"]->.ap;\narea[\"admin_level\"=\"5\"]->.sub;\nway(area.ap)[\"admin_level\"=\"5\"];\nnode(area.ap)[\"admin_level\"=\"5\"];\nrelation(area.ap)[\"admin_level\"=\"5\"];\nout body;\n>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "strip_unused_area_pivot:1"
     ],
     "formalize_changed": true
   },
@@ -4637,7 +4639,7 @@
     "inference_seconds": 14.2477,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Russia\"];\narea(3600000000)->.searchArea;\n(\n  relation[\"admin_level\"=\"3\"](area.searchArea);\n  way[\"admin_level\"=\"3\"](area.searchArea);\n  node[\"admin_level\"=\"3\"](area.searchArea);\n);\nout body;\n>;bbox(3600000000);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "strip_unused_area_pivot:1"
     ],
     "formalize_changed": true
   },
@@ -4685,7 +4687,7 @@
     "inference_seconds": 9.0244,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"fast_food\"](around:1000,43.773056,-79.375977);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4701,8 +4703,8 @@
     "inference_seconds": 8.8008,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"natural\"=\"water\"];\n  way[\"water\"=\"reservoir\"];\n) - (\n  way[\"waterway\"];\n  way[\"natural\"=\"river\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:4"
+      "inject_bbox:4",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4816,7 +4818,7 @@
     "inference_seconds": 16.2407,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"name\"](\"YourGivenName\")[\"highway\"];\n  way[\"name\"](\"YourGivenName\")[\"place\"];\n  way[\"name\"](\"YourGivenName\")[\"tourism\"];\n  way[\"name\"](\"YourGivenName\")[\"emergency\"];\n  way[\"name\"](\"YourGivenName\")[\"leisure\"];\n  way[\"name\"](\"YourGivenName\")[\"amenity\"];\n  way[\"name\"](\"YourGivenName\")[\"shop\"];\n);\nout body;\n>;bbox(query);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4896,7 +4898,7 @@
     "inference_seconds": 9.6728,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"helipad\"](\"Ireland\");\n  way[\"amenity\"=\"helipad\"](\"Ireland\");\n  relation[\"amenity\"=\"helipad\"](\"Ireland\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4962,8 +4964,8 @@
     "inference_seconds": 12.1639,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name:etymology\"~\"(^|;)(Q175669)(;|$)\"];\n  way[\"name:etymology\"~\"(^|;)(Q175669)(;|$)\"];\n  relation[\"name:etymology\"~\"(^|;)(Q175669)(;|$)\"];\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4997,7 +4999,7 @@
     "inference_seconds": 10.2137,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"man_made\"=\"communication_tower\"](\"France\");\n  way[\"man_made\"=\"communication_tower\"](\"France\");\n  relation[\"man_made\"=\"communication_tower\"](\"France\");\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5047,7 +5049,7 @@
     "inference_seconds": 14.1687,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"rcn:ref\"~\"^[0-9]{1,3}$\"][\"highway\"=\"bicycle\"];\n  way[\"rcn:ref\"~\"^[0-9]{1,3}$\"][\"highway\"=\"bicycle\"];\n  relation[\"rcn:ref\"~\"^[0-9]{1,3}$\"][\"highway\"=\"bicycle\"];\n);\nout body;\n>;bbox(32.5,5.5,53.5,7.5);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5079,7 +5081,7 @@
     "inference_seconds": 11.6216,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Тюмень\"]->.searchArea;\n(\n  relation[\"admin_level\"=\"9\"](area.searchArea);\n  way[\"admin_level\"=\"9\"](area.searchArea);\n  node[\"admin_level\"=\"9\"](area.searchArea);\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5095,7 +5097,7 @@
     "inference_seconds": 17.586,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way(9090085)[\"changeset\" > \"2019-01-04T00:00:00Z\"][\"changeset\" < \"2019-01-04T23:58:59Z\"];\n  node(9090085)[\"changeset\" > \"2019-01-04T00:00:00Z\"][\"changeset\" < \"2019-01-04T23:58:59Z\"];\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5128,7 +5130,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"addr:housenumber\"](area[\"name\"=\"Stadt Herrnhut\"]);\n  node(w)[\"addr:housenumber\"];\n  area[\"name\"=\"Stadt Herrnhut\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
       "area_name_pivot:1",
-      "strip_unused_area_pivot"
+      "strip_unused_area_pivot:1"
     ],
     "formalize_changed": true
   },
@@ -5209,7 +5211,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"](area);\n  node[\"shop\"](area);\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
       "bare_area_filter_to_bbox:2",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5321,7 +5323,7 @@
     "inference_seconds": 24.6737,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"~\"primary|secondary|tertiary|residential|unclassified|service\"](\"Bad Reichenhall\");\n  way[\"highway\"~\"primary|secondary|tertiary|residential|unclassified|service\"][\"access\"=\"pedestrian\"];\n  way[\"highway\"~\"primary|secondary|tertiary|residential|unclassified|service\"][\"motorcar\"=\"no\"];\n  way[\"highway\"~\"primary|secondary|tertiary|residential|unclassified|service\"][\"opening_hours\"=\"00:00-06:00\"];\n);\nout body;\n>;bbox(37.985,8.125,37.986,8.126);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5436,7 +5438,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"tourism\"=\"historic\"](area:3600000)[\"castle\"=\"yes\"] within 100m of node[\"amenity\"=\"bar\" or \"amenity\"=\"restaurant\"](\"Schloss\" or \"Burg\" or \"Turm\" or \"Château\" or \"Tour\" or \"Castello\");\n  node[\"tourism\"=\"historic\"](area:3600000)[\"tower\"=\"yes\"] within 100m of node[\"amenity\"=\"bar\" or \"amenity\"=\"restaurant\"](\"Schloss\" or \"Burg\" or \"Turm\" or \"Château\" or \"Tour\" or \"Castello\");\n);\nout body;\n>;bbox(3600000);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:4",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5598,8 +5600,8 @@
     "inference_seconds": 7.2895,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"leisure\"=\"park\"];\n  way[\"leisure\"=\"garden\"];\n  way[\"landuse\"=\"meadow\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5697,7 +5699,7 @@
     "inference_seconds": 19.2199,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way(9090220)[\"changeset\"][\"timestamp\"](\"2019-02-26T00:00:00Z\",\"2019-02-26T23:59:59Z\");\n  node(9090220)[\"changeset\"][\"timestamp\"](\"2019-02-26T00:00:00Z\",\"2019-02-26T23:59:59Z\");\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5763,7 +5765,7 @@
     "inference_seconds": 11.1936,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"cafe\"][\"prepayment\"=\"yes\"](\"Argentina\");\n  node[\"amenity\"=\"restaurant\"][\"prepayment\"=\"yes\"](\"Argentina\");\n  node[\"amenity\"=\"bar\"][\"prepayment\"=\"yes\"](\"Argentina\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5796,7 +5798,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"aerial_view\"](de);\n  relation[\"aerial_view\"](de);\n);\nout body;\n>;bbox(37.421999,8.8275,55.755833,18.073611);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:2",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5844,7 +5846,7 @@
     "inference_seconds": 13.3957,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"=\"cycleway\"][\"bicycle\"=\"designated\"];\n  way[\"highway\"=\"path\"][\"bicycle\"=\"designated\"];\n  way[\"highway\"=\"track\"][\"bicycle\"=\"designated\"];\n);\nout body;\n>;bbox(37.7749,-122.4194,37.8049,-122.3894);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5860,7 +5862,7 @@
     "inference_seconds": 6.8701,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"atm\"]({{bbox}});\n  node[\"amenity\"=\"bank\"]({{bbox}});\n);\nout body;\n>;bbox:query();\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5892,7 +5894,7 @@
     "inference_seconds": 23.7917,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way(8710057)[\"changeset\"][\"timestamp\"]>=\"2018-10-01T00:00:00Z\" and way(8710057)[\"changeset\"][\"timestamp\"]<=\"2018-10-01T23:55:59Z\";\n  node(8710057)[\"changeset\"][\"timestamp\"]>=\"2018-10-01T00:00:00Z\" and node(8710057)[\"changeset\"][\"timestamp\"]<=\"2018-10-01T23:55:59Z\";\n);\nout body;\n>;>;>;>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5924,7 +5926,7 @@
     "inference_seconds": 11.0416,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Zhytomyr Oblast\"]->.searchArea;\n(\n  node(area.searchArea)[\"amenity\"];\n  way(area.searchArea)[\"amenity\"];\n  relation(area.searchArea)[\"amenity\"];\n);\nout body;\n>;bbox(37.63,48.00,37.65,48.02);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5972,8 +5974,8 @@
     "inference_seconds": 16.6555,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"last_change_time\" > \"-3 days\"];\n  relation[\"last_change_time\" > \"-3 days\"];\n  node[\"last_change_time\" > \"-3 days\"];\n);\n(\n  way[\"last_change_user\" = \"DaveF\"];\n  relation[\"last_change_user\" = \"DaveF\"];\n  node[\"last_change_user\" = \"DaveF\"];\n);\n(\n  way(id != 6038068);\n  relation(id != 6038068);\n  node(id != 6038068);\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:6"
+      "inject_bbox:6",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5989,8 +5991,8 @@
     "inference_seconds": 8.4398,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"mosque\"];\n  way[\"amenity\"=\"mosque\"];\n  relation[\"amenity\"=\"mosque\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6088,8 +6090,8 @@
     "inference_seconds": 12.0947,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"school\"][\"name\"~\"daycare|day care\"];\n  way[\"amenity\"=\"school\"][\"name\"~\"daycare|day care\"];\n  relation[\"amenity\"=\"school\"][\"name\"~\"daycare|day care\"];\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6121,7 +6123,7 @@
     "inference_seconds": 18.9776,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"leisure\"=\"pitch\"][\"name\"=\"Tennis\"](\"Utah\");\n  way[\"leisure\"=\"pitch\"][\"name\"=\"Tennis\"](\"Utah\");\n  relation[\"leisure\"=\"pitch\"][\"name\"=\"Tennis\"](\"Utah\");\n  node[\"leisure\"=\"tennis_court\"][\"name\"=\"Tennis\"](\"Utah\");\n  way[\"leisure\"=\"tennis_court\"][\"name\"=\"Tennis\"](\"Utah\");\n  relation[\"leisure\"=\"tennis_court\"][\"name\"=\"Tennis\"](\"Utah\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6137,7 +6139,7 @@
     "inference_seconds": 6.8326,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"ref:IFOPT\"](\"Hagen\");\n  way[\"ref:IFOPT\"](\"Hagen\");\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6153,7 +6155,7 @@
     "inference_seconds": 11.2859,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"](around:100);\n  way[\"road\"](around:100);\n  way[\"path\"](around:100);\n);\n(\n  node(w);\n  way(w);\n  relation(w);\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6203,7 +6205,7 @@
     "inference_seconds": 8.4353,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Resistencia\"]->.searchArea;\n(\n  relation(area.searchArea)[\"admin_level\"=\"9\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6271,7 +6273,7 @@
     "inference_seconds": 10.5066,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"nursing_home\"](\"Lombardia\");\n  way[\"amenity\"=\"nursing_home\"](\"Lombardia\");\n  relation[\"amenity\"=\"nursing_home\"](\"Lombardia\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6303,8 +6305,8 @@
     "inference_seconds": 6.5368,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name\"~\"Bergen\"];\n  way[\"name\"~\"Bergen\"];\n  relation[\"name\"~\"Bergen\"];\n);\nout body;\n>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6336,7 +6338,7 @@
     "inference_seconds": 13.0849,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"China\"];\narea(3600000000)->.searchArea;\n(\n  relation[\"admin_level\"=\"6\"](area.searchArea);\n  way[\"admin_level\"=\"6\"](area.searchArea);\n  node[\"admin_level\"=\"6\"](area.searchArea);\n);\nout body;\n>;bbox(3600000000);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "strip_unused_area_pivot:1"
     ],
     "formalize_changed": true
   },
@@ -6384,7 +6386,7 @@
     "inference_seconds": 8.8087,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"place_of_worship\"](\"China\");\n  way[\"amenity\"=\"place_of_worship\"](\"China\");\n  relation[\"amenity\"=\"place_of_worship\"](\"China\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6434,7 +6436,7 @@
     "inference_seconds": 11.0902,
     "pred_query_raw": "[out:json][timeout:425];\narea(3600008649)->.searchArea;\n(\n  node[\"amenity\"=\"ticket_office\"](area.searchArea);\n  way[\"amenity\"=\"ticket_office\"](area.searchArea);\n  relation[\"amenity\"=\"ticket_office\"](area.searchArea);\n);\nout body;\n>;bbox(3600008649);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6466,7 +6468,7 @@
     "inference_seconds": 8.3956,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name\"=\"Ruhr\"]({{bbox}});\n  way[\"name\"=\"Ruhr\"]({{bbox}});\n  relation[\"name\"=\"Ruhr\"]({{bbox}});\n);\nout count;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6499,7 +6501,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"heritage\"=\"official\"](\"Germany\")->.heritage_nodes;\n  way[\"heritage\"=\"official\"](\"Germany\")->.heritage_ways;\n  relation[\"heritage\"=\"official\"](\"Germany\")->.heritage_relations;\n);\nnode[\"heritage\"=\"official\"][\"name\"~\"tower\"](\"Germany\");\nway[\"heritage\"=\"official\"][\"name\"~\"tower\"](\"Germany\");\nrelation[\"heritage\"=\"official\"][\"name\"~\"tower\"](\"Germany\");\nnode[\"heritage\"=\"official\"][\"name\"~\"tower\"](heritage_nodes);\nway[\"heritage\"=\"official\"][\"name\"~\"tower\"](heritage_ways);\nrelation[\"heritage\"=\"official\"][\"name\"~\"tower\"](heritage_relations);\nout body;\n>;>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:9",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6531,7 +6533,7 @@
     "inference_seconds": 17.0364,
     "pred_query_raw": "[out:json][timeout:425];\narea(3600062782)->.searchArea;\n(\n  node[\"power\"=\"station\"](area.searchArea);\n  node[\"power\"=\"substation\"](area.searchArea);\n);\nnode[\"power\"=\"station\"](area.searchArea)[\"substation\"=\"\"];\nnode[\"power\"=\"station\"](area.searchArea)[\"voltage\"=\"\"];\nnode[\"power\"=\"substation\"](area.searchArea)[\"substation\"=\"\"];\nnode[\"power\"=\"substation\"](area.searchArea)[\"voltage\"=\"\"];\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6547,7 +6549,7 @@
     "inference_seconds": 8.1355,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"natural\"=\"water\"]({{bbox}});\n  way[\"natural\"=\"water\"]({{bbox}})[\"water\"=\"tidal\"];\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6563,7 +6565,7 @@
     "inference_seconds": 27.1855,
     "pred_query_raw": "[out:json][timeout:425];\n// gather results\n(\n  // query part for: \"pipeline markers in France covered by roofs and not supported by stiles or poles\"\n  node[\"man_made\"=\"pipeline_marker\"](\"France\")->.search_results;\n  way[\"man_made\"=\"pipeline_marker\"](\"France\")->.search_results;\n  relation[\"man_made\"=\"pipeline_marker\"](\"France\")->.search_results;\n  node[\"man_made\"=\"pipeline_marker\"][\"covered_by\"=\"roof\"](\"France\")[\"!support\"=\"stile\"](\"France\")[\"!support\"=\"pole\"](\"France\");\n  way[\"man_made\"=\"pipeline_marker\"][\"covered_by\"=\"roof\"](\"France\")[\"!support\"=\"stile\"](\"France\")[\"!support\"=\"pole\"](\"France\");\n  relation[\"man_made\"=\"pipeline_marker\"][\"covered_by\"=\"roof\"](\"France\")[\"!support\"=\"stile\"](\"France\")[\"!support\"=\"pole\"](\"France\");\n);\n// print results\nout count;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6630,8 +6632,8 @@
     "inference_seconds": 5.7175,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"building\"=\"yes\"];\n  way[\"building\"=\"factory\"];\n  node(w);\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6648,7 +6650,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"shop\"=\"doityourself\"](area[\"name\"=\"Berlin\"]);\n  node[\"shop\"=\"doityourself\"](area[\"name\"=\"Brandenburg\"]);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
       "area_name_pivot:2",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6680,7 +6682,7 @@
     "inference_seconds": 13.3557,
     "pred_query_raw": "[out:json][timeout:425];\narea(3600052399)->.searchArea;\n(\n  node[\"amenity\"=\"social_facility\"][\"age:recommended\"=\"seniors\"](.searchArea);\n  way[\"amenity\"=\"social_facility\"][\"age:recommended\"=\"seniors\"](.searchArea);\n  relation[\"amenity\"=\"social_facility\"][\"age:recommended\"=\"seniors\"](.searchArea);\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6712,7 +6714,7 @@
     "inference_seconds": 11.9287,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name\"~\"gas station|petrol station|gasolinaria|combustível\"](\"Brazil\");\n  way[\"name\"~\"gas station|petrol station|gasolinaria|combustível\"](\"Brazil\");\n  relation[\"name\"~\"gas station|petrol station|gasolinaria|combustível\"](\"Brazil\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6760,7 +6762,7 @@
     "inference_seconds": 12.7608,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"emergency\"=\"yes\"][\"amenity\"=\"slipway\"](37.566,18.233,37.576,18.243);\n  way[\"leisure\"=\"slipway\"](37.566,18.233,37.576,18.243);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6890,7 +6892,7 @@
     "inference_seconds": 12.5557,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"hospital\"](around:5000,42.599336,-5.567237);\n  node[\"amenity\"=\"pharmacy\"](around:5000,42.599336,-5.567237);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6940,8 +6942,8 @@
     "inference_seconds": 9.6265,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"flying_site\"][\"usage\"=\"practice\"];\n  way[\"amenity\"=\"flying_site\"][\"usage\"=\"practice\"];\n  relation[\"amenity\"=\"flying_site\"][\"usage\"=\"practice\"];\n);\nout body;\n>;bbox(query);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6989,7 +6991,7 @@
     "inference_seconds": 8.3765,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"facebook:page\"]({{bbox}});\n  way[\"facebook:page\"]({{bbox}});\n  relation[\"facebook:page\"]({{bbox}});\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7055,7 +7057,7 @@
     "inference_seconds": 8.8167,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Santo Amaro\", \"state\"=\"Pernambuco\"]->.searchArea;\n(\n  way[\"highway\"=\"residential\"](area.searchArea)[\"postal_code\"=\"\"];\n);\nout body;\n>;bbox(3);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7120,7 +7122,7 @@
     "inference_seconds": 19.7205,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"addr:street\"](\"Los Angeles\");\n  way[\"addr:street\"](\"Los Angeles\");\n  relation[\"addr:street\"](\"Los Angeles\");\n  node[\"addr:postcode\"](\"Los Angeles\");\n  way[\"addr:postcode\"](\"Los Angeles\");\n  relation[\"addr:postcode\"](\"Los Angeles\");\n  node[\"addr:country\"](\"Los Angeles\");\n  way[\"addr:country\"](\"Los Angeles\");\n  relation[\"addr:country\"](\"Los Angeles\");\n);\nout body;\n>;bbox(33.7492,-118.2437,34.0522,-118.8076);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7171,7 +7173,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n// gather results\n(\n  // query part for: “power in Zambia”\n  node[\"power\"](Zambia);\n  way[\"power\"](Zambia);\n  relation[\"power\"](Zambia);\n);\n// print results\nout body;\n>;>;out skel qt;",
     "formalize_ops": [
       "bare_place_geocode:3",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7187,7 +7189,7 @@
     "inference_seconds": 34.6806,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"=\"primary\"](around:2000,55.693309807744484,21.151986122131348);\n  way[\"highway\"=\"secondary\"](around:2000,55.693309807744484,21.151986122131348);\n  way[\"highway\"=\"tertiary\"](around:2000,55.693309807744484,21.151986122131348);\n  way[\"highway\"=\"residential\"](around:2000,55.693309807744484,21.151986122131348);\n);\nout body;\n>;bbox(around:2000,55.693309807744484,21.151986122131348);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7367,7 +7369,7 @@
     "inference_seconds": 11.2225,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"dz\"];\narea[\"admin_level\"=\"4\"]->.searchArea;\nnode(area.searchArea)[\"admin_level\"=\"4\"];\nway(area.searchArea)[\"admin_level\"=\"4\"];\nrelation(area.searchArea)[\"admin_level\"=\"4\"];\nout body;\n>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "strip_unused_area_pivot:1"
     ],
     "formalize_changed": true
   },
@@ -7383,7 +7385,7 @@
     "inference_seconds": 11.9247,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Bredeney\"]->.searchArea;\n(\n  node[\"amenity\"=\"recycling\"](area.searchArea);\n  way[\"amenity\"=\"recycling\"](area.searchArea);\n  relation[\"amenity\"=\"recycling\"](area.searchArea);\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7416,7 +7418,7 @@
     "inference_seconds": 10.8356,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"man_made\"=\"communication_tower\"](\"Santa Catarina\");\n  way[\"man_made\"=\"communication_tower\"](\"Santa Catarina\");\n  relation[\"man_made\"=\"communication_tower\"](\"Santa Catarina\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7432,7 +7434,7 @@
     "inference_seconds": 15.632,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"country\"=\"Nigeria\"];\n  way[\"country\"=\"Benin\"];\n  way[\"country\"=\"Togo\"];\n  way[\"country\"=\"Burkina Faso\"];\n  relation[\"country\"=\"Nigeria\"];\n  relation[\"country\"=\"Benin\"];\n  relation[\"country\"=\"Togo\"];\n  relation[\"country\"=\"Burkina Faso\"];\n);\nout body;\n>;bbox(36.729, -18.340, 18.624, 52.379);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7517,7 +7519,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"highway\"=\"speed_camera\"][\"speed_limit\"=\"40\"](country:\"Brazil\");\n  way[\"highway\"=\"speed_camera\"][\"speed_limit\"=\"40\"](country:\"Brazil\");\n  relation[\"highway\"=\"speed_camera\"][\"speed_limit\"=\"40\"](country:\"Brazil\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:3",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7533,7 +7535,7 @@
     "inference_seconds": 22.4287,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"supermarket\"][\"diet:vegan\"=\"yes\"]({{bbox}});\n  node[\"amenity\"=\"supermarket\"][\"diet:vegetarian\"=\"yes\"]({{bbox}});\n  node[\"amenity\"=\"supermarket\"][\"diet:organic\"=\"yes\"]({{bbox}});\n  node[\"amenity\"=\"supermarket\"][\"waste_management\"=\"zero_waste\"]({{bbox}});\n  node[\"amenity\"=\"shop\"][\"diet:vegan\"=\"yes\"]({{bbox}});\n  node[\"amenity\"=\"shop\"][\"diet:vegetarian\"=\"yes\"]({{bbox}});\n  node[\"amenity\"=\"shop\"][\"diet:organic\"=\"yes\"]({{bbox}});\n  node[\"amenity\"=\"shop\"][\"waste_management\"=\"zero_waste\"]({{bbox}});\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7549,7 +7551,7 @@
     "inference_seconds": 18.0637,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way(9535270)[\"changeset\" > \"2019-10-03T00:00:00Z\"][\"changeset\" < \"2019-10-03T23:55:59Z\"];\n  node(9535270)[\"changeset\" > \"2019-10-03T00:00:00Z\"][\"changeset\" < \"2019-10-03T23:55:59Z\"];\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7565,7 +7567,7 @@
     "inference_seconds": 9.4435,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"building\"](!is_in:current_view)[\"addr:housenumber\"];\n  way[\"building\"](!is_in:current_view)[\"addr:housenumber\"];\n  relation[\"building\"](!is_in:current_view)[\"addr:housenumber\"];\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7581,7 +7583,7 @@
     "inference_seconds": 5.2044,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"clock\"][public_transport=\"yes\"]({{bbox}});\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7597,7 +7599,7 @@
     "inference_seconds": 23.8142,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"platform_type\"=\"public_transport\"](\"France\");\n  way[\"platform_type\"=\"public_transport\"](\"France\");\n  relation[\"platform_type\"=\"public_transport\"](\"France\");\n);\n(\n  node[\"platform_type\"=\"public_transport\"][\"operator\"=\"Polyglot\"](\"France\");\n  way[\"platform_type\"=\"public_transport\"][\"operator\"=\"Polyglot\"](\"France\");\n  relation[\"platform_type\"=\"public_transport\"][\"operator\"=\"Polyglot\"](\"France\");\n);\n(\n  node[\"platform_type\"=\"public_transport\"][\"operator\"=\"Virgile1994\"](\"France\");\n  way[\"platform_type\"=\"public_transport\"][\"operator\"=\"Virgile1994\"](\"France\");\n  relation[\"platform_type\"=\"public_transport\"][\"operator\"=\"Virgile1994\"](\"France\");\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7613,7 +7615,7 @@
     "inference_seconds": 57.8885,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"=\"motorway\"](\"43.178417,-77.790014,43.343738,-77.614592\");\n  way[\"highway\"=\"trunk\"](\"43.178417,-77.790014,43.343738,-77.614592\");\n  way[\"highway\"=\"primary\"](\"43.178417,-77.790014,43.343738,-77.614592\");\n  way[\"highway\"=\"secondary\"](\"43.178417,-77.790014,43.343738,-77.614592\");\n  way[\"highway\"=\"tertiary\"](\"43.178417,-77.790014,43.343738,-77.614592\");\n  way[\"highway\"=\"unclassified\"](\"43.178417,-77.790014,43.343738,-77.614592\");\n  way[\"highway\"=\"residential\"](\"43.178417,-77.790014,43.343738,-77.614592\");\n  way[\"highway\"=\"service\"](\"43.178417,-77.790014,43.343738,-77.614592\");\n);\nout body;\n>;bbox(43.178417,-77.790014,43.343738,-77.614592)[\"drive\"];\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7629,7 +7631,7 @@
     "inference_seconds": 19.2057,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way(9446702)[\"changeset\" > \"2019-06-24T00:00:00Z\"][\"changeset\" < \"2019-06-24T23:57:59Z\"];\n  node(9446702)[\"changeset\" > \"2019-06-24T00:00:00Z\"][\"changeset\" < \"2019-06-24T23:57:59Z\"];\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7645,7 +7647,7 @@
     "inference_seconds": 8.9795,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"=\"residential\"](around:600,\"Cajueiro Seco\",\"Jaboatão dos Guararapes\");\n  node(w)[\"addr:postcode\"];\n);\nout body;\n>;bbox(3);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7775,7 +7777,7 @@
     "inference_seconds": 11.9686,
     "pred_query_raw": "[out:json][timeout:425];\narea(3610301123)->.searchArea;\n(\n  node[\"amenity\"=\"memorial\"](area.searchArea);\n  node[\"historic\"=\"monument\"](area.searchArea);\n);\nout body;\n>;bbox(3610301123);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7807,7 +7809,7 @@
     "inference_seconds": 10.6075,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Schonnebeck\"]->.searchArea;\n(\n  node[\"amenity\"=\"recycling\"](area.searchArea);\n  way[\"amenity\"=\"recycling\"](area.searchArea);\n  relation[\"amenity\"=\"recycling\"](area.searchArea);\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7823,7 +7825,7 @@
     "inference_seconds": 14.1017,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"school\"](around:5000,51.4595,7.0094);\n  way[\"amenity\"=\"school\"](around:5000,51.4595,7.0094);\n  relation[\"amenity\"=\"school\"](around:5000,51.4595,7.0094);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7855,7 +7857,7 @@
     "inference_seconds": 9.4749,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"waste_basket\"][\"bag_fee\"=\"yes\"];\n  node[\"amenity\"=\"waste_basket\"][\"waste_type\"=\"dog_excrement\"];\n);\nout body;\n>;bbox(360,360,-360,-360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7937,7 +7939,7 @@
     "inference_seconds": 4.7405,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"building\"](\"Oost-Vlaanderen\")->.ways;\n  node(ways)[\"building\"];\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8005,7 +8007,7 @@
     "inference_seconds": 20.5695,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service)$\"][\"bicycle\"!=\"yes\"][\"foot\"!=\"yes\"][\"construction\"!=\"yes\"](\"Rio Cerro I\",\"Jaraguá do Sul\");\n  way[\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service)$\"][\"bicycle\"!=\"yes\"][\"foot\"!=\"yes\"][\"construction\"!=\"yes\"](around:1000,\"Rio Cerro I\",\"Jaraguá do Sul\");\n);\nout body;\n>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8072,7 +8074,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"user\"=\"CaResteOuvert_visitor\"](finland);\n  way[\"user\"=\"CaResteOuvert_visitor\"](finland);\n  relation[\"user\"=\"CaResteOuvert_visitor\"](finland);\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:3",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8137,8 +8139,8 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"](changeset(12345678)[\"created_by\"=\"JOSM\"][\"timestamp\"=\"2016-04-22T00:00:00Z\"]);\n  way[\"building\"](changeset(12345678)[\"created_by\"=\"JOSM\"][\"timestamp\"=\"2016-04-22T00:00:00Z\"]);\n  node(w)[\"created_by\"=\"JOSM\"][\"timestamp\"=\"2016-04-22T00:00:00Z\"];\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:2",
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8202,7 +8204,7 @@
     "inference_seconds": 9.6961,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Nagaland\"]->.searchArea;\n(\n  relation[\"admin_level\"=\"5\"](area.searchArea);\n  way[\"admin_level\"=\"5\"](area.searchArea);\n  node[\"admin_level\"=\"5\"](area.searchArea);\n);\nout body;\n>;bbox(36.0,92.0,37.0,93.0);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8218,7 +8220,7 @@
     "inference_seconds": 6.7522,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"needs:attention\"]({{bbox}});\n  way[\"needs:attention\"]({{bbox}});\n  relation[\"needs:attention\"]({{bbox}});\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8235,7 +8237,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"highway\"=\"bus_stop\"](area);\n  node[\"public_transport\"=\"stop_position\"](area);\n);\nnode[\"highway\"=\"bus_stop\"][\"public_transport\"!~\"stop_position\"];\nnode[\"public_transport\"=\"stop_position\"][\"highway\"!~\"bus_stop\"];\nout body;>;out skel qt;",
     "formalize_ops": [
       "bare_area_filter_to_bbox:2",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8251,7 +8253,7 @@
     "inference_seconds": 10.8426,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Bayern\"]->.searchArea;\n(\n  way(area.searchArea)[\"admin_level\"=\"4\"];\n  way(area.searchArea)[\"admin_level\"=\"8\"];\n  relation(area.searchArea)[\"admin_level\"=\"4\"];\n  relation(area.searchArea)[\"admin_level\"=\"8\"];\n);\nout body;\n>;bbox(37.5,8.5,48.5,15.5);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8315,7 +8317,7 @@
     "inference_seconds": 18.7605,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"allotment_garden\"][\"name\"~\"^Kleingartenverein|Kleingartenanlage\"][!\"short_name\"~\"^KGV|KGA\"];\n  way[\"amenity\"=\"allotment_garden\"][\"name\"~\"^Kleingartenverein|Kleingartenanlage\"][!\"short_name\"~\"^KGV|KGA\"];\n  relation[\"amenity\"=\"allotment_garden\"][\"name\"~\"^Kleingartenverein|Kleingartenanlage\"][!\"short_name\"~\"^KGV|KGA\"];\n);\nout body;\n>;bbox(37.5,9.5,48.5,17.5);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8331,7 +8333,7 @@
     "inference_seconds": 17.6937,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"changeset\"][\"user_id\"=\"10019212\"][\"timestamp\"](\"2019-06-25T00:00:00Z\",\"2019-06-25T23:59:59Z\");\n  node[\"changeset\"][\"user_id\"=\"10019212\"][\"timestamp\"](\"2019-06-25T00:00:00Z\",\"2019-06-25T23:59:59Z\");\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8347,7 +8349,7 @@
     "inference_seconds": 5.1875,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"planetarium\"](\"current_view\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8363,7 +8365,7 @@
     "inference_seconds": 14.4966,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"toilet\"][\"fee\"=\"no\"](\"Bognor Regis\", \"England\", \"UK\");\n  way[\"amenity\"=\"toilet\"][\"fee\"=\"no\"](\"Bognor Regis\", \"England\", \"UK\");\n  relation[\"amenity\"=\"toilet\"][\"fee\"=\"no\"](\"Bognor Regis\", \"England\", \"UK\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8414,7 +8416,6 @@
     "inference_seconds": 19.5377,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service)$\"][\"bicycle\"!=\"yes\"][\"foot\"!=\"yes\"][\"construction\"!=\"yes\"](\"Três Rios do Sul\",\"Jaraguá do Sul\");\n  way[\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service)$\"][\"bicycle\"!=\"yes\"][\"foot\"!=\"yes\"][\"construction\"!=\"yes\"](\"Três Rios do Sul\",\"Jaraguá do Sul\");\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "dedupe_union:1"
     ],
     "formalize_changed": true
@@ -8561,7 +8562,7 @@
     "inference_seconds": 10.6175,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"emergency\"=\"yes\"](\"Südtirol\");\n  way[\"emergency\"=\"yes\"](\"Südtirol\");\n  relation[\"emergency\"=\"yes\"](\"Südtirol\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8594,7 +8595,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"](area[\"name\"=\"Los Angeles County\"])[turn:restriction];\n  node(w);\n);\nout body;\n>;bbox(33.7492,-118.4085,34.3373,-118.1502);\nout skel qt;",
     "formalize_ops": [
       "area_name_pivot:1",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8610,8 +8611,8 @@
     "inference_seconds": 10.0596,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"addr:street\"](\"33615\");\n  way[\"addr:housenumber\"](\"33615\");\n  way[\"addr:postcode\"]!(\"33615\");\n);\nout body;\n>;bbox(33615);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:1"
+      "inject_bbox:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8627,7 +8628,7 @@
     "inference_seconds": 14.9237,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"forestry\"=\"track\"][\"created_by\"=\"Forestry Department\"][date:after=\"2012-01-01\"];\n  relation[\"forestry\"=\"track\"][\"created_by\"=\"Forestry Department\"][date:after=\"2012-01-01\"];\n);\nout body;\n>;bbox(33.8688,22.3039,34.1892,22.5241);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8676,7 +8677,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"tourism\"](area:3600020000);\n  way[\"tourism\"](area:3600020000);\n  relation[\"tourism\"](area:3600020000);\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:3",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8692,8 +8693,8 @@
     "inference_seconds": 13.6045,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"landuse\"=\"parl\"];\n  way[\"landuse\"=\"farmland\"];\n  way[\"landuse\"=\"forest\"];\n  way[\"landuse\"=\"garden\"];\n  way[\"leisure\"=\"golf_course\"];\n  way[\"landuse\"=\"grass\"];\n  way[\"landuse\"=\"meadow\"];\n  way[\"landuse\"=\"nature_reserve\"];\n  way[\"landuse\"=\"wetland\"];\n  way[\"landuse\"=\"industrial\"];\n);\nout body;\n>;bbox();\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:10"
+      "inject_bbox:10",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8709,7 +8710,7 @@
     "inference_seconds": 8.0746,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"tourism\"=\"hotel\"](around:10000,50.1167,1.25);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8725,7 +8726,7 @@
     "inference_seconds": 10.7158,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Mittelfranken\"]->.searchArea;\n(\n  relation[\"admin_level\"~\"^[68]$\"](area.searchArea);\n  way[\"admin_level\"~\"^[68]$\"](area.searchArea);\n  node[\"admin_level\"~\"^[68]$\"](area.searchArea);\n);\nout body;\n>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8760,7 +8761,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"shop\"][\"opening_date:from\"=\"2018-09-01\"](area[\"name\"=\"Nantes\"]);\n  node[\"amenity\"=\"restaurant\"][\"opening_date:from\"=\"2018-09-01\"](area[\"name\"=\"Nantes\"]);\n  node[\"amenity\"=\"fast_food\"][\"opening_date:from\"=\"2018-09-01\"](area[\"name\"=\"Nantes\"]);\n  node[\"amenity\"=\"bar\"][\"opening_date:from\"=\"2018-09-01\"](area[\"name\"=\"Nantes\"]);\n  node[\"amenity\"=\"cafe\"][\"opening_date:from\"=\"2018-09-01\"](area[\"name\"=\"Nantes\"]);\n  node[\"amenity\"=\"pub\"][\"opening_date:from\"=\"2018-09-01\"](area[\"name\"=\"Nantes\"]);\n  node[\"amenity\"=\"pharmacy\"][\"opening_date:from\"=\"2018-09-01\"](area[\"name\"=\"Nantes\"]);\n  node[\"amenity\"=\"bank\"][\"opening_date:from\"=\"2018-09-01\"](area[\"name\"=\"Nantes\"]);\n  node[\"amenity\"=\"hotel\"][\"opening_date:from\"=\"2018-09-01\"](area[\"name\"=\"Nantes\"]);\n  node[\"amenity\"=\"office\"][\"opening_date:from\"=\"2018-09-01\"](area[\"name\"=\"Nantes\"]);\n  node[\"shop\"=\"crafts\"][\"opening_date:from\"=\"2018-09-01\"](area[\"name\"=\"Nantes\"]);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
       "area_name_pivot:11",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8793,7 +8794,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"public_transport\"=\"platform\"](area);\n  node[\"public_transport\"=\"shelter\"](area);\n  way[\"railway\"](area);\n  node(w[\"railway\"])->.railway_nodes;\n  node[\"public_transport\"=\"platform\"](!.railway_nodes);\n  node[\"public_transport\"=\"shelter\"](!.railway_nodes);\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
       "bare_area_filter_to_bbox:3",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8858,7 +8859,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"tourism\"=\"hotel\"](area[\"name\"=\"Matera\"]);\n  node[\"tourism\"=\"motel\"](area[\"name\"=\"Matera\"]);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
       "area_name_pivot:2",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8875,7 +8876,7 @@
     "pred_query_raw": "[out:json][timeout:425][bbox:8.25,49.3,8.85,50.1];\n(\n  way[\"highway\"=\"motorway\"](area:Hessen)[\"changeset:created_at\"]>2020-01-01T07:00:00Z;\n  way[\"highway\"=\"motorway_junction\"](area:Hessen)[\"changeset:created_at\"]>2020-01-01T07:00:00Z;\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:2",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8891,7 +8892,7 @@
     "inference_seconds": 12.3094,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Meghalaya\"]->.meghalaya;\narea.meghalaya[outside]->.meghalaya;\n(\n  relation(area.meghalaya)[\"admin_level\"=\"5\"];\n  way(area.meghalaya)[\"admin_level\"=\"5\"];\n  node(area.meghalaya)[\"admin_level\"=\"5\"];\n);\nout body;\n>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8971,7 +8972,7 @@
     "inference_seconds": 8.2473,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"](around:10000,\"Wrocław\",u\"rowers2\");\n  relation[\"highway\"](around:10000,\"Wrocław\",u\"rowers2\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8987,7 +8988,7 @@
     "inference_seconds": 9.9876,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"fuel\"][\"name\"=\"Lüdersdorf\"]({{bbox}});\n  way[\"amenity\"=\"fuel\"][\"name\"=\"Lüdersdorf\"]({{bbox}});\n  relation[\"amenity\"=\"fuel\"][\"name\"=\"Lüdersdorf\"]({{bbox}});\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9036,7 +9037,7 @@
     "inference_seconds": 9.5686,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Fulerum\"]->.searchArea;\n(\n  node[\"amenity\"=\"recycling\"](area.searchArea);\n  way[\"amenity\"=\"recycling\"](area.searchArea);\n  relation[\"amenity\"=\"recycling\"](area.searchArea);\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9120,7 +9121,7 @@
     "formalize_ops": [
       "bare_place_geocode:2",
       "bare_area_filter_to_bbox:1",
-      "strip_unused_area_pivot"
+      "strip_unused_area_pivot:1"
     ],
     "formalize_changed": true
   },
@@ -9169,7 +9170,7 @@
     "inference_seconds": 10.6401,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"highway\"=\"speed_camera\"][\"country\"=\"Croatia\"];\n  way[\"highway\"=\"speed_camera\"][\"country\"=\"Croatia\"];\n  relation[\"highway\"=\"speed_camera\"][\"country\"=\"Croatia\"];\n);\nout body;\n>;bbox(34.5,13.5,45.5,19.5);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9186,7 +9187,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"highway\"=\"speed_camera\"][\"maxspeed\"=\"130\"](argentina);\n  way[\"highway\"=\"speed_camera\"][\"maxspeed\"=\"130\"](argentina);\n  relation[\"highway\"=\"speed_camera\"][\"maxspeed\"=\"130\"](argentina);\n);\nout body;\n>;bbox(34.5, -65.5, -33.5, -58.5);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:3",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9234,8 +9235,8 @@
     "inference_seconds": 17.7286,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"colour\"!~\"^#\"][~\"^(?!brown|gray|red|green|yellow|white|blue|black|orange|grey|silver|purple).*\"];\n  way[\"colour\"!~\"^#\"][~\"^(?!brown|gray|red|green|yellow|white|blue|black|orange|grey|silver|purple).*\"];\n  relation[\"colour\"!~\"^#\"][~\"^(?!brown|gray|red|green|yellow|white|blue|black|orange|grey|silver|purple).*\"];\n);\nout body;\n>;bbox(query);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9252,7 +9253,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"tourism\"=\"hostel\"](area:\"Rheinland-Pfalz\");\n  node[\"tourism\"=\"guest_house\"](area:\"Rheinland-Pfalz\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:2",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9268,7 +9269,7 @@
     "inference_seconds": 10.0825,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Überruhr-Hinsel\"]->.searchArea;\n(\n  node[\"amenity\"=\"recycling\"](area.searchArea);\n  way[\"amenity\"=\"recycling\"](area.searchArea);\n  relation[\"amenity\"=\"recycling\"](area.searchArea);\n);\nout body;\n>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9302,7 +9303,7 @@
     "inference_seconds": 9.2095,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Октябрьский сельский Совет\", \"county\"=\"Логойский район\"]->.searchArea;\n(\n  node[\"place\"=\"village\"](area.searchArea);\n  node[\"place\"=\"hamlet\"](area.searchArea);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9318,7 +9319,7 @@
     "inference_seconds": 12.1404,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Grad Vodnjan\"]->.searchArea;\n(\n  node[\"place\"=\"city\"](area.searchArea);\n  node[\"place\"=\"town\"](area.searchArea);\n  node[\"place\"=\"village\"](area.searchArea);\n  node[\"place\"=\"hamlet\"](area.searchArea);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9366,8 +9367,8 @@
     "inference_seconds": 15.7118,
     "pred_query_raw": "[out:json][timeout:425];\nway[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential|service\"](\"US\")->.ways;\nnode(ways)[\"maxspeed\"=\"85 mph\"];\nway(ways)[\"footway\"!~\"yes|designated\"]!;\nway(ways)[\"highway\"!~\"footway|pedestrian|raceway\"];\nforeach.ways.to:km{\n  .way[\"length\"] = .way[\"length\"] * 1.60934;\n  out body;\n};\n>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9416,7 +9417,7 @@
     "inference_seconds": 4.8106,
     "pred_query_raw": "[out:json][timeout:425];\n// gather results\n(\n  node[\"natural\"=\"tree\"](\"paraguay\");\n);\n// print results\nout count;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9432,8 +9433,8 @@
     "inference_seconds": 13.4507,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"changeset\" > \"39000000\"][\"changeset\" < \"39000001\"];\n  way[\"changeset\" > \"39000000\"][\"changeset\" < \"39000001\"];\n  relation[\"changeset\" > \"39000000\"][\"changeset\" < \"39000001\"];\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9465,7 +9466,7 @@
     "inference_seconds": 18.4817,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way(9447075)[\"changeset\"][\"timestamp\"](\"2020-02-05T00:30:00Z\",\"2020-02-05T09:30:00Z\");\n  node(9447075)[\"changeset\"][\"timestamp\"](\"2020-02-05T00:30:00Z\",\"2020-02-05T09:30:00Z\");\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9614,7 +9615,7 @@
     "inference_seconds": 11.1887,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Südostviertel\"]->.searchArea;\n(\n  node[\"amenity\"=\"recycling\"](area.searchArea);\n  way[\"amenity\"=\"recycling\"](area.searchArea);\n  relation[\"amenity\"=\"recycling\"](area.searchArea);\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9665,7 +9666,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"addr:housenumber\"](area[\"name\"=\"Jonsdorf\"]);\n  node(w)[\"addr:housenumber\"];\n  area[\"name\"=\"Jonsdorf\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
       "area_name_pivot:1",
-      "strip_unused_area_pivot"
+      "strip_unused_area_pivot:1"
     ],
     "formalize_changed": true
   },
@@ -9697,7 +9698,7 @@
     "inference_seconds": 13.6284,
     "pred_query_raw": "[out:json][timeout:425];\nway[\"highway\"~\"primary|secondary|tertiary|residential|unclassified|service\"](\n  [bbox: -73.9842, -33.8688, -34.6034, -52.3702]\n)[\"cycleway\"~\"lane|opposite|shared|shared:lanes\"];\nnode(w)[\"cycleway\"~\"lane|opposite|shared|shared:lanes\"];\nout body;\n>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9747,7 +9748,7 @@
     "inference_seconds": 13.9468,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"=\"track\"][\"access\"=\"forestry\"][\"opening_date\"=\"2008\"](\"Democratic Republic of the Congo\");\n  relation[\"highway\"=\"track\"][\"access\"=\"forestry\"][\"opening_date\"=\"2008\"](\"Democratic Republic of the Congo\");\n);\nout body;\n>;bbox(36.0, -18.0, 20.0, 12.0);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9764,7 +9765,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"~\"crossing|traffic_signals\"](area:lviv);\n  way[\"footway\"](area:lviv);\n  way[\"highway\"~\"crossing|traffic_signals\"](area:lviv)[\"crossing\"!~\".\"];\n  way[\"footway\"](area:lviv)[\"crossing\"!~\".\"];\n);\nout body;\n>;bbox(30);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:4",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9846,7 +9847,7 @@
     "inference_seconds": 9.7546,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Communauté de communes Terres Touloises\"]->.searchArea;\n(\n  node[\"man_made\"=\"fire_hydrant\"](area.searchArea);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9894,7 +9895,7 @@
     "inference_seconds": 9.6084,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"pharmacy\"](\"Massa-Carrara\");\n  way[\"amenity\"=\"pharmacy\"](\"Massa-Carrara\");\n  relation[\"amenity\"=\"pharmacy\"](\"Massa-Carrara\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9910,7 +9911,7 @@
     "inference_seconds": 10.9105,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name\"=\"Dollis Valley Green walk\"](51,-1,52,1);\n  way[\"name\"=\"Dollis Valley Green walk\"](51,-1,52,1);\n  relation[\"name\"=\"Dollis Valley Green walk\"](51,-1,52,1);\n);\nout body;\n>;bbox(3857);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9942,7 +9943,7 @@
     "inference_seconds": 14.4457,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Weserstraße\", \"postal_code\"=\"12045\"]->.searchArea;\n(\n  node[\"railway\"=\"subway_stop\"](area.searchArea);\n  node[\"public_transport\"=\"station\"](area.searchArea);\n  node[\"public_transport\"=\"stop\"](area.searchArea);\n  node[\"bus_stop\"=\"bus_stop\"](area.searchArea);\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9990,7 +9991,7 @@
     "inference_seconds": 16.3996,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"building\"=\"yes\"][\"source\"!~\"Kreis|KRZN\"][\"amtlicher_gemeindeschluessel\"=\"05166\"]({{bbox}});\n  way[\"building\"=\"yes\"][\"source\"!~\"Kreis|KRZN\"][\"amtlicher_gemeindeschluessel\"=\"05166\"]({{bbox}});\n  relation[\"building\"=\"yes\"][\"source\"!~\"Kreis|KRZN\"][\"amtlicher_gemeindeschluessel\"=\"05166\"]({{bbox}});\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10039,7 +10040,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"shop\"=\"craft\"](area:Edinburgh);\n  node[\"shop\"=\"tourism\"](area:Edinburgh);\n  node[\"shop\"=\"escape_game\"](area:Edinburgh);\n  node[\"shop\"=\"hackerspace\"](area:Edinburgh);\n  node[\"fitness_centre\"](area:Edinburgh);\n  node[\"stadium\"](area:Edinburgh);\n  node[\"sports_centre\"](area:Edinburgh);\n  node[\"swimming_pool\"](area:Edinburgh);\n  node[\"water_park\"](area:Edinburgh);\n  node[\"bar\"](area:Edinburgh);\n  node[\"fast_food\"](area:Edinburgh);\n  node[\"ice_cream\"](area:Edinburgh);\n  node[\"pub\"](area:Edinburgh);\n  node[\"restaurant\"](area:Edinburgh);\n  node[\"cinema\"](area:Edinburgh);\n  node[\"theatre\"](area:Edinburgh);\n  node[\"post_office\"](area:Edinburgh);\n  node[\"fuel\"](area:Edinburgh);\n  node[\"cafe\"](area:Edinburgh);\n  node[\"nightclub\"](area:Edinburgh);\n);\nout body;\n>;out skel qt;",
     "formalize_ops": [
       "bare_place_geocode:20",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10055,8 +10056,8 @@
     "inference_seconds": 9.2649,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"heritage:organization\"=\"official\"][country=\"Germany\"];\n  way[\"heritage:organization\"=\"official\"][country=\"Germany\"];\n  relation[\"heritage:organization\"=\"official\"][country=\"Germany\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10072,7 +10073,7 @@
     "inference_seconds": 12.4707,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"highway\"=\"bus_stop\"];\n  way[\"highway\"~\"^(path|footway|steps)$\"];\n  node(w)[\"highway\"~\"^(path|footway|steps)$\"];\n  way(around:10)[\"highway\"~\"^(path|footway|steps)$\"];\n  node(around:10)[\"highway\"~\"^(path|footway|steps)$\"];\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10140,8 +10141,8 @@
     "inference_seconds": 6.3554,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"religion\"=\"muslim\"];\n  way[\"religion\"=\"muslim\"];\n  relation[\"religion\"=\"muslim\"];\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10173,8 +10174,8 @@
     "inference_seconds": 6.4016,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"railway\"=\"platform\"];\n  node[\"bus_stop\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10238,7 +10239,7 @@
     "inference_seconds": 19.6226,
     "pred_query_raw": "[out:json][timeout:425][bbox:36.06195356,36.06195356,36.06195356,36.06195356][@id\"123456789\"][@type\"node\"];\n(\n  node[\"amenity\"=\"monastery\"][\"religion\"!=\"religious\"](36.06195356,36.06195356,36.06195356,36.06195356);\n);\nout body;\n>;>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10305,7 +10306,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"postal_code\"](![\"house_number\"])(area)[\"amenity\"!=\"leisure\"][\"amenity\"!=\"building\"][\"amenity\"!=\"office\"][\"amenity\"!=\"amenity\"][\"amenity\"!=\"shop\"][\"amenity\"!=\"craft\"][\"amenity\"!=\"tourism\"];\n  way[\"postal_code\"](![\"house_number\"])(area)[\"amenity\"!=\"leisure\"][\"amenity\"!=\"building\"][\"amenity\"!=\"office\"][\"amenity\"!=\"amenity\"][\"amenity\"!=\"shop\"][\"amenity\"!=\"craft\"][\"amenity\"!=\"tourism\"];\n  relation[\"postal_code\"](![\"house_number\"])(area)[\"amenity\"!=\"leisure\"][\"amenity\"!=\"building\"][\"amenity\"!=\"office\"][\"amenity\"!=\"amenity\"][\"amenity\"!=\"shop\"][\"amenity\"!=\"craft\"][\"amenity\"!=\"tourism\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
       "bare_area_filter_to_bbox:3",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10385,7 +10386,7 @@
     "inference_seconds": 10.5806,
     "pred_query_raw": "[out:json][timeout:425];\narea(3602145268)->.searchArea;\n(\n  node[\"shop\"=\"fair_trade\"](area.searchArea);\n  way[\"shop\"=\"fair_trade\"](area.searchArea);\n  relation[\"shop\"=\"fair_trade\"](area.searchArea);\n);\nout body;\n>;bbox(3602145268);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10401,7 +10402,7 @@
     "inference_seconds": 9.7868,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Togo\"]->.togo;\n(\n  relation[\"admin_level\"=\"4\"](area.togo);\n  way[\"admin_level\"=\"4\"](area.togo);\n  node[\"admin_level\"=\"4\"](area.togo);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10433,7 +10434,7 @@
     "inference_seconds": 11.0042,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"lift\"](around:2000,51.5074, -0.1278);\n  node[\"amenity\"=\"resort\"](around:2000,51.5074, -0.1278);\n);\nout body;\n>;\ndone;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10449,8 +10450,8 @@
     "inference_seconds": 5.2907,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"power\"~\"^(plant|line|cable|generator)$\"];\n  node(w);\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:1"
+      "inject_bbox:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10499,7 +10500,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"cemetery\"](argentina);\n  node[\"amenity\"=\"cemetery\"](antarctica);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:2",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10547,7 +10548,7 @@
     "inference_seconds": 6.9788,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"tourism\"=\"museum\"](\"Argentina\");\n  way[\"tourism\"=\"museum\"](\"Argentina\");\n  relation[\"tourism\"=\"museum\"](\"Argentina\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10564,7 +10565,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"street_cabinet\"][\"operator\"!=\"\"](area:france);\n  way[\"amenity\"=\"street_cabinet\"][\"operator\"!=\"\"](area:france);\n  relation[\"amenity\"=\"street_cabinet\"][\"operator\"!=\"\"](area:france);\n);\nout changeset:3000000000;\n>;out skel qt;",
     "formalize_ops": [
       "bare_place_geocode:3",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10596,7 +10597,7 @@
     "inference_seconds": 6.6555,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Österreich\"]->.searchArea;\n(\n  node[\"amenity\"=\"bench\"](area.searchArea);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10628,7 +10629,7 @@
     "inference_seconds": 14.675,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"~\"^(posto de )?(combust(i|í)vel|gasolina)$\"]({{bbox}});\n  way[\"amenity\"~\"^(posto de )?(combust(i|í)vel|gasolina)$\"]({{bbox}});\n  relation[\"amenity\"~\"^(posto de )?(combust(i|í)vel|gasolina)$\"]({{bbox}});\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10693,7 +10694,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"maxheight\"](area(\"Brasil\"))[\"!height\"][\"!traffic_sign\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:1",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10710,7 +10711,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"hospital\"](Den_Haag);\n  node[\"amenity\"=\"doctors\"](Den_Haag);\n  node[\"amenity\"=\"clinic\"](Den_Haag);\n  node[\"amenity\"=\"police\"](Den_Haag);\n  way[\"amenity\"=\"hospital\"](Den_Haag);\n  way[\"amenity\"=\"doctors\"](Den_Haag);\n  way[\"amenity\"=\"clinic\"](Den_Haag);\n  way[\"amenity\"=\"police\"](Den_Haag);\n  relation[\"amenity\"=\"hospital\"](Den_Haag);\n  relation[\"amenity\"=\"doctors\"](Den_Haag);\n  relation[\"amenity\"=\"clinic\"](Den_Haag);\n  relation[\"amenity\"=\"police\"](Den_Haag);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:12",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10774,7 +10775,7 @@
     "inference_seconds": 9.4635,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"parking\"](\"Hamburg\");\n  way[\"amenity\"=\"parking\"](\"Hamburg\");\n  relation[\"amenity\"=\"parking\"](\"Hamburg\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10790,7 +10791,7 @@
     "inference_seconds": 18.3945,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way(8794071)[\"changeset\" > \"2019-07-08T00:00:00Z\"][\"changeset\" < \"2019-07-08T23:55:59Z\"];\n  node(8794071)[\"changeset\" > \"2019-07-08T00:00:00Z\"][\"changeset\" < \"2019-07-08T23:55:59Z\"];\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10872,7 +10873,7 @@
     "inference_seconds": 8.6301,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"vehicle_inspection\"](\"Wrocław\");\n  way[\"amenity\"=\"vehicle_inspection\"](\"Wrocław\");\n  relation[\"amenity\"=\"vehicle_inspection\"](\"Wrocław\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10888,7 +10889,7 @@
     "inference_seconds": 10.7496,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Cologne\"]->.searchArea;\n(\n  node(area.searchArea)[\"neighbourhood\"];\n  way(area.searchArea)[\"neighbourhood\"];\n  relation(area.searchArea)[\"neighbourhood\"];\n);\nout body;\n>;bbox(37.97,8.32,51.51,7.64);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10938,7 +10939,7 @@
     "inference_seconds": 12.3666,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name\"](\"Rio Grande do Sul\", \"Brazil\");\n  way[\"name\"](\"Rio Grande do Sul\", \"Brazil\");\n  relation[\"name\"](\"Rio Grande do Sul\", \"Brazil\");\n);\nout body;\n>;bbox(34.5, -56.5, 35.5, -55.5);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10990,8 +10991,8 @@
     "inference_seconds": 9.0335,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"firepit\"];\n  node[\"amenity\"=\"bbq\"];\n  node[\"amenity\"=\"picnic_table\"];\n  node[\"amenity\"=\"bench\"];\n  node[\"tourism\"=\"viewpoint\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:5"
+      "inject_bbox:5",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11008,7 +11009,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"natural\"=\"island\"](br);\n  relation[\"natural\"=\"island\"](br);\n);\nout body;\n>;bbox(30, -60, 55, -30);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:2",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11024,7 +11025,7 @@
     "inference_seconds": 38.3434,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"addr:housenumber\"=\"1\"][\"addr:city\"=\"Weesp\"];\n  way[\"addr:housenumber\"=\"1\"][\"addr:city\"=\"Gooise Meren\"];\n  way[\"addr:housenumber\"=\"1\"][\"addr:city\"=\"Huizen\"];\n  way[\"addr:housenumber\"=\"1\"][\"addr:city\"=\"Blaricum\"];\n  way[\"addr:housenumber\"=\"1\"][\"addr:city\"=\"Laren\"];\n  way[\"addr:housenumber\"=\"1\"][\"addr:city\"=\"Hilversum\"];\n  way[\"addr:housenumber\"=\"1\"][\"addr:city\"=\"Wijdemeren\"];\n  node[\"addr:housenumber\"=\"1\"][\"addr:city\"=\"Weesp\"];\n  node[\"addr:housenumber\"=\"1\"][\"addr:city\"=\"Gooise Meren\"];\n  node[\"addr:housenumber\"=\"1\"][\"addr:city\"=\"Huizen\"];\n  node[\"addr:housenumber\"=\"1\"][\"addr:city\"=\"Blaricum\"];\n  node[\"addr:housenumber\"=\"1\"][\"addr:city\"=\"Laren\"];\n  node[\"addr:housenumber\"=\"1\"][\"addr:city\"=\"Hilversum\"];\n  node[\"addr:housenumber\"=\"1\"][\"addr:city\"=\"Wijdemeren\"];\n);\nout body;\n>;bbox(360,360,360,360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11169,7 +11170,7 @@
     "inference_seconds": 10.4636,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"leisure\"=\"park\"];\n  way[\"landuse\"=\"grass\"];\n);\nout body;\n>;bbox(37.7749,-122.4194,37.8049,-122.3894);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11217,7 +11218,7 @@
     "inference_seconds": 10.6329,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Almeida\", \"country\"=\"Colombia\"]->.searchArea;\n(\n  node[\"amenity\"=\"school\"](area.searchArea);\n  way[\"amenity\"=\"school\"](area.searchArea);\n  relation[\"amenity\"=\"school\"](area.searchArea);\n);\nout body;\n>;bbox(3);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11234,7 +11235,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"emergency_water_suction_point\"](area:Hamburg)[\"distance\" > 10];\n);\nout body;\n>;bbox(37.7749,-122.4194,37.8049,-122.3894);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:1",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11268,8 +11269,8 @@
     "inference_seconds": 18.258,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"user\"=\"10019206\"][\"timestamp:lower\"=\"2019-07-09T00:00:00Z\"][\"timestamp:upper\"=\"2019-07-09T23:57:59Z\"];\n  way[\"user\"=\"10019206\"][\"timestamp:lower\"=\"2019-07-09T00:00:00Z\"][\"timestamp:upper\"=\"2019-07-09T23:57:59Z\"];\n);\nout body;\n>;>;b3;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11285,7 +11286,7 @@
     "inference_seconds": 9.8918,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Aalter\"]->.searchArea;\n(\n  node[\"building\"](area.searchArea)[\"addr:street\"];\n  way[\"building\"](area.searchArea)[\"addr:street\"];\n  relation[\"building\"](area.searchArea)[\"addr:street\"];\n);\nout body;\n>;bbox(3);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11317,7 +11318,7 @@
     "inference_seconds": 11.6796,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name\"=\"Runners Point\"](\"de\");\n  node[\"brand\"=\"Runners Point\"](\"de\");\n  way[\"name\"=\"Runners Point\"](\"de\");\n  way[\"brand\"=\"Runners Point\"](\"de\");\n  relation[\"name\"=\"Runners Point\"](\"de\");\n  relation[\"brand\"=\"Runners Point\"](\"de\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11482,7 +11483,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"school\"][\"operator\"=\"Federacao dos Estados Brasileiros\"](area:3600000000000);\n  node[\"amenity\"=\"college\"][\"operator\"=\"Federacao dos Estados Brasileiros\"](area:3600000000000);\n  node[\"amenity\"=\"kindergarten\"][\"operator\"=\"Federacao dos Estados Brasileiros\"](area:3600000000000);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:3",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11498,8 +11499,8 @@
     "inference_seconds": 6.8886,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"stripclub\"];\n  way[\"amenity\"=\"stripclub\"];\n  relation[\"amenity\"=\"stripclub\"];\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11531,7 +11532,7 @@
     "inference_seconds": 23.0287,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"marina\"](around:1000,48.8566,2.3522);\n  way[\"marina\"](around:1000,48.8566,2.3522);\n  node[\"dock\"](around:1000,48.8566,2.3522);\n  way[\"dock\"](around:1000,48.8566,2.3522);\n  node[\"harbour\"](around:1000,48.8566,2.3522);\n  way[\"harbour\"](around:1000,48.8566,2.3522);\n);\nout body;\n>;bbox(310);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11547,7 +11548,7 @@
     "inference_seconds": 7.5551,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"camp_site\"]({{bbox}});\n  node[\"tourism\"=\"caravan_site\"]({{bbox}});\n  node[\"tourism\"=\"pitch\"]({{bbox}});\n);\nout body;\n>;bbox:out;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11579,8 +11580,8 @@
     "inference_seconds": 11.3239,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"=\"minor\"];\n  node[\"amenity\"=\"park\"];\n  node[\"amenity\"=\"bandstand\"];\n  node[\"leisure\"=\"dog_park\"];\n  node[\"leisure\"=\"garden\"];\n  way[\"highway\"=\"track\"];\n  way[\"landuse\"=\"nature_reserve\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:7"
+      "inject_bbox:7",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11614,7 +11615,7 @@
     "inference_seconds": 9.5172,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Bremen\"]->.searchArea;\n(\n  relation[\"admin_level\"~\"^[68]$\"](area.searchArea);\n  way[\"admin_level\"~\"^[68]$\"](area.searchArea);\n  node[\"admin_level\"~\"^[68]$\"](area.searchArea);\n);\nout body;\n>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11639,7 +11640,7 @@
     "nl": "highways or buildings changed between 2016-05-18T00:18:00Z and 2016-05-18T23:59:00Z in the selected window",
     "gold_query": "[out:json][timeout:25];(way[\"highway\"]({{bbox}})(changed:\"2016-05-18T00:18:00Z\",\"2016-05-18T23:59:00Z\");way[\"building\"]({{bbox}})(changed:\"2016-05-18T00:18:00Z\",\"2016-05-18T23:59:00Z\"););out meta;>;out skel qt;",
     "raw_output": "[out:json][timeout:425][date:\"2016-05-18T00:18:00Z/2016-05-18T23:59:00Z\"];\n(way[\"highway\"](area:3600000000);node(w);way[\"building\"](area:3600000000);node(w););\nout body;\n>;out skel qt;",
-    "pred_query": "[out:json][timeout:425][date:\"2016-05-18T00:18:00Z/2016-05-18T23:59:00Z\"]\n{{geocodeArea:area:3600000000}}->.searchArea;\n(way[\"highway\"](area.searchArea);\n  node(w);\n  way[\"building\"](area.searchArea););\nout body;\n>;out skel qt;",
+    "pred_query": "[out:json][timeout:425][date:\"2016-05-18T00:18:00Z/2016-05-18T23:59:00Z\"]\n{{geocodeArea:area:3600000000}}->.searchArea;\n(way[\"highway\"](area.searchArea);\n node(w);\n way[\"building\"](area.searchArea););\nout body;\n>;out skel qt;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:7b",
     "gpu": "2080ti",
@@ -11647,7 +11648,8 @@
     "pred_query_raw": "[out:json][timeout:425][date:\"2016-05-18T00:18:00Z/2016-05-18T23:59:00Z\"];\n(way[\"highway\"](area:3600000000);node(w);way[\"building\"](area:3600000000);node(w););\nout body;\n>;out skel qt;",
     "formalize_ops": [
       "bare_place_geocode:2",
-      "dedupe_union:1"
+      "dedupe_union:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11695,8 +11697,8 @@
     "inference_seconds": 15.9244,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"](\"Oulu\", \"Ii\", \"Hailouto\", \"Kempele\", \"Liminka\", \"Lumijoki\", \"Muhos\", \"Tyrnävä\", \"Utajärvi\");\n  way[\"name\"!~\"^(?:Oulu|Ii|Hailouto|Kempele|Liminka|Lumijoki|Muhos|Tyrnävä|Utajärvi)$\"];\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:1"
+      "inject_bbox:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11712,7 +11714,7 @@
     "inference_seconds": 10.9705,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Germany\"];\narea(3600000000)->.searchArea;\n(\n  relation[\"admin_level\"=\"4\"](area.searchArea);\n  way[\"admin_level\"=\"4\"](area.searchArea);\n  node[\"admin_level\"=\"4\"](area.searchArea);\n);\nout body;\n>;bbox(3600000000);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "strip_unused_area_pivot:1"
     ],
     "formalize_changed": true
   },
@@ -11728,8 +11730,8 @@
     "inference_seconds": 11.0238,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"place_of_worship\"][\"religion\"=\"christian\"];\n  way[\"amenity\"=\"place_of_worship\"][\"religion\"=\"christian\"];\n  relation[\"amenity\"=\"place_of_worship\"][\"religion\"=\"christian\"];\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11745,8 +11747,8 @@
     "inference_seconds": 4.2859,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"natural\"=\"park\"][\"protect_class\"!~\"2\"];\n);\nout count;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:1"
+      "inject_bbox:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11809,7 +11811,7 @@
     "nl": "mtb route in current view",
     "gold_query": "[out:json][timeout:25];(node[\"route\"=\"mtb\"]({{bbox}});way[\"route\"=\"mtb\"]({{bbox}});relation[\"route\"=\"mtb\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "[out:json][timeout:425];(way[\"highway\"=\"mtb_route\"];node(w);way(w);node(w););out body;>;out skel qt;",
-    "pred_query": "[out:json][timeout:425];(way[\"highway\"=\"mtb_route\"]({{bbox}});\n  node(w);\n  way(w););out body;>;out skel qt;",
+    "pred_query": "[out:json][timeout:425];(way[\"highway\"=\"mtb_route\"]({{bbox}});\n node(w);\n way(w););out body;>;out skel qt;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:7b",
     "gpu": "2080ti",
@@ -11817,7 +11819,8 @@
     "pred_query_raw": "[out:json][timeout:425];(way[\"highway\"=\"mtb_route\"];node(w);way(w);node(w););out body;>;out skel qt;",
     "formalize_ops": [
       "dedupe_union:1",
-      "inject_bbox:1"
+      "inject_bbox:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11901,7 +11904,7 @@
     "inference_seconds": 8.5946,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"hospital\"](around:50,42.3628250000,-71.0705110000);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11933,7 +11936,7 @@
     "inference_seconds": 14.3742,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"seamark:type\"=\"buoy_lateral\"]();\n  node[\"seamark:type\"=\"buoy_special_purpose\"]();\n  node[\"seamark:type\"=\"buoy_safe_water\"]();\n  node[\"seamark:type\"=\"buoy_cardinal\"]();\n);\nout body;\n>;bbox(37.7749,-122.4194,37.8049,-122.3894);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11965,7 +11968,7 @@
     "inference_seconds": 7.6475,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"user\"=\"rowers2\"][\"area\"=\"yes\"](\"Wrocław\");\n  relation[\"user\"=\"rowers2\"][\"area\"=\"yes\"](\"Wrocław\");\n);\nout body;\n>;>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11981,7 +11984,7 @@
     "inference_seconds": 19.1317,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"=\"service\"](\n    {{bbox}}\n  );\n  way[\"highway\"=\"access\"](\n    {{bbox}}\n  );\n);\n(\n  way[\"highway\"=\"service\"](\n    {{bbox}}\n  )!>;\n  way[\"highway\"=\"access\"](\n    {{bbox}}\n  )!>;\n);\n(\n  way[\"highway\"=\"service\"](\n    {{bbox}}\n  )[\"last_edited_by\"=\"wegspotter\"][\"version\"!~\"^[0-1]$\"];\n  way[\"highway\"=\"access\"](\n    {{bbox}}\n  )[\"last_edited_by\"=\"wegspotter\"][\"version\"!~\"^[0-1]$\"];\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12031,7 +12034,7 @@
     "inference_seconds": 20.1651,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"bar\"][\"name\"~\"Cluj\"]({{bbox}});\n  node[\"amenity\"=\"bbq\"][\"name\"~\"Cluj\"]({{bbox}});\n  node[\"amenity\"=\"biergarten\"][\"name\"~\"Cluj\"]({{bbox}});\n  node[\"amenity\"=\"cafe\"][\"name\"~\"Cluj\"]({{bbox}});\n  node[\"amenity\"=\"pub\"][\"name\"~\"Cluj\"]({{bbox}});\n  node[\"amenity\"=\"restaurant\"][\"name\"~\"Cluj\"]({{bbox}});\n  node[\"amenity\"=\"food_court\"][\"name\"~\"Cluj\"]({{bbox}});\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12167,7 +12170,7 @@
     "inference_seconds": 17.9246,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"name\"](35.0000,6.0000,35.5000,6.5000);\n  way[\"name\"](51.0000,3.0000,51.5000,3.5000);\n);\nout body;\n>;bbox(35.0000,6.0000,35.5000,6.5000);\n>;bbox(51.0000,3.0000,51.5000,3.5000);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12184,7 +12187,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"doctors\"](area[\"name\"=\"Bath and North East Somerset\"]);\n  way[\"amenity\"=\"doctors\"](area[\"name\"=\"Bath and North East Somerset\"]);\n  relation[\"amenity\"=\"doctors\"](area[\"name\"=\"Bath and North East Somerset\"]);\n  node[\"amenity\"=\"clinic\"](area[\"name\"=\"Bath and North East Somerset\"]);\n  way[\"amenity\"=\"clinic\"](area[\"name\"=\"Bath and North East Somerset\"]);\n  relation[\"amenity\"=\"clinic\"](area[\"name\"=\"Bath and North East Somerset\"]);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
       "area_name_pivot:6",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12200,7 +12203,7 @@
     "inference_seconds": 5.8136,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"railway\"=\"station\"](\"de\");\n  node[\"railway\"=\"halt\"](\"de\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12248,7 +12251,7 @@
     "inference_seconds": 8.5647,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"=\"track\"][\"access\"=\"forestry\"][\"opening_date\"=\"2011\"](\"Democratic Republic of the Congo\");\n  node(w);\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12334,7 +12337,7 @@
     "inference_seconds": 10.2734,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"footway\"]({{bbox}});\n  way[\"grass\"]({{bbox}});\n  way[\"park\"]({{bbox}});\n  way[\"playground\"]({{bbox}});\n  way[\"water\"]({{bbox}});\n  way[\"monument\"]({{bbox}});\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12350,8 +12353,8 @@
     "inference_seconds": 11.3975,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"leisure\"=\"park\"];\n  node[\"leisure\"=\"garden\"];\n  node[\"leisure\"=\"recreation_ground\"];\n  node[\"leisure\"=\"playground\"];\n  node[\"leisure\"=\"pitch\"];\n  node[\"landuse\"=\"grass\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:6"
+      "inject_bbox:6",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12565,7 +12568,7 @@
     "inference_seconds": 12.4985,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Telangana\"]->.searchArea;\n(\n  relation[\"admin_level\"=\"5\"](area.searchArea);\n  way[\"admin_level\"=\"5\"](area.searchArea);\n  node[\"admin_level\"=\"5\"](area.searchArea);\n);\nout body;\n>;bbox(36.67,77.10,19.17,80.92);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12631,7 +12634,7 @@
     "inference_seconds": 9.6888,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"building\"]({{bbox}});\n  way[\"residential\"]({{bbox}});\n  relation[\"building\"]({{bbox}});\n  relation[\"residential\"]({{bbox}});\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12698,7 +12701,7 @@
     "inference_seconds": 16.2687,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"surface\"=\"paved\"](\"current\");\n  way[\"surface\"=\"asphalt\"](\"current\");\n  way[\"surface\"=\"concrete\"](\"current\");\n  way[\"surface\"=\"compacted\"](\"current\");\n  way[\"surface\"=\"unpaved\"](\"current\");\n  way[\"highway\"=\"path\"](\"current\");\n  way[\"highway\"=\"cycleway\"](\"current\");\n  way[\"highway\"=\"footway\"](\"current\");\n);\nout body;\n>;bbox(360,360,360,360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12714,7 +12717,7 @@
     "inference_seconds": 9.6097,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"solar_panel\"](\"Saint-Étienne\");\n  way[\"amenity\"=\"solar_panel\"](\"Saint-Étienne\");\n  relation[\"amenity\"=\"solar_panel\"](\"Saint-Étienne\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12730,8 +12733,8 @@
     "inference_seconds": 7.2628,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"casino\"];\n  way[\"amenity\"=\"casino\"];\n  relation[\"amenity\"=\"casino\"];\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12811,7 +12814,7 @@
     "inference_seconds": 25.4446,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"natural\"=\"nest\"][\"species\"=\"stork\"](37.0000, 22.0000, 53.0000, 40.0000);\n  way[\"natural\"=\"nest\"][\"species\"=\"stork\"](37.0000, 22.0000, 53.0000, 40.0000);\n  relation[\"natural\"=\"nest\"][\"species\"=\"stork\"](37.0000, 22.0000, 53.0000, 40.0000);\n);\nout body;\n>;bbox(37.0000, 22.0000, 53.0000, 40.0000);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12827,7 +12830,7 @@
     "inference_seconds": 10.9557,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Vinnytsia Oblast\"]->.searchArea;\n(\n  node(area.searchArea)[\"amenity\"];\n  way(area.searchArea)[\"amenity\"];\n  relation(area.searchArea)[\"amenity\"];\n);\nout body;\n>;bbox(37.63,48.23,38.23,48.83);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12959,7 +12962,7 @@
     "inference_seconds": 10.4288,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"monastery\"]({{bbox}});\n  node[\"amenity\"=\"place_of_worship\"]({{bbox}});\n  node[\"amenity\"=\"drinking_water\"]({{bbox}});\n  node[\"natural\"=\"waterfall\"]({{bbox}});\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12975,7 +12978,7 @@
     "inference_seconds": 17.5227,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"pub\"][\"name\"](37.7749,-2.2353,37.8049,-2.1853);\n  node[\"amenity\"=\"bar\"][\"name\"](37.7749,-2.2353,37.8049,-2.1853);\n);\nout body;\n>;bbox(37.7749,-2.2353,37.8049,-2.1853);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13040,7 +13043,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"heritage_site\"](area:3600000000);\n  way[\"heritage_site\"](area:3600000000);\n  relation[\"heritage_site\"](area:3600000000);\n);\nout body;\n>;bbox(37.7749,-122.4194,37.8050,-122.3800);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:3",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13072,7 +13075,7 @@
     "inference_seconds": 11.8198,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"landuse\"=\"commercial\"];\n  way[\"landuse\"=\"industrial\"];\n  way[\"landuse\"=\"education\"];\n  node(w)[\"landuse\"=\"commercial\"];\n  node(w)[\"landuse\"=\"industrial\"];\n  node(w)[\"landuse\"=\"education\"];\n);\nout body;\n>;bbox(360,360,-360,-360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13106,7 +13109,7 @@
     "inference_seconds": 13.6381,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Florida\"]->.searchArea;\n(\n  node[\"leisure\"=\"golf_course\"](area.searchArea);\n  way[\"leisure\"=\"golf_course\"](area.searchArea);\n  relation[\"leisure\"=\"golf_course\"](area.searchArea);\n);\nout body;\n>;bbox(30.267153,-82.456543,31.046384,-81.376953);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13140,8 +13143,8 @@
     "inference_seconds": 4.3578,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"email\"];\n  way[\"email\"];\n  relation[\"email\"];\n);\nout body;\n>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13175,7 +13178,7 @@
     "inference_seconds": 19.0465,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way(10019250)[\"changeset\" > \"2019-07-15T00:00:00Z\"][\"changeset\" < \"2019-07-15T23:58:59Z\"];\n  node(10019250)[\"changeset\" > \"2019-07-15T00:00:00Z\"][\"changeset\" < \"2019-07-15T23:58:59Z\"];\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13242,7 +13245,7 @@
     "inference_seconds": 17.5677,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way(8710031)[\"changeset\"][\"timestamp\"](\"2019-02-28T00:00:00Z\",\"2019-02-28T23:50:59Z\");\n  node(8710031)[\"changeset\"][\"timestamp\"](\"2019-02-28T00:00:00Z\",\"2019-02-28T23:50:59Z\");\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13340,7 +13343,7 @@
     "inference_seconds": 8.5684,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"shop\"=\"car\"](\"Spain\")\n  [\"name\"!~\"Taller|Talleres\"]\n  [\"brand\"=\"Skoda\"]\n  ![\"service\"=\"repair\"]\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13390,7 +13393,7 @@
     "inference_seconds": 8.6656,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"parking\"](\"Nantes\");\n  way[\"amenity\"=\"parking\"](\"Nantes\");\n  relation[\"amenity\"=\"parking\"](\"Nantes\");\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13454,7 +13457,7 @@
     "inference_seconds": 16.6464,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way(8484109)[\"changeset\"][\"timestamp\"](\"2018-11-21T00:00:00Z\",\"2018-11-21T23:55:59Z\");\n  node(8484109)[\"changeset\"][\"timestamp\"](\"2018-11-21T00:00:00Z\",\"2018-11-21T23:55:59Z\");\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13470,7 +13473,7 @@
     "inference_seconds": 6.6517,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"water_tower\"]({{bbox}});\n  node[\"amenity\"=\"church\"]({{bbox}});\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13479,14 +13482,15 @@
     "nl": "Ways and nodes with the uid 8710004 changed between 2019-03-05T00:00:00Z and 2019-03-05T23:57:59Z",
     "gold_query": "[out:xml][timeout:30];(way(uid:8710004)(changed:\"2019-03-05T00:00:00Z\",\"2019-03-05T23:57:59Z\");node(uid:8710004)(changed:\"2019-03-05T00:00:00Z\",\"2019-03-05T23:57:59Z\"););out meta;>;out meta qt;",
     "raw_output": "[out:json][timeout:425][date:\"2019-03-05T00:00:00Z\",\"2019-03-05T23:57:59Z\"];\n(way(8710004);node(w);way(bn);node(w););\nout bodies;>;out skel qt;",
-    "pred_query": "[out:json][timeout:425][date:\"2019-03-05T00:00:00Z\",\"2019-03-05T23:57:59Z\"];\n(way(8710004);\n  node(w);\n  way(bn););\nout bodies;>;out skel qt;",
+    "pred_query": "[out:json][timeout:425][date:\"2019-03-05T00:00:00Z\",\"2019-03-05T23:57:59Z\"];\n(way(8710004);\n node(w);\n way(bn););\nout bodies;>;out skel qt;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:7b",
     "gpu": "2080ti",
     "inference_seconds": 10.9836,
     "pred_query_raw": "[out:json][timeout:425][date:\"2019-03-05T00:00:00Z\",\"2019-03-05T23:57:59Z\"];\n(way(8710004);node(w);way(bn);node(w););\nout bodies;>;out skel qt;",
     "formalize_ops": [
-      "dedupe_union:1"
+      "dedupe_union:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13534,7 +13538,7 @@
     "inference_seconds": 24.9295,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"highway\"=\"city_limit\"](52.0,5.0,53.0,6.0);\n  way[\"highway\"=\"city_limit\"](52.0,5.0,53.0,6.0);\n  node[\"highway\"=\"crossing\"][\"crossing\"=\"zebra\"](52.0,5.0,53.0,6.0);\n  way[\"highway\"=\"crossing\"][\"crossing\"=\"zebra\"](52.0,5.0,53.0,6.0);\n  relation[\"highway\"=\"city_limit\"](52.0,5.0,53.0,6.0);\n  relation[\"highway\"=\"crossing\"][\"crossing\"=\"zebra\"](52.0,5.0,53.0,6.0);\n);\nout body;\n>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13601,7 +13605,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"bicycle_parking\"](area:\"Vlaanderen\");\n  node[\"amenity\"=\"bicycle_parking\"](area:\"Halle\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:2",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13633,7 +13637,7 @@
     "inference_seconds": 10.1366,
     "pred_query_raw": "[out:json][timeout:425];\narea(3600000000)->.searchArea;\n(\n  node[\"addr:housenumber\"](area.searchArea);\n  way[\"addr:housenumber\"](area.searchArea);\n  relation[\"addr:housenumber\"](area.searchArea);\n);\nout body;\n>;bbox(3600000000);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13649,7 +13653,7 @@
     "inference_seconds": 24.1446,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"hospital\"](51.0337, -104.9847, 51.0337, -104.9847);\n  way[\"amenity\"=\"hospital\"](51.0337, -104.9847, 51.0337, -104.9847);\n  relation[\"amenity\"=\"hospital\"](51.0337, -104.9847, 51.0337, -104.9847);\n);\nout body;\n>;bbox(38.8919, -77.0369, 38.9272, -77.0016);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13714,7 +13718,7 @@
     "inference_seconds": 13.4156,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Manipur\"]->.manipur_area;\n(\n  relation(area.manipur_area)[\"admin_level\"=\"5\"];\n  way(area.manipur_area)[\"admin_level\"=\"5\"];\n  node(area.manipur_area)[\"admin_level\"=\"5\"];\n);\nout body;\n>;bbox(37.96, 97.36, 38.00, 97.40);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13762,8 +13766,8 @@
     "inference_seconds": 16.4136,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name\"=\"Cary\"][\"wikidata\"=\"Q852665\"];\n  way[\"name\"=\"Cary\"][\"wikidata\"=\"Q852665\"];\n  relation[\"name\"=\"Cary\"][\"wikidata\"=\"Q852665\"];\n  node(w)[\"amenity\"=\"restaurant\"];\n  node(w)[\"amenity\"=\"bar\"];\n  way(w)[\"amenity\"=\"restaurant\"];\n  way(w)[\"amenity\"=\"bar\"];\n  relation(w)[\"amenity\"=\"restaurant\"];\n  relation(w)[\"amenity\"=\"bar\"];\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13879,7 +13883,7 @@
     "inference_seconds": 13.7042,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node(w)->.searchArea;\n  way[\"marina\"=\"yes\"](around:2000,.searchArea);\n  way[\"dock\"=\"yes\"](around:2000,.searchArea);\n  node(w)[\"marina\"=\"yes\"](around:2000,.searchArea);\n  node(w)[\"dock\"=\"yes\"](around:2000,.searchArea);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14009,8 +14013,8 @@
     "inference_seconds": 6.0394,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"bicycle\"=\"designated\"];\n  way[\"bicycle\"=\"permissive\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14026,8 +14030,8 @@
     "inference_seconds": 9.4315,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name\"=\"barnehage\"][\"country\"=\"Norway\"];\n  way[\"name\"=\"barnehage\"][\"country\"=\"Norway\"];\n  relation[\"name\"=\"barnehage\"][\"country\"=\"Norway\"];\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14043,8 +14047,8 @@
     "inference_seconds": 9.1542,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"changeset\" ~ \"(\\d+)\", \"created_by\" != \"DaveF\"][date:\"-1 day\"];\n  way[\"changeset\" ~ \"(\\d+)\", \"created_by\" != \"DaveF\"][date:\"-1 day\"];\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14133,16 +14137,16 @@
     "nl": "Count of overhead and overground pipelines carrying hot water or steam",
     "gold_query": "[out:csv(::count)][timeout:25];(way[\"man_made\"=\"pipeline\"][\"location\"=\"overhead\"][\"substance\"=\"hot_water\"];way[\"man_made\"=\"pipeline\"][\"location\"=\"overground\"][\"substance\"=\"hot_water\"];way[\"man_made\"=\"pipeline\"][\"location\"=\"overhead\"][\"substance\"=\"steam\"];way[\"man_made\"=\"pipeline\"][\"location\"=\"overground\"][\"substance\"=\"steam\"];);out count;",
     "raw_output": "[out:json][timeout:425];\n// gather results\n(\n  // query part for: \"overhead pipelines carrying hot water or steam\"\n  way[\"pipeline\"=\"overhead\"][\"name\"~\"hot water|steam\"];\n  node(w);\n  relation(w);\n  // query part for: \"overground pipelines carrying hot water or steam\"\n  way[\"pipeline\"=\"overground\"][\"name\"~\"hot water|steam\"];\n  node(w);\n  relation(w);\n);\n// print results\nout body;\n>;>;>;>;>;\nout skel qt;",
-    "pred_query": "[out:json][timeout:425];\n// gather results\n(// query part for: \"overhead pipelines carrying hot water or steam\"\n way[\"pipeline\"=\"overhead\"][\"name\"~\"hot water|steam\"]({{bbox}});\n  node(w);\n  relation(w);\n  // query part for: \"overground pipelines carrying hot water or steam\"\n way[\"pipeline\"=\"overground\"][\"name\"~\"hot water|steam\"]({{bbox}}););\n// print results\nout body;\n>;>;>;>;>;\nout skel qt;",
+    "pred_query": "[out:json][timeout:425];\n// gather results\n(// query part for: \"overhead pipelines carrying hot water or steam\"\n way[\"pipeline\"=\"overhead\"][\"name\"~\"hot water|steam\"]({{bbox}});\n node(w);\n relation(w);\n // query part for: \"overground pipelines carrying hot water or steam\"\n way[\"pipeline\"=\"overground\"][\"name\"~\"hot water|steam\"]({{bbox}}););\n// print results\nout body;\n>;>;>;>;>;\nout skel qt;",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
     "model": "qwen2.5-coder:7b",
     "gpu": "2080ti",
     "inference_seconds": 13.9336,
     "pred_query_raw": "[out:json][timeout:425];\n// gather results\n(\n  // query part for: \"overhead pipelines carrying hot water or steam\"\n  way[\"pipeline\"=\"overhead\"][\"name\"~\"hot water|steam\"];\n  node(w);\n  relation(w);\n  // query part for: \"overground pipelines carrying hot water or steam\"\n  way[\"pipeline\"=\"overground\"][\"name\"~\"hot water|steam\"];\n  node(w);\n  relation(w);\n);\n// print results\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "dedupe_union:2",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14208,7 +14212,7 @@
     "inference_seconds": 9.2334,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"supermarket\"][\"organic\"=\"yes\"]({{bbox}});\n  way[\"amenity\"=\"supermarket\"][\"organic\"=\"yes\"]({{bbox}});\n  relation[\"amenity\"=\"supermarket\"][\"organic\"=\"yes\"]({{bbox}});\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14274,7 +14278,7 @@
     "inference_seconds": 23.0318,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name\"=\"CRAS\"](\"Brazil\");\n  node[\"name\"=\"Centro de Referência de Assistência Social\"](\"Brazil\");\n  node[\"short_name\"=\"CRAS\"](\"Brazil\");\n  node[\"short_name\"=\"Centro de Referência de Assistência Social\"](\"Brazil\");\n);\nway[\"name\"=\"CRAS\"](\"Brazil\");\nway[\"name\"=\"Centro de Referência de Assistência Social\"](\"Brazil\");\nway[\"short_name\"=\"CRAS\"](\"Brazil\");\nway[\"short_name\"=\"Centro de Referência de Assistência Social\"](\"Brazil\");\nnode[\"amenity\"=\"social_facility\"][\"name\"!=\"outreach\"](\"Brazil\");\nway[\"amenity\"=\"social_facility\"][\"name\"!=\"outreach\"](\"Brazil\");\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14322,7 +14326,7 @@
     "inference_seconds": 16.5156,
     "pred_query_raw": "[out:json][timeout:425];\n// gather results\n(\n  // query part for: “building”\n  node[\"building\"](around:300,{{bbox}});\n  way[\"building\"](around:300,{{bbox}});\n  relation[\"building\"](around:300,{{bbox}});\n  // query part for: “highway”\n  node[\"highway\"](around:300,{{bbox}});\n  way[\"highway\"](around:300,{{bbox}});\n  relation[\"highway\"](around:300,{{bbox}});\n);\n// print results\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14338,8 +14342,8 @@
     "inference_seconds": 5.4976,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"railway\"=\"station\"];\n  node[\"railway\"=\"subway\"];\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14355,8 +14359,8 @@
     "inference_seconds": 9.2196,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"is in: city\"!~\"addr: city\"];\n  way[\"is in: city\"!~\"addr: city\"];\n  relation[\"is in: city\"!~\"addr: city\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14372,7 +14376,7 @@
     "inference_seconds": 10.9884,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"power\"=\"substation\"][\"operator\"](\"france\")->.substations;\n  way[\"power\"=\"substation\"][\"operator\"](\"france\")->.substations;\n  relation[\"power\"=\"substation\"][\"operator\"](\"france\")->.substations;\n);\n(.substations);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14397,14 +14401,15 @@
     "nl": "Ways and nodes with the uid 8610566 changed between 2018-12-03T00:00:00Z and 2018-12-03T23:55:59Z",
     "gold_query": "[out:xml][timeout:30];(way(uid:8610566)(changed:\"2018-12-03T00:00:00Z\",\"2018-12-03T23:55:59Z\");node(uid:8610566)(changed:\"2018-12-03T00:00:00Z\",\"2018-12-03T23:55:59Z\"););out meta;>;out meta qt;",
     "raw_output": "[out:json][timeout:425][date:\"2018-12-03T00:00:00Z\",\"2018-12-03T23:55:59Z\"];\n(way(8610566);node(w);way(bn);node(w););\nout body;\n>;out skel qt;",
-    "pred_query": "[out:json][timeout:425][date:\"2018-12-03T00:00:00Z\",\"2018-12-03T23:55:59Z\"];\n(way(8610566);\n  node(w);\n  way(bn););\nout body;\n>;out skel qt;",
+    "pred_query": "[out:json][timeout:425][date:\"2018-12-03T00:00:00Z\",\"2018-12-03T23:55:59Z\"];\n(way(8610566);\n node(w);\n way(bn););\nout body;\n>;out skel qt;",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
     "model": "qwen2.5-coder:7b",
     "gpu": "2080ti",
     "inference_seconds": 11.957,
     "pred_query_raw": "[out:json][timeout:425][date:\"2018-12-03T00:00:00Z\",\"2018-12-03T23:55:59Z\"];\n(way(8610566);node(w);way(bn);node(w););\nout body;\n>;out skel qt;",
     "formalize_ops": [
-      "dedupe_union:1"
+      "dedupe_union:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14436,7 +14441,7 @@
     "inference_seconds": 12.6276,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Prakasam\"]->.searchArea;\n(\n  relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"6\"](area.searchArea);\n  way[\"boundary\"=\"administrative\"][\"admin_level\"=\"6\"](area.searchArea);\n  node[\"boundary\"=\"administrative\"][\"admin_level\"=\"6\"](area.searchArea);\n);\nout body;\n>;bbox(36.0,59.0,37.0,60.0);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14486,7 +14491,7 @@
     "inference_seconds": 8.5577,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"bicycle_shop\"]({{bbox}});\n  node[\"amenity\"=\"bicycle_parking\"]({{bbox}});\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14585,8 +14590,8 @@
     "inference_seconds": 7.1714,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"pokemon\"];\n  node[\"amenity\"=\"pokestop\"];\n  node[\"amenity\"=\"pokegym\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14618,10 +14623,10 @@
     "inference_seconds": 7.5226,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"changeset\"=\"20181030000000000000000000000000000000",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "balance_brackets:+1/-0",
       "balance_parens:+1/-0",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14721,8 +14726,8 @@
     "inference_seconds": 6.5285,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"beach\"];\n  node[\"amenity\"=\"grit_bin\"];\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14739,7 +14744,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"opening_hours\"](area[\"name\"=\"Languedoc-Roussillon\"]);\n  way[\"opening_hours\"](area[\"name\"=\"Languedoc-Roussillon\"]);\n);\nout body;\n>;bbox(30,32,34,36);\nout skel qt;",
     "formalize_ops": [
       "area_name_pivot:2",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14756,7 +14761,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"fuel\"](argentina);\n  way[\"amenity\"=\"fuel\"](argentina);\n  relation[\"amenity\"=\"fuel\"](argentina);\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:3",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14820,7 +14825,7 @@
     "inference_seconds": 12.0709,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name\"=\"privé\"](\"France\");\n  way[\"name\"=\"privé\"](\"France\");\n  relation[\"name\"=\"privé\"](\"France\");\n);\n(\n  node[\"amenity\"=\"school\"](\"France\");\n  way[\"amenity\"=\"school\"](\"France\");\n  relation[\"amenity\"=\"school\"](\"France\");\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14836,8 +14841,8 @@
     "inference_seconds": 10.1064,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"changeset\"=\"8976477\"][\"date:created\"=\"2019-02-01\"];\n  node[\"changeset\"=\"8976477\"][\"date:created\"=\"2019-02-01\"];\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14887,7 +14892,7 @@
     "inference_seconds": 17.7626,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node(-27.48969,152.98160,-27.48814,152.98417);\n  way(-27.48969,152.98160,-27.48814,152.98417);\n  relation(-27.48969,152.98160,-27.48814,152.98417);\n);\nout body;\n>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14903,7 +14908,7 @@
     "inference_seconds": 8.3514,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"pub\"](around:3000,53.686595,-1.874953);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14938,7 +14943,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"shop\"=\"marketplace\"](area:3600020000);\n  way[\"shop\"=\"marketplace\"](area:3600020000);\n  relation[\"shop\"=\"marketplace\"](area:3600020000);\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:3",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14954,8 +14959,8 @@
     "inference_seconds": 7.3177,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"cuisine\"~\"regional\"];\n  way[\"cuisine\"~\"regional\"];\n  relation[\"cuisine\"~\"regional\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14987,7 +14992,7 @@
     "inference_seconds": 11.1685,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"tourism\"=\"hiking\"](\"Friuli Venezia Giulia\")\n  [\"guidepost\"=\"yes\"]\n  [\"operator\"=\"CAI\"]\n  [\"operator\"=\"C.A.I.\"]\n  [\"operator\"=\"Club Alpino Italiano\"];\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15019,7 +15024,7 @@
     "inference_seconds": 10.5668,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"=\"Landkreis Bayreuth\"]->.searchArea;\n(\n  way[\"landuse\"=\"residential\"](area.searchArea);\n  relation[\"landuse\"=\"residential\"](area.searchArea);\n);\nout body;\n>;bbox(38.0,9.0,49.0,11.0);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15051,7 +15056,7 @@
     "inference_seconds": 11.9402,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"landuse\"=\"conservation\"](\"Worcester\", \"Massachusetts\");\n  relation[\"landuse\"=\"conservation\"](\"Worcester\", \"Massachusetts\");\n  node(w);\n);\nout body;\n>;bbox(37.132, -71.505, 37.134, -71.503);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15133,7 +15138,7 @@
     "pred_query_raw": "[out:json][timeout:425];\narea[\"name\"!~\"^[a-zA-Z0-9\\s/&'\\\",.()-āū:|]\"]->.searchArea;\nnode(area.searchArea)[\"name\"!~\"^[a-zA-Z0-9\\s/&'\\\",.()-āū:|]\"];\nway(area.searchArea)[\"name\"!~\"^[a-zA-Z0-9\\s/&'\\\",.()-āū:|]\"];\nrelation(area.searchArea)[\"name\"!~\"^[a-zA-Z0-9\\s/&'\\\",.()-āū:|]\"];\nout body;>;out skel qt;",
     "formalize_ops": [
       "strip_json_escapes",
-      "strip_unused_area_pivot",
+      "strip_unused_area_pivot:1",
       "balance_brackets:+0/-1"
     ],
     "formalize_changed": true
@@ -15150,7 +15155,7 @@
     "inference_seconds": 19.2967,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"name\"~\".{16,}|/|\\\\.\"](36.0000, -24.0000, 65.0000, 12.0000);\n  node(w)[\"name\"~\".{16,}|/|\\\\.\"](36.0000, -24.0000, 65.0000, 12.0000);\n);\nout body;\n>;bbox(36.0000, -24.0000, 65.0000, 12.0000);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15182,7 +15187,7 @@
     "inference_seconds": 7.8573,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"bar\"](\"New York\", \"Washington\");\n  node[\"amenity\"=\"restaurant\"](\"София\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15199,7 +15204,7 @@
     "pred_query_raw": "[out:json][timeout:425];\nway[\"highway\"=\"residential\"][\"maxspeed\"](area:\"Ostfildern\")->.residentialWays;\nway[\"highway\"=\"residential\"][\"maxspeed\"!~\".\"](area:\"Ostfildern\")->.residentialWaysNoSpeed;\nforeach .residentialWaysNoSpeed as w {\n  way(w)[\"maxspeed\"](area:\"Ostfildern\")->.maxSpeedWays;\n  if (len(.maxSpeedWays) > 0) {\n    way(w)[\"maxspeed\"](area:\"Ostfildern\")->.maxSpeedWays;\n    out body;\n  }\n};\nout body;\n>;>;out skel qt;",
     "formalize_ops": [
       "bare_place_geocode:2",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15215,7 +15220,7 @@
     "inference_seconds": 22.0552,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way(10278878)[\"changeset\"][\"timestamp\"]>=\"2019-10-07T00:00:00Z\" and way(10278878)[\"changeset\"][\"timestamp\"]<=\"2019-10-07T23:57:59Z\";\n  node(10278878)[\"changeset\"][\"timestamp\"]>=\"2019-10-07T00:00:00Z\" and node(10278878)[\"changeset\"][\"timestamp\"]<=\"2019-10-07T23:57:59Z\";\n);\nout body;\n>;>;>;>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15232,7 +15237,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"](area[\"name\"=\"Helsinki\"])(area[\"name\"=\"Espoo\"])(area[\"name\"=\"Vantaa\"])(area[\"name\"=\"Kauniainen\"])(area[\"name\"=\"Kerava\"])(area[\"name\"=\"Sipoo\"])(area[\"name\"=\"Tuusula\"])(area[\"name\"=\"Kirkkonummi\"])(area[\"name\"=\"Siuntio\"]);\n  way[\"highway\"](\"Helsinki\", \"Espoo\", \"Vantaa\", \"Kauniainen\", \"Kerava\", \"Sipoo\", \"Tuusula\", \"Kirkkonummi\", \"Siuntio\");\n);\nway[\"highway\"]()[\"addr:housenumber\"];\nnode(w)[\"amenity\"=\"gate\"];\nout body;>;out skel qt;",
     "formalize_ops": [
       "area_name_pivot:9",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15248,7 +15253,7 @@
     "inference_seconds": 10.968,
     "pred_query_raw": "[out:json][timeout:425];\narea(3600176095)->.searchArea;\n(\n  node[\"name\"=\"городское\"](area.searchArea);\n  way[\"name\"=\"городское\"](area.searchArea);\n  relation[\"name\"=\"городское\"](area.searchArea);\n);\nout body;\n>;bbox(3600176095);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15264,7 +15269,7 @@
     "inference_seconds": 8.1665,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way(3020505);\n  node(w)[\"natural\"=\"viewpoint\"];\n);\nnode(w)[\"natural\"=\"viewpoint\"][nearby(w,3020505,500)];\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15395,7 +15400,7 @@
     "inference_seconds": 19.7924,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"bar\"]({{bbox}});\n  node[\"amenity\"=\"cafe\"]({{bbox}});\n  node[\"amenity\"=\"pub\"]({{bbox}});\n  node[\"amenity\"=\"coworking\"]({{bbox}});\n  node[\"amenity\"=\"library\"]({{bbox}});\n  node[\"amenity\"=\"arts_centre\"]({{bbox}});\n  node[\"amenity\"=\"community_centre\"]({{bbox}});\n  node[\"amenity\"=\"social_centre\"]({{bbox}});\n  node[\"amenity\"=\"internet_cafe\"]({{bbox}})[\"internet_access\"=\"public\"];\n);\nout body;\n>;>;>;>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15475,7 +15480,7 @@
     "inference_seconds": 11.2837,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"school\"][\"name\"~\"Formosa\",i](area<Formosa,Argentina>);\n  node[\"amenity\"=\"kindergarten\"][\"name\"~\"Formosa\",i](area<Formosa,Argentina>);\n  node[\"amenity\"=\"university\"][\"name\"~\"Formosa\",i](area<Formosa,Argentina>);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15509,7 +15514,7 @@
     "inference_seconds": 7.6683,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"bank\"][\"name\"=\"Bürggen\"]({{bbox}});\n  node[\"amenity\"=\"atm\"][\"name\"=\"Bürggen\"]({{bbox}});\n);\nout body;\n>;bbox:query;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15559,7 +15564,7 @@
     "inference_seconds": 22.7335,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"place\"=\"city\"](around:2000,68.9858,33.0867);\n  node[\"place\"=\"town\"](around:2000,68.9858,33.0867);\n  node[\"place\"=\"village\"](around:2000,68.9858,33.0867);\n  node[\"place\"=\"hamlet\"](around:2000,68.9858,33.0867);\n  node[\"place\"=\"isolated_dwelling\"](around:2000,68.9858,33.0867);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15576,7 +15581,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n// gather results\n(\n  // query part for: “kindergartens”\n  node[\"amenity\"=\"kindergarten\"](area:3600192796);\n);\n// print results\nout body;\n>;>;out skel qt;",
     "formalize_ops": [
       "bare_place_geocode:1",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15608,7 +15613,7 @@
     "inference_seconds": 19.5515,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"~\"path|footway|cycleway\"](\n    {{bbox}}\n  );\n  way[\"highway\"~\"path|footway|cycleway\"][\"segregated\"!=\"yes\"](\n    {{bbox}}\n  );\n  way[\"highway\"~\"path|footway|cycleway\"][\"escalator\"!=\"yes\"](\n    {{bbox}}\n  );\n  way[\"highway\"~\"path|footway|cycleway\"][\"moving_walkway\"!=\"yes\"](\n    {{bbox}}\n  );\n  way[\"highway\"~\"path|footway|cycleway\"][\"access\"=\"public\"](\n    {{bbox}}\n  );\n);\nout body;\n>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15624,7 +15629,7 @@
     "inference_seconds": 13.8238,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"addr:housenumber\"](around:1000,48.7766,8.2333);\n  node[\"addr:housenumber\"](around:1000,48.7766,8.2333);\n  relation[\"addr:housenumber\"](around:1000,48.7766,8.2333);\n);\nout body;\n>;bbox(3);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15706,7 +15711,7 @@
     "inference_seconds": 8.8508,
     "pred_query_raw": "[out:json][timeout:425];\narea[\"insee\"=\"69\"]->.searchArea;\n(\n  node[\"place\"=\"city\"](area.searchArea);\n  node[\"place\"=\"town\"](area.searchArea);\n  node[\"place\"=\"village\"](area.searchArea);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15806,9 +15811,9 @@
     "inference_seconds": 8.3545,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"tourism\"=\"hotel\"][\"country\"=\"Germany\"];\n  way[\"tourism\"=\"hotel\"][\"country\"=\"Germany\"];\n  relation[\"tourism\"=\"hotel\"][\"country\"=\"Germany\"];\n);\nnode(w)[\"email\"];\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15840,7 +15845,7 @@
     "inference_seconds": 6.6653,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"drinking_water\"](\"Sarnen\");\n  node[\"amenity\"=\"waste_basket\"](\"Sarnen\");\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15872,8 +15877,8 @@
     "inference_seconds": 13.8826,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name\"=\"Abatedouro\"][\"country\"=\"Brazil\"];\n  node[\"name\"=\"Matadouro\"][\"country\"=\"Brazil\"];\n  way[\"name\"=\"Abatedouro\"][\"country\"=\"Brazil\"];\n  way[\"name\"=\"Matadouro\"][\"country\"=\"Brazil\"];\n  relation[\"name\"=\"Abatedouro\"][\"country\"=\"Brazil\"];\n  relation[\"name\"=\"Matadouro\"][\"country\"=\"Brazil\"];\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:6"
+      "inject_bbox:6",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15890,7 +15895,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"highway\"](area:cherkasy)[\"name:en\"];\n  way[\"highway\"](area:cherkasy)[\"name:ru\"];\n);\nout body;\n>;bbox(37.95,47.05,38.15,47.25);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:2",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15922,7 +15927,7 @@
     "inference_seconds": 12.7334,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"natural\"=\"tree\"];\n  node[\"natural\"=\"tree\"];\n  way[\"highway\"=\"cycleway\"];\n  way[\"highway\"=\"footway\"];\n);\nout body;\n>;bbox(37.7749,-122.4194,37.8049,-122.3894);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15954,8 +15959,8 @@
     "inference_seconds": 11.2247,
     "pred_query_raw": "[out:json][timeout:425];\n// gather results\n(\n  // query part for: “multipolygons last edited by user \"osm_saint-louis\" with 1 or more outer rings and no inner rings”\n  way[\"user\"=\"osm_saint-louis\"][last_change_time];\n  relation[\"user\"=\"osm_saint-louis\"][last_change_time];\n);\n// print results\nout body;\n>;>;out skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -16004,7 +16009,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name\"](area:3600000000)[\"name\"~\"Bergen\"];\n  way[\"name\"](area:3600000000)[\"name\"~\"Bergen\"];\n  relation[\"name\"](area:3600000000)[\"name\"~\"Bergen\"];\n);\n(\n  way[\"highway\"](area:3600000000)[\"name\"~\"Bergen\"];\n  relation[\"highway\"](area:3600000000)[\"name\"~\"Bergen\"];\n);\n(\n  way[\"amenity\"](area:3600000000)[\"name\"~\"Bergen\"];\n  relation[\"amenity\"](area:3600000000)[\"name\"~\"Bergen\"];\n);\n(\n  way[\"shop\"](area:3600000000)[\"name\"~\"Bergen\"];\n  relation[\"shop\"](area:3600000000)[\"name\"~\"Bergen\"];\n);\n(\n  way[\"artwork\"](area:3600000000)[\"name\"~\"Bergen\"];\n  relation[\"artwork\"](area:3600000000)[\"name\"~\"Bergen\"];\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:11",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -16021,7 +16026,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"drinking_water\"](area);\n  node[\"amenity\"=\"fountain\"](area);\n  node[\"natural\"=\"spring\"](area);\n);\nout body;\n>;bbox(full);\nout skel qt;",
     "formalize_ops": [
       "bare_area_filter_to_bbox:3",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -16101,7 +16106,7 @@
     "inference_seconds": 11.6381,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node(around:100,51.1080643,17.0647986);\n  way(around:100,51.1080643,17.0647986);\n  relation(around:100,51.1080643,17.0647986);\n);\nout count;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -16202,7 +16207,7 @@
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"social_facility\"][\"editdate\"=\"2018-10-27\"]( Philippines );\n  node[\"amenity\"=\"ngo\"][\"editdate\"=\"2018-10-27\"]( Philippines );\n);\nout body;\n>;bbox(36.204,125.604,19.951,121.774);\nout skel qt;",
     "formalize_ops": [
       "bare_place_geocode:2",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -16218,7 +16223,7 @@
     "inference_seconds": 23.0799,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"addr:street\"]();\n  node[\"amenity\"]();\n  node[\"barrier\"]();\n  node[\"highway\"]();\n  node[\"man_made\"]();\n  node[\"natural\"]();\n  node[\"shop\"]();\n  node[\"tourism\"]();\n);\n(\n  way[\"addr:street\"]();\n  way[\"amenity\"]();\n  way[\"barrier\"]();\n  way[\"highway\"]();\n  way[\"man_made\"]();\n  way[\"natural\"]();\n  way[\"shop\"]();\n  way[\"tourism\"]();\n);\n(\n  relation[\"addr:street\"]();\n  relation[\"amenity\"]();\n  relation[\"barrier\"]();\n  relation[\"highway\"]();\n  relation[\"man_made\"]();\n  relation[\"natural\"]();\n  relation[\"shop\"]();\n  relation[\"tourism\"]();\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -16234,8 +16239,8 @@
     "inference_seconds": 19.6835,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"name\"=\"Ipeúna\"];\n  way[\"name\"=\"Ipeúna\"];\n  rel[\"name\"=\"Ipeúna\"];\n);\nnode(w)[\"place\"~\"city|town|village\"];\nway(w)[\"place\"~\"city|town|village\"];\nrel(w)[\"place\"~\"city|town|village\"];\nnode(w)[\"place\"~\"city|town|village\"] within 150000;\nway(w)[\"place\"~\"city|town|village\"] within 150000;\nrel(w)[\"place\"~\"city|town|village\"] within 150000;\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -16267,7 +16272,7 @@
     "inference_seconds": 23.6116,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"tourism\"=\"museum\"]({{bbox}});\n  node[\"tourism\"=\"gallery\"]({{bbox}});\n  node[\"historic\"=\"memorial\"]({{bbox}});\n  node[\"historic\"=\"monument\"]({{bbox}});\n  way[\"tourism\"=\"museum\"]({{bbox}});\n  way[\"tourism\"=\"gallery\"]({{bbox}});\n  way[\"historic\"=\"memorial\"]({{bbox}});\n  way[\"historic\"=\"monument\"]({{bbox}});\n  relation[\"tourism\"=\"museum\"]({{bbox}});\n  relation[\"tourism\"=\"gallery\"]({{bbox}});\n  relation[\"historic\"=\"memorial\"]({{bbox}});\n  relation[\"historic\"=\"monument\"]({{bbox}});\n  way[\"highway\"]({{bbox}});\n);\nout body;\n>;bbox;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -16334,7 +16339,7 @@
     "inference_seconds": 6.8351,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"shop\"=\"alcohol\"]({{bbox}});\n  node[\"shop\"=\"supermarket\"]({{bbox}});\n);\nout body;\n>;bbox:query;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -16350,8 +16355,8 @@
     "inference_seconds": 10.5898,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  way[\"boundary\"=\"administrative\"][\"admin_level\"=\"2\"][\"country\"=\"AT\"];\n  way[\"boundary\"=\"administrative\"][\"admin_level\"=\"2\"][\"country\"=\"CH\"];\n  node(w)[\"amenity\"=\"charging_station\"];\n);\nout body;\n>;bbox(360);\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -16417,7 +16422,7 @@
     "inference_seconds": 10.3374,
     "pred_query_raw": "[out:json][timeout:425];\n(\n  node[\"amenity\"=\"pharmacy\"][\"name:Sachsen\"](\n    [\"website\"~\".*\"]\n    [\"opening_hours:url\"~\".*\"]\n  );\n  node[\"amenity\"=\"pharmacy\"][\"name:Sachsen\"](\n    [\"opening_hours\"!~\".*\"]\n  );\n);\nout body;\n>;>;>;>;>;\nout skel qt;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   }

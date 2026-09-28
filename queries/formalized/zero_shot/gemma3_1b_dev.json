@@ -20,17 +20,17 @@
     "nl": "Tram railways in Magnitogorsk which are not located in a railway yard and without spur, siding or crossover tracks",
     "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Magnitogorsk\"}}->.searchArea;way[\"railway\"=\"tram\"][\"service\"!=\"yard\"][\"service\"!=\"spur\"][\"service\"!=\"siding\"][\"service\"!=\"crossover\"](area.searchArea);out;>;out skel;",
     "raw_output": "`[out:json];\n(\n  node[\"railway_yard\"][railway_type] = “not”;\n  node[\"not_railway_yard\"][railway_type] = “not”;\n  relation[\"railway_type\"] = “not”;\n  node[\"not_railway_yard\"][railway_type] = “not”;\n  relation[\"railway_type\"] = “not”;\n  out:features(\n    \"railway_type\"->“not”;\n    \"railway_yard\"->“not”;\n    \"not_railway_yard\"->“not”;\n    \"not_railway_yard\"->“not”;\n    \"railway_type\"->“not”;\n  );\n);\n`",
-    "pred_query": "[out:json];\n(node[\"railway_yard\"][railway_type]({{bbox}}) = “not”;\n  node[\"not_railway_yard\"][railway_type]({{bbox}}) = “not”;\n  relation[\"railway_type\"]({{bbox}}) = “not”;\n  out:features(\n \"railway_type\"->“not”;\n \"railway_yard\"->“not”;\n \"not_railway_yard\"->“not”;\n \"not_railway_yard\"->“not”;\n \"railway_type\"->“not”;\n ););\n`;",
+    "pred_query": "[out:json];\n(node[\"railway_yard\"][railway_type]({{bbox}}) = “not”;\n node[\"not_railway_yard\"][railway_type]({{bbox}}) = “not”;\n relation[\"railway_type\"]({{bbox}}) = “not”;\n out:features(\n \"railway_type\"->“not”;\n \"railway_yard\"->“not”;\n \"not_railway_yard\"->“not”;\n \"not_railway_yard\"->“not”;\n \"railway_type\"->“not”;\n ););\n`;",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
     "model": "gemma3:1b",
     "gpu": "2080ti",
     "inference_seconds": 13.9905,
     "pred_query_raw": "[out:json];\n(\n  node[\"railway_yard\"][railway_type] = “not”;\n  node[\"not_railway_yard\"][railway_type] = “not”;\n  relation[\"railway_type\"] = “not”;\n  node[\"not_railway_yard\"][railway_type] = “not”;\n  relation[\"railway_type\"] = “not”;\n  out:features(\n    \"railway_type\"->“not”;\n    \"railway_yard\"->“not”;\n    \"not_railway_yard\"->“not”;\n    \"not_railway_yard\"->“not”;\n    \"railway_type\"->“not”;\n  );\n);\n`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "dedupe_union:2",
       "inject_bbox:3",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -46,7 +46,7 @@
     "inference_seconds": 15.2553,
     "pred_query_raw": "[out:json];\n<addmember node geom=“lat”=38.3788“lon”=0.8577“label”=“Glass and clothes recycling”  >;\n<addmember node geom=“lat”=38.3788“lon”=0.8577“label”=“Clothes recycling”  >;\n<addmember node geom=“lat”=38.3788“lon”=0.8577“label”=“Glass recycling”  >;\n<addmember node geom=“lat”=38.3788“lon”=0.8577“label”=“Recycling”  >;\n</addmember>;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -62,7 +62,7 @@
     "inference_seconds": 4.5411,
     "pred_query_raw": "[out:json];\n(\n  node(7725447)\n  way(7725447)\n);\nreturn;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -110,8 +110,8 @@
     "inference_seconds": 3.781,
     "pred_query_raw": "[out:json];\n(\n  node[\"railway\"=\"railway\"]({{bbox}});\n  way[\"railway\"=\"railway\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -143,8 +143,8 @@
     "inference_seconds": 10.664,
     "pred_query_raw": "[out:json];\n(\n  node(34.1133238, 71.9876778);\n  way(34.1133238, 71.9876778);\n  relation(34.1133238, 71.9876778);\n  amenity(3);\n  label(\"emergency_access\");\n  visited(1);\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -208,7 +208,7 @@
     "inference_seconds": 7.1176,
     "pred_query_raw": "[out:json];\n// Find gas stations\n(\n  node(\n    [\"highway\", \"gas_station\"]\n  );\n  way(\n    [\"gas_station\"]\n  );\n);\n// Filter by Ukraine\n(\n  node(\n    [\"country\", \"Ukraine\"]\n  );\n  way(\n    [\"gas_station\"]\n  );\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -256,7 +256,7 @@
     "inference_seconds": 11.7725,
     "pred_query_raw": "[out:json];\n(\n  node(35.66668488888888);\n  way(35.66668488888888);\n  relation(35.66668488888888);\n  annotate(\n    \"user_id\" => 9388982,\n    \"date\" => \"2019-08-02\",\n    \"time_range\" => \"00:00:00 - 23:55:59\"\n  );\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -272,7 +272,7 @@
     "inference_seconds": 5.9335,
     "pred_query_raw": "[out:json];\n// Admin level 5 in Maroc\n(\n  node(around:3600) मिस्र;\n  way(around:3600)  المرسلات;\n  relation(around:3600)  المرسلات;\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -387,10 +387,10 @@
     "inference_seconds": 5.4094,
     "pred_query_raw": "[out:node[id=\"microbrewery\"]]-> .  [out:node[id=\"microbrewery\"]]-> .  [out:node[id=\"brewpub\"]]-> .  [out:node[id=\"brewpub\"]]-> .]`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:4",
       "balance_brackets:+0/-1",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -406,8 +406,8 @@
     "inference_seconds": 4.8044,
     "pred_query_raw": "[out:json];\n(\n  node[\"main\"]({{bbox}(0,0,0,0))\n  way[\"main\"]({{bbox}(0,0,0,0))\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -488,8 +488,8 @@
     "inference_seconds": 15.1515,
     "pred_query_raw": "[out:json];\n// Find power lines\n(\n  node[\"power line\"]({{bbox}});\n  way[\"power line\"]({{bbox}});\n  relation[\"power line\"]({{bbox}});\n);\n// Filter by current view\n(\n  node[\"power line\"]({{bbox}});\n  way[\"power line\"]({{bbox}});\n  relation[\"power line\"]({{bbox}});\n);\n// Remove overlapping lines\n(\n  node[\"power line\"]({{bbox}});\n  way[\"power line\"]({{bbox}});\n  relation[\"power line\"]({{bbox}});\n);\n);\n//  Remove lines that are not connected\n(\n  node[\"power line\"]({{bbox}});\n  way[\"power line\"]({{bbox}});\n  relation[\"power line\"]({{bbox}});\n);\n);\n//  Remove lines that are not connected\n(\n  node[\"power line\"]({{bbox}});\n  way[\"power line\"]({{bbox}});\n  relation[\"power line\"]({{bbox}});\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-2"
+      "balance_parens:+0/-2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -537,8 +537,8 @@
     "inference_seconds": 10.3413,
     "pred_query_raw": "[out:json];\n(\n  // Find subdistricts\n  node[\"subdistrict\"]({{bbox}});\n  way[\"subdistrict\"]({{bbox}});\n  relation[\"subdistrict\"]({{bbox}});\n);\n// Filter by Chhattisgarh\n  // Find the subdistricts within Chhattisgarh\n  node[\"state\"=\"Chhattisgarh\"]({{bbox}});\n  way[\"state\"=\" Chhattisgarh\"]({{bbox}});\n  relation[\"state\"=\" Chhattisgarh\"]({{bbox}});\n);\n// Extract the boundaries\n  // Extract the boundaries of the subdistricts\n  out geom;\n  out geom;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -554,7 +554,7 @@
     "inference_seconds": 10.1709,
     "pred_query_raw": "[out:json];\n(\n  node(7863709)\n  way(7863709)\n  relation(7863709)\n  annotate(\n    \"timestamp\" => \"2018-08-01 00:00:00\",\n    \"location\" => \"12.3456789\",\n    \"duration\" => \"23:30:59\"\n  );\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -586,8 +586,8 @@
     "inference_seconds": 6.1828,
     "pred_query_raw": "[out:json];\n(\n  node(around.id:1000000) -> houseInfo;\n  way(around.id:1000000) -> houseInfo;\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -619,8 +619,8 @@
     "inference_seconds": 4.6756,
     "pred_query_raw": "[out:json];\n(\n  node[\"name\"] -> .nodes\n  way[\"name\"] -> .edges\n  relation[\"name\"] -> .edges\n);\n>;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -684,8 +684,8 @@
     "inference_seconds": 7.6659,
     "pred_query_raw": "[out:json]; out = gr . . .  node[\"name\"]  and  node[\"type\"]  and  node[\"name\"]  and  node[\"population\"]  and  node[\"name\"]  and  node[\"lat\"]  and  node[\"lon\"]  and  gt .  “South West Michigan”  and  “town”  and  “city” and “village”`;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:7"
+      "inject_bbox:7",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -701,8 +701,8 @@
     "inference_seconds": 10.0429,
     "pred_query_raw": "[out:json];\n(\n  node(around:300) मिस\n  way(around:300) मिस\n  relation(around:300) मिस\n);\n(\n  node(around:100) Zamenhof\n  way(around:100) Zamenhof\n  relation(around:100) Zamenhof\n);\n(\n  node(around:100) Esperanto\n  way(around:100) Esperanto\n  relation(around:100) Esperanto\n);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -800,8 +800,8 @@
     "inference_seconds": 4.2927,
     "pred_query_raw": "[out:json];\n(\n  node(id=9847941);\n  way(id=9847941);\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -997,8 +997,8 @@
     "inference_seconds": 7.2195,
     "pred_query_raw": "(\n  node(10210173)\n  way(10210173)\n  [];\n  for(node(10210173) -> n)\n  country(51005)\n  out=node(n);\n  for(way(n) -> w)\n  [\n    node(w);\n    way(w);\n  ];\n)",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1014,8 +1014,8 @@
     "inference_seconds": 9.2238,
     "pred_query_raw": "[out:json];\n(\n  node[\"traffic_signal\"]({{context}});\n  way[\"traffic_signal\"]({{context}});\n  relation[\"traffic_signal\"]({{context}});\n);\n  \n  node[\"sound\"]({{context}});\n  way[\"sound\"]({{context}});\n  relation[\"sound\"]({{context}});\n);\n  \n  node[\"crossing_permitted\"]({{context}});\n  way[\"crossing_permitted\"]({{context}});\n  relation[\"crossing_permitted\"]({{context}});\n);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-3"
+      "balance_parens:+0/-3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1031,8 +1031,8 @@
     "inference_seconds": 4.0468,
     "pred_query_raw": "[out:json];\n(\n  node[\"ref\"]({{bbox}});\n  way[\"ref\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1212,8 +1212,8 @@
     "inference_seconds": 6.0042,
     "pred_query_raw": "[out:json];\n(\n  node[\"features\"]({{bbox}});\n  way[\"features\"]({{bbox}});\n  relation[\"features\"]({{bbox}});\n);\nout:shape;\nout:area;\nout:bounds;\n>;\n  visited[area];\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1277,7 +1277,7 @@
     "inference_seconds": 4.1671,
     "pred_query_raw": "[out:json];\n(\n  node(10019212);\n  way(10019212);\n  relation(10019212);\n  amenity(walkway);\n  visiting(1);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1286,16 +1286,16 @@
     "nl": "motorway junction in Brunei",
     "gold_query": "[out:xml][timeout:2500];{{geocodeArea:\"Brunei\"}}->.searchArea;(node[\"highway\"=\"motorway_junction\"](area.searchArea););out meta;>;out skel qt;",
     "raw_output": "```overpass\n[out:json];\n(\n  node(3177878) -> .junctions[id=3177878];\n  way(3177878) -> .junctions[id=3177878];\n  way(3177878) -> .junctions[id=3177878];\n);\nout;\n```",
-    "pred_query": "[out:json];\n(node(3177878) -> .junctions[id=3177878];\n  way(3177878) -> .junctions[id=3177878];);\nout; >;\nout skel qt;",
+    "pred_query": "[out:json];\n(node(3177878) -> .junctions[id=3177878];\n way(3177878) -> .junctions[id=3177878];);\nout; >;\nout skel qt;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "gemma3:1b",
     "gpu": "2080ti",
     "inference_seconds": 9.0335,
     "pred_query_raw": "[out:json];\n(\n  node(3177878) -> .junctions[id=3177878];\n  way(3177878) -> .junctions[id=3177878];\n  way(3177878) -> .junctions[id=3177878];\n);\nout;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "dedupe_union:1"
+      "dedupe_union:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1407,7 +1407,7 @@
     "inference_seconds": 4.7899,
     "pred_query_raw": "[out:json];\n(\n  node(around:300) -> . allotments;\n  way(around:300) -> . allotments;\n  relation(around:300) -> . allotments;\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1423,7 +1423,7 @@
     "inference_seconds": 8.3369,
     "pred_query_raw": "[out:json];\n(\n  node(317777777)\n  way(317777777)\n  relation(317777777)\n  amenity:motorway\n  label:junction\n  bounds:317777777,317777777\n  tags:\n    highway:motorway\n    fuel:yes\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1432,18 +1432,18 @@
     "nl": "unserviced camp sites",
     "gold_query": "[out:xml][timeout:600];nwr[\"camp_site\"][\"camp_site\"!=\"camp_pitch\"][\"camp_site\"!=\"pitch\"][\"camp_site\"!=\"reception\"][\"camp_site\"!=\"basic\"][\"camp_site\"!=\"serviced\"][\"camp_site\"!=\"standard\"][\"camp_site\"!=\"deluxe\"][\"camp_site\"!=\"yes\"][\"camp_site\"!=\"no\"];out meta qt;>;out meta qt;",
     "raw_output": "```overpass\n[out:json];\n(\n  node[\"amen=camp_site\"; \"type=camp_site\"; \"lat=49.99\"; \"lon=12.49\"];\n  way[\"amen=camp_site\"; \"type=camp_site\"];\n  relation[\"amen=camp_site\"; \"type=camp_site\"];\n);\n```",
-    "pred_query": "[out:json];\n(node[\"amen=camp_site\";\n  \"type=camp_site\";\n  \"lat=49.99\";\n  \"lon=12.49\"]({{bbox}});\n  way[\"amen=camp_site\";\n  \"type=camp_site\"]({{bbox}});\n  relation[\"amen=camp_site\";);];",
+    "pred_query": "[out:json];\n(node[\"amen=camp_site\";\n \"type=camp_site\";\n \"lat=49.99\";\n \"lon=12.49\"]({{bbox}});\n way[\"amen=camp_site\";\n \"type=camp_site\"]({{bbox}});\n relation[\"amen=camp_site\";);];",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
     "model": "gemma3:1b",
     "gpu": "2080ti",
     "inference_seconds": 8.4014,
     "pred_query_raw": "[out:json];\n(\n  node[\"amen=camp_site\"; \"type=camp_site\"; \"lat=49.99\"; \"lon=12.49\"];\n  way[\"amen=camp_site\"; \"type=camp_site\"];\n  relation[\"amen=camp_site\"; \"type=camp_site\"];\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "dedupe_union:1",
       "inject_bbox:2",
       "balance_brackets:+1/-0",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1555,8 +1555,8 @@
     "inference_seconds": 3.9109,
     "pred_query_raw": "[out:json];\n(\n  node[\"roundabout\"]({{bbox}});\n  way[\"roundabout\"]({{bbox}});\n);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1572,9 +1572,9 @@
     "inference_seconds": 8.6427,
     "pred_query_raw": "[out:json];\n(\n  node[\"energy\"][where=\"type\"]=“wind power” and\n  way[\"energy\"][where=\"type\"]=“wind power” and\n  relation[\"energy\"][where=\"type\"]=“wind power” and\n  amenity[\"energy\"][where=\"type\"]=“wind power” and\n  bounds[\"France\"] and\n  bounds[\"France\"][where=\"country\"]=“France”\n);\n`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:3",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1639,8 +1639,8 @@
     "inference_seconds": 27.5419,
     "pred_query_raw": "[out:json];\n// Find parking lots\n(\n  node[\"amenity\"=\"parking\"]({{bbox}});\n  way[\"amenity\"=\"parking\"]({{bbox}});\n);\n// Find public transport connections\n(\n  node[\"amenity\"=\"bus\"]({{bbox}});\n  way[\"amenity\"=\"bus\"]({{bbox}});\n  node[\"amenity\"=\"train\"]({{bbox}});\n  way[\"amenity\"=\"train\"]({{bbox}});\n);\n// Find connections to city centres\n(\n  node[\"amenity\"=\"station\"]({{bbox}});\n  way[\"amenity\"=\"station\"]({{bbox}});\n  node[\"amenity\"=\"bus\"]({{bbox}});\n  way[\"amenity\"=\"bus\"]({{bbox}});\n  node[\"amenity\"=\"train\"]({{bbox}});\n  way[\"amenity\"=\"train\"]({{bbox}});\n);\n);\n// Find people heading to city centres\n(\n  node[\"amenity\"=\"station\"]({{bbox}});\n  way[\"amenity\"=\"station\"]({{bbox}});\n  node[\"amenity\"=\"bus\"]({{bbox}});\n  way[\"amenity\"=\"bus\"]({{bbox}});\n  node[\"amenity\"=\"train\"]({{bbox}});\n  way[\"amenity\"=\"train\"]({{bbox}});\n);\n);\n// Filter by current view\n(\n  node[\"amenity\"=\"parking\"]({{bbox}});\n  way[\"amenity\"=\"parking\"]({{bbox}});\n  node[\"amenity\"=\"bus\"]({{bbox}});\n  way[\"amenity\"=\"bus\"]({{bbox}});\n  node[\"amenity\"=\"train\"]({{bbox}});\n  way[\"amenity\"=\"train\"]({{bbox}});\n);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-3"
+      "balance_parens:+0/-3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1672,8 +1672,8 @@
     "inference_seconds": 4.3311,
     "pred_query_raw": "[out:json];\n(\n  node(around:1000)[\"highway\"=\"trunk\"]\n  way(around:1000)[\"trunk\"]\n);\nout;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1737,7 +1737,7 @@
     "inference_seconds": 6.8209,
     "pred_query_raw": "[out:json];\n// Find chapels in Hoya de Huesca\n(\n  node[\"building:chapel\"](\n    \"Hoya de Huesca\"\n  )\n);\n// Find chapels in Plana de Uesca\n(\n  node[\"building:chapel\"](\n    \"Plana de Uesca\"\n  )\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1785,9 +1785,9 @@
     "inference_seconds": 4.2019,
     "pred_query_raw": "[out:json];\n(\n  node[\"amen\"; \"type\"=\"road\"];\n  way[\"type\"=\"road\"];\n  relation[\"type\"=\"road\"];\n);\nout:shape(area_weight=1);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -1995,8 +1995,8 @@
     "inference_seconds": 5.0513,
     "pred_query_raw": "[out:json];\n(\n  node[\"waste_disposal\"] .-> 1;\n  way[\"waste_disposal\"] .-> 1;\n  relation[\"waste_disposal\"] .-> 1;\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2028,7 +2028,7 @@
     "inference_seconds": 17.3374,
     "pred_query_raw": "[out:json];\n// Find changes made by user 8392776 from 2018-07-04 06:00:00 to 2018-07-04 11:59:59\n(\n  node(8392776)\n  relation(8392776)\n  mbr(71329237, 71329393)\n  where target = \"node\"\n  and target[\"id\"] = 8392776\n  and target[\"time\"] >= \"2018-07-04 06:00:00\"\n  and target[\"time\"] <= \"2018-07-04 11:59:59\"\n)\n>;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2044,7 +2044,7 @@
     "inference_seconds": 7.4005,
     "pred_query_raw": "[out:json];\n// Find carpool parking spots\n(\n  node[\"parking\"=\"carpool\"]({{bbox}});\n  way[\"parking\"=\"carpool\"]({{bbox}});\n  relation[\"parking\"=\"carpool\"]({{bbox}});\n);\n// Find carpool parking spots in Groningen\nout body;\nout geom;\nout explore;\nout;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2076,9 +2076,9 @@
     "inference_seconds": 5.2862,
     "pred_query_raw": "[out:json];\n// Find shops named Vögele\n(\n  node[\"name\"] = \"Vögele\"\n  way[\"id\"] = \"1\"\n  relation[\"name\"] = \"Shop\"\n);\n// Extract the shops\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2126,7 +2126,7 @@
     "inference_seconds": 8.338,
     "pred_query_raw": "[out:json];\n// Find the administrative boundary of the Communauté de communes Lodévois et Larzac\n(\n  node[\"admin\":8]({{bbox}});\n  way[\"admin\":8]({{bbox}});\n  relation[\"admin\":8]({{bbox}});\n);\n// Extract the boundary\nbounds;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2256,8 +2256,8 @@
     "inference_seconds": 7.8608,
     "pred_query_raw": "[out:json];\n(\n  node(around.1000.0, 300) -> .highway;\n  way(around.1000.0, 300) -> .highway;\n  relation(around.1000.0, 300) -> .highway;\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2289,8 +2289,8 @@
     "inference_seconds": 10.3714,
     "pred_query_raw": "[out:json];\n(\n  // Find pharmacies in Thüringen\n  node[\"key\"=\"pharmacy\"]({{bbox}});\n  way[\"key\"=\"pharmacy\"]({{bbox}});\n  relation[\"key\"=\"pharmacy\"]({{bbox}});\n);\n// Filter by tagged key\n  (\n    filter[\"key\"=\"pharmacy\"]({{bbox}});\n  );\n// Filter by not having opening hours\n  (\n    filter[\"key\"=\"opening_hours:url\"]({{bbox}});\n  );\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2322,7 +2322,7 @@
     "inference_seconds": 6.5893,
     "pred_query_raw": "[out:json];\n(\n  node(38.34, 49.98) -> cafe;\n  way(38.34, 49.98) -> cafe;\n  relation(38.34, 49.98) -> cafe;\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2418,7 +2418,7 @@
     "inference_seconds": 79.9788,
     "pred_query_raw": "[out:json];\n// Find rivers in Friuli Venezia Giulia\n(\n  node[\"river\"]({{bbox}});\n  way[\"river\"]({{bbox}});\n  relation[\"river\"]({{bbox}});\n);\n// Filter by water body type\n(\n  node[\"water\"]({{bbox}});\n  way[\"water\"]({{bbox}});\n  relation[\"water\"]({{bbox}});\n);\n// Find rivers with a certain length\n(\n  node[\"length\"]({{bbox}});\n  way[\"length\"]({{bbox}});\n  relation[\"length\"]({{bbox}});\n);\n// Find rivers with a certain width\n(\n  node[\"width\"]({{bbox}});\n  way[\"width\"]({{bbox}});\n  relation[\"width\"]({{bbox}});\n);\n// Find rivers with a certain flow\n(\n  node[\"flow\"]({{bbox}});\n  way[\"flow\"]({{bbox}});\n  relation[\"flow\"]({{bbox}});\n);\n// Find rivers with a certain color\n(\n  node[\"color\"]({{bbox}});\n  way[\"color\"]({{bbox}});\n  relation[\"color\"]({{bbox}});\n);\n// Find rivers with a certain name\n(\n  node[\"name\"]({{bbox}});\n  way[\"name\"]({{bbox}});\n  relation[\"name\"]({{bbox}});\n);\n// Find rivers with a certain type\n(\n  node[\"type\"]({{bbox}});\n  way[\"type\"]({{bbox}});\n  relation[\"type\"]({{bbox}});\n);\n// Find rivers with a certain flow rate\n(\n  node[\"flow\"]({{bbox}});\n  way[\"flow\"]({{bbox}});\n  relation[\"flow\"]({{bbox}});\n);\n// Find rivers with a certain flow direction\n(\n  node[\"flow\"]({{bbox}});\n  way[\"flow\"]({{bbox}});\n  relation[\"flow\"]({{bbox}});\n);\n// Find rivers with a certain water body type\n(\n  node[\"water\"]({{bbox}});\n  way[\"water\"]({{bbox}});\n  relation[\"water\"]({{bbox}});\n);\n// Find rivers with a certain flow direction\n(\n  node[\"flow\"]({{bbox}});\n  way[\"flow\"]({{bbox}});\n  relation[\"flow\"]({{bbox}});\n);\n// Find rivers with a certain water body type\n(\n  node[\"water\"]({{bbox}});\n  way[\"water\"]({{bbox}});\n  relation[\"water\"]({{bbox}});\n);\n// Find rivers with a certain flow direction\n(\n  node[\"flow\"]({{bbox}});\n  way[\"flow\"]({{bbox}});\n  relation[\"flow\"]({{bbox}});\n);\n// Find rivers with a certain water body type\n(\n  node[\"water\"]({{bbox}});\n  way[\"water\"]({{bbox}});\n  relation[\"water\"]({{bbox}});\n);\n// Find rivers with a certain flow direction\n(\n  node[\"flow\"]({{bbox}});\n  way[\"flow\"]({{bbox}});\n  relation[\"flow\"]({{bbox}});\n);\n// Find rivers with a certain water body type\n(\n  node[\"water\"]({{bbox}});\n  way[\"water\"]({{bbox}});\n  relation[\"water\"]({{bbox}});\n);\n// Find rivers with a certain flow direction\n(\n  node[\"flow\"]({{bbox}});\n  way[\"flow\"]({{bbox}});\n  relation[\"flow\"]({{bbox}});\n);\n// Find rivers with a certain water body type\n(\n  node[\"water\"]({{bbox}});\n  way[\"water\"]({{bbox}});\n  relation[\"water\"]({{bbox}});\n);\n// Find rivers with a certain flow direction\n(\n  node[\"flow\"]({{bbox}});\n  way[\"flow\"]({{bbox}});\n  relation[\"flow\"]({{bbox}});\n);\n// Find rivers with a certain water body type\n(\n  node[\"water\"]({{bbox}});\n  way[\"water\"]({{bbox}});\n  relation[\"water\"]({{bbox}});\n);\n// Find rivers with a certain flow direction\n(\n  node[\"flow\"]({{bbox}});\n  way[\"flow\"]({{bbox}});\n  relation[\"flow\"]({{bbox}});\n);\n// Find rivers with a certain water body type\n(\n  node[\"water\"]({{bbox}});\n  way[\"water\"]({{bbox}});\n  relation[\"water\"]({{bbox}});\n);\n// Find rivers with a certain flow direction\n(\n  node[\"flow\"]({{bbox}});\n  way[\"flow\"]({{bbox}});\n  relation[\"flow\"]({{bbox}});\n);\n// Find rivers with a certain water body type\n(\n  node[\"water\"]({{bbox}});\n  way[\"water\"]({{bbox}});\n  relation[\"water\"]({{bbox}});\n);\n// Find rivers with a certain flow direction\n(\n  node[\"flow\"]({{bbox}});\n  way[\"flow\"]({{bbox}});\n  relation[\"flow\"]({{bbox}});\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2467,9 +2467,9 @@
     "inference_seconds": 3.5244,
     "pred_query_raw": "[out:json];\n(\n  node[\"Zara\"] .?;\n  way[\"Zara\"] .?;\n  relation[\"Zara\"] .?;\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2517,8 +2517,8 @@
     "inference_seconds": 3.5924,
     "pred_query_raw": "[out:json];\n(\n  node[\"substance\"]({{location}});\n  way[\"substance\"]({{location}});\n  relation[\"substance\"]({{location}});\n);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2664,9 +2664,9 @@
     "inference_seconds": 6.272,
     "pred_query_raw": "[out:json];\n(\n  node[\"amenity\"=\"marketplace\"] with $building and\n  area > 5000 and\n  not (\"building\" or \"building_interior\") and\n  not (\"inside\" or \"within\") and\n  not (\"building_type\" = \"building\")\n);\n`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:1",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2682,8 +2682,8 @@
     "inference_seconds": 9.152,
     "pred_query_raw": "(\n  node(9447075)\n  way(9447075)\n  [];\n  way(9447075)[.];\n  node(2019-04-02T00:00:00Z)\n  node(2019-04-02T23:55:59Z)\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2699,8 +2699,8 @@
     "inference_seconds": 5.9068,
     "pred_query_raw": "[out:json];\n(\n  node[\"highway\"=\"bicycle\" or \"highway\"=\"motorcycle\"](\n    around:1000\n  );\n  way[\"highway\"=\"bicycle\" or \"highway\"=\"motorcycle\"](\n    around:1000\n  );\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2757,18 +2757,18 @@
     "nl": "show borders of the country Argentia, the state called Salta and the municipal borders of Argentina",
     "gold_query": "[out:json];area[\"boundary\"=\"administrative\"][\"admin_level\"=\"2\"][\"ISO3166-1\"=\"AR\"]->.country;out;area[\"boundary\"=\"administrative\"][\"admin_level\"][\"name\"~\"Salta\"](area.country)->.state;out;(relation[\"admin_level\"~\"[7|8]\"](area.country);relation(r););out geom;",
     "raw_output": "```overpass\n[out:json];\n// Find the country Argentia\n(\n  node[\"type\"] = \"country\";\n  out geom;\n  out geom;\n  node[\"id\"] = \"ARG\";\n  out;\n);\n// Find the state Salta\n(\n  node[\"type\"] = \"state\";\n  out geom;\n  out geom;\n  node[\"id\"] = \"Salta\";\n  out;\n);\n// Find the municipal borders of Argentina\n(\n  node[\"type\"] = \"node\";\n  out geom;\n  out geom;\n  node[\"id\"] = \"AR\";\n  out;\n);\n```",
-    "pred_query": "[out:json];\n// Find the country Argentia\n(node[\"type\"]({{bbox}}) = \"country\";\n  out geom;\n  node[\"id\"]({{bbox}}) = \"ARG\";\n  out;);\n// Find the state Salta\n(node[\"type\"]({{bbox}}) = \"state\";\n  out geom;\n  node[\"id\"]({{bbox}}) = \"Salta\";\n  out;);\n// Find the municipal borders of Argentina\n(node[\"type\"]({{bbox}}) = \"node\";\n  out geom;\n  node[\"id\"]({{bbox}}) = \"AR\";\n  out;);",
+    "pred_query": "[out:json];\n// Find the country Argentia\n(node[\"type\"]({{bbox}}) = \"country\";\n out geom;\n node[\"id\"]({{bbox}}) = \"ARG\";\n out;);\n// Find the state Salta\n(node[\"type\"]({{bbox}}) = \"state\";\n out geom;\n node[\"id\"]({{bbox}}) = \"Salta\";\n out;);\n// Find the municipal borders of Argentina\n(node[\"type\"]({{bbox}}) = \"node\";\n out geom;\n node[\"id\"]({{bbox}}) = \"AR\";\n out;);",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "gemma3:1b",
     "gpu": "2080ti",
     "inference_seconds": 10.273,
     "pred_query_raw": "[out:json];\n// Find the country Argentia\n(\n  node[\"type\"] = \"country\";\n  out geom;\n  out geom;\n  node[\"id\"] = \"ARG\";\n  out;\n);\n// Find the state Salta\n(\n  node[\"type\"] = \"state\";\n  out geom;\n  out geom;\n  node[\"id\"] = \"Salta\";\n  out;\n);\n// Find the municipal borders of Argentina\n(\n  node[\"type\"] = \"node\";\n  out geom;\n  out geom;\n  node[\"id\"] = \"AR\";\n  out;\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "dedupe_union:1",
       "dedupe_union:1",
       "dedupe_union:1",
-      "inject_bbox:6"
+      "inject_bbox:6",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2833,7 +2833,7 @@
     "pred_query_raw": "[out:json];\n// Define the window\nnode[lat=35.69, lon=12.49];\n// Find the cell phone masts\nway[\"Mobile Network\"](node);\n// Filter the results\nand(\n  bounds(node);\n  and(\n    (lat < 35.69 or lat > 35.70) and (lon < 12.49 or lon > 12.50)\n  );\n);",
     "formalize_ops": [
       "bare_place_geocode:1",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2849,9 +2849,9 @@
     "inference_seconds": 10.5579,
     "pred_query_raw": "[out:json];\n// Find fuel stations\n(\n  node[\"fuel_station\"]({{bbox}});\n  way[\"fuel_station\"]({{bbox}});\n  relation[\"fuel_station\"]({{bbox}});\n);\n// Filter by Algeria\nand (\n  (\n    \"Algeria\" in node[\"fuel_station\"])\n  );\n  and (\n    \"Algeria\" in way[\"fuel_station\"])\n  and (\n    \"Algeria\" in relation[\"fuel_station\"])\n);\n// Extract information\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2867,7 +2867,7 @@
     "inference_seconds": 9.9644,
     "pred_query_raw": "[out:json];\n(\n  node(38.34, 12.32) -> recycling_center;\n  node(38.36, 12.31) -> recycling_center;\n  node(38.38, 12.30) -> recycling_center;\n  node(38.39, 12.31) -> recycling_center;\n  node(38.40, 12.32) -> recycling_center;\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2931,10 +2931,10 @@
     "inference_seconds": 10.3738,
     "pred_query_raw": "`(gt:2010)/(gt:wbound: \"ll\") & (gt:2014)/(gt:wbound: \"ll\") & (wbound: \"bfs\") & (amen: \"way\") & (il:3600192796) .>; delete  (gt:2010)/(gt:wbound: \"ll\") & (gt:2014)/(gt:wbound: \"ll\") & (wbound: \"bfs\") & (amen: \"way\") & (il:3600192796) .)`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "balance_parens:+0/-1",
       "add_semicolon",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -2966,7 +2966,7 @@
     "inference_seconds": 4.9205,
     "pred_query_raw": "[out:json];\n(\n  node[\"747\"]({{bbox}(0,0,0,1))\n  node[\"992\"]({{bbox}(0,0,0,1))\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3062,8 +3062,8 @@
     "inference_seconds": 3.3166,
     "pred_query_raw": "[out:json];\n(\n  node[\"opening_hours\"]({{bbox}});\n  way[\"opening_hours\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3079,8 +3079,8 @@
     "inference_seconds": 6.8529,
     "pred_query_raw": "[out:json];\n// Find places with special opening hours due to covid19 in France\n(\n  node[\"covid19\"]({{bbox}});\n  way[\"covid19\"]({{bbox}});\n  relation[\"covid19\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3112,9 +3112,9 @@
     "inference_seconds": 5.5257,
     "pred_query_raw": "`(way[\"amenity\"=\"sidewalk\"]); traverse(node(30, 100));  (way[\"amenity\"=\"cycleway\"]); traverse(node(30, 100));`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "add_semicolon",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3130,7 +3130,7 @@
     "inference_seconds": 6.0968,
     "pred_query_raw": "[out:json];\n(\n  node(30000) -> .rest_areas;\n  way(30000) -> .rest_areas;\n  relation(30000) -> .rest_areas;\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3195,7 +3195,7 @@
     "inference_seconds": 14.1826,
     "pred_query_raw": "[out:json];\n(\n  node(65710125) -> .waterbody[name=\"Sea\"] with .boundingbox(17.73, 51.16, 17.78, 51.38);\n  node(65710126) -> .waterbody[name=\"Maritime\"] with .boundingbox(17.74, 51.17, 17.77, 51.38);\n  node(65710127) -> .waterbody[name=\"Sea\"] with .boundingbox(17.73, 51.16, 17.78, 51.38);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3419,7 +3419,7 @@
     "inference_seconds": 4.7642,
     "pred_query_raw": "[out:json];\n(\n  node(\n    \"kleingartenanlage\"\n  );\n  relation(\n    \"Kleine Gärten\"\n    \"Kleine Gärten\"\n  );\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3499,9 +3499,9 @@
     "inference_seconds": 6.2592,
     "pred_query_raw": "[out:json];\n(\n  node[\" Cemeteries\"] -> .nodes;\n  node[\" Cemeteries\"] -> .edges;\n  way[\" Cemeteries\"] -> .nodes;\n  way[\" Cemeteries\"] -> .edges;\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:4"
+      "inject_bbox:4",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3517,10 +3517,10 @@
     "inference_seconds": 3.6858,
     "pred_query_raw": "[out:json];\n(\n  node[\"water\"=\"fountain\"]({{bbox}});\n  out;\n];\n`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "balance_brackets:+0/-1",
       "balance_parens:+1/-0",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3568,8 +3568,8 @@
     "inference_seconds": 7.1109,
     "pred_query_raw": "[out:json];\n(\n  // Find places tagged with a name only in specific languages\n  node[\"language\"]=“en” &  \n  way[\"language\"]=“en” &\n  relation[\"language\"]=“en” &\n  // Filter by specific languages\n  node[label=\"en\"]|\n  way[label=\"en\"]|\n  relation[label=\"en\"]\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:6"
+      "inject_bbox:6",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3603,8 +3603,8 @@
     "inference_seconds": 5.6744,
     "pred_query_raw": "`highway:highwaygt:0.4; out=node; way_type:bus_stop; way_type:platform; way_type:platform; way_type:platform; name:en;  out:node;  has_name:false;  has_name:false;  has_name:false;`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3736,8 +3736,8 @@
     "inference_seconds": 10.1917,
     "pred_query_raw": "[out:json];\n(\n  node[\"area\"]({{area}});\n  way[\"area\"]({{area}});\n  relation[\"area\"]({{area}});\n);\nout:stroke;\nout:stroke-width=2;\nout:color;\nout:fill;\nout:stroke-color\"#808080\";\nout:stroke-width=2;\nout:fontcolor\"#FFFFFF\";\nout:linkcolor\"#FF0000\";\nout:labelcolor\"#000080\";\nout:area_label;\nout:bounds;\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3769,8 +3769,8 @@
     "inference_seconds": 5.0752,
     "pred_query_raw": "[out:json];\n(\n  node[\"amenity\"=\"museum\"](around:100000);\n  way[\"amenity\"=\"museum\"](around:100000);\n);\n`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3786,10 +3786,10 @@
     "inference_seconds": 5.1719,
     "pred_query_raw": "[out:json];\n(\n  node[\"highway\"=\"gas\"=\"octane80\"](\n    \"Ukraine\"\n  );\n  relation{\"highway\"=\"gas\"=\"octane80\"}({{region}});\n];",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "balance_brackets:+0/-1",
       "balance_parens:+1/-0",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -3821,9 +3821,9 @@
     "inference_seconds": 3.0634,
     "pred_query_raw": "[out:json];\n(\n  node[\"name\"=\"Pharmacy\" and \"name\"=\"Apteka\" and \"place\"=\"Poland\"]\n);\n`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:1",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4049,8 +4049,8 @@
     "inference_seconds": 19.7479,
     "pred_query_raw": "[out:json];\n(\n  node(around.id:10000) -> .nodes\n  way(around.id:10000) -> .edges\n  highway(around.id:10000) -> .nodes\n  highway(around.id:10000) -> .edges\n  motorway(around.id:10000) -> .nodes\n  trunk(around.id:10000) -> .nodes\n  pedestrian(around.id:10000) -> .nodes\n  primary(around.id:10000) -> .nodes\n  secondary(around.id:10000) -> .nodes\n  tertiary(around.id:10000) -> .nodes\n  unclassified(around.id:10000) -> .nodes\n  service(around.id:10000) -> .nodes\n  residential(around.id:10000) -> .nodes\n  livingstreet(around.id:10000) -> .nodes\n  surfaceasphalt(around.id:10000) -> .edges\n);\nout;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4179,8 +4179,8 @@
     "inference_seconds": 5.8161,
     "pred_query_raw": "[out:json];\n(\n  node(around:10000) -> .nodes;\n  way(around:10000) -> .edges;\n  relation(around:10000) -> .relations;\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4244,8 +4244,8 @@
     "inference_seconds": 5.9146,
     "pred_query_raw": "[out:json];\n(\n  node(around:1000) -> .nodes;\n  way(around:1000) -> .edges;\n  relation(around:1000) -> .relations;\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4277,7 +4277,7 @@
     "inference_seconds": 8.6746,
     "pred_query_raw": "[out:json];\n(\n  node[\"highway\"=\"hiking\"](around:Jodoigne,Perwez,Beauvechain,Incourt,Hélécine,Orp-Jauche,Ramillies);\n  way[\"highway\"=\"hiking\"](around:Jodoigne,Perwez,Beauvechain,Incourt,Hélécine,Orp-Jauche,Ramillies);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4341,7 +4341,7 @@
     "inference_seconds": 2.9249,
     "pred_query_raw": "[out:json];\n(\n  node[\"highway\"=\"motorroad\"](around:10000)\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4421,9 +4421,9 @@
     "inference_seconds": 150.4762,
     "pred_query_raw": "[out:json];\n(\n  node(38.6066, 21.3853) -> .nodes;\n  node(38.6078, 21.3833) -> .nodes;\n  node(38.6106, 21.3823) -> .nodes;\n  node(38.6137, 21.3803) -> .nodes;\n  node(38.6166, 21.3783) -> .nodes;\n  node(38.6206, 21.3753) -> .nodes;\n  node(38.6246, 21.3713) -> .nodes;\n  node(38.6266, 21.3673) -> .nodes;\n  node(38.6306, 21.3633) -> .nodes;\n  node(38.6346, 21.3583) -> .nodes;\n  node(38.6366, 21.3543) -> .nodes;\n  node(38.6406, 21.3493) -> .nodes;\n  node(38.6446, 21.3463) -> .nodes;\n  node(38.6466, 21.3423) -> .nodes;\n  node(38.6506, 21.3383) -> .nodes;\n  node(38.6546, 21.3343) -> .nodes;\n  node(38.6566, 21.3303) -> .nodes;\n  node(38.6606, 21.3263) -> .nodes;\n  node(38.6646, 21.3223) -> .nodes;\n  node(38.6666, 21.3183) -> .nodes;\n  node(38.6706, 21.3143) -> .nodes;\n  node(38.6746, 21.3093) -> .nodes;\n  node(38.6806, 21.3053) -> .nodes;\n  node(38.6846, 21.2983) -> .nodes;\n  node(38.6906, 21.2933) -> .nodes;\n  node(38.6946, 21.2883) -> .nodes;\n  node(38.7006, 21.2833) -> .nodes;\n  node(38.7046, 21.2783) -> .nodes;\n  node(38.7066, 21.2733) -> .nodes;\n  node(38.7106, 21.2683) -> .nodes;\n  node(38.7146, 21.2633) -> .nodes;\n  node(38.7166, 21.2583) -> .nodes;\n  node(38.7206, 21.2533) -> .nodes;\n  node(38.7246, 21.2483) -> .nodes;\n  node(38.7266, 21.2433) -> .nodes;\n  node(38.7306, 21.2383) -> .nodes;\n  node(38.7346, 21.2333) -> .nodes;\n  node(38.7366, 21.2283) -> .nodes;\n  node(38.7406, 21.2233) -> .nodes;\n  node(38.7446, 21.2183) -> .nodes;\n  node(38.7466, 21.2133) -> .nodes;\n  node(38.7506, 21.2083) -> .nodes;\n  node(38.7546, 21.2033) -> .nodes;\n  node(38.7566, 21.1983) -> .nodes;\n  node(38.7606, 21.1933) -> .nodes;\n  node(38.7646, 21.1883) -> .nodes;\n  node(38.7666, 21.1833) -> .nodes;\n  node(38.7706, 21.1783) -> .nodes;\n  node(38.7746, 21.1733) -> .nodes;\n  node(38.7766, 21.1683) -> .nodes;\n  node(38.7806, 21.1633) -> .nodes;\n  node(38.7846, 21.1583) -> .nodes;\n  node(38.7866, 21.1533) -> .nodes;\n  node(38.7906, 21.1483) -> .nodes;\n  node(38.7946, 21.1433) -> .nodes;\n  node(38.7966, 21.1383) -> .nodes;\n  node(38.7986, 21.1333) -> .nodes;\n  node(38.8026, 21.1283) -> .nodes;\n  node(38.8066, 21.1233) -> .nodes;\n  node(38.8106, 21.1183) -> .nodes;\n  node(38.8146, 21.1133) -> .nodes;\n  node(38.8166, 21.1083) -> .nodes;\n  node(38.8206, 21.1033) -> .nodes;\n  node(38.8246, 21.0983) -> .nodes;\n  node(38.8266, 21.0933) -> .nodes;\n  node(38.8306, 21.0883) -> .nodes;\n  node(38.8346, 21.0833) -> .nodes;\n  node(38.8366, 21.0783) -> .nodes;\n  node(38.8386, 21.0733) -> .nodes;\n  node(38.8426, 21.0683) -> .nodes;\n  node(38.8466, 21.0633) -> .nodes;\n  node(38.8506, 21.0583) -> .nodes;\n  node(38.8546, 21.0533) -> .nodes;\n  node(38.8566, 21.0483) -> .nodes;\n  node(38.8606, 21.0433) -> .nodes;\n  node(38.8646, 21.0383) -> .nodes;\n  node(38.8666, 21.0333) -> .nodes;\n  node(38.8706, 21.0283) -> .nodes;\n  node(38.8746, 21.0233) -> .nodes;\n  node(38.8766, 21.0183) -> .nodes;\n  node(38.8786, 21.0133) -> .nodes;\n  node(38.8826,",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "balance_parens:+2/-0",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4439,9 +4439,9 @@
     "inference_seconds": 4.6282,
     "pred_query_raw": "[out:json];\n(\n  node[\"way\"][\"sidewalk\"][id] = \"1000000000\";\n  way[\"sidewalk\"][id] = \"1000000000\";\n);\n`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:2",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4474,10 +4474,10 @@
     "inference_seconds": 3.1065,
     "pred_query_raw": "[out:json];\n(\n  node[\"fr:Saint-Étienne\"]({{bbox}(\n    \"area\"\n  )\n);\n];",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "balance_brackets:+0/-1",
       "balance_parens:+1/-0",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4557,7 +4557,7 @@
     "inference_seconds": 7.8932,
     "pred_query_raw": "[out:json];\n// Find tunnels\n(\n  node[\"tunnel\"]({{bbox}});\n  way[\"tunnel\"]({{bbox}});\n  relation[\"tunnel\"]({{bbox}});\n);\n// Filter by type\n(\n  node[\"tunnel\"]({{bbox}});\n  way[\"tunnel\"]({{bbox}});\n  relation[\"tunnel\"]({{bbox}});\n);\n// Find tunnels in the current view\nout geom;\nout explore;\nout traverse;\nout [];",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4607,8 +4607,8 @@
     "inference_seconds": 6.0664,
     "pred_query_raw": "[out:json];\n(\n  node(3000000)\n  way(1000000)\n  relation(1000000)\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4624,7 +4624,7 @@
     "inference_seconds": 6.8704,
     "pred_query_raw": "[out:json];\n// Admin level 5 in Andhra Pradesh\n(\n  node(34.0666, 78.1166)\n  way(34.0700, 78.1200)\n  relation(34.0700, 78.1200)\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4720,8 +4720,8 @@
     "inference_seconds": 7.3676,
     "pred_query_raw": "[out:json];\n// Find bus stops\n(\n  node[\"highway\"=\"bus\"]({{bbox}});\n  way[\"highway\"=\"bus\"]({{bbox}});\n);\n// Filter by name\n({{bbox}});\n  node[name=\"اصفهان\"]({{bbox}});\n  way[name=\"اصفهان\"]({{bbox}});\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4883,8 +4883,8 @@
     "inference_seconds": 8.8111,
     "pred_query_raw": "[out:json];\n// Find all bus routes connected to IRTramma\n(\n  node[\"route\"=\"bus\"]({{bbox}});\n  way[\"route\"=\"bus\"]({{bbox}});\n  relation[\"route\"=\"bus\"]({{bbox}});\n);\n// Find all other bus routes connected to IRTramma\n(\n  node[\"route\"=\"bus\"]({{bbox}});\n  way[\"route\"=\"bus\"]({{bbox}});\n  relation[\"route\"=\"bus\"]({{bbox}});\n);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4980,8 +4980,8 @@
     "inference_seconds": 7.7194,
     "pred_query_raw": "[out:json];\n// Find recycling containers in Gironde\n(\n  node(around:40.34, 3.65) -> recycling;\n  way(around:40.34, 3.65) -> recycling;\n  relation(around:40.34, 3.65) -> recycling;\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -4997,8 +4997,8 @@
     "inference_seconds": 4.9981,
     "pred_query_raw": "[out:json];\n(\n  node[\"rtE\"]({{bbox}});\n  way[\"rtE\"]({{bbox}});\n  relation[\"rtE\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5014,8 +5014,8 @@
     "inference_seconds": 5.5186,
     "pred_query_raw": "[out:json];\n(\n  node(around:3600) -> .nodes;\n  way(around:3600) -> .edges;\n  relation(around:3600) -> .relations;\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5096,7 +5096,7 @@
     "inference_seconds": 4.8212,
     "pred_query_raw": "[out:json];\n(\n  node(id)=9090085\n  way(id)=9090085\n  relation(id)=9090085\n  out:stroke);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5176,8 +5176,8 @@
     "inference_seconds": 8.8732,
     "pred_query_raw": "[out:json];\n// Find all roads\n(\n  node[op=“within”];\n  way[op=“within”];\n  relation[op=“within”];\n);\n// Filter for major roads (e.g., with at least 100 edges)\nnode[length<100];\nway[length<100];\nrelation[length<100];\n// Extract the roads\nroads;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:6"
+      "inject_bbox:6",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5369,8 +5369,8 @@
     "inference_seconds": 2.8379,
     "pred_query_raw": "[out:json];\n(\n  node[\"water\"]({{location}});\n  way[\"water\"]({{location}});\n);\n];",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_brackets:+0/-1"
+      "balance_brackets:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5548,8 +5548,8 @@
     "inference_seconds": 7.4045,
     "pred_query_raw": "[out:json];\n(\n  node(around:100000)({{bboxillées:1}});\n  way(around:100000)({{bboxillées:1}});\n  relation(around:100000)({{bboxillées:1}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5661,7 +5661,7 @@
     "inference_seconds": 3.3215,
     "pred_query_raw": "[out:json];\n(\n  node(around:1000) मिस标记人口 Brandenburg\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5677,7 +5677,7 @@
     "inference_seconds": 3.7997,
     "pred_query_raw": "[out:json];\n(\n  node(around:1000)[\"highway\"=\"cyclepath\"]({{bbox}});\n  way(around:1000)[\"highway\"=\"cyclepath\"]({{bbox}});\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5886,7 +5886,7 @@
     "inference_seconds": 6.5477,
     "pred_query_raw": "[out:json];\n(\n  node(8710057)\n  with t=2018-10-01T00:00:00Z\n  with t=2018-10-01T23:55:59Z\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5982,8 +5982,8 @@
     "inference_seconds": 4.6477,
     "pred_query_raw": "[out:json];\n(\n  node[\"Muslim\"]({{bbox}});\n  way[\"Muslim\"]({{bbox}});\n  relation[\"Muslim\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6063,8 +6063,8 @@
     "inference_seconds": 3.831,
     "pred_query_raw": "[out:json];\n(\n  node[\"sport\"]({{bbox}});\n  way[\"sport\"]({{bbox}});\n  relation[\"sport\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6113,8 +6113,8 @@
     "inference_seconds": 10.9564,
     "pred_query_raw": "[out:json];\n(\n  node(36.7488, -118.8888) as pit;\n  node(36.7512, -118.8888) as pit2;\n  way(36.7488, -118.8888) as tennis_court;\n  way(36.7512, -118.8888) as tennis_court2;\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6131,7 +6131,7 @@
     "pred_query_raw": "[out:json];\n(\n  node[\"reference\"](id);\n  way[\"reference\"](id);\n);",
     "formalize_ops": [
       "bare_place_geocode:2",
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6211,7 +6211,7 @@
     "inference_seconds": 4.5774,
     "pred_query_raw": "`out=node:shop; >;  out=node:area; >;  bounds=Saint-Maur-des-Fossés; >;  features=shop; >;  label=“shops”`;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6227,9 +6227,9 @@
     "inference_seconds": 3.5669,
     "pred_query_raw": "[out:json];\n(\n  node[\"superdrug pharmacies\"]\n  out;\n  relation[\"superdrug pharmacies\"]\n);\n`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:2",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6295,7 +6295,7 @@
     "inference_seconds": 6.2725,
     "pred_query_raw": "[out:json];\n// Find all matches for the name \"Bjerke\" in Bergen\n(\n  node[\"name\"=\"Bjerke\"]({{bbox“Bergen”}});\n  way[\"name\"=\"Bjerke\"]({{bbox“Bergen”}});\n  relation[\"name\"=\"Bjerke\"]({{bbox“Bergen”}});\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6343,7 +6343,7 @@
     "inference_seconds": 7.0044,
     "pred_query_raw": "[out:json];\n// Admin level 5 in Bihar\n(\n  node(around:10000, 10000);\n  way(around:10000, 10000);\n  relation(around:10000, 10000);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6375,7 +6375,7 @@
     "inference_seconds": 5.3902,
     "pred_query_raw": "[out:json];\n(\n  node(around:1000) -> .religiousplaces;\n  way(around:1000) -> .religiousplaces;\n  relation(around:1000) -> .religiousplaces;\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6680,8 +6680,8 @@
     "inference_seconds": 4.1546,
     "pred_query_raw": "[out:json];\n(\n  node[\"traffic_signal\"]({{bbox}});\n  way[\"traffic_signal\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6761,8 +6761,8 @@
     "inference_seconds": 6.0634,
     "pred_query_raw": "[out:json];\n// Admin level 8 in Bretagne\n(\n  node(around:3600) -> .nodes;\n  way(around:3600) -> .edges;\n  relation(around:3600) -> .relations;\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6830,8 +6830,8 @@
     "inference_seconds": 4.4615,
     "pred_query_raw": "[out:json];\n(\n  node[\"highway\"=\"A\"]({{bbox}});\n  way[\"highway\"=\"A\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6847,9 +6847,9 @@
     "inference_seconds": 4.7963,
     "pred_query_raw": "[out:json];\n// Find highways or roads\n(\n  node[\"highway\"]({{bbox}});\n  way[\"highway\"]({{bbox}});\n  relation[\"highway\"]({{bbox}});\n);\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -6881,11 +6881,11 @@
     "inference_seconds": 4.8764,
     "pred_query_raw": "[out:json];\n(\n  node[\"amenंतर\"=\"hospital\"]\n  out:node;\n  way[\"amenंतर\"=\"pharmacy\"]\n  out:node;\n];\n>;\nout:stroke;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:2",
       "balance_brackets:+0/-1",
       "balance_parens:+1/-0",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7048,8 +7048,8 @@
     "inference_seconds": 15.3283,
     "pred_query_raw": "[out:json];\n// Find residential roads\n(\n  node(op=1)({{bbox}});\n  way(op=1)({{bbox}});\n  relation(op=1)({{bbox}});\n);\n// Filter for residential roads without postal code\nand(op=1,  // Check if it's a node\n  bounds_to(op=1)({{bbox}});\n);\n// Remove postal codes\nand(op=1,  // Check if it's a node\n  not(op=1,  // Not a node\n    \"postal code\");\n);\n// Filter for roads without postal code\nand(op=1,  // Check if it's a way\n  not(op=1,  // Not a way\n    \"postal code\");\n);\n// Output the results\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7114,10 +7114,10 @@
     "inference_seconds": 8.7172,
     "pred_query_raw": "[out:json];\n(\n  node[\"highway\"=\"street\"](around:Los_Angeles);\n  node[\"highway\"=\"street\"](around:Los_Angeles);\n  node[\"highway\"=\"postcode\"](around:Los_Angeles);\n  node[\"highway\"=\"postcode\"](around:Los_Angeles);\n  way[\"highway\"=\"country\"](around:Los_Angeles);\n];\n`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "balance_brackets:+0/-1",
       "balance_parens:+1/-0",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7133,8 +7133,8 @@
     "inference_seconds": 3.9293,
     "pred_query_raw": "[out:json];\n(\n  node[\"name\"]({{bbox}});\n  way[\"name\"]({{bbox}});\n  relation[\"name\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7342,7 +7342,7 @@
     "inference_seconds": 8.0442,
     "pred_query_raw": "[out:json];\n// Find motorways\n(\n  node(around:1000) -> .motorway;\n  way(around:1000) -> .motorway;\n);\n// Find junctions\n(\n  way(around:1000) -> .junction;\n  node(around:1000) -> .junction;\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7390,9 +7390,9 @@
     "inference_seconds": 13.7412,
     "pred_query_raw": "[out:json];\n(\n  // Relations of municipal districts and okrugs of federal subjects (except federal cities)\n  way[\"kind\"] = \"district\";\n  way[\"type\"] = \"okrug\";\n  way[\"name\"] = \"okrug\";\n  way[\"subject\"] = \"federal subject\";\n  way[\"city\"] = \"false\";\n  way[\"federal_city\"] = \"false\";\n  // Urban okrugs including ZATO and urban okrugs with intracity division with \"wikidata\" tags in Ulyanovsk Oblast\n  relation {\n    \"type\" = \"urban okrug\";\n    \"name\" = \"ZATO\";\n    \"name\" = \"urban okrug\";\n    \"intradisc\"] = \"wikidata\";\n    \"name\" = \"Ulyanovsk Oblast\";\n  };\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:6",
-      "balance_brackets:+0/-1"
+      "balance_brackets:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7408,9 +7408,9 @@
     "inference_seconds": 150.8644,
     "pred_query_raw": "[out:json];\n// Find communication towers in Santa Catalina\n(\n  node(around:40.34, 19.68) with (type:tower);\n  node(around:40.35, 19.69) with (type:tower);\n  node(around:40.36, 19.70) with (type:tower);\n  node(around:40.37, 19.71) with (type:tower);\n  node(around:40.38, 19.72) with (type:tower);\n  node(around:40.39, 19.73) with (type:tower);\n  node(around:40.40, 19.74) with (type:tower);\n  node(around:40.41, 19.75) with (type:tower);\n  node(around:40.42, 19.76) with (type:tower);\n  node(around:40.43, 19.77) with (type:tower);\n  node(around:40.44, 19.78) with (type:tower);\n  node(around:40.45, 19.79) with (type:tower);\n  node(around:40.46, 19.80) with (type:tower);\n  node(around:40.47, 19.81) with (type:tower);\n  node(around:40.48, 19.82) with (type:tower);\n  node(around:40.49, 19.83) with (type:tower);\n  node(around:40.50, 19.84) with (type:tower);\n  node(around:40.51, 19.85) with (type:tower);\n  node(around:40.52, 19.86) with (type:tower);\n  node(around:40.53, 19.87) with (type:tower);\n  node(around:40.54, 19.88) with (type:tower);\n  node(around:40.55, 19.89) with (type:tower);\n  node(around:40.56, 19.90) with (type:tower);\n  node(around:40.57, 19.91) with (type:tower);\n  node(around:40.58, 19.92) with (type:tower);\n  node(around:40.59, 19.93) with (type:tower);\n  node(around:40.60, 19.94) with (type:tower);\n  node(around:40.61, 19.95) with (type:tower);\n  node(around:40.62, 19.96) with (type:tower);\n  node(around:40.63, 19.97) with (type:tower);\n  node(around:40.64, 19.98) with (type:tower);\n  node(around:40.65, 19.99) with (type:tower);\n  node(around:40.70, 19.80) with (type:tower);\n  node(around:40.71, 19.81) with (type:tower);\n  node(around:40.72, 19.82) with (type:tower);\n  node(around:40.73, 19.83) with (type:tower);\n  node(around:40.74, 19.84) with (type:tower);\n  node(around:40.75, 19.85) with (type:tower);\n  node(around:40.76, 19.86) with (type:tower);\n  node(around:40.77, 19.87) with (type:tower);\n  node(around:40.78, 19.88) with (type:tower);\n  node(around:40.79, 19.89) with (type:tower);\n  node(around:40.80, 19.90) with (type:tower);\n  node(around:40.81, 19.91) with (type:tower);\n  node(around:40.82, 19.92) with (type:tower);\n  node(around:40.83, 19.93) with (type:tower);\n  node(around:40.84, 19.94) with (type:tower);\n  node(around:40.85, 19.95) with (type:tower);\n  node(around:40.86, 19.96) with (type:tower);\n  node(around:40.87, 19.97) with (type:tower);\n  node(around:40.88, 19.98) with (type:tower);\n  node(around:40.89, 19.99) with (type:tower);\n  node(around:41.00, 19.99) with (type:tower);\n  node(around:41.01, 19.98) with (type:tower);\n  node(around:41.02, 19.97) with (type:tower);\n  node(around:41.03, 19.96) with (type:tower);\n  node(around:41.04, 19.95) with (type:tower);\n  node(around:41.05, 19.94) with (type:tower);\n  node(around:41.06, 19.93) with (type:tower);\n  node(around:41.07, 19.92) with (type:tower);\n  node(around:41.08, 19.91) with (type:tower);\n  node(around:41.09, 19.90) with (type:tower);\n  node(around:41.10, 19.89) with (type:tower);\n  node(around:41.11, 19.88) with (type:tower);\n  node(around:41.12, 19.87) with (type:tower);\n  node(around:41.13, 19.86) with (type:tower);\n  node(around:41.14, 19.85) with (type:tower);\n  node(around:41.15, 19.84) with (type:tower);\n  node(around:41.16, 19.83) with (type:tower);\n  node(around:41.17, 19.82) with (type:tower);\n  node(around:41.18, 19.81) with (type:tower);\n  node(around:41.19, 19.80) with (type:tower);\n  node(around:41.20, 19.79) with (type:tower);\n  node(around:41.21, 19.78) with (type:tower);\n  node(around:41.22, 19.77) with (type:tower);\n  node(around:41.23, 19.76) with (type:tower);\n  node(around:41.24, 19.75) with (type:tower);\n  node(around:41.25, 19.74) with (type:tower);\n  node(around:41.26, 19.73) with (type:tower);\n  node(around:41.27, 19.72) with (type:tower);\n  node(around:41.28, 19.71) with (type:tower);\n  node(",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "balance_parens:+2/-0",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7540,9 +7540,9 @@
     "inference_seconds": 7.8747,
     "pred_query_raw": "(\n  node(9535270)\n  way(9535270)\n  relation(9535270)\n  replace(uid(9535270), 2019-10-03T00:00:00Z, 2019-10-03T23:55:59Z)\n)",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "add_semicolon",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7622,10 +7622,10 @@
     "inference_seconds": 7.8755,
     "pred_query_raw": "(\n  node(9446702)\n  way(9446702)\n  [];\n  way(9446702)[\n    .bounds(10, 20, 20, 20)\n    .type(1)\n    .id(9446702)\n    .label(\"Road\")\n    .distance(10)\n  ];",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "balance_parens:+1/-0",
       "add_semicolon",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7657,8 +7657,8 @@
     "inference_seconds": 4.6917,
     "pred_query_raw": "[out:json];\n(\n  node[\"Rue Kléber\"]({{bbox}(:Bordeaux:10)})\n  way[\"Rue Kléber\"]({{bbox}(:Bordeaux:10)):10\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7674,7 +7674,7 @@
     "inference_seconds": 3.4181,
     "pred_query_raw": "[out:json];\n// Find shops\n(\n  node[\"amenity\"=\"shop\"](around:1000)\n  way[\"amenity\"=\"shop\"](around:1000)\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7706,7 +7706,7 @@
     "inference_seconds": 5.7355,
     "pred_query_raw": "[out:json];\n(\n  node[\"en_GB\"]({{bbox“Житомирська область”}});\n  way[\"en_GB\"]({{bbox“Житомирська область”}});\n  relation[\"en_GB\"]({{bbox“Житомирська область”}});\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7738,9 +7738,9 @@
     "inference_seconds": 143.4851,
     "pred_query_raw": "`out=bbox(30.0, 30.0, 30.0, 30.0); area(30.0, 30.0, 30.0, 30.0);  node(30.0, 30.0, 30.0, 30.0);  has(node(30.0, 30.0, 30.0, 30.0), 1);  has(node(30.0, 30.0, 30.0, 30.0), 2);  has(node(30.0, 30.0, 30.0, 30.0), 3);  has(node(30.0, 30.0, 30.0, 30.0), 4);  has(node(30.0, 30.0, 30.0, 30.0), 5);  has(node(30.0, 30.0, 30.0, 30.0), 6);  has(node(30.0, 30.0, 30.0, 30.0), 7);  has(node(30.0, 30.0, 30.0, 30.0), 8);  has(node(30.0, 30.0, 30.0, 30.0), 9);  has(node(30.0, 30.0, 30.0, 30.0), 10);  has(node(30.0, 30.0, 30.0, 30.0), 11);  has(node(30.0, 30.0, 30.0, 30.0), 12);  has(node(30.0, 30.0, 30.0, 30.0), 13);  has(node(30.0, 30.0, 30.0, 30.0), 14);  has(node(30.0, 30.0, 30.0, 30.0), 15);  has(node(30.0, 30.0, 30.0, 30.0), 16);  has(node(30.0, 30.0, 30.0, 30.0), 17);  has(node(30.0, 30.0, 30.0, 30.0), 18);  has(node(30.0, 30.0, 30.0, 30.0), 19);  has(node(30.0, 30.0, 30.0, 30.0), 20);  has(node(30.0, 30.0, 30.0, 30.0), 21);  has(node(30.0, 30.0, 30.0, 30.0), 22);  has(node(30.0, 30.0, 30.0, 30.0), 23);  has(node(30.0, 30.0, 30.0, 30.0), 24);  has(node(30.0, 30.0, 30.0, 30.0), 25);  has(node(30.0, 30.0, 30.0, 30.0), 26);  has(node(30.0, 30.0, 30.0, 30.0), 27);  has(node(30.0, 30.0, 30.0, 30.0), 28);  has(node(30.0, 30.0, 30.0, 30.0), 29);  has(node(30.0, 30.0, 30.0, 30.0), 30);  has(node(30.0, 30.0, 30.0, 30.0), 31);  has(node(30.0, 30.0, 30.0, 30.0), 32);  has(node(30.0, 30.0, 30.0, 30.0), 33);  has(node(30.0, 30.0, 30.0, 30.0), 34);  has(node(30.0, 30.0, 30.0, 30.0), 35);  has(node(30.0, 30.0, 30.0, 30.0), 36);  has(node(30.0, 30.0, 30.0, 30.0), 37);  has(node(30.0, 30.0, 30.0, 30.0), 38);  has(node(30.0, 30.0, 30.0, 30.0), 39);  has(node(30.0, 30.0, 30.0, 30.0), 40);  has(node(30.0, 30.0, 30.0, 30.0), 41);  has(node(30.0, 30.0, 30.0, 30.0), 42);  has(node(30.0, 30.0, 30.0, 30.0), 43);  has(node(30.0, 30.0, 30.0, 30.0), 44);  has(node(30.0, 30.0, 30.0, 30.0), 45);  has(node(30.0, 30.0, 30.0, 30.0), 46);  has(node(30.0, 30.0, 30.0, 30.0), 47);  has(node(30.0, 30.0, 30.0, 30.0), 48);  has(node(30.0, 30.0, 30.0, 30.0), 49);  has(node(30.0, 30.0, 30.0, 30.0), 50);  has(node(30.0, 30.0, 30.0, 30.0), 51);  has(node(30.0, 30.0, 30.0, 30.0), 52);  has(node(30.0, 30.0, 30.0, 30.0), 53);  has(node(30.0, 30.0, 30.0, 30.0), 54);  has(node(30.0, 30.0, 30.0, 30.0), 55);  has(node(30.0, 30.0, 30.0, 30.0), 56);  has(node(30.0, 30.0, 30.0, 30.0), 57);  has(node(30.0, 30.0, 30.0, 30.0), 58);  has(node(30.0, 30.0, 30.0, 30.0), 59);  has(node(30.0, 30.0, 30.0, 30.0), 60);  has(node(30.0, 30.0, 30.0, 30.0), 61);  has(node(30.0, 30.0, 30.0, 30.",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "balance_parens:+2/-0",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7838,9 +7838,9 @@
     "inference_seconds": 3.2617,
     "pred_query_raw": "`outdoor=building:20m; road=Rue Racine;  node nearest;`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "add_semicolon",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -7920,8 +7920,8 @@
     "inference_seconds": 5.289,
     "pred_query_raw": "[out:json];\n// Find bus routes in Limburg\n(\n  node[\"bus\"=\"route\"]({{bbox}});\n  way[\"bus\"=\"route\"]({{bbox}});\n  relation[\"bus\"=\"route\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8017,8 +8017,8 @@
     "inference_seconds": 3.8569,
     "pred_query_raw": "[out:json];\n(\n  node[\"highway\"=\"bicycle\"]({{region}});\n  way[\"highway\"=\"bicycle\"]({{region}});\n);\n];",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_brackets:+0/-1"
+      "balance_brackets:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8194,7 +8194,7 @@
     "inference_seconds": 6.0373,
     "pred_query_raw": "[out:json];\n// Admin level 5 in Nagaland\n(\n  node(“Nagaland”)[>; “admin_level”] -> .admin_level[5]\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8210,9 +8210,9 @@
     "inference_seconds": 3.4924,
     "pred_query_raw": "`out=nodes,paths,footways; .>; 1000;  [node[\"id\"]];`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:1",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8276,8 +8276,8 @@
     "inference_seconds": 3.2455,
     "pred_query_raw": "[out:json];\n(\n  node[\"lcn:bicycle\"]({{bbox}});\n  way[\"lcn:bicycle\"]({{bbox}});\n);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8309,8 +8309,8 @@
     "inference_seconds": 8.8609,
     "pred_query_raw": "[out:json];\n// Find gardens with \"Kleingartenverein\" or \"Kleingartenanlage\" at the start of their name tag\n(\n  node(\n    [\"Kleingartenverein\", \"Kleingartenanlage\"]\n  )\n  relation(\n    \"Kleingartenverein\"\n    | \"Kleingartenanlage\"\n    relation: \"short_name\"\n    [\n      \"KGV\"\n      \"KGA\"\n    ]\n  )\n)\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8326,8 +8326,8 @@
     "inference_seconds": 3.7041,
     "pred_query_raw": "[out:json];\n(\n  node(id(10019212))\n  way(id(10019212))\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8343,8 +8343,8 @@
     "inference_seconds": 4.6232,
     "pred_query_raw": "[out:json];\n(\n  node[\"planetarium_building\"]({{屋内}});\n  way[\"planetarium_building\"]({{屋内}});\n  relation[\"planetarium_building\"]({{屋内}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8376,8 +8376,8 @@
     "inference_seconds": 4.403,
     "pred_query_raw": "[out:json];\n// Find museums and galleries in Potsdam\n(\n  node[\"museum\"]({{bbox}});\n  node[\"gallery\"]({{bbox}});\n);\n);\n// Filter by location\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8428,9 +8428,9 @@
     "inference_seconds": 6.5614,
     "pred_query_raw": "[out:json];\n(\n  node[\"fuel_station\" = \"MOL\"]\n  way[\"fuel_station\" = \"MOL\"]\n);\n rurales[out:json];\n  node[amenity = \"fuel\"]\n  way[amenity = \"fuel\"]\n  where[name = \"Hungary\"]\n  out:json;\n];",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:4",
-      "balance_brackets:+0/-1"
+      "balance_brackets:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8494,8 +8494,8 @@
     "inference_seconds": 5.2055,
     "pred_query_raw": "[out:json];\n// Find hydrants in the current view\n(\n  node[\" hydrant\"];\n  way[\" hydrant\"];\n  relation[\" hydrant\"];\n);\n// Filter by current view\nout geom;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8527,8 +8527,8 @@
     "inference_seconds": 5.4387,
     "pred_query_raw": "[out:json];\n<road:node>\n(\n  node[highway=E85]\n);\n<road:mark>\n(\n  mark[highway=E85]\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:1"
+      "inject_bbox:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8560,8 +8560,8 @@
     "inference_seconds": 3.6915,
     "pred_query_raw": "[out:json];\n(\n  node[\"emergency_access_point\"]({{bbox}});\n  way[\"emergency_access_point\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8657,8 +8657,8 @@
     "inference_seconds": 5.0244,
     "pred_query_raw": "[out:json];\n(\n  node[\"route\"]({{bbox}});\n  way[\"route\"]({{bbox}});\n  relation[\"route\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8802,8 +8802,8 @@
     "inference_seconds": 5.1461,
     "pred_query_raw": "[out:json];\n(\n  node[\"landuse\"=\"Croes\"]({{bbox}});\n  way[\"landuse\"=\"Croes\"]({{bbox}});\n  relation[\"landuse\"=\"Croes\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8883,7 +8883,7 @@
     "inference_seconds": 5.7166,
     "pred_query_raw": "[out:json];\n// Admin level 5 in Meghalaya\n(\n  node(around:3600) -> . Meghalaya\n  way(around:3600) -> . Meghalaya\n  relation(around:3600) -> . Meghalaya\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8979,8 +8979,8 @@
     "inference_seconds": 3.9087,
     "pred_query_raw": "[out:json];\n(\n  node[\"natural gas\"]({{屋内}});\n  way[\"natural gas\"]({{屋内}});\n);\n  relation[\"natural gas\"]({{屋内}});\n];",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_brackets:+0/-1"
+      "balance_brackets:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9044,8 +9044,8 @@
     "inference_seconds": 11.2851,
     "pred_query_raw": "[out:json];\n// Find gas stations\n(\n  node[\"highway\"=\"gas\"=\"octane92\"]({{bbox}});\n  way[\"highway\"=\"gas\"=\"octane92\"]({{bbox}});\n  relation[\"highway\"=\"gas\"=\"octane92\"]({{bbox}});\n);\n// Filter by Ukraine\nnode(around.country[\"Ukraine\"])({{bbox}});\nway(around.country[\"Ukraine\"])({{bbox}});\nrelation(around.country[\"Ukraine\"])({{bbox}});\n// Extract the relevant data\n{{jsonwebtemp}}{{json}}",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9127,9 +9127,9 @@
     "inference_seconds": 6.6926,
     "pred_query_raw": "[out:json];\n(\n  node[\"id\"] = \"1234567890123456789\";\n  way[\"id\"] = \"1234567890123456789\";\n  relation[\"id\"] = \"1234567890123456789\";\n);\n\"\"\"",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:3",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9177,9 +9177,9 @@
     "inference_seconds": 12.6234,
     "pred_query_raw": "[out:json];\n// Find speed cameras\n(\n  node[\"speed_camera\"]({{bbox}});\n  way[\"speed_camera\"]({{bbox}});\n  relation[\"speed_camera\"]({{bbox}});\n);\n// Filter by speed limit\n(\n  node[\"speed_limit\"]({{bbox}});\n  way[\"speed_limit\"]({{bbox}});\n  relation[\"speed_limit\"]({{bbox}});\n);\n// Find cameras with speed limit 130\n(\n  node[\"speed_limit\"]({{bbox}});\n  way[\"speed_limit\"]({{bbox}});\n  relation[\"speed_limit\"]({{bbox}});\n);\n);\n// Output the results\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9195,7 +9195,7 @@
     "inference_seconds": 5.8204,
     "pred_query_raw": "[out:json];\n(\n  node(around.id:1000000) -> railway[railway_type:abandoned];\n  way(around.id:1000000) -> railway[railway_type:abandoned];\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9277,7 +9277,7 @@
     "inference_seconds": 8.8497,
     "pred_query_raw": "[out:json];\n(\n  node[\"name\"]({{name}}) -> 0 | length > 1 ?  \"uk\" : 0 | 0  |  \"pl\" : 0  |  0  |\n  way[\"name\"]({{name}}) -> 0 | length > 1 ?  \"uk\" : 0 | 0  |  \"pl\" : 0  |  0  |\n)\n>;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9455,7 +9455,7 @@
     "inference_seconds": 7.4443,
     "pred_query_raw": "[out:json];\n// Find the changes between 2020-02-05T00:30:00Z and 2020-02-05T09:30:00Z\n(\n  node[\"uid\"]({{uid}})({{uid}})\n  way[\"uid\"]({{uid}})({{uid}})\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9536,7 +9536,7 @@
     "inference_seconds": 4.7197,
     "pred_query_raw": "[out:json];\n(\n  node(around:1000) -> .banks;\n  way(around:1000) -> .banks;\n  relation(around:1000) -> .banks;\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9552,7 +9552,7 @@
     "inference_seconds": 5.4045,
     "pred_query_raw": "[out:json];\n(\n  node(35.1, 83.35) -> . Andhra Pradesh;\n  way(118, 100) -> .  Road;\n  relation(101) -> .  Road;\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9584,7 +9584,7 @@
     "inference_seconds": 6.6634,
     "pred_query_raw": "[out:json];\n(\n  node[\"highway\"=\"highway\"](\n    \"highway_id\" => \"highway1\",\n    \"parking_lane\" => 1,\n    \"parking_lane_id\" => \"parking_lane1\"\n  );\n  relation[\"parking_lane\"]({{latitude}});\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9730,7 +9730,7 @@
     "inference_seconds": 19.8254,
     "pred_query_raw": "[out:json];\n// Find the area of the Democratic Republic of the Congo\n(\n  node(around:40.0, 0.0, 0.0) -> .area\n  way(around:40.0, 0.0, 0.0) -> .area\n);\n// Find the restricted to forestry vehicles\n(\n  node(around:40.0, 0.0, 0.0) -> .nodes\n  way(around:40.0, 0.0, 0.0) -> .nodes\n);\n// Find the vehicles opened in 2008 in the Democratic Republic of the Congo\n(\n  node(around:2008, 0.0, 0.0) -> .nodes\n  way(around:2008, 0.0, 0.0) -> .nodes\n);\n// Filter the nodes to only those that are restricted to forestry vehicles\n(\n  .nodes[..] where .type = \"vehicle\" and .owner = \"forestry\" and .year = 2008\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9746,8 +9746,8 @@
     "inference_seconds": 9.4674,
     "pred_query_raw": "[out:json];\n// Find all roads\n(\n  way[\"highway\"=\"crossing\"][\n    op=“[out:highway];”\n  ]\n  | favor=10\n  &out geom_type=line\n  &out geom_type=polygon\n  &out geom_type=polygon\n  &out [out:highway];\n  &out [out:traffic_signal];\n  &out [out:footway];\n  &out [out:crossing];\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:1"
+      "inject_bbox:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9779,8 +9779,8 @@
     "inference_seconds": 6.2233,
     "pred_query_raw": "[out:json];\n(\n  node(around:1000)({{bbox}});\n  way(around:1000)({{bbox}});\n  relation(around:1000)({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9796,9 +9796,9 @@
     "inference_seconds": 4.2272,
     "pred_query_raw": "`[node ( \"Rudolf-von-Bennigsen-Ufer\" )]  where( \"area\" , \" Hannover\")  and( \"not\" , \"platform\")`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "add_semicolon",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9814,7 +9814,7 @@
     "inference_seconds": 5.2031,
     "pred_query_raw": "[out:json];\n(\n  node(around:10000)[\"landcolor\"=\"green\"];\n  way(around:10000)[\"landcolor\"=\"green\"];\n  relation(around:10000)[\"landcolor\"=\"green\"];\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9830,7 +9830,7 @@
     "inference_seconds": 13.8854,
     "pred_query_raw": "[out:json];\n(\n  node(38.346644, 46.233333);\n  way(38.346644, 46.233333);\n  relation(38.346644, 46.233333);\n  [\" hydrant\"];\n  (\n    node(38.346644, 46.233333);\n    way(38.346644, 46.233333);\n    relation(38.346644, 46.233333);\n    [\" hydrant\"];\n  );\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9878,9 +9878,9 @@
     "inference_seconds": 5.4418,
     "pred_query_raw": "[out:json];\n(\n  node[\"covid19\"][\"Massa-Carrara\"]\n  way[\"covid19\"][\"Massa-Carrara\"]\n  relation[\"covid19\"][\"Massa-Carrara\"]\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -9977,7 +9977,6 @@
     "inference_seconds": 3.7979,
     "pred_query_raw": "[out:json];\n(\n  node[\"amenity\"=\"building\"](around:1000000)\n  out geom;\n  relation[\"source\"]\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "strip_absurd_around:1",
       "inject_bbox:2"
     ],
@@ -10004,16 +10003,16 @@
     "nl": "Way with the attribute barrier having a value hedge in South Holland",
     "gold_query": "[out:json][timeout:25];{{geocodeArea:\"South Holland\"}}->.searchArea;(way[\"barrier\"=\"hedge\"](area.searchArea););out;>;out skel qt;",
     "raw_output": "```overpass\n[out:json];\n(\n  node(around:1000, 0);\n  way(around:1000, 0);\n  relation(around:1000, 0);\n  bounds(1000, 1000);\n  way(around:1000, 0);\n  node(around:1000, 0);\n  way(around:1000, 0);\n  relation(around:1000, 0);\n);\nout body;\n```",
-    "pred_query": "[out:json];\n(node(around:1000, 0);\n  way(around:1000, 0);\n  relation(around:1000, 0);\n  bounds(1000, 1000););\nout; >;\nout skel qt;",
+    "pred_query": "[out:json];\n(node(around:1000, 0);\n way(around:1000, 0);\n relation(around:1000, 0);\n bounds(1000, 1000););\nout; >;\nout skel qt;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "gemma3:1b",
     "gpu": "2080ti",
     "inference_seconds": 10.721,
     "pred_query_raw": "[out:json];\n(\n  node(around:1000, 0);\n  way(around:1000, 0);\n  relation(around:1000, 0);\n  bounds(1000, 1000);\n  way(around:1000, 0);\n  node(around:1000, 0);\n  way(around:1000, 0);\n  relation(around:1000, 0);\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "dedupe_union:4"
+      "dedupe_union:4",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10094,9 +10093,9 @@
     "inference_seconds": 8.1271,
     "pred_query_raw": "[out:json];\n// Define the window\nway[\"railway station\"]->.bounds[0]..bounds[1];\n// Find the entrances\n(\n  node[\"railway station\"]->.features;\n  way[\"railway station\"]->.features;\n);\n// Filter by the window\n(\n  node[\"railway station\"]->.features;\n  way[\"railway station\"]->.features;\n  \n  \n);\n// Output the results\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:5"
+      "inject_bbox:5",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10176,8 +10175,8 @@
     "inference_seconds": 21.6237,
     "pred_query_raw": "[out:json];\n// Find one-way streets\n(\n  node(around:1000)({{bbox}(: Vlaanderen, Halle)})\n  [out:json];\n  way(around:1000)({{bbox}(: Vlaanderen, Halle)})\n  relation(around:1000)({{bbox}(: Vlaanderen, Halle)})\n);\n// Find special one-way rules for cyclists\n(\n  node(around:1000)({{bbox}(: Vlaanderen, Halle)})\n  [out:json];\n  way(around:1000)({{bbox}(: Vlaanderen, Halle)})\n  relation(around:1000)({{bbox}(: Vlaanderen, Halle)})\n  way(around:1000)({{bbox}(: Vlaanderen, Halle)})\n  way(around:1000)({{bbox}(: Vlaanderen, Halle)})\n  relation(around:1000)({{bbox}(: Vlaanderen, Halle)})\n  way(around:1000)({{bbox}(: Vlaanderen, Halle)})\n  relation(around:1000)({{bbox}(: Vlaanderen, Halle)})\n  way(around:1000)({{bbox}(: Vlaanderen, Halle)})\n);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10260,8 +10259,8 @@
     "inference_seconds": 7.9871,
     "pred_query_raw": "[out:json];\n(\n  node[\"amenity\"=\"fuel\"](x,y)\n  where amenity = \"fuel\" and\n    not (\n      node[\"name\"] = \"Circle K\" ||\n      node[\"name\"] = \"Esso\" ||\n      node[\"name\"] = \"St1\" ||\n      node[\"name\"] = \"YX\" ||\n      node[\"name\"] = \"best\")\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:5"
+      "inject_bbox:5",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10325,7 +10324,7 @@
     "inference_seconds": 9.575,
     "pred_query_raw": "[out:json];\n(\n  node(310777777)\n  way(123456789)\n  relation(123456789)\n  amenity:way\n  bounds:310777777,180000000,310777777,180000000\n  label:“Groynes”\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10437,7 +10436,7 @@
     "inference_seconds": 11.1059,
     "pred_query_raw": "[out:json];\n// Find power plants, power lines, power cables and generators\n(\n  node[\"power_plant\"]({{bbox}});\n  node[\"power_line\"]({{bbox}});\n  node[\"power_cable\"]({{bbox}});\n  node[\"generator\"]({{bbox}});\n);\n// Filter by power plant\n(\n  node[\"power_plant\"]({{bbox}});\n);\n// Filter by power line\n(\n  node[\"power_line\"]({{bbox}});\n);\n// Filter by power cable\n(\n  node[\"power_cable\"]({{bbox}});\n);\n// Filter by generator\n(\n  node[\"generator\"]({{bbox}});\n);\n// Output the results\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10453,7 +10452,7 @@
     "inference_seconds": 5.6077,
     "pred_query_raw": "[out:json];\n(\n  node(op=“man_made”)\n  out;\n  relation(op=“having”)\n  out;\n  way(op=“pipeline”)\n  out;\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10533,9 +10532,9 @@
     "inference_seconds": 2.7724,
     "pred_query_raw": "[out:json];\n(\n  node[\"museum\"]({{bbox}});\n  way[\"museum\"]({{bbox}});\n);\n);\n`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "balance_parens:+0/-1",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10649,7 +10648,7 @@
     "inference_seconds": 4.2752,
     "pred_query_raw": "[out:json];\n(\n  node(around:1000)[\"highway\"]\n  out;\n  relation(\n    \"briddle\"\n    \"path\"\n    \"briddle_path\"\n  );\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10714,9 +10713,9 @@
     "inference_seconds": 6.0709,
     "pred_query_raw": "[out:json];\n(\n  node(31001)\n  out;\n  relation(\n    id=31001\n    name=\"Military Bunker\"\n    type=2\n    admin_level=2\n    area=31001\n  );\n>;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "balance_parens:+1/-0",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10732,9 +10731,9 @@
     "inference_seconds": 4.713,
     "pred_query_raw": "`highway: \"Boulder\" > .features; out=node; detail=1;  highway: \"Boulder\" > .features; out=node; detail=1;  node[\"speed\"] > 0;  out=node; detail=1;`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:1",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10766,7 +10765,7 @@
     "inference_seconds": 6.005,
     "pred_query_raw": "[out:json];\n// Find parking facilities\n(\n  node[\"parking\"=\"free\"]({{bbox}});\n  way[\"parking\"=\"free\"]({{bbox}});\n  relation[\"parking\"=\"free\"]({{bbox}});\n);\n// Filter by area\nout geom;\nout geom;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10814,7 +10813,7 @@
     "inference_seconds": 18.1828,
     "pred_query_raw": "[out:json];\n// Find sinkholes\n(\n  node[\"sinkhole\"]({{bbox}});\n  way[\"sinkhole\"]({{bbox}});\n  relation[\"sinkhole\"]({{bbox}});\n);\n// Filter by area\nout geom;\n// Filter by type\nnode[type=\"sinkhole\"]({{bbox}});\nway[type=\"sinkhole\"]({{bbox}});\nrelation[type=\"sinkhole\"]({{bbox}});\n// Find the largest sinkhole\nout geom;\n// Find the largest sinkhole\n(\n  node[\"sinkhole\"]({{bbox}});\n  way[\"sinkhole\"]({{bbox}});\n  relation[\"sinkhole\"]({{bbox}});\n  max(length(bbox), length(bbox));\n);\n// Find the smallest sinkhole\nout geom;\n// Find the smallest sinkhole\n(\n  node[\"sinkhole\"]({{bbox}});\n  way[\"sinkhole\"]({{bbox}});\n  relation[\"sinkhole\"]({{bbox}});\n  min(length(bbox), length(bbox));\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10863,7 +10862,7 @@
     "inference_seconds": 4.4397,
     "pred_query_raw": "[out:json];\n// Find vehicles\n(\n  node[\"vehicle\"]({{bbox}});\n  way[\"vehicle\"]({{bbox}});\n  relation[\"vehicle\"]({{bbox}});\n);\n// Filter by Wrocław\n({{bbox}});\nout geom;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10927,7 +10926,7 @@
     "inference_seconds": 6.6514,
     "pred_query_raw": "[out:json];\n(\n  node(around:300)\n  ->[label: \"default\"];\n  node(around:300)\n  ->[label: \"Portuguese\"];\n  way(around:300)\n  ->[label: \"Rio Grande do Sul\"];\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10959,9 +10958,9 @@
     "inference_seconds": 4.3228,
     "pred_query_raw": "`[gram Panchayat] WHERE:  lat=36.5000 AND lon=74.3000 AND  type=\"Gram Panchayat\";  out:features;  out:node;  out:relation;];`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "balance_brackets:+0/-1",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11091,7 +11090,7 @@
     "inference_seconds": 3.2997,
     "pred_query_raw": "[out:json];\n(\n  node[\"tunnel\"]({{bbox}});\n  node[\"bridge\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11123,8 +11122,8 @@
     "inference_seconds": 6.9123,
     "pred_query_raw": "[out:json];\n(\n  node(around:1000)[\"highway\"]\n  out;\n  way(around:1000)[\"highway\"]\n  way(around:1000)[\"footway\"]\n  way(around:1000)[\"track\"]\n  way(around:1000)[\"cycleway\"]\n);\nout;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11188,8 +11187,8 @@
     "inference_seconds": 8.301,
     "pred_query_raw": "[out:json];\n// Find motorways and trunk links\n(\n  node[\"highway\"=\"motorway\"]({{bbox}});\n  way[\"highway\"=\"motorway\"]({{bbox}});\n  relation[\"highway\"=\"motorway\"]({{bbox}});\n);\n// Find trunk links\n(\n  node[\"trunk\"=\"trunk\"]({{bbox}});\n  way[\"trunk\"=\"trunk\"]({{bbox}});\n  relation[\"trunk\"=\"trunk\"]({{bbox}});\n);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11496,8 +11495,8 @@
     "inference_seconds": 3.5243,
     "pred_query_raw": "[out:json];\n(\n  node[\"landuse\"=\"village_green\"]({{bbox});\n  way[\"landuse\"=\"village_green\"]({{bbox}});\n);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11619,16 +11618,16 @@
     "nl": "highways or buildings changed between 2016-05-18T00:18:00Z and 2016-05-18T23:59:00Z in the selected window",
     "gold_query": "[out:json][timeout:25];(way[\"highway\"]({{bbox}})(changed:\"2016-05-18T00:18:00Z\",\"2016-05-18T23:59:00Z\");way[\"building\"]({{bbox}})(changed:\"2016-05-18T00:18:00Z\",\"2016-05-18T23:59:00Z\"););out meta;>;out skel qt;",
     "raw_output": "```overpass\n[out:json];\n// Define the window\n(\n  node[\"highway\"]({{bbox}});\n  node[\"building\"]({{bbox}});\n  node[\"highway\"]({{bbox}});\n  node[\"building\"]({{bbox}});\n);\n// Filter by date\n(\n  filter(\n    \"date\", \"2016-05-18\", \"2016-05-18\")\n  );\n);\n// Extract the data\n({{bbox}})({{bbox}});\n```",
-    "pred_query": "[out:json];\n// Define the window\n(node[\"highway\"]({{bbox}});\n  node[\"building\"]({{bbox}}););\n// Filter by date\n(\n filter(\n \"date\", \"2016-05-18\", \"2016-05-18\")\n );\n;\n// Extract the data\n({{bbox}})({{bbox}});",
+    "pred_query": "[out:json];\n// Define the window\n(node[\"highway\"]({{bbox}});\n node[\"building\"]({{bbox}}););\n// Filter by date\n(\n filter(\n \"date\", \"2016-05-18\", \"2016-05-18\")\n );\n;\n// Extract the data\n({{bbox}})({{bbox}});",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "gemma3:1b",
     "gpu": "2080ti",
     "inference_seconds": 8.1924,
     "pred_query_raw": "[out:json];\n// Define the window\n(\n  node[\"highway\"]({{bbox}});\n  node[\"building\"]({{bbox}});\n  node[\"highway\"]({{bbox}});\n  node[\"building\"]({{bbox}});\n);\n// Filter by date\n(\n  filter(\n    \"date\", \"2016-05-18\", \"2016-05-18\")\n  );\n);\n// Extract the data\n({{bbox}})({{bbox}});",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "dedupe_union:2",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11678,8 +11677,8 @@
     "inference_seconds": 9.5292,
     "pred_query_raw": "[out:json];\n(\n  node[\"name\"]=“Oulu”\n  out geom;\n  way[\"name\"]=“Oulu”\n  node[\"name\"]=“Oulu”\n  way[\"name\"]=“Oulu”\n  node[\"name\"]=“Oulu”\n  way[\"name\"]=“Oulu”\n  node[\"name\"]=“Oulu”\n  way[\"name\"]=“Oulu”\n  out;\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:8"
+      "inject_bbox:8",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -11840,8 +11839,8 @@
     "pred_query_raw": "[out:json];\n// Find natural beaches in alcudia\n(\n  node[\"amenity\"=\"beach\"](alcudia);\n  way[\"amenity\"=\"beach\"](alcudia);\n  relation[\"amenity\"=\"beach\"](alcudia);\n);\nout body;",
     "formalize_ops": [
       "bare_place_geocode:3",
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12053,8 +12052,8 @@
     "inference_seconds": 5.8518,
     "pred_query_raw": "[out:json];\n(\n  node[\"parking\"]({{bbox}});\n  way[\"parking\"]({{bbox}});\n  relation[\"parking\"]({{bbox}});\n);\nout body;\n>;\n  visited: true;\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12096,15 +12095,15 @@
     "nl": "towns with no wikipedia entry in Argentina",
     "gold_query": "[out:xml][timeout:125];{{geocodeArea:\"Argentina\"}}->.searchArea;(node[\"place\"=\"town\"][\"wikipedia\"!~\".*\"](area.searchArea);way[\"place\"=\"town\"][\"wikipedia\"!~\".*\"](area.searchArea);relation[\"place\"=\"town\"][\"wikipedia\"!~\".*\"](area.searchArea););out meta;",
     "raw_output": "`[out:json];\n(\n  node[\"name\"]({{place.name}}) -> 0 | out:bfs(10000);\n  area(ll:-44.5 -44.5) -> 0 | out:bfs(10000);\n  node[\"name\"]({{place.name}}) -> 0 | out:bfs(10000);\n)\n>;",
-    "pred_query": "[out:json];\n(node[\"name\"]({{place.name}}) -> 0 | out:bfs(10000);\n  area(ll:-44.5 -44.5) -> 0 | out:bfs(10000);)\n>;",
+    "pred_query": "[out:json];\n(node[\"name\"]({{place.name}}) -> 0 | out:bfs(10000);\n area(ll:-44.5 -44.5) -> 0 | out:bfs(10000);)\n>;",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
     "model": "gemma3:1b",
     "gpu": "2080ti",
     "inference_seconds": 7.6166,
     "pred_query_raw": "[out:json];\n(\n  node[\"name\"]({{place.name}}) -> 0 | out:bfs(10000);\n  area(ll:-44.5 -44.5) -> 0 | out:bfs(10000);\n  node[\"name\"]({{place.name}}) -> 0 | out:bfs(10000);\n)\n>;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "dedupe_union:1"
+      "dedupe_union:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12234,9 +12233,9 @@
     "inference_seconds": 3.577,
     "pred_query_raw": "[out:json];\n(\n  node(node[\"route\"]);\n  way(way[\"route\"]);\n);\n>;\n```",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:2",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12285,8 +12284,8 @@
     "inference_seconds": 4.9384,
     "pred_query_raw": "[out:json];\n(\n  node(338787888);\n  way(338787888);\n  relation(338787888);\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12382,8 +12381,8 @@
     "inference_seconds": 4.566,
     "pred_query_raw": "[out:json];\n(\n  node[\"protected_area\"]({{bbox}});\n  way[\"protected_area\"]({{bbox}});\n  relation[\"protected_area\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12480,8 +12479,8 @@
     "inference_seconds": 5.4867,
     "pred_query_raw": "[out:json];\n(\n  node(around:1000) मिस\n  way(around:1000)  military;\n  relation(around:1000)\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12529,8 +12528,8 @@
     "inference_seconds": 7.0721,
     "pred_query_raw": "[out:json];\n(\n  node(32.4, 78.4) -> .nodes;\n  way(32.4, 78.4) -> .edges;\n  relation(32.4, 78.4) -> .edges;\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12546,7 +12545,7 @@
     "inference_seconds": 6.7882,
     "pred_query_raw": "[out:json];\n// Find forests in CHKO Moravský kras\n(\n  node(around:40000) -> forest;\n  node(around:20000) -> forest;\n  node(around:10000) -> forest;\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12562,8 +12561,8 @@
     "inference_seconds": 4.943,
     "pred_query_raw": "[out:json];\n(\n  node[\"barrier\"]({{bbox}});\n  way[\"barrier\"]({{bbox}});\n  relation[\"barrier\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12627,8 +12626,8 @@
     "inference_seconds": 4.0635,
     "pred_query_raw": "[out:json];\n(\n  node[\"fuel_station\"](around:jaragua_do_sul);\n);\n`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12740,9 +12739,9 @@
     "inference_seconds": 3.8235,
     "pred_query_raw": "`highway:major[United Kingdom] |  way:major[United Kingdom] |  way:major[United Kingdom]  where .relation:not_starts_with(\"M\")`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "add_semicolon",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12774,8 +12773,8 @@
     "inference_seconds": 7.3166,
     "pred_query_raw": "[out:json];\n// Find stork nests in Ukraine\n(\n  node[\"bird\"]({{bbox}});\n  way[\"bird\"]({{bbox}});\n  relation[\"bird\"]({{bbox}});\n);\nout body;\n>;\n  visited=false;\n  simplify=points;\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -12873,9 +12872,9 @@
     "inference_seconds": 5.2951,
     "pred_query_raw": "[out:json];\n(\n  node[\"name\"] = \"Bart Smit\"\n  way[\"id\"] = \"1\"\n  [\"name\"] = \"Toy shop\"\n  [\"country\"] = \"Nederland\"\n);\n\"\"\"",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:2",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13005,7 +13004,7 @@
     "inference_seconds": 13.6363,
     "pred_query_raw": "[out:json];\n// Find heritage sites\n(\n  node(around:40.5, 54.3) with (type:heritage) as name:“Düsseldorf”\n  node(around:40.5, 54.3) with (type:heritage) as name:“Düsseldorf”\n  node(around:40.5, 54.3) with (type:heritage) as name:“Düsseldorf”\n);\n// Filter by type:heritage\n(\n  node(around:40.5, 54.3) with (type:heritage) as name:“Düsseldorf”\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13117,8 +13116,8 @@
     "inference_seconds": 7.9622,
     "pred_query_raw": "[out:json];\n(\n  node(around:10000) मिसম্যাচ(area:tamilnadu);\n  way(around:10000) मिसম্যাচ(area:tamilnadu);\n  relation(around:10000) मिसম্যাচ(area:tamilnadu);\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13134,10 +13133,10 @@
     "inference_seconds": 6.0948,
     "pred_query_raw": "(\n  node(10019250)\n  way(10019250)\n  [];\n  (\n    way(10019250)\n    way(10019251)\n    way(10019252)\n  );",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "balance_parens:+1/-0",
       "add_semicolon",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13153,7 +13152,7 @@
     "inference_seconds": 6.3429,
     "pred_query_raw": "[out:json];\n(\n  node(310018888) -> .nodes;\n  way(310018888) -> .edges;\n  relation(310018888) -> .named_relations;\n);\nreturn .nodes;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13185,7 +13184,7 @@
     "inference_seconds": 12.1554,
     "pred_query_raw": "[out:json];\n(\n  node[\"point\"](x=17.883333333333335, y=14.455555555555556);\n  way[\"point\"](x=17.883333333333335, y=14.455555555555556);\n  relation[\"point\"](x=17.883333333333335, y=14.455555555555556);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13201,8 +13200,8 @@
     "inference_seconds": 5.9472,
     "pred_query_raw": "[out:json];\n(\n  node(id)=8710031 and uid=，“8710031”);\n  way(id)=8710031 and uid=，“8710031”);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-2"
+      "balance_parens:+0/-2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13266,8 +13265,8 @@
     "inference_seconds": 4.4692,
     "pred_query_raw": "[out:json];\n(\n  node[\"Trunks\"]({{bbox}});\n  way[\"Trunks\"]({{bbox}});\n  relation[\"Trunks\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13299,9 +13298,9 @@
     "inference_seconds": 9.6508,
     "pred_query_raw": "[out:json];\n(\n  node[\"brand\"] = \"Skoda\";\n  way[\"brand\"] = \"Skoda\";\n  [\"name\"] = \"car shops\";\n  [\"area\"] = \"Spain\";\n  [\"amenity\"] = \"repair\";\n  [\"point\"] = \"1000000\";\n  [\"distance\"] = \"10000\";\n  [\"label\"] = \"Skoda car shops\";\n);\n“Skoda car shops”",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:2",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13365,8 +13364,8 @@
     "inference_seconds": 6.0045,
     "pred_query_raw": "[out:json];\n(\n  node[\"amenity\"=\"public_transport\"](around:406320);\n  way[\"amenity\"=\"public_transport\"](around:406320);\n);\n`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13398,7 +13397,7 @@
     "inference_seconds": 3.8624,
     "pred_query_raw": "[out:json];\n(\n  node(around:10000)[\"country\"]({{bbox}});\n  way(around:10000)[\"country\"]({{bbox}});\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13481,8 +13480,8 @@
     "inference_seconds": 3.8114,
     "pred_query_raw": "[out:json];\n(\n  node[\"highway\"=\"bicycle\"]({{屋内}});\n  way[\"highway\"=\"bicycle\"]({{屋内}});\n);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13498,10 +13497,10 @@
     "inference_seconds": 4.7553,
     "pred_query_raw": "[out:json];\n(\n  node[\"highway\"=\"traffic_sign\"](\n    \"Nederland\"\n    \"city_limit\"\n    \"city_limit\"\n    \"direction\"\n    \"crossing\"\n    \"zebra\"\n  );\n];",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "balance_brackets:+0/-1",
       "balance_parens:+1/-0",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13533,7 +13532,6 @@
     "inference_seconds": 7.6703,
     "pred_query_raw": "[out:json];\n// Find entities in Sumna oblast\n(\n  node(around:4000000) as \"node\"\n  way(around:4000000) as \"way\"\n  relation(around:4000000) as \"relation\"\n  mbr(4000000) as \"mbr\"\n  within(\"Sumna oblast\") as \"within\"\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
       "strip_absurd_around:3"
     ],
@@ -13583,8 +13581,8 @@
     "inference_seconds": 7.1809,
     "pred_query_raw": "[out:json];\n// Search for snackbars in Belgium\n(\n  node[\"snackbar\"]({{latitude:30.0}},{{longitude:50.0}));\n  way[\"snackbar\"]({{latitude:30.0}},{{longitude:50.0}));\n  relation[\"snackbar\"]({{latitude:30.0}},{{longitude:50.0}));\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-3"
+      "balance_parens:+0/-3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13616,7 +13614,7 @@
     "inference_seconds": 3.2861,
     "pred_query_raw": "[out:json];\n(\n  node[\"amenity\"=\"hospital\"](around:50000);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13632,8 +13630,8 @@
     "inference_seconds": 5.0734,
     "pred_query_raw": "[out:json];\n(\n  node[\"lane\"=\"highway\"]({{bbox}});\n  way[\"lane\"=\"highway\"]({{bbox}});\n  relation[\"lane\"=\"highway\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13681,7 +13679,7 @@
     "inference_seconds": 2.4574,
     "pred_query_raw": "[out:json];\n(\n  node(around:1000)\n  relation(admin_level_5)\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13894,8 +13892,8 @@
     "inference_seconds": 8.9145,
     "pred_query_raw": "[out:json];\n(\n  node[\"hairdresser\"]({{latitude:48.34, longitude:10.06}});\n  way[\"hairdresser\"]({{latitude:48.34, longitude:10.06}});\n  relation[\"hairdresser\"]({{latitude:48.34, longitude:10.06}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13927,8 +13925,8 @@
     "inference_seconds": 7.7987,
     "pred_query_raw": "[out:json];\n(\n  // Find admin level 5 locations\n  node(around:1000) मिसळ  // Andaman and Nicobar Islands\n  way(around:1000)  // Andaman and Nicobar Islands\n  relation(around:1000) // Andaman and Nicobar Islands\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13944,8 +13942,8 @@
     "inference_seconds": 6.117,
     "pred_query_raw": "[out:json];\n(\n  node(30000) -> .nodes;\n  way(30000) -> .edges;\n  relation(30000) -> .relations;\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13961,7 +13959,7 @@
     "inference_seconds": 6.8042,
     "pred_query_raw": "[out:json];\n// Find all bus routes operated by Nacional in Argentina\n(\n  node(around:40.0, 58.0) -> .bus_routes;\n  way(around:40.0, 58.0) -> .bus_routes;\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14057,9 +14055,9 @@
     "inference_seconds": 4.5758,
     "pred_query_raw": "[out:json];\n<out:agg>\n  node[\"highway\"=\"highway\"，“streetlamp”，“streetname”]\n  out:json;\n</out>",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:1",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14140,7 +14138,7 @@
     "inference_seconds": 6.7018,
     "pred_query_raw": "[out:json];\n(\n  node(area.id => \" Guadeloupe\")\n  relation(\n    id => \"admin_level_8\"\n    type => \"8\"\n    property => \"admin_level\"\n    property => \"9\"\n  );\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14237,8 +14235,8 @@
     "inference_seconds": 6.9742,
     "pred_query_raw": "[out:json];\n(\n  node(around.name:CRAS);\n  way(around.name:Centro de Refer(e|ê)ncia de Assist(e|ê)ncia Social);\n  relation(around.name:Centro de Refer(e|ê)ncia de Assist(e|ê)ncia Social);\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14286,9 +14284,9 @@
     "inference_seconds": 4.7273,
     "pred_query_raw": "[out:json];\n(\n  node[\"building\"]->.name;\n  way[\"highway\"]->.name;\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14352,8 +14350,8 @@
     "inference_seconds": 5.805,
     "pred_query_raw": "[out:json];\n(\n  node(op=“way.point”)(35.687239, -112.974335);\n  way(op=“way.name”,“Colorado”)\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14565,7 +14563,7 @@
     "inference_seconds": 6.4576,
     "pred_query_raw": "[out:json];\n// Find houses\n(\n  node[\"houseNumber\"]({{bbox}});\n  way[\"houseNumber\"]({{bbox}});\n  relation[\"houseNumber\"]({{bbox}});\n);\n// Filter by houseNumber\nout geom;\nout geom;\nout geom;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14697,8 +14695,8 @@
     "inference_seconds": 8.717,
     "pred_query_raw": "[out:json];\n// Nodes\n(\n  node[\"opening_hours\"]({{bbox}});\n  node[\"name\"]({{bbox}});\n  node[\"lat\"]({{bbox}});\n  node[\"lon\"]({{bbox}});\n);\n\n// Ways\n(\n  way[\"opening_hours\"]({{bbox}});\n  way[\"name\"]({{bbox}});\n  way[\"length\"]({{bbox}});\n  way[\"start\"]({{bbox}});\n  way[\"end\"]({{bbox}});\n);\n);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-2"
+      "balance_parens:+0/-2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14714,7 +14712,7 @@
     "inference_seconds": 3.8324,
     "pred_query_raw": "[out:json];\n(\n  node[\"highway\"=\"fuel\"](\n    \"Argentina\"\n  );\n  relation[\"highway\"=\"fuel\"](\n    \"Argentina\"\n  );\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14746,9 +14744,9 @@
     "inference_seconds": 4.9654,
     "pred_query_raw": "[out:json];\n(\n  node[\"military\"] .-> \"way_point\";\n  way[\"military\"] .-> \"way_point\";\n  relation[\"military\"] .-> \"way_point\";\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
-      "inject_bbox:3"
+      "inject_bbox:3",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14829,7 +14827,7 @@
     "inference_seconds": 5.413,
     "pred_query_raw": "[out:json];\n// Find sidewalks and footways in tunnels\n(\n  node[\"sidewalk\"]({{bbox}});\n  node[\"footway\"]({{bbox}});\n  way[\"sidewalk\"]({{bbox}});\n  way[\"footway\"]({{bbox}});\n);\n// Filter by current view\nout geom;",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -14910,8 +14908,8 @@
     "inference_seconds": 6.578,
     "pred_query_raw": "[out:json];\n(\n  // Find places with regional cuisine\n  way[\"cuisine\"]:within(\n    \"place\",\n    \"area\",\n    \"bbox\",\n    [\"10,20,30,40\"],\n    \"cuisine\",\n    \"region\"\n  );\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:1"
+      "inject_bbox:1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15023,8 +15021,8 @@
     "inference_seconds": 3.936,
     "pred_query_raw": "[out:json];\n(\n  node[\"opining_hours\"] -> .opining_hours;\n  way[\"opining_hours\"] -> .opining_hours;\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "inject_bbox:2"
+      "inject_bbox:2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15072,9 +15070,9 @@
     "inference_seconds": 13.2127,
     "pred_query_raw": "[out:json];\n(\n  node[\"highway\"=\"motorway\"]({{id}});\n  way[\"highway\"=\"motorway\"]({{id}});\n  relation[\"highway\"=\"motorway\"]({{id}});\n);\n  \n  // Find junctions with a reference in Germany\n  node[\n    \"highway\"=\"motorway\"\n    && \"country\"=\"Germany\"\n    && \"region\"=\"North Rhine-Westphalia\"\n  ];\n  way[\n    \"highway\"=\"motorway\"\n    && \"country\"=\"Germany\"\n    && \"region\"=\"North Rhine-Westphalia\"\n  ];\n  relation[\n    \"highway\"=\"motorway\"\n    && \"country\"=\"Germany\"\n    && \"region\"=\"North Rhine-Westphalia\"\n  ];\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:3",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15172,10 +15170,10 @@
     "inference_seconds": 4.0413,
     "pred_query_raw": "(\n  node(10278878)\n  way(10278878)\n  [];\n  for(..);\n  out;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "ensure_recurse_out",
       "balance_parens:+1/-0",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15191,8 +15189,8 @@
     "inference_seconds": 6.7963,
     "pred_query_raw": "[out:json];\n(\n  node(around.housedensity.h0.area.h0) मिस\n  way(around.housedensity.h0.area.h0) मिस\n  relation(around.housedensity.h0.area.h0) मिस\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15240,9 +15238,9 @@
     "inference_seconds": 7.6102,
     "pred_query_raw": "[out:json]; out:feature_details; node(id)=9; area=2000000; type=admin; admin_level=9;  name=Porto Velho Rondônia;  label=Porto Velho Rondônia;  coords=31.386737, -59.373333;  bounds=1000000, 1000000;  layer=1;];`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "balance_brackets:+0/-1",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15322,9 +15320,9 @@
     "inference_seconds": 4.414,
     "pred_query_raw": "[out:json];\n(\n  node[\"phone_shop\"]({{bbox}});\n  way[\"phone_shop\"]({{bbox}});\n);\n  relation[\"phone_shop\"]({{bbox}});\n];\n`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "balance_brackets:+0/-1",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15389,8 +15387,8 @@
     "inference_seconds": 6.0618,
     "pred_query_raw": "[out:json];\n// Find all highways in Montenegro\n(\n  node(around:40.0, 17.5) -> highway;\n  way(around:40.0, 17.5) -> highway;\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15454,7 +15452,7 @@
     "inference_seconds": 3.3879,
     "pred_query_raw": "[out:json];\n(\n  node(around:40.0, 40.0)[\"highway\"=\"park\"]\n  out;\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15470,8 +15468,8 @@
     "inference_seconds": 6.4245,
     "pred_query_raw": "[out:json];\n// Find banks or ATMS in Bürggen of Kreis Viersen\n(\n  node[\"amenity\"=\"bank\"]({{bbox}});\n  way[\"amenity\"=\"bank\"]({{bbox}});\n  relation[\"amenity\"=\"bank\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15503,8 +15501,8 @@
     "inference_seconds": 4.6612,
     "pred_query_raw": "[out:json];\n(\n  node[\"highway\"=\"footwalk\"]({{bbox}});\n  way[\"highway\"=\"footwalk\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15520,8 +15518,8 @@
     "inference_seconds": 3.2654,
     "pred_query_raw": "`out=nodes; labrador(500m);  node(68.9858, 33.0867);`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15749,8 +15747,8 @@
     "inference_seconds": 5.2883,
     "pred_query_raw": "[out:json];\n(\n  node[\"winter sports\"](around:3600);\n  way[\"winter sports\"](around:3600);\n  relation[\"winter sports\"](around:3600);\n);\n`",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "add_trailing_semicolon"
+      "add_trailing_semicolon",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15814,8 +15812,8 @@
     "inference_seconds": 5.7263,
     "pred_query_raw": "[out:json];\n// Find major roads\n(\n  node(op=“major”)[amen=“road”];\n  way(op=“major”)[amen=“road”];\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15847,7 +15845,7 @@
     "inference_seconds": 5.0618,
     "pred_query_raw": "[out:json];\n// Find highways in Черкаsi\n(\n  node[\"highway\"]({{bbox\" Черкаsi\"}})\n  |> filter(\n    [\n      \"type\" = \"highway\"\n    ]\n  );\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15863,7 +15861,7 @@
     "inference_seconds": 4.6998,
     "pred_query_raw": "[out:json];\n(\n  node[\"highway\"=\"bicycle\"](around:10000);\n  way[\"highway\"=\"bicycle\"](around:10000);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot"
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15944,8 +15942,8 @@
     "inference_seconds": 6.7154,
     "pred_query_raw": "[out:json];\n// Find houses in Spiegelberg\n(\n  node[\"houseNumber\"]({{bbox}(.0, .1, .1, .2))\n  | step=1\n  | out:json);\n  \n  way[\"houseNumber\"]({{bbox}(.0, .1, .1, .2))\n  | step=1\n  | out:json);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-2"
+      "balance_parens:+0/-2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -15977,8 +15975,8 @@
     "inference_seconds": 3.8263,
     "pred_query_raw": "[out:json];\n(\n  node[\"water_source\"]({{bbox}});\n  way[\"water_source\"]({{bbox}});\n);\nreturn 0;\n];",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_brackets:+0/-1"
+      "balance_brackets:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -16108,8 +16106,8 @@
     "inference_seconds": 4.3182,
     "pred_query_raw": "[out:json];\n(\n  node[\"landcolor\"]({{bbox}});\n  way[\"landcolor\"]({{bbox}});\n  relation[\"landcolor\"]({{bbox}});\n);\nout body;",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -16221,8 +16219,8 @@
     "inference_seconds": 1.9222,
     "pred_query_raw": "[out:json];\n(\n  node[\"highway\"=\"museum\"]({{bbox}});\n  way[\"highway\"=\"museum\"]({{bbox}});\n);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-1"
+      "balance_parens:+0/-1",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -16366,8 +16364,8 @@
     "inference_seconds": 15.0322,
     "pred_query_raw": "[out:json];\n(\n  // pharmacies\n  node[\"highway\"=\"pharmacy\"]({{bbox}});\n  way[\"highway\"=\"pharmacy\"]({{bbox}});\n  relation[\"highway\"=\"pharmacy\"]({{bbox}});\n);\n// filter by key\n(\n  // pharmacies with key \"^(.*website.*|opening_hours:url)$\"\n  node[below:100]({{bbox}});\n  way[below:100]({{bbox}});\n  relation[below:100]({{bbox}});\n);\n// filter by not having opening hours\n(\n  // pharmacies without opening hours\n  node[below:100]({{bbox}});\n  way[below:100]({{bbox}});\n  relation[below:100]({{bbox}});\n);\n);\n);",
     "formalize_ops": [
-      "strip_unused_area_pivot",
-      "balance_parens:+0/-2"
+      "balance_parens:+0/-2",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   }

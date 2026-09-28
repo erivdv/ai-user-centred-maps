@@ -1101,10 +1101,10 @@
     "inference_seconds": 4.2107,
     "pred_query_raw": "way[highway~\"traffic_signals|crossing\"][sound] {\n  way[highway~\"traffic_signals|crossing\"][sound] -> node;\n  way[highway~\"traffic_signals|crossing\"][sound] -> way;\n}",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:3",
       "add_semicolon",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -5709,10 +5709,10 @@
     "inference_seconds": 4.1297,
     "pred_query_raw": "way[\"highway\"~\"cycleway|cycleway:left|cycleway:right|cycleway:both\"] {\n  if (way[\"oneway\"]) {\n    way[\"oneway\"] = \"no\";\n  }\n}",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:3",
       "add_semicolon",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -8206,9 +8206,9 @@
     "pred_query_raw": "area:current\nnode(area)\n  [addr:housenumber]\n  !is(garage, shed, carport, roof)",
     "formalize_ops": [
       "bare_area_filter_to_bbox:1",
-      "strip_unused_area_pivot",
       "add_semicolon",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -10010,10 +10010,10 @@
     "inference_seconds": 3.4546,
     "pred_query_raw": "area:current\nnode\n  [colour!=\"#\"]\n  [colour!~\"brown|gray|red|green|yellow|white|blue|black|orange|grey|silver|purple\"]",
     "formalize_ops": [
-      "strip_unused_area_pivot",
       "inject_bbox:1",
       "add_semicolon",
-      "add_out_statement"
+      "add_out_statement",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },
@@ -13755,8 +13755,8 @@
     "pred_query_raw": "area:current\n(\n  way[highway~\"path|cycleway|footway\"](area:current);\n  way[highway~\"path|cycleway|footway\"][surface~\"paved|asphalt|concrete|compacted|unpaved\"](area:current);\n);\nout meta;",
     "formalize_ops": [
       "bare_place_geocode:2",
-      "strip_unused_area_pivot",
-      "ensure_recurse_out"
+      "ensure_recurse_out",
+      "normalize_whitespace"
     ],
     "formalize_changed": true
   },

@@ -355,15 +355,32 @@ def _soften_bare_area(query: str, ops: list[str]) -> str:
         s = (m.group(2) or "").lower()
         return m.group(0) if s and s in used else ""
 
-    q = _op(ops, "strip_unused_area_pivot", q, _collapse_ws(_AREA_STMT_RE.sub(_keep_used_area, q)))
+    # Only log strip_unused_* when a pivot is actually removed — do not attribute
+    # whitespace collapse (_collapse_ws) to this op (was a widespread false positive).
+    q_sub, n_area = _AREA_STMT_RE.subn(_keep_used_area, q)
+    if n_area and q_sub != q:
+        # Count how many area pivots were dropped (subn counts all replacements;
+        # empty replacements are the removals).
+        n_drop = sum(
+            1
+            for m in _AREA_STMT_RE.finditer(q)
+            if not ((m.group(2) or "").lower() and (m.group(2) or "").lower() in used)
+        )
+        if n_drop:
+            ops.append(f"strip_unused_area_pivot:{n_drop}")
+            q = _collapse_ws(q_sub)
     used = _used_area_sets(q)
 
     def _keep_used_geo(m: re.Match[str]) -> str:
         return m.group(0) if m.group(1).lower() in used else ""
 
-    return _op(
-        ops, "strip_unused_geocode_pivot", q, _collapse_ws(_GEOCODE_PIVOT_RE.sub(_keep_used_geo, q))
-    )
+    q_sub, n_geo = _GEOCODE_PIVOT_RE.subn(_keep_used_geo, q)
+    if n_geo and q_sub != q:
+        n_drop = sum(1 for m in _GEOCODE_PIVOT_RE.finditer(q) if m.group(1).lower() not in used)
+        if n_drop:
+            ops.append(f"strip_unused_geocode_pivot:{n_drop}")
+            q = _collapse_ws(q_sub)
+    return q
 
 
 def _strip_absurd_around(query: str, ops: list[str]) -> str:
@@ -497,7 +514,8 @@ def formalize_query(query: str) -> FormalizeResult:
             q = q2
 
     q = _ensure_terminators(q, ops)
-    q = _op(ops, "normalize_whitespace", q, re.sub(r"\n{3,}", "\n\n", q).strip())
+    # Spacing cleanup (incl. multi-space indent) under its own op name
+    q = _op(ops, "normalize_whitespace", q, _collapse_ws(q).strip())
 
     reason2 = _reject_reason(q)
     if reason2 and reason2 != "empty":
