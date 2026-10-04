@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Descriptive statistics for the OverpassNL dataset (train/dev/test)."""
 from __future__ import annotations
 
@@ -12,7 +11,6 @@ ROOT = Path(__file__).resolve().parents[1]
 DATASET = ROOT / "dataset"
 SPLITS = ("train", "dev", "test")
 
-# Tag filters inside [...]  (exclude settings like [out:json], [timeout:N], [bbox:...])
 SETTINGS_KEYS = {
     "out",
     "timeout",
@@ -23,7 +21,6 @@ SETTINGS_KEYS = {
     "maxsize",
 }
 
-# ["k"="v"], ["k"!="v"], ["k"~"v"], ["k"!~"v"], [k=v], [k], [!"k"], [~"k"~"v"]
 TAG_EQ = re.compile(
     r'\[\s*(?P<bang>!)?\s*(?P<qk>["\'])?(?P<key>[^"\'=\]~]+)(?P=qk)?'
     r'\s*(?P<op>=|!=|~|!~)\s*'
@@ -47,7 +44,6 @@ NOMINATIM_AREA = re.compile(
     re.I | re.S,
 )
 
-# selector tokens (word boundaries; avoid matching inside strings poorly — good enough for counts)
 RE_NODE = re.compile(r"(?<![A-Za-z0-9_])node(?![A-Za-z0-9_])", re.I)
 RE_WAY = re.compile(r"(?<![A-Za-z0-9_])way(?![A-Za-z0-9_])", re.I)
 RE_REL = re.compile(r"(?<![A-Za-z0-9_])relation(?![A-Za-z0-9_])", re.I)
@@ -133,7 +129,6 @@ def is_noise_value(val: str) -> bool:
     v = val.strip()
     if v in {".*", ".", ".+", "^", "$", ".*?", ".?"}:
         return True
-    # lone regex character classes / anchors
     if re.fullmatch(r"[.\\^$*+?()|\[\]{}]+", v):
         return True
     return False
@@ -147,8 +142,7 @@ def is_poi_like_value(val: str) -> bool:
     if v.lower() in {"yes", "no", "true", "false"}:
         return False
     if re.fullmatch(r"\d+", v):
-        return False  # mostly admin_level / ref numerals
-    # require at least one letter (restaurant, cycleway, administrative, …)
+        return False
     return bool(re.search(r"[A-Za-zÀ-ÖØ-öø-ÿ]", v))
 
 
@@ -173,8 +167,6 @@ def extract_places(query: str) -> list[str]:
 
 
 def has_union(query: str) -> bool:
-    # A union is a parenthesized group with multiple statements separated by ;
-    # Heuristic: "(...;...;)" containing at least two selector-like statements
     for m in re.finditer(r"\(([^()]*(?:\([^()]*\)[^()]*)*)\)", query):
         body = m.group(1)
         stmts = [s.strip() for s in body.split(";") if s.strip()]
@@ -469,20 +461,9 @@ def main() -> None:
 
     print_top(all_keys, 20, "OSM keys (all tag filters)")
 
-    print(
-        "\nNote on raw value lists: tokens like .*, ., yes, no, and digits (8, 6, 4)\n"
-        "are frequent but mostly regex wildcards, boolean flags, or admin_level\n"
-        "numerals — not POI types. Prefer the filtered / pair tables below for thesis text."
-    )
-
     noise = Counter({k: v for k, v in all_vals.items() if is_noise_value(k)})
     bools = Counter({k: v for k, v in all_vals.items() if k.lower() in {"yes", "no"}})
     nums = Counter({k: v for k, v in all_vals.items() if re.fullmatch(r"\d+", k)})
-    print("\nNoise / structural value buckets (for interpretation, not ranking):")
-    print(f"  regex wildcards (.*, ., …): {sum(noise.values())} occurrences, {len(noise)} distinct")
-    print(f"  yes/no booleans:            {sum(bools.values())} occurrences")
-    print(f"  pure integers:              {sum(nums.values())} occurrences "
-          f"(mostly admin_level / refs); top ints: {nums.most_common(5)}")
 
     poi_vals = Counter({k: v for k, v in all_vals.items() if is_poi_like_value(k)})
     print_top(
@@ -493,7 +474,6 @@ def main() -> None:
 
     print_top(all_pairs, 20, 'OSM key="value" pairs (most informative)')
 
-    # Highlight amenity=* and highway=* specifically
     amenity_pairs = Counter({kv: c for kv, c in all_pairs.items() if kv[0] == "amenity" and is_poi_like_value(kv[1])})
     highway_pairs = Counter({kv: c for kv, c in all_pairs.items() if kv[0] == "highway" and is_poi_like_value(kv[1])})
     print_top(amenity_pairs, 15, 'amenity="…" pairs')
@@ -501,7 +481,6 @@ def main() -> None:
 
     print_place_top(all_places, 20)
 
-    # Heavy-tail sketch: how many keys account for 50% / 80% of mass
     cum = 0
     total_occ = sum(all_keys.values()) or 1
     for thr_label, thr in (("50%", 0.5), ("80%", 0.8), ("90%", 0.9)):
@@ -530,7 +509,6 @@ def main() -> None:
 
     print(f"\nDone. Unique keys={len(all_keys)}, unique values={len(all_vals)}, "
           f"unique geocode places={len(all_places)}")
-    print(f"UTF-8 report written to {out_path}")
     sys.stdout = sys.__stdout__
     report.close()
 
