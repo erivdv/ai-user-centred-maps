@@ -14,14 +14,14 @@ sys.path.insert(0, str(ROOT))
 
 from src.config import load_settings
 from src.geojson_overpass import query_to_geojson
-from src.overpass import OverpassServices
+from src.overpass import Nominatim
 
 VIZ_DIR = Path(__file__).resolve().parent
 
 
 class VizHandler(BaseHTTPRequestHandler):
     cfg: dict
-    services: OverpassServices
+    nominatim: Nominatim
     initial_query: str = ""
 
     def log_message(self, fmt: str, *args) -> None:
@@ -73,7 +73,7 @@ class VizHandler(BaseHTTPRequestHandler):
                 fc = query_to_geojson(
                     query,
                     interpreter_url=self.cfg["overpass"]["interpreter_url"],
-                    nominatim=self.services.nominatim,
+                    nominatim=self.nominatim,
                     bbox=bbox,
                     timeout=int(self.cfg["overpass"].get("timeout_seconds", 120)),
                 )
@@ -105,7 +105,7 @@ class VizHandler(BaseHTTPRequestHandler):
             fc = query_to_geojson(
                 query,
                 interpreter_url=self.cfg["overpass"]["interpreter_url"],
-                nominatim=self.services.nominatim,
+                nominatim=self.nominatim,
                 bbox=bbox,
                 timeout=int(self.cfg["overpass"].get("timeout_seconds", 120)),
             )
@@ -121,9 +121,11 @@ def run_viz_server(
     initial_query: str | None = None,
 ) -> None:
     cfg = load_settings()
-    services = OverpassServices(cfg)
+    # Do NOT load OverpassServices / overpass_cache.pickle (~GB) — viz hits the
+    # interpreter directly and only needs Nominatim for {{geocodeArea:…}}.
+    nominatim = Nominatim(cfg["overpass"]["nominatim_url"], Path(cfg["cache_path"]))
     VizHandler.cfg = cfg
-    VizHandler.services = services
+    VizHandler.nominatim = nominatim
     VizHandler.initial_query = initial_query or ""
 
     httpd = ThreadingHTTPServer((host, port), VizHandler)
@@ -132,6 +134,7 @@ def run_viz_server(
         url += "?prefill=1"
     print(f"MapLibre: {url}")
     print(f"Overpass: {cfg['overpass'].get('interpreter_url')}")
+    print("Waiting for requests (Ctrl+C to stop)…")
     if open_browser:
         webbrowser.open(url)
     try:
@@ -139,4 +142,4 @@ def run_viz_server(
     except KeyboardInterrupt:
         pass
     finally:
-        services.save_caches()
+        nominatim.save_cache()
