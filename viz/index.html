@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>OverpassQL · MapLibre</title>
-  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
-  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <link href="/vendor/maplibre-gl.css" rel="stylesheet" />
+  <script src="/vendor/maplibre-gl.js"></script>
   <style>
     :root {
       --bg: #1a1f1c;
@@ -49,7 +49,7 @@
   <div id="app">
     <aside>
       <h1>Custom OverpassQL</h1>
-      <p class="meta">Basemap: OpenFreeMap Liberty. Geometry from local Overpass.</p>
+      <p class="meta">MapLibre local; basemap OpenFreeMap (later: local world PMTiles). Geometry from local Overpass / Nominatim.</p>
 
       <label>Bounding box (optional, south,west,north,east)</label>
       <input id="bbox" type="text" placeholder="46.23,7.46,46.62,8.05" />
@@ -66,6 +66,7 @@ out;'></textarea>
     <div id="map"></div>
   </div>
   <script>
+    // Basemap: OpenFreeMap for now (no API key). Later: local world PMTiles + /styles/offline.json pattern.
     const map = new maplibregl.Map({
       container: "map",
       style: "https://tiles.openfreemap.org/styles/liberty",
@@ -165,7 +166,9 @@ out;'></textarea>
       .then(r => r.json())
       .then(h => {
         document.getElementById("health").textContent =
-          "Overpass: " + (h.interpreter_url || "?");
+          "Overpass: " + (h.interpreter_url || "?") +
+          " · Nominatim: " + (h.nominatim_url || "?") +
+          " · Convert: " + (h.convert_url || "?");
         if (h.initial_query) queryEl.value = h.initial_query;
       })
       .catch(() => {});

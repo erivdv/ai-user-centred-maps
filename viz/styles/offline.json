@@ -1,0 +1,15 @@
+{
+  "version": 8,
+  "name": "offline-empty",
+  "metadata": {
+    "note": "Placeholder until local world PMTiles. Viz currently uses OpenFreeMap liberty in index.html."
+  },
+  "sources": {},
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": { "background-color": "#1a1f1c" }
+    }
+  ]
+}

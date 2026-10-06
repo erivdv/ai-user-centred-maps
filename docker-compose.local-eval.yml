@@ -1,0 +1,45 @@
+# Usage (paths under /data/evandevyver):
+#   export OVERPASS_PAPER_DB=/data/evandevyver/overpass-paper
+#   export NOMINATIM_DATA=/data/evandevyver/nominatim
+#   docker compose -f docker-compose.local-eval.yml --env-file .env.local-eval up -d
+#
+# Paper Overpass:  http://127.0.0.1:12345/api/interpreter
+# Nominatim:       http://127.0.0.1:8080/search
+
+services:
+  overpass:
+    container_name: overpass-paper
+    build: ./overpass/paper
+    ports:
+      # Bind localhost ONLY — do not publish Overpass/Nominatim on the public NIC
+      - "127.0.0.1:12345:80"
+    volumes:
+      - ${OVERPASS_PAPER_DB:?Set OVERPASS_PAPER_DB to the folder containing db/}:/db
+    environment:
+      OVERPASS_META: attic
+      OVERPASS_USE_AREAS: "true"
+      OVERPASS_SPACE: "68719476736"
+      OVERPASS_MAX_TIMEOUT: 1000s
+      OVERPASS_ALLOW_DUPLICATE_QUERIES: ""
+    restart: unless-stopped
+
+  nominatim:
+    container_name: nominatim-world
+    image: mediagis/nominatim:4.4
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      PBF_PATH: /nominatim/data/planet-latest.osm.pbf
+      REPLICATION_URL: https://planet.openstreetmap.org/replication/day/
+      FREEZE: "true"
+      IMPORT_WIKIPEDIA: "false"
+      IMPORT_US_POSTCODES: "false"
+      IMPORT_GB_POSTCODES: "false"
+      IMPORT_STYLE: full
+      NOMINATIM_PASSWORD: ${NOMINATIM_PASSWORD:-changeme_nominatim}
+    volumes:
+      - ${NOMINATIM_DATA:?Set NOMINATIM_DATA}/postgres:/var/lib/postgresql/14/main
+      - ${NOMINATIM_DATA}/flatnode:/nominatim/flatnode
+      - ${NOMINATIM_DATA}/planet:/nominatim/data
+    shm_size: ${NOMINATIM_SHM:-64g}
+    restart: unless-stopped

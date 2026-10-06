@@ -1,71 +1,59 @@
 # AI for User-Centred Digital Maps
 
-Text-to-OverpassQL benchmark on the [OverpassNL](https://github.com/raphael-sch/OverpassNL) dataset, using Ollama for generation and a local paper Overpass server for execution metrics.
+Text-to-OverpassQL benchmark on [OverpassNL](https://github.com/raphael-sch/OverpassNL), using Ollama for generation and a local paper Overpass (+ Nominatim) stack for scoring.
 
 ## Layout
 
 ```
-prompts/                 # prompt templates (zero_shot.txt, …)
-queries/
-  generations/{method}/  # model outputs (wrapped JSON; gitignored except means)
-  formalized/{method}/   # post-processed preds
-  not_pursued/           # abandoned / incomplete runs
-results/
-  generations/{method}/  # scored summaries (OQS + EX)
-  formalized/{method}/
-cache/                   # Overpass / Nominatim caches (gitignored)
-scripts/                 # CLIs
-src/                     # shared library
-docker-compose.yml       # paper Overpass on :12345
-submit.sh                # ALAN: submit jobs for missing generations
-docs/                    # OVERPASS.md, BASELINES.md
+prompts/                          # zero_shot.txt, …
+queries/{generations,formalized}/ # model outputs (local artifacts)
+results/                          # scored summaries
+cache/                            # Overpass / Nominatim caches
+scripts/                          # CLIs (infer, formalize, score_*, deploy, maplibre)
+src/                              # library
+viz/                              # MapLibre UI
+overpass/paper/                   # Docker image for paper dump
+docker-compose.local-eval.yml     # canonical: Overpass + Nominatim (localhost)
+docker-compose.yml                # Overpass-only shortcut
+submit.sh                         # ALAN: missing generations
 ```
 
-Full generation payloads under `queries/generations/` and `queries/not_pursued/` are **local/cluster artifacts** (gitignored). Tracked: `mean_inference_summary.json` in those folders, plus scored `results/`.
+## Local eval stack (cyto)
+
+```bash
+# after paper DB + .env.local-eval exist:
+bash scripts/deploy.sh
+export OVERPASS_INTERPRETER_URL=http://127.0.0.1:12345/api/interpreter
+export OVERPASS_NOMINATIM_URL=http://127.0.0.1:8080/search
+export OVERPASS_CONVERT_URL=http://127.0.0.1:12345/api/convert
+python scripts/score_oqs.py --source formalized
+python scripts/score_ex.py --source formalized
+```
 
 ## Setup
-
 ```bash
 pip install -r requirements.txt
 ollama pull llama3.2:3b
 
-# Paper Overpass (EX/EXSOFT) — set path to the folder that CONTAINS db/
-export OVERPASS_PAPER_DB=/path/to/overpass-paper
+# Overpass-only (quick):
+export OVERPASS_PAPER_DB=/path/to/folder/containing/db
 docker compose up -d
+bash scripts/fetch_maplibre.sh
 ```
 
-On Windows PowerShell: `$env:OVERPASS_PAPER_DB="D:\osm\overpass-paper"`.
-
-Details: [docs/OVERPASS.md](docs/OVERPASS.md). Paper baselines: [docs/BASELINES.md](docs/BASELINES.md).
+Windows PowerShell: `$env:OVERPASS_PAPER_DB="D:\osm\overpass-paper"`.
 
 ## Pipeline
 
 ```bash
-# 1. Infer → queries/generations/zero_shot/{model}_{split}.json
 python scripts/infer.py --model llama3.2:3b --split dev --resume
-
-# 2. Formalize → queries/formalized/zero_shot/
-python scripts/formalize.py --model llama3.2:3b
-# all models with a generations file:
-python scripts/formalize.py
-
-# 3. OQS scores (chrF, KVS, TreeS, OQS, EM) → results/...
-python scripts/score_oqs.py --model llama3.2:3b --source generations
-python scripts/score_oqs.py --model llama3.2:3b --source formalized
-
-# 4. EX / EXSOFT (requires docker compose Overpass) — merges into the same summary
-python scripts/score_ex.py --source formalized          # all models
-python scripts/score_ex.py --model llama3.2:3b --source formalized
-
-# 5. MapLibre: paste a custom OverpassQL query
-python scripts/maplibre.py
+python scripts/formalize.py --model llama3.2:3b   # or all models: python scripts/formalize.py
+python scripts/score_oqs.py --source formalized
+python scripts/score_ex.py --source formalized
+python scripts/maplibre.py --no-open-browser
 ```
 
-### Formalize
-
-Deterministic semantic cleanup (no LLM) before OQS/EX: inject `({{bbox}})` when unbounded; soften bare `area[…]` / `(area)` and wire orphan geocode pivots; drop absurd `around:` (>500 km); reject junk. Extraction / `[out:json]` / timeout are handled by `extract_query` and `prepare_query`. Rows store `formalize_ops`. Re-run after rule changes.
-
-ALAN — submit inference only for models in `settings.yaml` that still lack a complete generations file:
+ALAN — submit inference for models in `settings.yaml` still missing a complete generations file:
 
 ```bash
 ./submit.sh          # dev
@@ -73,55 +61,6 @@ ALAN — submit inference only for models in `settings.yaml` that still lack a c
 DRY_RUN=1 ./submit.sh
 ```
 
-## Generation file
-
-`queries/generations/zero_shot/{model}_{split}.json`:
-
-```json
-{
-  "model": "deepseek-coder-v2:16b",
-  "split": "dev",
-  "gpu": "tesla",
-  "n": 1000,
-  "mean_inference_seconds": 14.38,
-  "rows": [
-    {
-      "index": 0,
-      "nl": "...",
-      "gold_query": "...",
-      "raw_output": "...",
-      "pred_query": "...",
-      "bbox": "...",
-      "model": "deepseek-coder-v2:16b",
-      "gpu": "tesla",
-      "inference_seconds": 6.8488
-    }
-  ]
-}
-```
-
-Means overview: `queries/generations/zero_shot/mean_inference_summary.json`.
-
 ## Summary schema
 
-```json
-{
-  "model": "qwen3:1.7b",
-  "split": "dev",
-  "gpu": "2080ti",
-  "mean_inference_seconds": 84.69,
-  "errors": 331,
-  "scores": {
-    "chrF": 17.26,
-    "KVS": 18.37,
-    "TreeS": 14.82,
-    "OQS": 16.81,
-    "EM": 0.0,
-    "EX": null,
-    "EXSOFT": null
-  },
-  "rows": [ ... ]
-}
-```
-
-Score order: chrF → KVS → TreeS → OQS → EM → EX → EXSOFT. Missing scores are JSON `null`.
+Scores: chrF → KVS → TreeS → OQS → EM → EX → EXSOFT. Missing values are JSON `null`.

@@ -41,6 +41,14 @@ def load_settings() -> dict[str, Any]:
     if interp:
         cfg["overpass"]["interpreter_url"] = interp.rstrip("/")
 
+    nominatim = os.environ.get("OVERPASS_NOMINATIM_URL")
+    if nominatim:
+        cfg["overpass"]["nominatim_url"] = nominatim.rstrip("/")
+
+    convert = os.environ.get("OVERPASS_CONVERT_URL")
+    if convert:
+        cfg["overpass"]["convert_url"] = convert.rstrip("/")
+
     return cfg
 
 

@@ -44,10 +44,16 @@ class OverpassXMLConverter:
         response = requests.get(url, timeout=timeout, headers=DEFAULT_HEADERS)
         self.api_calls += 1
         response.raise_for_status()
-        match = self.pre_pattern.search(response.text)
-        if not match:
-            raise ValueError(f"No XML conversion output for query: {query[:120]}")
-        xml_query = html.unescape(match.group(1).strip())
+        text = response.text
+        match = self.pre_pattern.search(text)
+        if match:
+            xml_query = html.unescape(match.group(1).strip())
+        else:
+            stripped = text.strip()
+            if stripped.startswith("<") and ("osm-script" in stripped or "osm" in stripped[:80].lower()):
+                xml_query = stripped
+            else:
+                raise ValueError(f"No XML conversion output for query: {query[:120]}")
         self.cache[query] = xml_query
         if self.save_frequency > 0 and len(self.cache) % self.save_frequency == 0:
             self.save_cache()

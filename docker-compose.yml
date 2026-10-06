@@ -1,16 +1,20 @@
-# Paper OverpassNL dump for EX/EXSOFT (port 12345).
-# Set OVERPASS_PAPER_DB to the folder that CONTAINS db/ before up:
+# Overpass-only (local desktop / quick EX).
+# For full local scoring (Overpass + Nominatim + OQS convert), use instead:
+#   docker compose -f docker-compose.local-eval.yml --env-file .env.local-eval up -d
+#
+# Set OVERPASS_PAPER_DB to the folder that CONTAINS db/:
 #   export OVERPASS_PAPER_DB=/path/to/overpass-paper
 #   docker compose up -d
 #
-# Interpreter URL: http://127.0.0.1:12345/api/interpreter
+# Interpreter: http://127.0.0.1:12345/api/interpreter
+# Convert:     http://127.0.0.1:12345/api/convert
 
 services:
   overpass:
     container_name: overpass-paper
     build: ./overpass/paper
     ports:
-      - "12345:80"
+      - "127.0.0.1:12345:80"
     volumes:
       - ${OVERPASS_PAPER_DB:?Set OVERPASS_PAPER_DB to the folder containing db/}:/db
     environment:

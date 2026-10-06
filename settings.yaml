@@ -10,8 +10,8 @@ generation:
 
 overpass:
   backend: paper
-  convert_url: https://overpass-api.de/api/convert
-  nominatim_url: https://nominatim.openstreetmap.org/search.php
+  convert_url: http://127.0.0.1:12345/api/convert
+  nominatim_url: http://127.0.0.1:8080/search
   timeout_seconds: 60
   pred_timeout_seconds: 25
   http_timeout_seconds: 75

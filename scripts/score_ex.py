@@ -138,7 +138,8 @@ def main() -> None:
     ok, detail = ping_overpass(url, timeout=15.0)
     if not ok:
         print(f"ERROR: Overpass not healthy at {url} ({detail})", file=sys.stderr)
-        print("Start with: docker compose up -d", file=sys.stderr)
+        print("Start with: docker compose -f docker-compose.local-eval.yml up -d", file=sys.stderr)
+        print("  (or Overpass-only: docker compose up -d)", file=sys.stderr)
         raise SystemExit(2)
 
     files = _inputs(cfg, args, split)
