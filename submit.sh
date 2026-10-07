@@ -129,24 +129,9 @@ for MODEL in "${MODELS[@]}"; do
 
   N=0
   if [[ -f "$OUT" ]]; then
-    N=$(python3 -c "
-import json, sys
-d = json.load(open(sys.argv[1], encoding='utf-8'))
-if isinstance(d, list):
-    print(len(d))
-elif isinstance(d, dict):
-    rows = d.get('rows')
-    if isinstance(rows, list):
-        print(len(rows))
-    elif d.get('n') is not None:
-        print(int(d['n']))
-    else:
-        print(0)
-else:
-    print(0)
-" "$OUT")
+    N=$(python3 scripts/count_gen_rows.py "$OUT")
   elif [[ -f "$JSONL" ]]; then
-    N=$(wc -l < "$JSONL" | tr -d ' ')
+    N=$(python3 scripts/count_gen_rows.py "$JSONL")
   fi
 
   if [[ "$N" -ge "$EXPECTED" ]]; then
