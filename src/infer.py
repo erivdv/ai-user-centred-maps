@@ -298,6 +298,17 @@ def done_indices(path: Path) -> set[int]:
     text = path.read_text(encoding="utf-8").strip()
     if not text:
         return set()
+    # .jsonl is NDJSON (each line starts with '{') — never json.loads the whole file.
+    if path.suffix == ".jsonl":
+        out: set[int] = set()
+        for line in text.splitlines():
+            if not line.strip():
+                continue
+            try:
+                out.add(int(json.loads(line)["index"]))
+            except (json.JSONDecodeError, TypeError, KeyError, ValueError):
+                continue
+        return out
     if path.suffix == ".json" or text.startswith("[") or text.startswith("{"):
         try:
             rows = _generation_rows(json.loads(text))
@@ -317,6 +328,14 @@ def load_predictions(path: Path) -> list[Prediction]:
     text = path.read_text(encoding="utf-8").strip()
     if not text:
         return []
+    # .jsonl is NDJSON (each line starts with '{') — never json.loads the whole file.
+    if path.suffix == ".jsonl":
+        preds = []
+        for line in text.splitlines():
+            if not line.strip():
+                continue
+            preds.append(generation_to_prediction(json.loads(line)))
+        return preds
     if path.suffix == ".json" or text.startswith("[") or text.startswith("{"):
         rows = _generation_rows(json.loads(text))
         return [generation_to_prediction(r) for r in rows]
