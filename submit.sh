@@ -1,14 +1,16 @@
 #!/bin/bash
-# Submit ALAN inference jobs for models that do not yet have a complete
-# generations file under queries/generations/zero_shot/.
+# Submit ALAN inference jobs for models missing a complete generations file.
 #
 # Usage:
-#   ./submit.sh              # submit all missing models (dev)
-#   ./submit.sh test         # test split
-#   ./submit.sh --run MODEL SPLIT   # job body (used by sbatch)
+#   ./submit.sh                         # METHOD=zero_shot (default), split=dev
+#   METHOD=few_shot ./submit.sh         # Staniek-style fixed ICL
+#   METHOD=rag_few_shot ./submit.sh     # retrieve train exemplars
+#   ./submit.sh test
+#   ./submit.sh --run MODEL SPLIT       # job body (sbatch)
 #
 # Optional:
-#   DRY_RUN=1 ./submit.sh    # print what would be submitted
+#   DRY_RUN=1 ./submit.sh
+#   EXPECTED=1000 METHOD=few_shot ./submit.sh
 
 set -euo pipefail
 
@@ -19,6 +21,14 @@ chmod +x submit.sh 2>/dev/null || true
 
 EXPECTED="${EXPECTED:-1000}"
 METHOD="${METHOD:-zero_shot}"
+
+case "$METHOD" in
+  zero_shot|few_shot|rag_few_shot) ;;
+  *)
+    echo "ERROR: METHOD must be zero_shot|few_shot|rag_few_shot (got: $METHOD)" >&2
+    exit 1
+    ;;
+esac
 
 # ── Job body (invoked via sbatch) ──────────────────────────────────────────
 if [[ "${1:-}" == "--run" ]]; then
@@ -55,7 +65,7 @@ if [[ "${1:-}" == "--run" ]]; then
   }
   trap cleanup EXIT
 
-  echo "Starting ollama on $OLLAMA_HOST (job=${SLURM_JOB_ID:-local} model=$MODEL)"
+  echo "Starting ollama on $OLLAMA_HOST (job=${SLURM_JOB_ID:-local} model=$MODEL method=$METHOD)"
   ollama serve &
   OLLAMA_PID=$!
 
@@ -77,10 +87,11 @@ if [[ "${1:-}" == "--run" ]]; then
     --max-time 300 \
     || echo "WARN: warmup failed (continuing)"
 
-  python scripts/infer.py --env alan --split "$SPLIT" --model "$MODEL" --method "$METHOD" --resume --host "http://127.0.0.1:${PORT}"
+  python -m src.infer --env alan --split "$SPLIT" --model "$MODEL" --method "$METHOD" --resume \
+    --host "http://127.0.0.1:${PORT}"
   python scripts/score_oqs.py --split "$SPLIT" --model "$MODEL" --method "$METHOD" --source generations
 
-  echo "Done: model=$MODEL split=$SPLIT"
+  echo "Done: model=$MODEL split=$SPLIT method=$METHOD"
   exit 0
 fi
 
@@ -89,7 +100,7 @@ SPLIT=${1:-dev}
 case "$SPLIT" in
   dev|test) ;;
   *)
-    echo "Usage: ./submit.sh [dev|test]"
+    echo "Usage: METHOD=zero_shot|few_shot|rag_few_shot ./submit.sh [dev|test]"
     exit 1
     ;;
 esac
@@ -118,7 +129,7 @@ for MODEL in "${MODELS[@]}"; do
 
   N=0
   if [[ -f "$OUT" ]]; then
-    N=$(python3 -c "import json,sys; print(len(json.load(open(sys.argv[1],encoding='utf-8'))))" "$OUT")
+    N=$(python3 -c "import json,sys; d=json.load(open(sys.argv[1],encoding='utf-8')); print(len(d.get('rows',d) if isinstance(d,dict) else d))" "$OUT")
   elif [[ -f "$JSONL" ]]; then
     N=$(wc -l < "$JSONL" | tr -d ' ')
   fi
@@ -151,10 +162,10 @@ for MODEL in "${MODELS[@]}"; do
       ;;
   esac
 
-  JOB_NAME="overpass-${MODEL//[:\/]/-}"
+  JOB_NAME="overpass-${METHOD}-${MODEL//[:\/]/-}"
   JOB_NAME="${JOB_NAME:0:64}"
 
-  echo "SUBMIT: model=$MODEL partition=$PARTITION mem=$MEM time=$TIME (have $N/$EXPECTED)"
+  echo "SUBMIT: method=$METHOD model=$MODEL partition=$PARTITION mem=$MEM time=$TIME (have $N/$EXPECTED)"
   if [[ "${DRY_RUN:-0}" == "1" ]]; then
     continue
   fi
@@ -165,6 +176,7 @@ for MODEL in "${MODELS[@]}"; do
     --mem="$MEM" \
     --time="$TIME" \
     --job-name="$JOB_NAME" \
+    --export=ALL,METHOD="$METHOD" \
     --output="logs/%x_%j.out" \
     "$ROOT/submit.sh" --run "$MODEL" "$SPLIT"
   sleep 1
@@ -172,3 +184,4 @@ done
 
 echo "----------------------------------------------"
 echo "Done. Check queue: squeue -u \$USER"
+echo "Outputs: queries/generations/${METHOD}/"

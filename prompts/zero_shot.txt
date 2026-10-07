@@ -1,3 +1,4 @@
-Request: {nl_input}
+The OverpassQL language allows one to formulate questions to the OpenStreetMap database.
 
-Output only a valid OverpassQL query. No explanations or markdown.
+Input: {nl_input}
+Overpass Query:

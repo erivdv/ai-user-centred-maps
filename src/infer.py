@@ -1,5 +1,14 @@
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+# Graceful entry: ``python -m src.infer`` (preferred) or ``python src/infer.py``
+if __name__ == "__main__" and __package__ is None:
+    _root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(_root))
+    raise SystemExit(__import__("runpy").run_module("src.infer", run_name="__main__"))
+
 import json
 import os
 import re
@@ -13,9 +22,9 @@ import requests
 from .data import Example
 
 SYSTEM_PROMPT = (
-    "You are an expert in OpenStreetMap and OverpassQL. "
-    "Given a natural language request, output ONLY a valid OverpassQL query. "
-    "Do not include explanations or markdown."
+    "You complete Overpass Query answers for OpenStreetMap. "
+    "After the final 'Overpass Query:' line, output only valid OverpassQL. "
+    "No explanations or markdown."
 )
 
 
@@ -73,6 +82,11 @@ class Ollama:
 
     @classmethod
     def from_cfg(cls, host: str, cfg: dict[str, Any]) -> "Ollama":
+        env_host = os.environ.get("OLLAMA_HOST") or os.environ.get("OVERPASS_OLLAMA_HOST")
+        if env_host:
+            if not env_host.startswith("http"):
+                env_host = "http://" + env_host
+            host = env_host
         timeout = int(cfg.get("generation", {}).get("ollama_timeout_seconds", 300))
         return cls(host, timeout=timeout)
 
@@ -201,11 +215,11 @@ def extract_query(text: str) -> str:
 
 
 def build_prompt(nl: str, cfg: dict[str, Any], method: str = "zero_shot") -> str:
-    prompt_file = cfg["root"] / "prompts" / f"{method}.txt"
-    if not prompt_file.exists():
-        prompt_file = cfg["prompt_path"]
-    template = prompt_file.read_text(encoding="utf-8")
-    return template.format(nl_input=nl)
+    from .methods import build_prompt_for_example
+
+    return build_prompt_for_example(
+        Example(index=-1, nl=nl, gold_query="", bbox=""), cfg, method
+    )
 
 
 def predict(
@@ -216,8 +230,10 @@ def predict(
     gpu: str | None = None,
     method: str = "zero_shot",
 ) -> Prediction:
+    from .methods import build_prompt_for_example
+
     t0 = time.perf_counter()
-    gen = ollama.generate(model, build_prompt(example.nl, cfg, method=method), cfg)
+    gen = ollama.generate(model, build_prompt_for_example(example, cfg, method=method), cfg)
     elapsed = time.perf_counter() - t0
     return Prediction(
         index=example.index,
@@ -365,3 +381,98 @@ def majority_gpu(preds: list[Prediction]) -> str | None:
     if not counts:
         return None
     return max(counts.items(), key=lambda kv: kv[1])[0]
+
+
+def main(argv: list[str] | None = None) -> None:
+    """CLI: Ollama inference → queries/generations/{method}/{model}_{split}.json"""
+    import argparse
+    import sys
+
+    from tqdm import tqdm
+
+    from .config import env_config, generation_json_path, generation_jsonl_path, load_settings
+    from .data import load_split
+    from .methods import ALAN_METHODS
+
+    p = argparse.ArgumentParser(description="Generate OverpassQL queries with Ollama")
+    p.add_argument("--env", default="local", choices=["local", "alan"])
+    p.add_argument("--split", default="dev", choices=["dev", "test"])
+    p.add_argument("--model", default=None, help="Ollama model (default from settings.yaml)")
+    p.add_argument(
+        "--method",
+        default="zero_shot",
+        choices=list(ALAN_METHODS),
+        help="Prompt method: prompts/{method}.txt -> queries/generations/{method}/",
+    )
+    p.add_argument("--resume", action="store_true", help="Skip indices already in the jsonl")
+    p.add_argument(
+        "--host",
+        default=None,
+        help="Override Ollama base URL (else OLLAMA_HOST env or settings environments.*)",
+    )
+    args = p.parse_args(argv)
+
+    cfg = load_settings()
+    host = (args.host or env_config(cfg, args.env)["ollama_host"]).rstrip("/")
+    ollama = Ollama.from_cfg(host, cfg)
+    if not ollama.up():
+        sys.exit(f"Ollama is not running at {ollama.host}.")
+
+    model = args.model or cfg["default_model"]
+    examples = load_split(cfg["dataset_path"], args.split)
+
+    jsonl = generation_jsonl_path(cfg, model, args.split, method=args.method)
+    json_out = generation_json_path(cfg, model, args.split, method=args.method)
+
+    done: set[int] = set()
+    if args.resume:
+        done |= done_indices(jsonl)
+        if json_out.exists():
+            done |= done_indices(json_out)
+
+    gpu = detect_inference_gpu(model)
+
+    n_fail = 0
+    for ex in tqdm(examples, desc=f"infer {model} [{args.method}]"):
+        if ex.index in done:
+            continue
+        try:
+            append_prediction(jsonl, predict(ex, model, ollama, cfg, gpu=gpu, method=args.method))
+        except requests.exceptions.ConnectionError as exc:
+            print(
+                f"FATAL: Ollama connection lost at example {ex.index}: {exc}\n"
+                f"Progress saved. Re-run with --resume.",
+                file=sys.stderr,
+            )
+            raise SystemExit(2) from exc
+        except Exception as exc:
+            n_fail += 1
+            print(f"WARN: example {ex.index}: {type(exc).__name__}: {exc}", file=sys.stderr)
+            append_prediction(
+                jsonl,
+                Prediction(
+                    index=ex.index,
+                    nl=ex.nl,
+                    gold_query=ex.gold_query,
+                    bbox=ex.bbox,
+                    raw_output=f"<<INFER_ERROR: {type(exc).__name__}: {exc}>>",
+                    pred_query="",
+                    model=model,
+                    inference_seconds=None,
+                    gpu=gpu,
+                ),
+            )
+
+    expected = len(examples)
+    final = finalize_generations(jsonl, json_out, expected_count=expected, split=args.split)
+    if n_fail:
+        print(f"Completed with {n_fail} failed example(s).", file=sys.stderr)
+    if final == json_out:
+        print(f"Saved: {json_out}")
+    else:
+        print(f"Partial: {jsonl} ({len(done_indices(jsonl))}/{expected}). Use --resume.")
+
+
+if __name__ == "__main__":
+    main()
+

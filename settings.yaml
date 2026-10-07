@@ -8,6 +8,16 @@ generation:
   max_tokens: 2048
   ollama_timeout_seconds: 600
 
+methods:
+  zero_shot: {}
+  few_shot:
+    # Staniek et al. Appendix D: 5-shot ICL (first k train rows)
+    k: 5
+  rag_few_shot:
+    # Staniek et al.: sBERT cosine on train NL
+    k: 5
+    sbert_model: sentence-transformers/all-MiniLM-L6-v2
+
 overpass:
   backend: paper
   convert_url: http://127.0.0.1:12345/api/convert
@@ -51,3 +61,4 @@ environments:
       - deepseek-coder-v2:16b
       - qwen3-coder:30b
       - qwen2.5-coder:32b
+      - qwen3.8:27b

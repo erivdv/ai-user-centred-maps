@@ -15,7 +15,7 @@ viz/                              # MapLibre UI
 overpass/paper/                   # Docker image for paper dump
 docker-compose.local-eval.yml     # canonical: Overpass + Nominatim (localhost)
 docker-compose.yml                # Overpass-only shortcut
-submit.sh                         # ALAN: missing generations
+submit.sh                         # ALAN: METHOD=zero_shot|few_shot|rag_few_shot
 ```
 
 ## Local eval stack (cyto)
@@ -46,7 +46,7 @@ Windows PowerShell: `$env:OVERPASS_PAPER_DB="D:\osm\overpass-paper"`.
 ## Pipeline
 
 ```bash
-python scripts/infer.py --model llama3.2:3b --split dev --resume
+python -m src.infer --model llama3.2:3b --split dev --resume
 python scripts/formalize.py --model llama3.2:3b   # or all models: python scripts/formalize.py
 python scripts/score_oqs.py --source formalized
 python scripts/score_ex.py --source formalized
