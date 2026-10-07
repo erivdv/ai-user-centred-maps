@@ -1,6 +1,6 @@
 # AI for User-Centred Digital Maps
 
-Text-to-OverpassQL benchmark on [OverpassNL](https://github.com/raphael-sch/OverpassNL), using Ollama for generation and a local paper Overpass (+ Nominatim) stack for scoring.
+Text-to-OverpassQL benchmark on [OverpassNL](https://github.com/raphael-sch/OverpassNL), using Ollama for generation and paper Overpass for EX/EXSOFT.
 
 ## Layout
 
@@ -13,15 +13,30 @@ scripts/                          # CLIs (infer, formalize, score_*, deploy, map
 src/                              # library
 viz/                              # MapLibre UI
 overpass/paper/                   # Docker image for paper dump
-docker-compose.local-eval.yml     # canonical: Overpass + Nominatim (localhost)
-docker-compose.yml                # Overpass-only shortcut
+docker-compose.yml                # Desktop: paper Overpass only (public Nominatim/convert)
+docker-compose.local-eval.yml     # Cyto: Overpass + Nominatim fully local
 submit.sh                         # ALAN: METHOD=zero_shot|few_shot|rag_few_shot
 ```
 
-## Local eval stack (cyto)
+## Two Docker stacks
+
+| Machine | Compose | Local services | Public APIs |
+|---------|---------|----------------|-------------|
+| This PC | `docker-compose.yml` | Paper Overpass `:12345` | Nominatim + convert (defaults in `settings.yaml`) |
+| Cyto | `docker-compose.local-eval.yml` | Overpass `:12345` + Nominatim `:8080` | none (export local URLs) |
+
+### Desktop (this PC)
+
+```powershell
+$env:OVERPASS_PAPER_DB="D:\osm\overpass-paper"   # folder that contains db/
+docker compose up -d --build
+# settings.yaml already points Nominatim/convert at public APIs
+python scripts/score_ex.py --source formalized
+```
+
+### Cyto (fully local EX/EXSOFT)
 
 ```bash
-# after paper DB + .env.local-eval exist:
 bash scripts/deploy.sh
 export OVERPASS_INTERPRETER_URL=http://127.0.0.1:12345/api/interpreter
 export OVERPASS_NOMINATIM_URL=http://127.0.0.1:8080/search
@@ -34,14 +49,8 @@ python scripts/score_ex.py --source formalized
 ```bash
 pip install -r requirements.txt
 ollama pull llama3.2:3b
-
-# Overpass-only (quick):
-export OVERPASS_PAPER_DB=/path/to/folder/containing/db
-docker compose up -d
 bash scripts/fetch_maplibre.sh
 ```
-
-Windows PowerShell: `$env:OVERPASS_PAPER_DB="D:\osm\overpass-paper"`.
 
 ## Pipeline
 

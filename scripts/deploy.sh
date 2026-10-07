@@ -1,26 +1,19 @@
 #!/usr/bin/env bash
-# Optional helper: start paper Overpass + Nominatim AFTER data + .env exist.
+# Cyto: start paper Overpass + Nominatim (no .env file).
 # Also vendors MapLibre for fully offline viz.
-# Does NOT create or commit any .env file.
 set -euo pipefail
 
 DATA_ROOT="${DATA_ROOT:-/data/evandevyver}"
 REPO_DIR="${REPO_DIR:-$DATA_ROOT/src/ai-user-centred-maps}"
+export OVERPASS_PAPER_DB="${OVERPASS_PAPER_DB:-$DATA_ROOT/overpass-paper}"
+export NOMINATIM_DATA="${NOMINATIM_DATA:-$DATA_ROOT/nominatim}"
+export NOMINATIM_PASSWORD="${NOMINATIM_PASSWORD:-changeme_nominatim}"
+export NOMINATIM_SHM="${NOMINATIM_SHM:-64g}"
 
 cd "$REPO_DIR"
 
-if [[ ! -f .env.local-eval ]]; then
-  echo "ERROR: missing .env.local-eval (create it on the server only; do not git commit it)." >&2
-  exit 1
-fi
-
-set -a
-# shellcheck disable=SC1091
-source .env.local-eval
-set +a
-
-PAPER_DB="${OVERPASS_PAPER_DB:?OVERPASS_PAPER_DB not set in .env.local-eval}"
-NOM_DATA="${NOMINATIM_DATA:?NOMINATIM_DATA not set in .env.local-eval}"
+PAPER_DB="$OVERPASS_PAPER_DB"
+NOM_DATA="$NOMINATIM_DATA"
 
 if [[ ! -f "$PAPER_DB/db/nodes.bin" && -f "$PAPER_DB/overpass_clone_db/db/nodes.bin" ]]; then
   PAPER_DB="$PAPER_DB/overpass_clone_db"
@@ -50,7 +43,7 @@ echo "==> Vendor MapLibre (offline viz; one-time network)"
 bash scripts/fetch_maplibre.sh
 
 echo "==> docker compose up (Overpass + Nominatim; ports on 127.0.0.1 only)"
-docker compose -f docker-compose.local-eval.yml --env-file .env.local-eval up -d --build
+docker compose -f docker-compose.local-eval.yml up -d --build
 
 echo "==> Overpass interpreter"
 curl -sS "http://127.0.0.1:12345/api/interpreter" \

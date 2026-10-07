@@ -1,13 +1,14 @@
-# Overpass-only (local desktop / quick EX).
-# For full local scoring (Overpass + Nominatim + OQS convert), use instead:
-#   docker compose -f docker-compose.local-eval.yml --env-file .env.local-eval up -d
+# Paper Overpass dump ONLY for EX/EXSOFT interpreter.
+# Nominatim public convert stay on public APIs.
 #
-# Set OVERPASS_PAPER_DB to the folder that CONTAINS db/:
-#   export OVERPASS_PAPER_DB=/path/to/overpass-paper
-#   docker compose up -d
+#   # PowerShell
+#   $env:OVERPASS_PAPER_DB="D:\osm\overpass-paper"   # folder that CONTAINS db/
+#   docker compose up -d --build
 #
 # Interpreter: http://127.0.0.1:12345/api/interpreter
-# Convert:     http://127.0.0.1:12345/api/convert
+# Convert:     http://127.0.0.1:12345/api/convert  (or public — settings.yaml)
+#
+# Fully local EX on cyto (Overpass + Nominatim): docker-compose.local-eval.yml
 
 services:
   overpass:
