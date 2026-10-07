@@ -14,11 +14,6 @@
 
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")" && pwd)"
-cd "$ROOT"
-mkdir -p logs
-chmod +x submit.sh 2>/dev/null || true
-
 EXPECTED="${EXPECTED:-1000}"
 METHOD="${METHOD:-zero_shot}"
 
@@ -30,13 +25,16 @@ case "$METHOD" in
     ;;
 esac
 
-# ── Job body (invoked via sbatch) ──────────────────────────────────────────
+# ── Job body (invoked via sbatch) — must run BEFORE any mkdir on $0's dir ──
+# Slurm copies this script to a spool path; dirname "$0" is not writable there.
 if [[ "${1:-}" == "--run" ]]; then
   MODEL=${2:?Usage: ./submit.sh --run <model> <split>}
   SPLIT=${3:-dev}
 
   if [[ -n "${SLURM_SUBMIT_DIR:-}" ]]; then
     ROOT="$SLURM_SUBMIT_DIR"
+  else
+    ROOT="$(cd "$(dirname "$0")" && pwd)"
   fi
   cd "$ROOT"
 
@@ -95,7 +93,12 @@ if [[ "${1:-}" == "--run" ]]; then
   exit 0
 fi
 
-# ── Submitter ──────────────────────────────────────────────────────────────
+# ── Submitter (login node only) ────────────────────────────────────────────
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT"
+mkdir -p logs
+chmod +x submit.sh 2>/dev/null || true
+
 SPLIT=${1:-dev}
 case "$SPLIT" in
   dev|test) ;;
