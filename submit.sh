@@ -145,7 +145,7 @@ for MODEL in "${MODELS[@]}"; do
       echo "SKIP (too large): $MODEL"
       continue
       ;;
-    *32b*|*30b*|*20b*|*16b*|*15b*|*14b*)
+    *32b*|*30b*|*27b*|*25b*|*24b*|*20b*|*16b*|*15b*|*14b*)
       PARTITION=tesla; MEM=32G; TIME=24:00:00
       ;;
     *9b*)
