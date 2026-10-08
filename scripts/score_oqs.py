@@ -52,6 +52,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Score OQS metrics (chrF, KVS, TreeS, OQS, EM)")
     p.add_argument("--model", default=None)
     p.add_argument("--method", default="zero_shot")
+    p.add_argument("--split", default=None, choices=["dev", "test"], help="Default: settings default_split")
     p.add_argument(
         "--source",
         default="generations",
@@ -61,7 +62,7 @@ def main() -> None:
     args = p.parse_args()
 
     cfg = load_settings()
-    split = str(cfg.get("default_split", "dev"))
+    split = args.split or str(cfg.get("default_split", "dev"))
     files = _inputs(cfg, args, split)
     if not files:
         sys.exit(f"No {args.source} files for method={args.method} split={split}")

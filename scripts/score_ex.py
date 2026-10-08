@@ -124,6 +124,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Score EX/EXSOFT (paper Overpass) and merge into summary")
     p.add_argument("--model", default=None, help="One model only (default: all for --source/--method)")
     p.add_argument("--method", default="zero_shot")
+    p.add_argument("--split", default=None, choices=["dev", "test"], help="Default: settings default_split")
     p.add_argument(
         "--source",
         default="generations",
@@ -132,7 +133,7 @@ def main() -> None:
     args = p.parse_args()
 
     cfg = load_settings()
-    split = str(cfg.get("default_split", "dev"))
+    split = args.split or str(cfg.get("default_split", "dev"))
     ov = cfg.get("overpass") or {}
     url = ov.get("interpreter_url") or ""
     ok, detail = ping_overpass(url, timeout=15.0)
