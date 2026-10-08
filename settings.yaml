@@ -26,16 +26,18 @@ overpass:
   #   OVERPASS_NOMINATIM_URL=http://127.0.0.1:8080/search
   convert_url: https://overpass-api.de/api/convert
   nominatim_url: https://nominatim.openstreetmap.org/search
-  timeout_seconds: 180
-  pred_timeout_seconds: 180
-  http_timeout_seconds: 200
+  # Keep timeouts moderate on desktop — long hung queries + paper DB = host freeze
+  timeout_seconds: 60
+  pred_timeout_seconds: 60
+  http_timeout_seconds: 75
   skip_unbounded_preds: true
   transport_fail_abort_after: 3
   health_check_every: 25
   backends:
     paper:
       interpreter_url: http://127.0.0.1:12345/api/interpreter
-      request_delay_seconds: 0.05
+      # Space out queries so Overpass/disk can breathe
+      request_delay_seconds: 0.5
 
 osm_disk:
   root: "D:/osm"

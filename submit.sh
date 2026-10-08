@@ -149,20 +149,22 @@ for MODEL in "${MODELS[@]}"; do
       continue
       ;;
     *32b*|*30b*|*27b*|*25b*|*24b*|*20b*|*16b*|*15b*|*14b*)
-      PARTITION=tesla; MEM=32G; TIME=24:00:00
+      # 24h was not enough for qwen3.8:27b zero_shot (TIMEOUT at ~1d)
+      PARTITION=tesla; MEM=32G; TIME=48:00:00
       ;;
     *9b*)
-      PARTITION=2080ti; MEM=24G; TIME=16:00:00
+      PARTITION=2080ti; MEM=24G; TIME=24:00:00
       ;;
     *7b*|*8b*)
-      PARTITION=2080ti; MEM=24G; TIME=20:00:00
+      PARTITION=2080ti; MEM=24G; TIME=24:00:00
       ;;
     *3.8b*|*3b*|*1.7b*|*1.5b*|*1b*)
-      PARTITION=2080ti; MEM=16G; TIME=12:00:00
+      PARTITION=2080ti; MEM=16G; TIME=16:00:00
       ;;
     *)
-      PARTITION=2080ti; MEM=24G; TIME=20:00:00
+      PARTITION=2080ti; MEM=24G; TIME=24:00:00
       ;;
+
   esac
 
   JOB_NAME="overpass-${METHOD}-${MODEL//[:\/]/-}"

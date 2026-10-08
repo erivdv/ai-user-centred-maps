@@ -214,6 +214,10 @@ def _validate_cache_dict(cache: Any) -> None:
             raise TypeError(f"cache count must be int, got {type(value[1]).__name__}")
 
 
+# Loading multi‑GB pickles into RAM freezes desktops; refuse before pickle.load.
+_MAX_OVERPASS_CACHE_BYTES = 256 * 1024 * 1024  # 256 MiB
+
+
 def load_overpass_cache_file(cache_file: Path, *, repair: bool = False) -> dict[str, Any]:
     out: dict[str, Any] = {
         "ok": True,
@@ -232,6 +236,13 @@ def load_overpass_cache_file(cache_file: Path, *, repair: bool = False) -> dict[
     if out["size_bytes"] == 0:
         out["ok"] = False
         out["error"] = "empty_file"
+    elif out["size_bytes"] > _MAX_OVERPASS_CACHE_BYTES:
+        out["ok"] = False
+        out["error"] = (
+            f"cache_too_large ({out['size_bytes']} bytes > {_MAX_OVERPASS_CACHE_BYTES}); "
+            "refusing to load into RAM"
+        )
+        out["cache"] = None
     else:
         try:
             with cache_file.open("rb") as handle:
@@ -252,15 +263,18 @@ def load_overpass_cache_file(cache_file: Path, *, repair: bool = False) -> dict[
         quarantine = cache_file.with_name(f"{cache_file.name}.corrupt.{stamp}")
         try:
             cache_file.replace(quarantine)
-        except OSError:
-            cache_file.unlink(missing_ok=True)
+        except OSError as exc:
+            print(
+                f"WARN: could not quarantine {cache_file} ({exc}); starting with empty cache",
+                file=sys.stderr,
+            )
             quarantine = None
         backup = cache_file.with_name(cache_file.name + "_backup")
         if backup.exists():
             try:
                 backup.replace(backup.with_name(f"{backup.name}.corrupt.{stamp}"))
             except OSError:
-                backup.unlink(missing_ok=True)
+                pass
         out["repaired"] = True
         out["quarantine"] = str(quarantine) if quarantine else None
         out["cache"] = {}

@@ -1,14 +1,10 @@
-# Paper Overpass dump ONLY for EX/EXSOFT interpreter.
-# Nominatim public convert stay on public APIs.
+# Desktop: paper Overpass ONLY (EX/EXSOFT). Public Nominatim + convert in settings.yaml.
 #
-#   # PowerShell
-#   $env:OVERPASS_PAPER_DB="D:\osm\overpass-paper"   # folder that CONTAINS db/
+#   $env:OVERPASS_PAPER_DB="C:\osm\overpass-paper\overpass_clone_db"
 #   docker compose up -d --build
 #
-# Interpreter: http://127.0.0.1:12345/api/interpreter
-# Convert:     http://127.0.0.1:12345/api/convert  (or public — settings.yaml)
-#
-# Fully local EX on cyto (Overpass + Nominatim): docker-compose.local-eval.yml
+# Keep OVERPASS_SPACE small on a PC. Large values + paper DB I/O freeze Windows.
+# Cyto (docker-compose.local-eval.yml) may use ~64 GiB.
 
 services:
   overpass:
@@ -17,11 +13,13 @@ services:
     ports:
       - "127.0.0.1:12345:80"
     volumes:
-      - ${OVERPASS_PAPER_DB:?Set OVERPASS_PAPER_DB to the folder containing db/}:/db
+      - ${OVERPASS_PAPER_DB}:/db
     environment:
       OVERPASS_META: attic
       OVERPASS_USE_AREAS: "true"
-      OVERPASS_SPACE: "68719476736"
+      OVERPASS_SPACE: ${OVERPASS_SPACE:-2147483648}
       OVERPASS_MAX_TIMEOUT: 1000s
       OVERPASS_ALLOW_DUPLICATE_QUERIES: ""
+    mem_limit: 3g
+    cpus: 2.0
     restart: unless-stopped
