@@ -440,6 +440,16 @@ def main(argv: list[str] | None = None) -> None:
     model = args.model or cfg["default_model"]
     examples = load_split(cfg["dataset_path"], args.split)
 
+    if args.method == "rag_few_shot":
+        try:
+            import sentence_transformers  # noqa: F401
+        except ImportError as exc:
+            sys.exit(
+                "rag_few_shot needs sentence-transformers in this venv.\n"
+                "  pip install 'sentence-transformers>=2.2.0'\n"
+                f"({exc})"
+            )
+
     jsonl = generation_jsonl_path(cfg, model, args.split, method=args.method)
     json_out = generation_json_path(cfg, model, args.split, method=args.method)
 
