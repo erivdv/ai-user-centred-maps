@@ -2,8 +2,8 @@
   "model": "qwen3.8:27b",
   "split": "dev",
   "gpu": "tesla",
-  "n": 1007,
-  "mean_inference_seconds": 63.93,
+  "n": 1000,
+  "mean_inference_seconds": 64.09,
   "rows": [
     {
       "index": 0,
@@ -5462,17 +5462,6 @@
       "inference_seconds": 26.8216
     },
     {
-      "index": 495,
-      "nl": "Grit bins in current view",
-      "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"grit_bin\"]({{bbox}});way[\"amenity\"=\"grit_bin\"]({{bbox}});relation[\"amenity\"=\"grit_bin\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(node[\"man_made\"=\"grit_bin\"]({{bbox}});way[\"man_made\"=\"grit_bin\"]({{bbox}});relation[\"man_made\"=\"grit_bin\"]({{bbox}}););out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"man_made\"=\"grit_bin\"]({{bbox}});way[\"man_made\"=\"grit_bin\"]({{bbox}});relation[\"man_made\"=\"grit_bin\"]({{bbox}}););out geom;>;out skel qt;",
-      "bbox": "52.472273,13.404350,52.505199,13.475761",
-      "model": "qwen3.8:27b",
-      "gpu": "tesla",
-      "inference_seconds": 26.4523
-    },
-    {
       "index": 496,
       "nl": "Streets and buildings in current view changed on the 2016-04-22",
       "gold_query": "[out:json][timeout:25];(way[\"highway\"]({{bbox}})(changed:\"2016-04-22T00:19:00Z\",\"2016-04-22T23:59:00Z\");way[\"building\"]({{bbox}})(changed:\"2016-04-22T00:19:00Z\",\"2016-04-22T23:59:00Z\"););out meta;>;out skel qt;",
@@ -5482,17 +5471,6 @@
       "model": "qwen3.8:27b",
       "gpu": "tesla",
       "inference_seconds": 32.1124
-    },
-    {
-      "index": 496,
-      "nl": "Streets and buildings in current view changed on the 2016-04-22",
-      "gold_query": "[out:json][timeout:25];(way[\"highway\"]({{bbox}})(changed:\"2016-04-22T00:19:00Z\",\"2016-04-22T23:59:00Z\");way[\"building\"]({{bbox}})(changed:\"2016-04-22T00:19:00Z\",\"2016-04-22T23:59:00Z\"););out meta;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(way[\"highway\"]({{bbox}})(at:\"2016-04-22\");way[\"building\"]({{bbox}})(at:\"2016-04-22\"););out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(way[\"highway\"]({{bbox}})(at:\"2016-04-22\");way[\"building\"]({{bbox}})(at:\"2016-04-22\"););out geom;>;out skel qt;",
-      "bbox": "46.232103,7.461090,46.621147,8.052979",
-      "model": "qwen3.8:27b",
-      "gpu": "tesla",
-      "inference_seconds": 35.6841
     },
     {
       "index": 497,
@@ -5506,17 +5484,6 @@
       "inference_seconds": 62.4188
     },
     {
-      "index": 497,
-      "nl": "Roads, streets and paths with \"name\" tag in Leipzig",
-      "gold_query": "[out:csv(\"name\")][timeout:2500];{{geocodeArea:\"Leipzig\"}}->.searchArea;(way[\"highway\"][\"name\"](area.searchArea););for(t[\"name\"]){make street name=_.val;out;}",
-      "raw_output": "[out:json][timeout:2500];{{geocodeArea:\"Leipzig\"}}->.searchArea;(way[\"highway\"~\"road|street|path|residential|tertiary|secondary|primary|unclassified|living_street|service|track|cycleway|footway|bridleway|pedestrian\"][\"name\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];{{geocodeArea:\"Leipzig\"}}->.searchArea;(way[\"highway\"~\"road|street|path|residential|tertiary|secondary|primary|unclassified|living_street|service|track|cycleway|footway|bridleway|pedestrian\"][\"name\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-      "model": "qwen3.8:27b",
-      "gpu": "tesla",
-      "inference_seconds": 76.7672
-    },
-    {
       "index": 498,
       "nl": "Bars within 100 meters of bus stops in Eixample",
       "gold_query": "area[\"admin_level\"=\"9\"][\"name\"=\"Eixample\"]->.ensanche;node[\"highway\"=\"bus_stop\"](area.ensanche)->.paradas;node[\"amenity\"=\"bar\"](around.paradas:100)->.bares;.bares out;>;out skel qt;",
@@ -5526,17 +5493,6 @@
       "model": "qwen3.8:27b",
       "gpu": "tesla",
       "inference_seconds": 38.1836
-    },
-    {
-      "index": 498,
-      "nl": "Bars within 100 meters of bus stops in Eixample",
-      "gold_query": "area[\"admin_level\"=\"9\"][\"name\"=\"Eixample\"]->.ensanche;node[\"highway\"=\"bus_stop\"](area.ensanche)->.paradas;node[\"amenity\"=\"bar\"](around.paradas:100)->.bares;.bares out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:2500];{{geocodeArea:\"Eixample\"}}->.searchArea;(node[\"public_transport\"=\"platform\"][\"bus\"=\"yes\"](area.searchArea);node[\"highway\"=\"bus_stop\"](area.searchArea);node[\"amenity\"=\"bus_station\"](area.searchArea);)->.busstops;(node[\"amenity\"=\"bar\"(around:100,.busstops);way[\"amenity\"=\"bar\"(around:100,.busstops);)->.bars;(.bars;);out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];{{geocodeArea:\"Eixample\"}}->.searchArea;(node[\"public_transport\"=\"platform\"][\"bus\"=\"yes\"](area.searchArea);node[\"highway\"=\"bus_stop\"](area.searchArea);node[\"amenity\"=\"bus_station\"](area.searchArea);)->.busstops;(node[\"amenity\"=\"bar\"(around:100,.busstops);way[\"amenity\"=\"bar\"(around:100,.busstops);)->.bars;(.bars;);out geom;>;out skel qt;",
-      "bbox": "35.604556,139.727898,35.651159,139.796047",
-      "model": "qwen3.8:27b",
-      "gpu": "tesla",
-      "inference_seconds": 41.5767
     },
     {
       "index": 499,
@@ -5550,17 +5506,6 @@
       "inference_seconds": 24.7741
     },
     {
-      "index": 499,
-      "nl": "carpet shops in current view",
-      "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"carpet\"]({{bbox}});way[\"shop\"=\"carpet\"]({{bbox}});relation[\"shop\"=\"carpet\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(node[\"shop\"=\"carpets\"]({{bbox}});way[\"shop\"=\"carpets\"]({{bbox}});relation[\"shop\"=\"carpets\"]({{bbox}}););out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"shop\"=\"carpets\"]({{bbox}});way[\"shop\"=\"carpets\"]({{bbox}});relation[\"shop\"=\"carpets\"]({{bbox}}););out geom;>;out skel qt;",
-      "bbox": "52.472273,13.404350,52.505199,13.475761",
-      "model": "qwen3.8:27b",
-      "gpu": "tesla",
-      "inference_seconds": 21.5631
-    },
-    {
       "index": 500,
       "nl": "Admin level 5 in Nagaland",
       "gold_query": "[out:xml][timeout:500];{{geocodeArea:\"Nagaland\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"5\"](area.searchArea););out meta;>;out meta qt;",
@@ -5572,17 +5517,6 @@
       "inference_seconds": 24.0029
     },
     {
-      "index": 500,
-      "nl": "Admin level 5 in Nagaland",
-      "gold_query": "[out:xml][timeout:500];{{geocodeArea:\"Nagaland\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"5\"](area.searchArea););out meta;>;out meta qt;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Nagaland\"}}->.searchArea;(relation[\"admin_level\"=\"5\"](area.searchArea););out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Nagaland\"}}->.searchArea;(relation[\"admin_level\"=\"5\"](area.searchArea););out geom;>;out skel qt;",
-      "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-      "model": "qwen3.8:27b",
-      "gpu": "tesla",
-      "inference_seconds": 24.7874
-    },
-    {
       "index": 501,
       "nl": "nodes, paths or footways that need further attention in the selected window",
       "gold_query": "[bbox:{{bbox}}][out:json][timeout:25];(node[~\"fixme\"~\"incomplete|stub|Longer than this|continue|survey\",i];way[\"highway\"~\"path|footway\"][~\"fixme\"~\"incomplete|stub|Longer than this|continue|survey\",i];);out geom;",
@@ -5592,17 +5526,6 @@
       "model": "qwen3.8:27b",
       "gpu": "tesla",
       "inference_seconds": 37.7478
-    },
-    {
-      "index": 501,
-      "nl": "nodes, paths or footways that need further attention in the selected window",
-      "gold_query": "[bbox:{{bbox}}][out:json][timeout:25];(node[~\"fixme\"~\"incomplete|stub|Longer than this|continue|survey\",i];way[\"highway\"~\"path|footway\"][~\"fixme\"~\"incomplete|stub|Longer than this|continue|survey\",i];);out geom;",
-      "raw_output": "[out:json][timeout:250];(node[\"fixme\"]({{bbox}});way[\"highway\"=\"path\"][\"fixme\"]({{bbox}});way[\"highway\"=\"footway\"][\"fixme\"]({{bbox}}););out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"fixme\"]({{bbox}});way[\"highway\"=\"path\"][\"fixme\"]({{bbox}});way[\"highway\"=\"footway\"][\"fixme\"]({{bbox}}););out geom;>;out skel qt;",
-      "bbox": "46.232103,7.461090,46.621147,8.052979",
-      "model": "qwen3.8:27b",
-      "gpu": "tesla",
-      "inference_seconds": 55.8218
     },
     {
       "index": 502,

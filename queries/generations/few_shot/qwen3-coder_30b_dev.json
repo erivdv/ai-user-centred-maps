@@ -2,8 +2,8 @@
   "model": "qwen3-coder:30b",
   "split": "dev",
   "gpu": "tesla",
-  "n": 1088,
-  "mean_inference_seconds": 15.28,
+  "n": 1000,
+  "mean_inference_seconds": 14.98,
   "rows": [
     {
       "index": 0,
@@ -9730,17 +9730,6 @@
       "inference_seconds": 26.6247
     },
     {
-      "index": 883,
-      "nl": "Defensive military installations in current view",
-      "gold_query": "[out:json][timeout:25];(node[\"military\"=\"bunker\"]({{bbox}});way[\"military\"=\"bunker\"]({{bbox}});relation[\"military\"=\"bunker\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(node[\"military\"=\"bunker\"](area.searchArea);way[\"military\"=\"bunker\"](area.searchArea);relation[\"military\"=\"bunker\"](area.searchArea);node[\"military\"=\"trench\"](area.searchArea);way[\"military\"=\"trench\"](area.searchArea);relation[\"military\"=\"trench\"](area.searchArea);node[\"military\"=\"aircraft_barrier\"](area.searchArea);way[\"military\"=\"aircraft_barrier\"](area.searchArea);relation[\"military\"=\"aircraft_barrier\"](area.searchArea);node[\"military\"=\"tank_trap\"](area.searchArea);way[\"military\"=\"tank_trap\"](area.searchArea);relation[\"military\"=\"tank_trap\"](area.searchArea););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"military\"=\"bunker\"](area.searchArea);way[\"military\"=\"bunker\"](area.searchArea);relation[\"military\"=\"bunker\"](area.searchArea);node[\"military\"=\"trench\"](area.searchArea);way[\"military\"=\"trench\"](area.searchArea);relation[\"military\"=\"trench\"](area.searchArea);node[\"military\"=\"aircraft_barrier\"](area.searchArea);way[\"military\"=\"aircraft_barrier\"](area.searchArea);relation[\"military\"=\"aircraft_barrier\"](area.searchArea);node[\"military\"=\"tank_trap\"](area.searchArea);way[\"military\"=\"tank_trap\"](area.searchArea);relation[\"military\"=\"tank_trap\"](area.searchArea););out qt geom;>;out skel qt;",
-      "bbox": "46.232103,7.461090,46.621147,8.052979",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 505.7577
-    },
-    {
       "index": 884,
       "nl": "Show the parking positions, taxilanes, taxiways, aprons and runways at a aeroway. in current view",
       "gold_query": "(nwr[\"aeroway\"=\"parking_position\"]({{bbox}});nwr[\"aeroway\"=\"taxilane\"]({{bbox}});nwr[\"aeroway\"=\"taxiway\"]({{bbox}});nwr[\"aeroway\"=\"apron\"]({{bbox}});nwr[\"aeroway\"=\"runway\"]({{bbox}}););out;>;out skel qt;",
@@ -9750,17 +9739,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 10.2765
-    },
-    {
-      "index": 884,
-      "nl": "Show the parking positions, taxilanes, taxiways, aprons and runways at a aeroway. in current view",
-      "gold_query": "(nwr[\"aeroway\"=\"parking_position\"]({{bbox}});nwr[\"aeroway\"=\"taxilane\"]({{bbox}});nwr[\"aeroway\"=\"taxiway\"]({{bbox}});nwr[\"aeroway\"=\"apron\"]({{bbox}});nwr[\"aeroway\"=\"runway\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:3600];(node[\"aeroway\"]({{bbox}});way[\"aeroway\"]({{bbox}});relation[\"aeroway\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:3600];(node[\"aeroway\"]({{bbox}});way[\"aeroway\"]({{bbox}});relation[\"aeroway\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "bbox": "35.604556,139.727898,35.651159,139.796047",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 10.4527
     },
     {
       "index": 885,
@@ -9774,17 +9752,6 @@
       "inference_seconds": 11.4094
     },
     {
-      "index": 885,
-      "nl": "landuse tagged as village green in the usa",
-      "gold_query": "[out:csv(::type,::id,::changeset,::user;true;\",\")];{{geocodeArea:\"usa\"}}->.searchArea;(way[\"landuse\"=\"village_green\"](area.searchArea);relation[\"landuse\"=\"village_green\"](area.searchArea););out meta;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"USA\"}}->.searchArea;(node[\"landuse\"=\"village_green\"](area.searchArea);way[\"landuse\"=\"village_green\"](area.searchArea);relation[\"landuse\"=\"village_green\"](area.searchArea););out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"USA\"}}->.searchArea;(node[\"landuse\"=\"village_green\"](area.searchArea);way[\"landuse\"=\"village_green\"](area.searchArea);relation[\"landuse\"=\"village_green\"](area.searchArea););out geom;>;out skel qt;",
-      "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 11.1685
-    },
-    {
       "index": 886,
       "nl": "Schools, colleges, kindergartens or universities in Municipio de Funes,AR",
       "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Municipio de Funes,AR\"}}->.searchArea;nwr[\"amenity\"~\"school|college|kinderarten|university\"](area.searchArea);out;>;out skel qt;",
@@ -9794,17 +9761,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 16.4997
-    },
-    {
-      "index": 886,
-      "nl": "Schools, colleges, kindergartens or universities in Municipio de Funes,AR",
-      "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Municipio de Funes,AR\"}}->.searchArea;nwr[\"amenity\"~\"school|college|kinderarten|university\"](area.searchArea);out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:125];{{geocodeArea:\"Municipio de Funes,AR\"}}->.searchArea;(node[\"amenity\"~\"school|college|kindergarten|university\"](area.searchArea);)->.schools;(.schools;);out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:125];{{geocodeArea:\"Municipio de Funes,AR\"}}->.searchArea;(node[\"amenity\"~\"school|college|kindergarten|university\"](area.searchArea);)->.schools;(.schools;);out geom;>;out skel qt;",
-      "bbox": "46.232103,7.461090,46.621147,8.052979",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 10.8834
     },
     {
       "index": 887,
@@ -9818,17 +9774,6 @@
       "inference_seconds": 11.8805
     },
     {
-      "index": 887,
-      "nl": "Driveways in current view",
-      "gold_query": "[out:json][timeout:25];(node[\"service\"=\"driveway\"]({{bbox}});way[\"service\"=\"driveway\"]({{bbox}});relation[\"service\"=\"driveway\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(node[\"highway\"=\"driveway\"]({{bbox}});way[\"highway\"=\"driveway\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"highway\"=\"driveway\"]({{bbox}});way[\"highway\"=\"driveway\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "bbox": "40.755125,-73.986053,40.769687,-73.966141",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 8.3438
-    },
-    {
       "index": 888,
       "nl": "pokemon, pokestop or pokegym",
       "gold_query": "[out:xml][timeout:900];(node[\"name\"~\"pok(é|e)(mon|stop|gym)\",i];way[\"name\"~\"pok(é|e)(mon|stop|gym)\",i];relation[\"name\"~\"pok(é|e)(mon|stop|gym)\",i];);out meta;>;out meta qt;",
@@ -9838,17 +9783,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 12.6125
-    },
-    {
-      "index": 888,
-      "nl": "pokemon, pokestop or pokegym",
-      "gold_query": "[out:xml][timeout:900];(node[\"name\"~\"pok(é|e)(mon|stop|gym)\",i];way[\"name\"~\"pok(é|e)(mon|stop|gym)\",i];relation[\"name\"~\"pok(é|e)(mon|stop|gym)\",i];);out meta;>;out meta qt;",
-      "raw_output": "[out:json][timeout:250];(node[\"pokemon\"];node[\"natural\"=\"pokestop\"];node[\"natural\"=\"pokegym\"];way[\"pokemon\"];way[\"natural\"=\"pokestop\"];way[\"natural\"=\"pokegym\"];relation[\"pokemon\"];relation[\"natural\"=\"pokestop\"];relation[\"natural\"=\"pokegym\"];);out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"pokemon\"];node[\"natural\"=\"pokestop\"];node[\"natural\"=\"pokegym\"];way[\"pokemon\"];way[\"natural\"=\"pokestop\"];way[\"natural\"=\"pokegym\"];relation[\"pokemon\"];relation[\"natural\"=\"pokestop\"];relation[\"natural\"=\"pokegym\"];);out geom;>;out skel qt;",
-      "bbox": "35.604556,139.727898,35.651159,139.796047",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 13.5118
     },
     {
       "index": 889,
@@ -9862,17 +9796,6 @@
       "inference_seconds": 12.5318
     },
     {
-      "index": 889,
-      "nl": "housenumber Soliera",
-      "gold_query": "[out:csv(::id,::lat,::lon,\"addr:street\",\"addr:housenumber\")][timeout:120];{{geocodeArea:\"Soliera\"}}->.searchArea;(node[\"addr:housenumber\"](area.searchArea););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:125];{{geocodeArea:\"Soliera\"}}->.searchArea;(node[\"addr:housenumber\"](area.searchArea);)->.housenumber;(.housenumber;);out geom;>;out skel qt;out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:125];{{geocodeArea:\"Soliera\"}}->.searchArea;(node[\"addr:housenumber\"](area.searchArea);)->.housenumber;(.housenumber;);out geom;>;out skel qt;out;>;out skel qt;",
-      "bbox": "52.472273,13.404350,52.505199,13.475761",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 10.2991
-    },
-    {
       "index": 890,
       "nl": "node changed on 2018-10-30 by an unique identifier in Ivory Coast and Senegal",
       "gold_query": "[out:xml][timeout:600];(way(uid:8794057)(changed:\"2018-10-30T00:00:00Z\",\"2018-10-30T23:00:59Z\");node(uid:8794057)(changed:\"2018-10-30T00:00:00Z\",\"2018-10-30T23:00:59Z\"););out meta;>;out meta qt;",
@@ -9882,17 +9805,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 10.4406
-    },
-    {
-      "index": 890,
-      "nl": "node changed on 2018-10-30 by an unique identifier in Ivory Coast and Senegal",
-      "gold_query": "[out:xml][timeout:600];(way(uid:8794057)(changed:\"2018-10-30T00:00:00Z\",\"2018-10-30T23:00:59Z\");node(uid:8794057)(changed:\"2018-10-30T00:00:00Z\",\"2018-10-30T23:00:59Z\"););out meta;>;out meta qt;",
-      "raw_output": "[out:json][timeout:2500];(node[\"amenity\"=\"toilets\"][\"toilets:access\"](area.searchArea);way[\"amenity\"=\"toilets\"][\"toilets:access\"](area.searchArea);relation[\"amenity\"=\"toilets\"][\"toilets:access\"](area.searchArea););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];(node[\"amenity\"=\"toilets\"][\"toilets:access\"](area.searchArea);way[\"amenity\"=\"toilets\"][\"toilets:access\"](area.searchArea);relation[\"amenity\"=\"toilets\"][\"toilets:access\"](area.searchArea););out qt geom;>;out skel qt;",
-      "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 12.2907
     },
     {
       "index": 891,
@@ -9906,17 +9818,6 @@
       "inference_seconds": 7.7653
     },
     {
-      "index": 891,
-      "nl": "Various highways in Tuscany, Italy that are also mountain passes",
-      "gold_query": "[out:json][timeout:800];area[\"ISO3166-2\"=\"IT-52\"];way[\"highway\"~\"^(motorway|trunk|pedestrian|primary|secondary|tertiary|unclassified|service|residential|living_street)$\"][\"surface\"=\"asphalt\"](area)->.i;(node[\"mountain_pass\"](around.i:100););out center;",
-      "raw_output": "[out:json][timeout:2500];{{geocodeArea:\"Tuscany\"}}->.searchArea;(way[\"highway\"][\"mountain_pass\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];{{geocodeArea:\"Tuscany\"}}->.searchArea;(way[\"highway\"][\"mountain_pass\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 7.8239
-    },
-    {
       "index": 892,
       "nl": "Meadows in current view",
       "gold_query": "[out:json][timeout:25];(node[\"landuse\"=\"meadow\"]({{bbox}});way[\"landuse\"=\"meadow\"]({{bbox}});relation[\"landuse\"=\"meadow\"]({{bbox}}););out;>;out skel qt;",
@@ -9926,17 +9827,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 13.1097
-    },
-    {
-      "index": 892,
-      "nl": "Meadows in current view",
-      "gold_query": "[out:json][timeout:25];(node[\"landuse\"=\"meadow\"]({{bbox}});way[\"landuse\"=\"meadow\"]({{bbox}});relation[\"landuse\"=\"meadow\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(node[\"landuse\"=\"meadow\"]({{bbox}});way[\"landuse\"=\"meadow\"]({{bbox}});relation[\"landuse\"=\"meadow\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"landuse\"=\"meadow\"]({{bbox}});way[\"landuse\"=\"meadow\"]({{bbox}});relation[\"landuse\"=\"meadow\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "bbox": "35.604556,139.727898,35.651159,139.796047",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 9.3711
     },
     {
       "index": 893,
@@ -9950,17 +9840,6 @@
       "inference_seconds": 9.5349
     },
     {
-      "index": 893,
-      "nl": "Show all districts in the Krasnodar region.",
-      "gold_query": "[out:json];{{geocodeArea:\"Краснодарский край\"}}->.searchArea;(node[\"admin_level\"=\"9\"](area.searchArea);way[\"admin_level\"=\"9\"](area.searchArea);relation[\"admin_level\"=\"9\"](area.searchArea););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Krasnodar region\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"4\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Krasnodar region\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"4\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 8.2893
-    },
-    {
       "index": 894,
       "nl": "Motorways without information about the number of lanes in Sachsen-Anhalt",
       "gold_query": "{{nominatimArea:\"Sachsen-Anhalt\"}}->.boundaryarea;way[\"highway\"=\"motorway\"][\"lanes\"!~\".*\"](area.boundaryarea);(._;>;);out meta;way[\"highway\"=\"motorway_link\"][\"lanes\"!~\".*\"](area.boundaryarea);(._;>;);out meta;",
@@ -9970,17 +9849,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 12.5894
-    },
-    {
-      "index": 894,
-      "nl": "Motorways without information about the number of lanes in Sachsen-Anhalt",
-      "gold_query": "{{nominatimArea:\"Sachsen-Anhalt\"}}->.boundaryarea;way[\"highway\"=\"motorway\"][\"lanes\"!~\".*\"](area.boundaryarea);(._;>;);out meta;way[\"highway\"=\"motorway_link\"][\"lanes\"!~\".*\"](area.boundaryarea);(._;>;);out meta;",
-      "raw_output": "[out:json][timeout:2500];{{geocodeArea:\"Sachsen-Anhalt\"}}->.searchArea;(way[\"highway\"=\"motorway\"](area.searchArea);node[\"highway\"=\"motorway\"](area.searchArea);)->.motorways;(.motorways;>;out skel qt;);(way[\"highway\"=\"motorway\"](area.searchArea)[!\"lanes\"];node[\"highway\"=\"motorway\"](area.searchArea)[!\"lanes\"];)->.noLanes;(.noLanes;);out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];{{geocodeArea:\"Sachsen-Anhalt\"}}->.searchArea;(way[\"highway\"=\"motorway\"](area.searchArea);node[\"highway\"=\"motorway\"](area.searchArea);)->.motorways;(.motorways;>;out skel qt;);(way[\"highway\"=\"motorway\"](area.searchArea)[!\"lanes\"];node[\"highway\"=\"motorway\"](area.searchArea)[!\"lanes\"];)->.noLanes;(.noLanes;);out geom;>;out skel qt;",
-      "bbox": "40.755125,-73.986053,40.769687,-73.966141",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 18.4166
     },
     {
       "index": 895,
@@ -9994,17 +9862,6 @@
       "inference_seconds": 17.1895
     },
     {
-      "index": 895,
-      "nl": "highway with a bus stop in Greece",
-      "gold_query": "[out:csv(::id,\"highway\",::lat,::lon,\"name\")];(area[\"ISO3166-1:alpha3\"=\"GRC\"];)->.a;node[\"highway\"=\"bus_stop\"](area.a);(._;>;);out;",
-      "raw_output": "[out:json][timeout:2500];{{geocodeArea:\"Greece\"}}->.searchArea;(node[\"highway\"=\"bus_stop\"](area.searchArea);way[\"highway\"=\"bus_stop\"](area.searchArea);relation[\"highway\"=\"bus_stop\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];{{geocodeArea:\"Greece\"}}->.searchArea;(node[\"highway\"=\"bus_stop\"](area.searchArea);way[\"highway\"=\"bus_stop\"](area.searchArea);relation[\"highway\"=\"bus_stop\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "-2.021408,30.103569,-1.931511,30.212746",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 11.7109
-    },
-    {
       "index": 896,
       "nl": "Beaches and grit bins in current view",
       "gold_query": "[out:json][timeout:25];(node[\"natural\"=\"beach\"]({{bbox}});way[\"natural\"=\"beach\"]({{bbox}});relation[\"natural\"=\"beach\"]({{bbox}});node[\"amenity\"=\"grit_bin\"]({{bbox}}););out;>;out skel qt;",
@@ -10014,17 +9871,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 15.8733
-    },
-    {
-      "index": 896,
-      "nl": "Beaches and grit bins in current view",
-      "gold_query": "[out:json][timeout:25];(node[\"natural\"=\"beach\"]({{bbox}});way[\"natural\"=\"beach\"]({{bbox}});relation[\"natural\"=\"beach\"]({{bbox}});node[\"amenity\"=\"grit_bin\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(node[\"leisure\"=\"beach\"](area.searchArea);node[\"amenity\"=\"waste_basket\"](area.searchArea);way[\"leisure\"=\"beach\"](area.searchArea);way[\"amenity\"=\"waste_basket\"](area.searchArea);relation[\"leisure\"=\"beach\"](area.searchArea);relation[\"amenity\"=\"waste_basket\"](area.searchArea););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"leisure\"=\"beach\"](area.searchArea);node[\"amenity\"=\"waste_basket\"](area.searchArea);way[\"leisure\"=\"beach\"](area.searchArea);way[\"amenity\"=\"waste_basket\"](area.searchArea);relation[\"leisure\"=\"beach\"](area.searchArea);relation[\"amenity\"=\"waste_basket\"](area.searchArea););out qt geom;>;out skel qt;",
-      "bbox": "35.604556,139.727898,35.651159,139.796047",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 16.41
     },
     {
       "index": 897,
@@ -10038,17 +9884,6 @@
       "inference_seconds": 8.9996
     },
     {
-      "index": 897,
-      "nl": "nodes and ways with opening hours in Languedoc-Roussillon",
-      "gold_query": "{{nominatimArea:\"Languedoc-Roussillon\"}}->.boundaryarea;node[\"opening_hours\"~\"([^_]|^)(Lu|Ma|Me|Je|Ve|Sam|Di)\"](area.boundaryarea);(._;>;);out meta;way[\"opening_hours\"~\"([^_]|^)(Lu|Ma|Me|Je|Ve|Sam|Di)\"](area.boundaryarea);(._;>;);out meta;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Languedoc-Roussillon\"}}->.searchArea;(node[\"opening_hours\"](area.searchArea);way[\"opening_hours\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Languedoc-Roussillon\"}}->.searchArea;(node[\"opening_hours\"](area.searchArea);way[\"opening_hours\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "31.271508,121.455917,31.552208,121.825333",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 9.7222
-    },
-    {
       "index": 898,
       "nl": "Fuel stations in Argentina that are neither YPF, Shell, Esso, Petrobras, Oil nor Refinor",
       "gold_query": "area[\"type\"=\"boundary\"][\"admin_level\"=\"2\"][\"name\"=\"Argentina\"];(way[\"amenity\"=\"fuel\"][\"brand\"!=\"YPF\"][\"brand\"!=\"Shell\"][\"brand\"!=\"Esso\"][\"brand\"!=\"Petrobras\"][\"brand\"!=\"Oil\"][\"brand\"!=\"Refinor\"](area););(._;>;);out meta qt;",
@@ -10058,17 +9893,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 10.8964
-    },
-    {
-      "index": 898,
-      "nl": "Fuel stations in Argentina that are neither YPF, Shell, Esso, Petrobras, Oil nor Refinor",
-      "gold_query": "area[\"type\"=\"boundary\"][\"admin_level\"=\"2\"][\"name\"=\"Argentina\"];(way[\"amenity\"=\"fuel\"][\"brand\"!=\"YPF\"][\"brand\"!=\"Shell\"][\"brand\"!=\"Esso\"][\"brand\"!=\"Petrobras\"][\"brand\"!=\"Oil\"][\"brand\"!=\"Refinor\"](area););(._;>;);out meta qt;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Argentina\"}}->.searchArea;(node[\"amenity\"=\"fuel\"](area.searchArea);way[\"amenity\"=\"fuel\"](area.searchArea);relation[\"amenity\"=\"fuel\"](area.searchArea);)->.fuel;(.fuel;);out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Argentina\"}}->.searchArea;(node[\"amenity\"=\"fuel\"](area.searchArea);way[\"amenity\"=\"fuel\"](area.searchArea);relation[\"amenity\"=\"fuel\"](area.searchArea);)->.fuel;(.fuel;);out geom;>;out skel qt;",
-      "bbox": "40.755125,-73.986053,40.769687,-73.966141",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 14.1094
     },
     {
       "index": 899,
@@ -10082,17 +9906,6 @@
       "inference_seconds": 13.9749
     },
     {
-      "index": 899,
-      "nl": "Adresses with name place  in current view in Austria.",
-      "gold_query": "[bbox:{{bbox}}][out:xml][timeout:25];{{geocodeArea:\"Austria\"}}->.searchArea;(way[\"place\"]({{bbox}});node[\"addr:place\"](area.searchArea)({{bbox}});way[\"addr:place\"](area.searchArea)({{bbox}});relation[\"addr:place\"](area.searchArea)({{bbox}}););(._;>;);out meta;",
-      "raw_output": "[out:json][timeout:250];(node[\"place\"][\"name\"]({{bbox}});way[\"place\"][\"name\"]({{bbox}});relation[\"place\"][\"name\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"place\"][\"name\"]({{bbox}});way[\"place\"][\"name\"]({{bbox}});relation[\"place\"][\"name\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "bbox": "52.472273,13.404350,52.505199,13.475761",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 9.6986
-    },
-    {
       "index": 900,
       "nl": "Way with the attribute usage having a value military in Colorado",
       "gold_query": "[out:xml][timeout:25];{{geocodeArea:\"Colorado\"}}->.searchArea;(way[\"usage\"=\"military\"](area.searchArea););out meta;>;out meta qt;",
@@ -10102,17 +9915,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 8.5556
-    },
-    {
-      "index": 900,
-      "nl": "Way with the attribute usage having a value military in Colorado",
-      "gold_query": "[out:xml][timeout:25];{{geocodeArea:\"Colorado\"}}->.searchArea;(way[\"usage\"=\"military\"](area.searchArea););out meta;>;out meta qt;",
-      "raw_output": "[out:json][timeout:2500];{{geocodeArea:\"Colorado\"}}->.searchArea;(way[\"usage\"=\"military\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];{{geocodeArea:\"Colorado\"}}->.searchArea;(way[\"usage\"=\"military\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "-2.021408,30.103569,-1.931511,30.212746",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 10.8263
     },
     {
       "index": 901,
@@ -10126,17 +9928,6 @@
       "inference_seconds": 28.525
     },
     {
-      "index": 901,
-      "nl": "places with given entrance width or step height for wheelchairs in France",
-      "gold_query": "[out:xml][timeout:25];{{geocodeArea:\"France\"}}->.searchArea;(nwr[\"wheelchair:entrance_width\"](area.searchArea);nwr[\"wheelchair:step_height\"](area.searchArea););out meta;>;out meta qt;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"France\"}}->.searchArea;(node[\"wheelchair\"=\"yes\"](area.searchArea);node[\"wheelchair\"=\"limited\"](area.searchArea);node[\"entrance:width\"](area.searchArea);node[\"step_count\"](area.searchArea);way[\"wheelchair\"=\"yes\"](area.searchArea);way[\"wheelchair\"=\"limited\"](area.searchArea);way[\"entrance:width\"](area.searchArea);way[\"step_count\"](area.searchArea);relation[\"wheelchair\"=\"yes\"](area.searchArea);relation[\"wheelchair\"=\"limited\"](area.searchArea);relation[\"entrance:width\"](area.searchArea);relation[\"step_count\"](area.searchArea););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"France\"}}->.searchArea;(node[\"wheelchair\"=\"yes\"](area.searchArea);node[\"wheelchair\"=\"limited\"](area.searchArea);node[\"entrance:width\"](area.searchArea);node[\"step_count\"](area.searchArea);way[\"wheelchair\"=\"yes\"](area.searchArea);way[\"wheelchair\"=\"limited\"](area.searchArea);way[\"entrance:width\"](area.searchArea);way[\"step_count\"](area.searchArea);relation[\"wheelchair\"=\"yes\"](area.searchArea);relation[\"wheelchair\"=\"limited\"](area.searchArea);relation[\"entrance:width\"](area.searchArea);relation[\"step_count\"](area.searchArea););out qt geom;>;out skel qt;",
-      "bbox": "31.271508,121.455917,31.552208,121.825333",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 28.2794
-    },
-    {
       "index": 902,
       "nl": "places called privé that are not schools in France",
       "gold_query": "[out:xml][timeout:600];{{geocodeArea:\"France\"}}->.searchArea;(node[\"landuse\"][\"name\"~\"privé\"][\"landuse\"!=\"school\"](area.searchArea);way[\"landuse\"][\"name\"~\"privé\"][\"landuse\"!=\"school\"](area.searchArea);relation[\"landuse\"][\"name\"~\"privé\"][\"landuse\"!=\"school\"](area.searchArea););out meta;>;out meta;",
@@ -10146,17 +9937,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 18.0604
-    },
-    {
-      "index": 902,
-      "nl": "places called privé that are not schools in France",
-      "gold_query": "[out:xml][timeout:600];{{geocodeArea:\"France\"}}->.searchArea;(node[\"landuse\"][\"name\"~\"privé\"][\"landuse\"!=\"school\"](area.searchArea);way[\"landuse\"][\"name\"~\"privé\"][\"landuse\"!=\"school\"](area.searchArea);relation[\"landuse\"][\"name\"~\"privé\"][\"landuse\"!=\"school\"](area.searchArea););out meta;>;out meta;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"France\"}}->.searchArea;(node[\"name\"=\"privé\"](area.searchArea);way[\"name\"=\"privé\"](area.searchArea);relation[\"name\"=\"privé\"](area.searchArea);)->.places;(.places;-node[\"amenity\"=\"school\"](area.searchArea);-way[\"amenity\"=\"school\"](area.searchArea);-relation[\"amenity\"=\"school\"](area.searchArea););out geom;>;out skel qt;out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"France\"}}->.searchArea;(node[\"name\"=\"privé\"](area.searchArea);way[\"name\"=\"privé\"](area.searchArea);relation[\"name\"=\"privé\"](area.searchArea);)->.places;(.places;-node[\"amenity\"=\"school\"](area.searchArea);-way[\"amenity\"=\"school\"](area.searchArea);-relation[\"amenity\"=\"school\"](area.searchArea););out geom;>;out skel qt;out;>;out skel qt;",
-      "bbox": "52.472273,13.404350,52.505199,13.475761",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 16.9514
     },
     {
       "index": 903,
@@ -10170,17 +9950,6 @@
       "inference_seconds": 10.0966
     },
     {
-      "index": 903,
-      "nl": "Ways and nodes changed by uid:8976477 on 2019-02-01",
-      "gold_query": "[out:xml][timeout:600];(way(uid:8976477)(changed:\"2019-02-01T00:00:00Z\",\"2019-02-01T23:59:59Z\");node(uid:8976477)(changed:\"2019-02-01T00:00:00Z\",\"2019-02-01T23:59:59Z\"););out meta;>;out meta qt;",
-      "raw_output": "[out:json][timeout:600];(way(uid:8976477)[date=\"2019-02-01\"];node(uid:8976477)[date=\"2019-02-01\"];);out meta;>;out meta qt;",
-      "pred_query": "[out:json][timeout:600];(way(uid:8976477)[date=\"2019-02-01\"];node(uid:8976477)[date=\"2019-02-01\"];);out meta;>;out meta qt;",
-      "bbox": "35.604556,139.727898,35.651159,139.796047",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 14.8046
-    },
-    {
       "index": 904,
       "nl": "Find a bus stop without a shelter and bench in Montrouge",
       "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Montrouge\"}}->.searchArea;(node[\"highway\"=\"bus_stop\"][\"shelter\"!~\".*\"](area.searchArea);node[\"highway\"=\"bus_stop\"][\"bench\"!~\".*\"](area.searchArea););out;>;out skel qt;",
@@ -10190,17 +9959,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 16.7016
-    },
-    {
-      "index": 904,
-      "nl": "Find a bus stop without a shelter and bench in Montrouge",
-      "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Montrouge\"}}->.searchArea;(node[\"highway\"=\"bus_stop\"][\"shelter\"!~\".*\"](area.searchArea);node[\"highway\"=\"bus_stop\"][\"bench\"!~\".*\"](area.searchArea););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:125];{{geocodeArea:\"Montrouge\"}}->.searchArea;(node[\"highway\"=\"bus_stop\"](area.searchArea);way[\"highway\"=\"bus_stop\"](area.searchArea);relation[\"highway\"=\"bus_stop\"](area.searchArea);)->.bus_stops;(.bus_stops;if(!hasTag(\"amenity\"=\"shelter\"));if(!hasTag(\"bench\"=\"yes\")););out geom;>;out skel qt;out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:125];{{geocodeArea:\"Montrouge\"}}->.searchArea;(node[\"highway\"=\"bus_stop\"](area.searchArea);way[\"highway\"=\"bus_stop\"](area.searchArea);relation[\"highway\"=\"bus_stop\"](area.searchArea);)->.bus_stops;(.bus_stops;if(!hasTag(\"amenity\"=\"shelter\"));if(!hasTag(\"bench\"=\"yes\")););out geom;>;out skel qt;out;>;out skel qt;",
-      "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 18.8461
     },
     {
       "index": 905,
@@ -10214,17 +9972,6 @@
       "inference_seconds": 10.7935
     },
     {
-      "index": 905,
-      "nl": "Sidewalks and footways in tunnels in current view",
-      "gold_query": "[out:json][timeout:25];(way[\"footpath\"=\"sidewalk\"]({{bbox}});way[\"sidewalk\"=\"separate\"]({{bbox}});way[\"sidewalk\"=\"none\"]({{bbox}});way[\"highgway\"=\"footway\"][\"tunnel\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(way[\"highway\"~\"footway|sidewalk\"][\"tunnel\"]({{bbox}});node[\"highway\"~\"footway|sidewalk\"][\"tunnel\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(way[\"highway\"~\"footway|sidewalk\"][\"tunnel\"]({{bbox}});node[\"highway\"~\"footway|sidewalk\"][\"tunnel\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "bbox": "52.472273,13.404350,52.505199,13.475761",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 9.7813
-    },
-    {
       "index": 906,
       "nl": "Everything within the coordinates -27.48969,152.98160,-27.48814,152.98417",
       "gold_query": "(node(-27.48969,152.9816,-27.48814,152.98417);way(-27.48969,152.9816,-27.48814,152.98417);relation(-27.48969,152.9816,-27.48814,152.98417);<;);out meta;",
@@ -10234,17 +9981,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 23.9806
-    },
-    {
-      "index": 906,
-      "nl": "Everything within the coordinates -27.48969,152.98160,-27.48814,152.98417",
-      "gold_query": "(node(-27.48969,152.9816,-27.48814,152.98417);way(-27.48969,152.9816,-27.48814,152.98417);relation(-27.48969,152.9816,-27.48814,152.98417);<;);out meta;",
-      "raw_output": "[out:json][timeout:2500];(node(-27.48969,152.98160,-27.48814,152.98417);way(-27.48969,152.98160,-27.48814,152.98417);relation(-27.48969,152.98160,-27.48814,152.98417););out meta;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];(node(-27.48969,152.98160,-27.48814,152.98417);way(-27.48969,152.98160,-27.48814,152.98417);relation(-27.48969,152.98160,-27.48814,152.98417););out meta;>;out skel qt;",
-      "bbox": "31.271508,121.455917,31.552208,121.825333",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 18.8342
     },
     {
       "index": 907,
@@ -10258,17 +9994,6 @@
       "inference_seconds": 21.4153
     },
     {
-      "index": 907,
-      "nl": "Pubs in 3000 meters distance of coordinates 53.686595, -1.874953.",
-      "gold_query": "[out:json][timeout:30];(node[\"amenity\"=\"pub\"](around:3000,53.686595,-1.874953);way[\"amenity\"=\"pub\"](around:3000,53.686595,-1.874953);node[\"amenity\"=\"bar\"](around:3000,53.686595,-1.874953);way[\"amenity\"=\"bar\"](around:3000,53.686595,-1.874953););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:125];(node[\"amenity\"=\"pub\"](around:3000,53.686595,-1.874953);way[\"amenity\"=\"pub\"](around:3000,53.686595,-1.874953);relation[\"amenity\"=\"pub\"](around:3000,53.686595,-1.874953););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:125];(node[\"amenity\"=\"pub\"](around:3000,53.686595,-1.874953);way[\"amenity\"=\"pub\"](around:3000,53.686595,-1.874953);relation[\"amenity\"=\"pub\"](around:3000,53.686595,-1.874953););out qt geom;>;out skel qt;",
-      "bbox": "31.271508,121.455917,31.552208,121.825333",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 15.8356
-    },
-    {
       "index": 908,
       "nl": "Recycling in admin level 6 areas with the name Essen",
       "gold_query": "[out:json][timeout:90];area[\"name\"=\"Essen\"][\"admin_level\"=\"6\"]->.a;(node[\"amenity\"=\"recycling\"](area.a););out meta;>;out skel qt;",
@@ -10278,17 +10003,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 13.2204
-    },
-    {
-      "index": 908,
-      "nl": "Recycling in admin level 6 areas with the name Essen",
-      "gold_query": "[out:json][timeout:90];area[\"name\"=\"Essen\"][\"admin_level\"=\"6\"]->.a;(node[\"amenity\"=\"recycling\"](area.a););out meta;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Essen\"}}->.searchArea;(node[\"amenity\"=\"recycling\"](area.searchArea);way[\"amenity\"=\"recycling\"](area.searchArea);relation[\"amenity\"=\"recycling\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Essen\"}}->.searchArea;(node[\"amenity\"=\"recycling\"](area.searchArea);way[\"amenity\"=\"recycling\"](area.searchArea);relation[\"amenity\"=\"recycling\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "40.755125,-73.986053,40.769687,-73.966141",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 13.0913
     },
     {
       "index": 909,
@@ -10302,17 +10016,6 @@
       "inference_seconds": 12.2346
     },
     {
-      "index": 909,
-      "nl": "Marketplaces in Rennes that aren't in buildings",
-      "gold_query": "[out:json][timeout:55];{{geocodeArea:Rennes}}->.searchArea; nwr[amenity= marketplace](area.searchArea)->.m;nwr[building](around.m:0)->.b;( .m; - .b;);out meta;>;out skel qt;",
-      "raw_output": "[out:json][timeout:125];{{geocodeArea:\"Rennes\"}}->.searchArea;(node[\"amenity\"=\"marketplace\"](area.searchArea);way[\"amenity\"=\"marketplace\"](area.searchArea);relation[\"amenity\"=\"marketplace\"](area.searchArea););out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:125];{{geocodeArea:\"Rennes\"}}->.searchArea;(node[\"amenity\"=\"marketplace\"](area.searchArea);way[\"amenity\"=\"marketplace\"](area.searchArea);relation[\"amenity\"=\"marketplace\"](area.searchArea););out geom;>;out skel qt;",
-      "bbox": "-2.021408,30.103569,-1.931511,30.212746",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 10.7765
-    },
-    {
       "index": 910,
       "nl": "Places with regional cuisine in current view",
       "gold_query": "[out:json][timeout:25];(node[\"cuisine\"=\"regional\"]({{bbox}});way[\"cuisine\"=\"regional\"]({{bbox}});relation[\"cuisine\"=\"regional\"]({{bbox}}););out;>;out skel qt;",
@@ -10322,17 +10025,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 15.4806
-    },
-    {
-      "index": 910,
-      "nl": "Places with regional cuisine in current view",
-      "gold_query": "[out:json][timeout:25];(node[\"cuisine\"=\"regional\"]({{bbox}});way[\"cuisine\"=\"regional\"]({{bbox}});relation[\"cuisine\"=\"regional\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(node[\"cuisine\"~\"regional\"]({{bbox}});way[\"cuisine\"~\"regional\"]({{bbox}});relation[\"cuisine\"~\"regional\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"cuisine\"~\"regional\"]({{bbox}});way[\"cuisine\"~\"regional\"]({{bbox}});relation[\"cuisine\"~\"regional\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "bbox": "-2.021408,30.103569,-1.931511,30.212746",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 9.4155
     },
     {
       "index": 911,
@@ -10346,17 +10038,6 @@
       "inference_seconds": 12.8285
     },
     {
-      "index": 911,
-      "nl": "charging stations in areas with amtlicher gemeindeschluessel 05166",
-      "gold_query": "[out:xml][timeout:120];area[\"de:amtlicher_gemeindeschluessel\"=\"05166\"]->.searchArea;(node[\"amenity\"=\"charging_station\"](area.searchArea);way[\"amenity\"=\"charging_station\"](area.searchArea););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"05166\"}}->.searchArea;(node[\"amenity\"=\"charging_station\"](area.searchArea);way[\"amenity\"=\"charging_station\"](area.searchArea);relation[\"amenity\"=\"charging_station\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"05166\"}}->.searchArea;(node[\"amenity\"=\"charging_station\"](area.searchArea);way[\"amenity\"=\"charging_station\"](area.searchArea);relation[\"amenity\"=\"charging_station\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "31.271508,121.455917,31.552208,121.825333",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 11.4903
-    },
-    {
       "index": 912,
       "nl": "Locations for hiking in Friuli Venezia Giulia that have a guidepost and whose operator is refrenced either by CAI, C.A.I. or Club Alpino Italiano",
       "gold_query": "[out:xml][timeout:25];{{geocodeArea:\"Friuli Venezia Giulia\"}}->.searchArea;(node[\"hiking\"=\"yes\"][\"information\"=\"guidepost\"][\"operator\"~\"CAI|C.A.I.|Club Alpino Italiano\"](area.searchArea););out;>;out skel qt;",
@@ -10366,17 +10047,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 12.5891
-    },
-    {
-      "index": 912,
-      "nl": "Locations for hiking in Friuli Venezia Giulia that have a guidepost and whose operator is refrenced either by CAI, C.A.I. or Club Alpino Italiano",
-      "gold_query": "[out:xml][timeout:25];{{geocodeArea:\"Friuli Venezia Giulia\"}}->.searchArea;(node[\"hiking\"=\"yes\"][\"information\"=\"guidepost\"][\"operator\"~\"CAI|C.A.I.|Club Alpino Italiano\"](area.searchArea););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Friuli Venezia Giulia\"}}->.searchArea;(node[\"leisure\"=\"nature_reserve\"](area.searchArea);way[\"leisure\"=\"nature_reserve\"](area.searchArea);relation[\"leisure\"=\"nature_reserve\"](area.searchArea);)->.nature;(.nature;);out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Friuli Venezia Giulia\"}}->.searchArea;(node[\"leisure\"=\"nature_reserve\"](area.searchArea);way[\"leisure\"=\"nature_reserve\"](area.searchArea);relation[\"leisure\"=\"nature_reserve\"](area.searchArea);)->.nature;(.nature;);out geom;>;out skel qt;",
-      "bbox": "46.232103,7.461090,46.621147,8.052979",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 13.1005
     },
     {
       "index": 913,
@@ -10390,17 +10060,6 @@
       "inference_seconds": 10.1295
     },
     {
-      "index": 913,
-      "nl": "nearby highway milestone in current view",
-      "gold_query": "node[\"highway\"=\"milestone\"]({{bbox}})->.milestones;node[\"highway\"=\"milestone\"]({{bbox}})(around.milestones:50)->.nearbystone;((.nearbystone;);>;);out meta;",
-      "raw_output": "[out:json][timeout:250];(node[\"highway\"=\"milestone\"]({{bbox}});way[\"highway\"=\"milestone\"]({{bbox}});relation[\"highway\"=\"milestone\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"highway\"=\"milestone\"]({{bbox}});way[\"highway\"=\"milestone\"]({{bbox}});relation[\"highway\"=\"milestone\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 9.1496
-    },
-    {
       "index": 914,
       "nl": "Residential areas in Landkreis Bayreuth",
       "gold_query": "[out:json][timeout:60];{{geocodeArea:\"landkreis Bayreuth\"}}->.searchArea;(way[\"landuse\"=\"residential\"](area.searchArea);relation[\"landuse\"=\"residential\"](area.searchArea););out;>;out skel qt;",
@@ -10410,17 +10069,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 14.5036
-    },
-    {
-      "index": 914,
-      "nl": "Residential areas in Landkreis Bayreuth",
-      "gold_query": "[out:json][timeout:60];{{geocodeArea:\"landkreis Bayreuth\"}}->.searchArea;(way[\"landuse\"=\"residential\"](area.searchArea);relation[\"landuse\"=\"residential\"](area.searchArea););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Landkreis Bayreuth\"}}->.searchArea;(area[\"landuse\"=\"residential\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Landkreis Bayreuth\"}}->.searchArea;(area[\"landuse\"=\"residential\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "46.232103,7.461090,46.621147,8.052979",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 11.1853
     },
     {
       "index": 915,
@@ -10434,17 +10082,6 @@
       "inference_seconds": 8.6752
     },
     {
-      "index": 915,
-      "nl": "road in switzerland",
-      "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Switzerland\"}}->.searchArea;(node[\"highway\"=\"road\"](area.searchArea);way[\"highway\"=\"road\"](area.searchArea);relation[\"highway\"=\"road\"](area.searchArea););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Switzerland\"}}->.searchArea;(way[\"highway\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Switzerland\"}}->.searchArea;(way[\"highway\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "52.472273,13.404350,52.505199,13.475761",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 7.1862
-    },
-    {
       "index": 916,
       "nl": "land with conservation restrictions as well as conservation land owned by a government or land trust in Worcester, Massachusetts",
       "gold_query": "[timeout:60];area[\"admin_level\"=\"4\"][\"boundary\"=\"administrative\"][\"name\"=\"Massachusetts\"]->.state;area[\"admin_level\"=\"8\"][\"boundary\"=\"administrative\"][\"name\"=\"Worcester\"]->.muni;(way[\"landuse\"=\"conservation\"](area.state)(area.muni);relation[\"landuse\"=\"conservation\"](area.state)(area.muni););(._;>;);out;",
@@ -10454,17 +10091,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 15.6206
-    },
-    {
-      "index": 916,
-      "nl": "land with conservation restrictions as well as conservation land owned by a government or land trust in Worcester, Massachusetts",
-      "gold_query": "[timeout:60];area[\"admin_level\"=\"4\"][\"boundary\"=\"administrative\"][\"name\"=\"Massachusetts\"]->.state;area[\"admin_level\"=\"8\"][\"boundary\"=\"administrative\"][\"name\"=\"Worcester\"]->.muni;(way[\"landuse\"=\"conservation\"](area.state)(area.muni);relation[\"landuse\"=\"conservation\"](area.state)(area.muni););(._;>;);out;",
-      "raw_output": "[out:json][timeout:2500];{{geocodeArea:\"Worcester, Massachusetts\"}}->.searchArea;(way[\"landuse\"=\"conservation\"](area.searchArea);node[\"landuse\"=\"conservation\"](area.searchArea);way[\"conservation\"~\"government|land_trust\"](area.searchArea);node[\"conservation\"~\"government|land_trust\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];{{geocodeArea:\"Worcester, Massachusetts\"}}->.searchArea;(way[\"landuse\"=\"conservation\"](area.searchArea);node[\"landuse\"=\"conservation\"](area.searchArea);way[\"conservation\"~\"government|land_trust\"](area.searchArea);node[\"conservation\"~\"government|land_trust\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "-2.021408,30.103569,-1.931511,30.212746",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 14.5715
     },
     {
       "index": 917,
@@ -10478,17 +10104,6 @@
       "inference_seconds": 12.6015
     },
     {
-      "index": 917,
-      "nl": "Pharmacies  with websites that have no opining hours",
-      "gold_query": "[bbox:{{bbox}}][out:xml];(way[~\"^(.*website.*|opening_hours:url)$\"~\".\"][~\"^(amenity)$\"~\"pharmacy\"][\"opening_hours\"!~\".\"];>;node[~\"^(.*website.*|opening_hours:url)$\"~\".\"][~\"^(amenity)$\"~\"pharmacy\"][\"opening_hours\"!~\".\"];);out meta;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Germany\"}}->.searchArea;(node[\"shop\"=\"pharmacy\"][\"website\"][\"!opening_hours\"](area.searchArea);way[\"shop\"=\"pharmacy\"][\"website\"][\"!opening_hours\"](area.searchArea););out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Germany\"}}->.searchArea;(node[\"shop\"=\"pharmacy\"][\"website\"][\"!opening_hours\"](area.searchArea);way[\"shop\"=\"pharmacy\"][\"website\"][\"!opening_hours\"](area.searchArea););out geom;>;out skel qt;",
-      "bbox": "52.472273,13.404350,52.505199,13.475761",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 10.1327
-    },
-    {
       "index": 918,
       "nl": "Bridges with names that are accessible and are no tracks and are also not railways, unclassified or paths in California",
       "gold_query": "[maxsize:2073741824][out:json][timeout:3600];(area[\"ISO3166-2\"=\"US-CA\"][\"boundary\"=\"administrative\"];way[\"name\"][\"bridge\"=\"yes\"][\"highway\"!~\"track\"][\"access\"=\"yes\"][\"railway\"!~\".*\"][\"highway\"!~\"unclassified\"][\"highway\"!~\"path\"](area););out geom;",
@@ -10498,17 +10113,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 16.9914
-    },
-    {
-      "index": 918,
-      "nl": "Bridges with names that are accessible and are no tracks and are also not railways, unclassified or paths in California",
-      "gold_query": "[maxsize:2073741824][out:json][timeout:3600];(area[\"ISO3166-2\"=\"US-CA\"][\"boundary\"=\"administrative\"];way[\"name\"][\"bridge\"=\"yes\"][\"highway\"!~\"track\"][\"access\"=\"yes\"][\"railway\"!~\".*\"][\"highway\"!~\"unclassified\"][\"highway\"!~\"path\"](area););out geom;",
-      "raw_output": "[out:json][timeout:2500];{{geocodeArea:\"California\"}}->.searchArea;(way[\"bridge\"=\"yes\"][\"name\"][\"access\"~\"yes|permissive|designated\"][\"highway\"!~\"track|railway|unclassified|path\"](area.searchArea);node[\"bridge\"=\"yes\"][\"name\"][\"access\"~\"yes|permissive|designated\"][\"highway\"!~\"track|railway|unclassified|path\"](area.searchArea););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];{{geocodeArea:\"California\"}}->.searchArea;(way[\"bridge\"=\"yes\"][\"name\"][\"access\"~\"yes|permissive|designated\"][\"highway\"!~\"track|railway|unclassified|path\"](area.searchArea);node[\"bridge\"=\"yes\"][\"name\"][\"access\"~\"yes|permissive|designated\"][\"highway\"!~\"track|railway|unclassified|path\"](area.searchArea););out qt geom;>;out skel qt;",
-      "bbox": "40.755125,-73.986053,40.769687,-73.966141",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 17.8132
     },
     {
       "index": 919,
@@ -10522,17 +10126,6 @@
       "inference_seconds": 9.4745
     },
     {
-      "index": 919,
-      "nl": "post office in current view",
-      "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"post_office\"]({{bbox}});way[\"amenity\"=\"post_office\"]({{bbox}});relation[\"amenity\"=\"post_office\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(node[\"amenity\"=\"post_office\"]({{bbox}});way[\"amenity\"=\"post_office\"]({{bbox}});relation[\"amenity\"=\"post_office\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"amenity\"=\"post_office\"]({{bbox}});way[\"amenity\"=\"post_office\"]({{bbox}});relation[\"amenity\"=\"post_office\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "bbox": "31.271508,121.455917,31.552208,121.825333",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 10.45
-    },
-    {
       "index": 920,
       "nl": "motorway junctions without a reference that should have a reference in Germany",
       "gold_query": "{{nominatimArea:\"Deutschland\"}}->.boundaryarea;way[\"highway\"=\"motorway\"](area.boundaryarea);node[\"highway\"=\"motorway_junction\"][\"ref\"!~\".*\"][\"noref\"!~\".*\"](w);(._;>;);out meta;",
@@ -10542,17 +10135,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 14.6615
-    },
-    {
-      "index": 920,
-      "nl": "motorway junctions without a reference that should have a reference in Germany",
-      "gold_query": "{{nominatimArea:\"Deutschland\"}}->.boundaryarea;way[\"highway\"=\"motorway\"](area.boundaryarea);node[\"highway\"=\"motorway_junction\"][\"ref\"!~\".*\"][\"noref\"!~\".*\"](w);(._;>;);out meta;",
-      "raw_output": "[out:json][timeout:2500];{{geocodeArea:\"Germany\"}}->.searchArea;(node[\"highway\"=\"motorway_junction\"](area.searchArea);way[\"highway\"=\"motorway_junction\"](area.searchArea);relation[\"highway\"=\"motorway_junction\"](area.searchArea);)->.junctions;(.junctions;if(!hasTag(\"ref\"));out geom;>;out skel qt;);",
-      "pred_query": "[out:json][timeout:2500];{{geocodeArea:\"Germany\"}}->.searchArea;(node[\"highway\"=\"motorway_junction\"](area.searchArea);way[\"highway\"=\"motorway_junction\"](area.searchArea);relation[\"highway\"=\"motorway_junction\"](area.searchArea);)->.junctions;(.junctions;if(!hasTag(\"ref\"));out geom;>;out skel qt;);",
-      "bbox": "46.232103,7.461090,46.621147,8.052979",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 13.3846
     },
     {
       "index": 921,
@@ -10566,17 +10148,6 @@
       "inference_seconds": 10.5315
     },
     {
-      "index": 921,
-      "nl": "A place in Kerala, whose name does not begin with a letter, number, whitespace, \"/\", \"&\", \" ' \", \",\", \".\", \"(\", \")\", \"-\", \"ā\", \"ū\", \":\" or \"|\"",
-      "gold_query": "[out:xml][timeout:500];{{geocodeArea:\"Kerala\"}}->.searchArea;(node[\"name\"][\"name\"!~\"^[A-Za-z0-9 /&', _’.()-āū:–|]+$\"](area.searchArea););out meta;>;out meta qt;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Kerala\"}}->.searchArea;(node(name~\"^([^a-zA-Z0-9\\s\\/\\&\\'\\,\\.\\(\\)\\-\\u0101\\u016b\\:|\\|])\")(area.searchArea);)->.place;(.place;);out geom;>;out skel qt;out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Kerala\"}}->.searchArea;(node(name~\"^([^a-zA-Z0-9\\s\\/\\&\\'\\,\\.\\(\\)\\-\\u0101\\u016b\\:|\\|])\")(area.searchArea);)->.place;(.place;);out geom;>;out skel qt;out;>;out skel qt;",
-      "bbox": "52.472273,13.404350,52.505199,13.475761",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 15.0397
-    },
-    {
       "index": 922,
       "nl": "Places in Iceland with a street or house name with at least 16 characters or containing a slash or dot",
       "gold_query": "[out:xml][timeout:2500];{{geocodeArea:\"Iceland\"}}->.ice;(node[\"addr:street\"~\".{16,}\"](area.ice);node[\"addr:housename\"~\".{16,}\"](area.ice);node[\"addr:housename\"~\"/\"](area.ice);node[\"addr:street\"~\"/\"](area.ice);node[\"addr:housename\"~\"\\\\.\"](area.ice);node[\"addr:street\"~\"\\\\.\"](area.ice););out meta;>;out skel qt;",
@@ -10586,17 +10157,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 10.5792
-    },
-    {
-      "index": 922,
-      "nl": "Places in Iceland with a street or house name with at least 16 characters or containing a slash or dot",
-      "gold_query": "[out:xml][timeout:2500];{{geocodeArea:\"Iceland\"}}->.ice;(node[\"addr:street\"~\".{16,}\"](area.ice);node[\"addr:housename\"~\".{16,}\"](area.ice);node[\"addr:housename\"~\"/\"](area.ice);node[\"addr:street\"~\"/\"](area.ice);node[\"addr:housename\"~\"\\\\.\"](area.ice);node[\"addr:street\"~\"\\\\.\"](area.ice););out meta;>;out skel qt;",
-      "raw_output": "[out:json][timeout:2500];{{geocodeArea:\"Iceland\"}}->.searchArea;(node(name~\"[^/\\\\.]{16,}\")(area.searchArea);way(name~\"[^/\\\\.]{16,}\")(area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];{{geocodeArea:\"Iceland\"}}->.searchArea;(node(name~\"[^/\\\\.]{16,}\")(area.searchArea);way(name~\"[^/\\\\.]{16,}\")(area.searchArea););out;>;out skel qt;",
-      "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 10.6627
     },
     {
       "index": 923,
@@ -10610,17 +10170,6 @@
       "inference_seconds": 14.218
     },
     {
-      "index": 923,
-      "nl": "bleachers in current view",
-      "gold_query": "[out:json][timeout:25];(node[\"leisure\"=\"bleachers\"]({{bbox}});way[\"leisure\"=\"bleachers\"]({{bbox}});relation[\"leisure\"=\"bleachers\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(node[\"leisure\"=\"bleachers\"]({{bbox}});way[\"leisure\"=\"bleachers\"]({{bbox}});relation[\"leisure\"=\"bleachers\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"leisure\"=\"bleachers\"]({{bbox}});way[\"leisure\"=\"bleachers\"]({{bbox}});relation[\"leisure\"=\"bleachers\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "bbox": "52.472273,13.404350,52.505199,13.475761",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 14.3795
-    },
-    {
       "index": 924,
       "nl": "Bars in New York, Washington and София and all restaurants in София.",
       "gold_query": "[out:json];area[\"name\"=\"New York\"]->.a;area[\"name\"=\"Washington\"]->.b;area[\"name\"=\"София\"]->.c;(node[\"amenity\"=\"bar\"](area.a);node[\"amenity\"=\"restaurant\"](area.c);node[\"amenity\"=\"bar\"](area.b);node[\"amenity\"=\"bar\"](area.c););out;",
@@ -10630,17 +10179,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 19.9365
-    },
-    {
-      "index": 924,
-      "nl": "Bars in New York, Washington and София and all restaurants in София.",
-      "gold_query": "[out:json];area[\"name\"=\"New York\"]->.a;area[\"name\"=\"Washington\"]->.b;area[\"name\"=\"София\"]->.c;(node[\"amenity\"=\"bar\"](area.a);node[\"amenity\"=\"restaurant\"](area.c);node[\"amenity\"=\"bar\"](area.b);node[\"amenity\"=\"bar\"](area.c););out;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"New York\"}}->.searchArea;{{geocodeArea:\"Washington\"}}->.searchArea;{{geocodeArea:\"София\"}}->.searchArea;(node[\"amenity\"=\"bar\"](area.searchArea);way[\"amenity\"=\"bar\"](area.searchArea);relation[\"amenity\"=\"bar\"](area.searchArea););out;>;out skel qt;(node[\"amenity\"=\"restaurant\"](area.searchArea);way[\"amenity\"=\"restaurant\"](area.searchArea);relation[\"amenity\"=\"restaurant\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"New York\"}}->.searchArea;{{geocodeArea:\"Washington\"}}->.searchArea;{{geocodeArea:\"София\"}}->.searchArea;(node[\"amenity\"=\"bar\"](area.searchArea);way[\"amenity\"=\"bar\"](area.searchArea);relation[\"amenity\"=\"bar\"](area.searchArea););out;>;out skel qt;(node[\"amenity\"=\"restaurant\"](area.searchArea);way[\"amenity\"=\"restaurant\"](area.searchArea);relation[\"amenity\"=\"restaurant\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "40.755125,-73.986053,40.769687,-73.966141",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 20.6435
     },
     {
       "index": 925,
@@ -10654,17 +10192,6 @@
       "inference_seconds": 10.1668
     },
     {
-      "index": 925,
-      "nl": "Maximum speed in both directions on resitential highways in Ostfildern that are not tagged with a maxspeed",
-      "gold_query": "{{nominatimArea:\"ostfildern\"}}->.boundaryarea;(way[\"highway\"=\"residential\"][\"maxspeed\"!~\".*\"](area.boundaryarea);-way[\"maxspeed:backward\"][\"maxspeed:forward\"](area.boundaryarea););(._;>;);out meta;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Ostfildern\"}}->.searchArea;(way[\"highway\"=\"residential\"][\"maxspeed\"]![\"maxspeed\"](area.searchArea););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Ostfildern\"}}->.searchArea;(way[\"highway\"=\"residential\"][\"maxspeed\"]![\"maxspeed\"](area.searchArea););out qt geom;>;out skel qt;",
-      "bbox": "46.232103,7.461090,46.621147,8.052979",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 10.5784
-    },
-    {
       "index": 926,
       "nl": "Ways and nodes with the uid 10278878 changed between 2019-10-07T00:00:00Z and 2019-10-07T23:57:59Z",
       "gold_query": "[out:xml][timeout:30];(way(uid:10278878)(changed:\"2019-10-07T00:00:00Z\",\"2019-10-07T23:57:59Z\");node(uid:10278878)(changed:\"2019-10-07T00:00:00Z\",\"2019-10-07T23:57:59Z\"););out meta;>;out meta qt;",
@@ -10674,17 +10201,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 22.0384
-    },
-    {
-      "index": 926,
-      "nl": "Ways and nodes with the uid 10278878 changed between 2019-10-07T00:00:00Z and 2019-10-07T23:57:59Z",
-      "gold_query": "[out:xml][timeout:30];(way(uid:10278878)(changed:\"2019-10-07T00:00:00Z\",\"2019-10-07T23:57:59Z\");node(uid:10278878)(changed:\"2019-10-07T00:00:00Z\",\"2019-10-07T23:57:59Z\"););out meta;>;out meta qt;",
-      "raw_output": "[out:xml][timeout:600];(way(uid:10278878)[changed:\"2019-10-07T00:00:00Z\",\"2019-10-07T23:57:59Z\"];node(uid:10278878)[changed:\"2019-10-07T00:00:00Z\",\"2019-10-07T23:57:59Z\"];);out meta;>;out meta qt;",
-      "pred_query": "[out:xml][timeout:600];(way(uid:10278878)[changed:\"2019-10-07T00:00:00Z\",\"2019-10-07T23:57:59Z\"];node(uid:10278878)[changed:\"2019-10-07T00:00:00Z\",\"2019-10-07T23:57:59Z\"];);out meta;>;out meta qt;",
-      "bbox": "35.604556,139.727898,35.651159,139.796047",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 18.8984
     },
     {
       "index": 927,
@@ -10698,17 +10214,6 @@
       "inference_seconds": 41.8661
     },
     {
-      "index": 927,
-      "nl": "gates on streets with a housenumber in the areas of Helsinki, Espoo, Vantaa, Kauniainen, Kerava, Sipoo, Tuusula, Kirkkonummi or Siuntio",
-      "gold_query": "area[\"name\"~\"^(Helsinki|Espoo|Vantaa|Kauniainen|Kerava|Sipoo|Tuusula|Kirkkonummi|Siuntio)$\"]->.hsl;out;(node[\"barrier\"=\"gate\"][\"addr:street\"][\"addr:housenumber\"](area.hsl););out geom;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Helsinki\"}}->.area1;{{geocodeArea:\"Espoo\"}}->.area2;{{geocodeArea:\"Vantaa\"}}->.area3;{{geocodeArea:\"Kauniainen\"}}->.area4;{{geocodeArea:\"Kerava\"}}->.area5;{{geocodeArea:\"Sipoo\"}}->.area6;{{geocodeArea:\"Tuusula\"}}->.area7;{{geocodeArea:\"Kirkkonummi\"}}->.area8;{{geocodeArea:\"Siuntio\"}}->.area9;(node[\"barrier\"=\"gate\"](area.area1)(area.area2)(area.area3)(area.area4)(area.area5)(area.area6)(area.area7)(area.area8)(area.area9);way[\"barrier\"=\"gate\"](area.area1)(area.area2)(area.area3)(area.area4)(area.area5)(area.area6)(area.area7)(area.area8)(area.area9););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Helsinki\"}}->.area1;{{geocodeArea:\"Espoo\"}}->.area2;{{geocodeArea:\"Vantaa\"}}->.area3;{{geocodeArea:\"Kauniainen\"}}->.area4;{{geocodeArea:\"Kerava\"}}->.area5;{{geocodeArea:\"Sipoo\"}}->.area6;{{geocodeArea:\"Tuusula\"}}->.area7;{{geocodeArea:\"Kirkkonummi\"}}->.area8;{{geocodeArea:\"Siuntio\"}}->.area9;(node[\"barrier\"=\"gate\"](area.area1)(area.area2)(area.area3)(area.area4)(area.area5)(area.area6)(area.area7)(area.area8)(area.area9);way[\"barrier\"=\"gate\"](area.area1)(area.area2)(area.area3)(area.area4)(area.area5)(area.area6)(area.area7)(area.area8)(area.area9););out qt geom;>;out skel qt;",
-      "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 35.9221
-    },
-    {
       "index": 928,
       "nl": "Towns, cities, villages, hamlets with name городское in area 3600176095",
       "gold_query": "[out:json];(relation[\"place\"=\"town\"](area:3600176095);relation[\"place\"=\"city\"](area:3600176095);relation[\"place\"=\"village\"](area:3600176095);relation[\"place\"=\"hamlet\"](area:3600176095);relation[\"name\"~\"городское\"](area:3600176095););(._;>;);out meta qt;",
@@ -10718,17 +10223,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 7.7719
-    },
-    {
-      "index": 928,
-      "nl": "Towns, cities, villages, hamlets with name городское in area 3600176095",
-      "gold_query": "[out:json];(relation[\"place\"=\"town\"](area:3600176095);relation[\"place\"=\"city\"](area:3600176095);relation[\"place\"=\"village\"](area:3600176095);relation[\"place\"=\"hamlet\"](area:3600176095);relation[\"name\"~\"городское\"](area:3600176095););(._;>;);out meta qt;",
-      "raw_output": "[out:json][timeout:250];(node[\"place\"~\"town|city|village|hamlet\"][\"name\"=\"городское\"](area:3600176095););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"place\"~\"town|city|village|hamlet\"][\"name\"=\"городское\"](area:3600176095););out;>;out skel qt;",
-      "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 8.8476
     },
     {
       "index": 929,
@@ -10742,17 +10236,6 @@
       "inference_seconds": 13.0164
     },
     {
-      "index": 929,
-      "nl": "Viewpoints in Vas megye that are at most 500m away from the relation with the ID 3020505",
-      "gold_query": "{{geocodeArea:\"Vas megye\"}}->.searchArea;(relation(3020505);(._;>;);)->.okt;node[\"tourism\"=\"viewpoint\"](around.okt:500)(area.searchArea);way[\"tourism\"=\"viewpoint\"](around.okt:500)(area.searchArea);(._;>;);out;",
-      "raw_output": "[out:json][timeout:2500];rel(3020505)->.searchArea;(node[\"tourism\"=\"viewpoint\"](area.searchArea);way[\"tourism\"=\"viewpoint\"](area.searchArea);relation[\"tourism\"=\"viewpoint\"](area.searchArea););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];rel(3020505)->.searchArea;(node[\"tourism\"=\"viewpoint\"](area.searchArea);way[\"tourism\"=\"viewpoint\"](area.searchArea);relation[\"tourism\"=\"viewpoint\"](area.searchArea););out qt geom;>;out skel qt;",
-      "bbox": "40.755125,-73.986053,40.769687,-73.966141",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 12.3572
-    },
-    {
       "index": 930,
       "nl": "Admin level 9 in Porto Velho Rondônia Brasil",
       "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Porto Velho Rondônia Brasil\"}}->.searchArea;(relation[\"admin_level\"=\"9\"](area.searchArea););out;>;out skel qt;",
@@ -10762,17 +10245,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 8.3868
-    },
-    {
-      "index": 930,
-      "nl": "Admin level 9 in Porto Velho Rondônia Brasil",
-      "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Porto Velho Rondônia Brasil\"}}->.searchArea;(relation[\"admin_level\"=\"9\"](area.searchArea););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Porto Velho Rondônia Brasil\"}}->.searchArea;(relation[\"admin_level\"=\"9\"](area.searchArea););out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Porto Velho Rondônia Brasil\"}}->.searchArea;(relation[\"admin_level\"=\"9\"](area.searchArea););out geom;>;out skel qt;",
-      "bbox": "52.472273,13.404350,52.505199,13.475761",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 7.8065
     },
     {
       "index": 931,
@@ -10786,17 +10258,6 @@
       "inference_seconds": 11.8518
     },
     {
-      "index": 931,
-      "nl": "city border in Montefino",
-      "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Montefino\"}}->.searchArea;(node[\"admin_level\"=\"8\"](area.searchArea);way[\"admin_level\"=\"8\"](area.searchArea);relation[\"admin_level\"=\"8\"](area.searchArea););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Montefino\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"](area.searchArea););out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Montefino\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"](area.searchArea););out geom;>;out skel qt;",
-      "bbox": "-2.021408,30.103569,-1.931511,30.212746",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 9.4994
-    },
-    {
       "index": 932,
       "nl": "Objects with parking lanes on both sides in current view",
       "gold_query": "[out:json][timeout:25];(node[\"parking:lane:both\"]({{bbox}});way[\"parking:lane:both\"]({{bbox}});relation[\"parking:lane:both\"]({{bbox}}););out;>;out skel qt;",
@@ -10806,17 +10267,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 6.2714
-    },
-    {
-      "index": 932,
-      "nl": "Objects with parking lanes on both sides in current view",
-      "gold_query": "[out:json][timeout:25];(node[\"parking:lane:both\"]({{bbox}});way[\"parking:lane:both\"]({{bbox}});relation[\"parking:lane:both\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(way[\"highway\"][\"parking:lane:both\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(way[\"highway\"][\"parking:lane:both\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "bbox": "52.472273,13.404350,52.505199,13.475761",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 9.4245
     },
     {
       "index": 933,
@@ -10830,17 +10280,6 @@
       "inference_seconds": 8.1338
     },
     {
-      "index": 933,
-      "nl": "highway with cycling lane in current view",
-      "gold_query": "[out:json][timeout:25];(way[\"highway\"=\"cycleway\"]({{bbox}});relation[\"highway\"=\"cycleway\"]({{bbox}});node[\"highway\"=\"cycleway\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(way[\"highway\"][\"cycleway\"]({{bbox}});node[\"highway\"][\"cycleway\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(way[\"highway\"][\"cycleway\"]({{bbox}});node[\"highway\"][\"cycleway\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "bbox": "31.271508,121.455917,31.552208,121.825333",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 9.5156
-    },
-    {
       "index": 934,
       "nl": "motorways or motorway links without a given number of lanes in Regierungsbezirk Oberfranken",
       "gold_query": "{{nominatimArea:\"Regierungsbezirk Oberfranken\"}}->.boundaryarea;way[\"highway\"=\"motorway\"][\"lanes\"!~\".*\"](area.boundaryarea);(._;>;);out meta;way[\"highway\"=\"motorway_link\"][\"lanes\"!~\".*\"](area.boundaryarea);(._;>;);out meta;",
@@ -10850,17 +10289,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 12.3831
-    },
-    {
-      "index": 934,
-      "nl": "motorways or motorway links without a given number of lanes in Regierungsbezirk Oberfranken",
-      "gold_query": "{{nominatimArea:\"Regierungsbezirk Oberfranken\"}}->.boundaryarea;way[\"highway\"=\"motorway\"][\"lanes\"!~\".*\"](area.boundaryarea);(._;>;);out meta;way[\"highway\"=\"motorway_link\"][\"lanes\"!~\".*\"](area.boundaryarea);(._;>;);out meta;",
-      "raw_output": "[out:json][timeout:2500];{{geocodeArea:\"Regierungsbezirk Oberfranken\"}}->.searchArea;(way[\"highway\"~\"motorway|motorway_link\"](area.searchArea);node[\"highway\"~\"motorway|motorway_link\"](area.searchArea);)->.motorways;(.motorways;>;out skel qt;);out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];{{geocodeArea:\"Regierungsbezirk Oberfranken\"}}->.searchArea;(way[\"highway\"~\"motorway|motorway_link\"](area.searchArea);node[\"highway\"~\"motorway|motorway_link\"](area.searchArea);)->.motorways;(.motorways;>;out skel qt;);out qt geom;>;out skel qt;",
-      "bbox": "-2.021408,30.103569,-1.931511,30.212746",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 13.8187
     },
     {
       "index": 935,
@@ -10874,17 +10302,6 @@
       "inference_seconds": 10.7383
     },
     {
-      "index": 935,
-      "nl": "Mobile phone shops in current view",
-      "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"mobile_phone\"]({{bbox}});way[\"shop\"=\"mobile_phone\"]({{bbox}});relation[\"shop\"=\"mobile_phone\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(node[\"shop\"=\"mobile_phone\"]({{bbox}});way[\"shop\"=\"mobile_phone\"]({{bbox}});relation[\"shop\"=\"mobile_phone\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"shop\"=\"mobile_phone\"]({{bbox}});way[\"shop\"=\"mobile_phone\"]({{bbox}});relation[\"shop\"=\"mobile_phone\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 8.6948
-    },
-    {
       "index": 936,
       "nl": "Trolley bus routes in the current view",
       "gold_query": "[out:json][timeout:25];(node[\"route\"=\"trolleybus\"]({{bbox}});way[\"route\"=\"trolleybus\"]({{bbox}});relation[\"route\"=\"trolleybus\"]({{bbox}}););out;>;out skel qt;",
@@ -10894,17 +10311,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 8.4706
-    },
-    {
-      "index": 936,
-      "nl": "Trolley bus routes in the current view",
-      "gold_query": "[out:json][timeout:25];(node[\"route\"=\"trolleybus\"]({{bbox}});way[\"route\"=\"trolleybus\"]({{bbox}});relation[\"route\"=\"trolleybus\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(relation[\"route\"=\"trolleybus\"]({{bbox}}););out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(relation[\"route\"=\"trolleybus\"]({{bbox}}););out geom;>;out skel qt;",
-      "bbox": "31.271508,121.455917,31.552208,121.825333",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 6.4472
     },
     {
       "index": 937,
@@ -10918,17 +10324,6 @@
       "inference_seconds": 25.6416
     },
     {
-      "index": 937,
-      "nl": "bars, cafes, pubs, coworking spaces, libraries, art centers, community centers, social centers or internet cafes with public internet access in the selected window",
-      "gold_query": "node[\"amenity\"~\"bar|cafe|pub|coworking_space|library|arts_centre|community_centre|social_centre|internet_cafe\"][\"internet_access\"~\"wlan|yes|public|wifi|wlan;terminal|terminal;wlan|wlan;wired\"]({{bbox}});out;",
-      "raw_output": "[out:json][timeout:250];(node[\"amenity\"~\"bar|cafe|pub|coworking|library|arts_centre|community_centre|social_centre|internet_cafe\"][\"internet_access\"=\"wlan\"]({{bbox}});way[\"amenity\"~\"bar|cafe|pub|coworking|library|arts_centre|community_centre|social_centre|internet_cafe\"][\"internet_access\"=\"wlan\"]({{bbox}});relation[\"amenity\"~\"bar|cafe|pub|coworking|library|arts_centre|community_centre|social_centre|internet_cafe\"][\"internet_access\"=\"wlan\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"amenity\"~\"bar|cafe|pub|coworking|library|arts_centre|community_centre|social_centre|internet_cafe\"][\"internet_access\"=\"wlan\"]({{bbox}});way[\"amenity\"~\"bar|cafe|pub|coworking|library|arts_centre|community_centre|social_centre|internet_cafe\"][\"internet_access\"=\"wlan\"]({{bbox}});relation[\"amenity\"~\"bar|cafe|pub|coworking|library|arts_centre|community_centre|social_centre|internet_cafe\"][\"internet_access\"=\"wlan\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 26.3339
-    },
-    {
       "index": 938,
       "nl": "Routes or ways with the official name Rodovia Teixeirinha in RS, Brasil",
       "gold_query": "[out:xml][timeout:900];{{geocodeArea:\"RS, Brasil\"}}->.searchArea;(way[\"highway\"~\".*\"][\"official_name\"~\"^Rodovia Teixeirinha$\"](area.searchArea);relation[\"type\"~\"route\"][\"official_name\"~\"^Rodovia Teixeirinha$\"](area.searchArea););out meta;>;out meta qt;",
@@ -10938,17 +10333,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 11.9271
-    },
-    {
-      "index": 938,
-      "nl": "Routes or ways with the official name Rodovia Teixeirinha in RS, Brasil",
-      "gold_query": "[out:xml][timeout:900];{{geocodeArea:\"RS, Brasil\"}}->.searchArea;(way[\"highway\"~\".*\"][\"official_name\"~\"^Rodovia Teixeirinha$\"](area.searchArea);relation[\"type\"~\"route\"][\"official_name\"~\"^Rodovia Teixeirinha$\"](area.searchArea););out meta;>;out meta qt;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"RS, Brasil\"}}->.searchArea;(way[\"name\"=\"Rodovia Teixeirinha\"](area.searchArea);relation[\"name\"=\"Rodovia Teixeirinha\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"RS, Brasil\"}}->.searchArea;(way[\"name\"=\"Rodovia Teixeirinha\"](area.searchArea);relation[\"name\"=\"Rodovia Teixeirinha\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "46.232103,7.461090,46.621147,8.052979",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 9.4285
     },
     {
       "index": 939,
@@ -10962,17 +10346,6 @@
       "inference_seconds": 10.7983
     },
     {
-      "index": 939,
-      "nl": "total lenght and all reference tags of all highways in Montenegro",
-      "gold_query": "[out:csv(\"ref\",\"count\",\"length\")][timeout:250];{{geocodeArea:\"Montenegro\"}}->.searchArea;way[\"highway\"][\"ref\"](area.searchArea);for(t[\"ref\"]){make stat ref=_.val,count=count(ways),length=sum(length());out;}",
-      "raw_output": "[out:json][timeout:2500];{{geocodeArea:\"Montenegro\"}}->.searchArea;(way[\"highway\"](area.searchArea);)->.highways;(.highways;>;out geom;);out meta;out skel qt;out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];{{geocodeArea:\"Montenegro\"}}->.searchArea;(way[\"highway\"](area.searchArea);)->.highways;(.highways;>;out geom;);out meta;out skel qt;out;>;out skel qt;",
-      "bbox": "52.472273,13.404350,52.505199,13.475761",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 12.2296
-    },
-    {
       "index": 940,
       "nl": "All roads for bicycles in bounding box (40.70545,-73.95106,40.72425,-73.93335)",
       "gold_query": "[bbox:40.70545,-73.95106,40.72425,-73.93335][out:json][timeout:25];(way[~\"cycleway\"~\"lane|track|opposite|shared_lane|shared|crossing|opposite_lane|yes|share_busway\"];way[\"highway\"=\"cycleway\"];way[\"bicycle\"~\"yes|permissive|designated\"];);out;>;out skel qt;",
@@ -10982,17 +10355,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 10.2745
-    },
-    {
-      "index": 940,
-      "nl": "All roads for bicycles in bounding box (40.70545,-73.95106,40.72425,-73.93335)",
-      "gold_query": "[bbox:40.70545,-73.95106,40.72425,-73.93335][out:json][timeout:25];(way[~\"cycleway\"~\"lane|track|opposite|shared_lane|shared|crossing|opposite_lane|yes|share_busway\"];way[\"highway\"=\"cycleway\"];way[\"bicycle\"~\"yes|permissive|designated\"];);out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:2500];(way[\"highway\"~\"cycleway|bicycle\"][\"bicycle\"!~\"no|private\"](40.70545,-73.95106,40.72425,-73.93335););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];(way[\"highway\"~\"cycleway|bicycle\"][\"bicycle\"!~\"no|private\"](40.70545,-73.95106,40.72425,-73.93335););out;>;out skel qt;",
-      "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 11.8632
     },
     {
       "index": 941,
@@ -11006,17 +10368,6 @@
       "inference_seconds": 7.5383
     },
     {
-      "index": 941,
-      "nl": "Searching for a place called Santa in Brasil",
-      "gold_query": "[out:json][timeout:900];{{geocodeArea:\"Brasil\"}}->.searchArea;(node[\"name\"~\"santa\",i](area.searchArea);way[\"name\"~\"santa\",i](area.searchArea);relation[\"name\"~\"santa\",i](area.searchArea););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:125];{{geocodeArea:\"Brasil\"}}->.searchArea;(node[name=\"Santa\"](area.searchArea);)->.santa;(.santa;);out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:125];{{geocodeArea:\"Brasil\"}}->.searchArea;(node[name=\"Santa\"](area.searchArea);)->.santa;(.santa;);out geom;>;out skel qt;",
-      "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 10.4332
-    },
-    {
       "index": 942,
       "nl": "schools, kindergardens and universities in Formosa, Argentina",
       "gold_query": "[out:json][timeout:50];{{geocodeArea:\"Formosa, Argentina\"}}->.searchArea;(nwr[\"amenity\"=\"school\"](area.searchArea);nwr[\"amenity\"=\"kindergarten\"](area.searchArea);nwr[\"amenity\"=\"university\"](area.searchArea););out;>;out skel qt;",
@@ -11026,17 +10377,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 16.8775
-    },
-    {
-      "index": 942,
-      "nl": "schools, kindergardens and universities in Formosa, Argentina",
-      "gold_query": "[out:json][timeout:50];{{geocodeArea:\"Formosa, Argentina\"}}->.searchArea;(nwr[\"amenity\"=\"school\"](area.searchArea);nwr[\"amenity\"=\"kindergarten\"](area.searchArea);nwr[\"amenity\"=\"university\"](area.searchArea););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:125];{{geocodeArea:\"Formosa, Argentina\"}}->.searchArea;(node[\"amenity\"=\"school\"](area.searchArea);node[\"amenity\"=\"kindergarten\"](area.searchArea);node[\"amenity\"=\"university\"](area.searchArea);)->.education;(.education;);out geom;>;out skel qt;out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:125];{{geocodeArea:\"Formosa, Argentina\"}}->.searchArea;(node[\"amenity\"=\"school\"](area.searchArea);node[\"amenity\"=\"kindergarten\"](area.searchArea);node[\"amenity\"=\"university\"](area.searchArea);)->.education;(.education;);out geom;>;out skel qt;out;>;out skel qt;",
-      "bbox": "31.271508,121.455917,31.552208,121.825333",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 13.855
     },
     {
       "index": 943,
@@ -11050,17 +10390,6 @@
       "inference_seconds": 11.0638
     },
     {
-      "index": 943,
-      "nl": "National parks in South Dakota",
-      "gold_query": "[out:xml][timeout:25];{{geocodeArea:\"South Dakota\"}}->.searchArea;(node[\"boundary\"=\"national_park\"](area.searchArea);way[\"boundary\"=\"national_park\"](area.searchArea);relation[\"boundary\"=\"national_park\"](area.searchArea););out meta;>;out meta qt;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"South Dakota\"}}->.searchArea;(node[\"leisure\"=\"nature_reserve\"](area.searchArea);way[\"leisure\"=\"nature_reserve\"](area.searchArea);relation[\"leisure\"=\"nature_reserve\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"South Dakota\"}}->.searchArea;(node[\"leisure\"=\"nature_reserve\"](area.searchArea);way[\"leisure\"=\"nature_reserve\"](area.searchArea);relation[\"leisure\"=\"nature_reserve\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "40.755125,-73.986053,40.769687,-73.966141",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 10.9291
-    },
-    {
       "index": 944,
       "nl": "Banks or ATMS in Bürggen of Kreis Viersen",
       "gold_query": "area[\"name\"=\"Kreis Viersen\"][\"admin_level\"=\"6\"]->.kreis;area[\"name\"=\"Brüggen\"][\"admin_level\"=\"8\"]->.gemeinde;(node[\"amenity\"=\"atm\"](area.kreis)(area.gemeinde);node[\"amenity\"=\"bank\"][\"atm\"=\"yes\"](area.kreis)(area.gemeinde);way[\"amenity\"=\"bank\"][\"atm\"=\"yes\"](area.kreis)(area.gemeinde););out tags center;",
@@ -11070,17 +10399,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 10.7594
-    },
-    {
-      "index": 944,
-      "nl": "Banks or ATMS in Bürggen of Kreis Viersen",
-      "gold_query": "area[\"name\"=\"Kreis Viersen\"][\"admin_level\"=\"6\"]->.kreis;area[\"name\"=\"Brüggen\"][\"admin_level\"=\"8\"]->.gemeinde;(node[\"amenity\"=\"atm\"](area.kreis)(area.gemeinde);node[\"amenity\"=\"bank\"][\"atm\"=\"yes\"](area.kreis)(area.gemeinde);way[\"amenity\"=\"bank\"][\"atm\"=\"yes\"](area.kreis)(area.gemeinde););out tags center;",
-      "raw_output": "[out:json][timeout:125];{{geocodeArea:\"Bürggen, Kreis Viersen\"}}->.searchArea;(node[\"amenity\"~\"bank|atm\"](area.searchArea);way[\"amenity\"~\"bank|atm\"](area.searchArea);relation[\"amenity\"~\"bank|atm\"](area.searchArea););out geom;>;out skel qt;out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:125];{{geocodeArea:\"Bürggen, Kreis Viersen\"}}->.searchArea;(node[\"amenity\"~\"bank|atm\"](area.searchArea);way[\"amenity\"~\"bank|atm\"](area.searchArea);relation[\"amenity\"~\"bank|atm\"](area.searchArea););out geom;>;out skel qt;out;>;out skel qt;",
-      "bbox": "40.755125,-73.986053,40.769687,-73.966141",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 15.0989
     },
     {
       "index": 945,
@@ -11094,17 +10412,6 @@
       "inference_seconds": 6.8669
     },
     {
-      "index": 945,
-      "nl": "Buildings in Barcelona",
-      "gold_query": "[out:csv(::count,::count:nodes,::count:ways,::count:relations)][timeout:25];{{geocodeArea:\"Barcelona\"}}->.searchArea;(node[\"building\"=\"yes\"](area.searchArea);way[\"building\"=\"yes\"](area.searchArea);relation[\"building\"=\"yes\"](area.searchArea););out count;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Barcelona\"}}->.searchArea;(way[\"building\"](area.searchArea);node[\"building\"](area.searchArea););out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Barcelona\"}}->.searchArea;(way[\"building\"](area.searchArea);node[\"building\"](area.searchArea););out geom;>;out skel qt;",
-      "bbox": "-2.021408,30.103569,-1.931511,30.212746",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 7.3875
-    },
-    {
       "index": 946,
       "nl": "Designated footwalks",
       "gold_query": "[out:json][timeout:25];(way[\"sidewalk:right:foot\"=\"designated\"];way[\"sidewalk:left:foot\"=\"designated\"];way[\"sidewalk:both:foot\"=\"designated\"];way[\"sidewalk:foot\"=\"designated\"];);out;>;out skel qt;",
@@ -11114,17 +10421,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 10.4944
-    },
-    {
-      "index": 946,
-      "nl": "Designated footwalks",
-      "gold_query": "[out:json][timeout:25];(way[\"sidewalk:right:foot\"=\"designated\"];way[\"sidewalk:left:foot\"=\"designated\"];way[\"sidewalk:both:foot\"=\"designated\"];way[\"sidewalk:foot\"=\"designated\"];);out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(node[\"highway\"=\"footway\"][\"footway\"=\"crossing\"](area.searchArea);way[\"highway\"=\"footway\"][\"footway\"=\"crossing\"](area.searchArea);relation[\"highway\"=\"footway\"][\"footway\"=\"crossing\"](area.searchArea););out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"highway\"=\"footway\"][\"footway\"=\"crossing\"](area.searchArea);way[\"highway\"=\"footway\"][\"footway\"=\"crossing\"](area.searchArea);relation[\"highway\"=\"footway\"][\"footway\"=\"crossing\"](area.searchArea););out geom;>;out skel qt;",
-      "bbox": "-2.021408,30.103569,-1.931511,30.212746",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 13.8686
     },
     {
       "index": 947,
@@ -11138,17 +10434,6 @@
       "inference_seconds": 19.1051
     },
     {
-      "index": 947,
-      "nl": "cities, towns, villages, hamlets and isolated dwellings within 2 kilometers of 68.9858, 33.0867",
-      "gold_query": "[out:json];(node[\"place\"=\"city\"](around:2000,68.9858,33.0867);node[\"place\"=\"town\"](around:2000,68.9858,33.0867);node[\"place\"=\"village\"](around:2000,68.9858,33.0867);node[\"place\"=\"hamlet\"](around:2000,68.9858,33.0867);node[\"place\"=\"isolated_dwelling\"](around:2000,68.9858,33.0867);<;);out;",
-      "raw_output": "[out:json][timeout:250];node[\"place\"~\"city|town|village|hamlet|isolated_dwelling\"](around:2000,68.9858,33.0867);out center;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];node[\"place\"~\"city|town|village|hamlet|isolated_dwelling\"](around:2000,68.9858,33.0867);out center;>;out skel qt;",
-      "bbox": "-2.021408,30.103569,-1.931511,30.212746",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 12.0201
-    },
-    {
       "index": 948,
       "nl": "Kindergartens in the area with ID 3600192796 added via www.ubos.org between 2010 and 2014 that need their position edited",
       "gold_query": "[timeout:250];(node[\"source\"=\"www.ubos.org\"][\"source:date\"=\"2010..2014\"][\"fixme\"~\"position\"][\"amenity\"=\"kindergarten\"](area:3600192796);way[\"source\"=\"www.ubos.org\"][\"source:date\"=\"2010..2014\"][\"amenity\"=\"kindergarten\"][\"fixme\"~\"position\"](area:3600192796););out meta;",
@@ -11158,17 +10443,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 45.5462
-    },
-    {
-      "index": 948,
-      "nl": "Kindergartens in the area with ID 3600192796 added via www.ubos.org between 2010 and 2014 that need their position edited",
-      "gold_query": "[timeout:250];(node[\"source\"=\"www.ubos.org\"][\"source:date\"=\"2010..2014\"][\"fixme\"~\"position\"][\"amenity\"=\"kindergarten\"](area:3600192796);way[\"source\"=\"www.ubos.org\"][\"source:date\"=\"2010..2014\"][\"amenity\"=\"kindergarten\"][\"fixme\"~\"position\"](area:3600192796););out meta;",
-      "raw_output": "[out:json][timeout:250];area(3600192796)->.searchArea;(node[\"amenity\"=\"kindergarten\"](area.searchArea);way[\"amenity\"=\"kindergarten\"](area.searchArea);relation[\"amenity\"=\"kindergarten\"](area.searchArea);)->.kindergartens;(.kindergartens;if(\"created_by\"==\"www.ubos.org\");if(\"fixme\"~\".*\");if(\"created_at\">\"2010-01-01T00:00:00Z\");if(\"created_at\"<\"2015-01-01T00:00:00Z\"););out geom;>;out skel qt;out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];area(3600192796)->.searchArea;(node[\"amenity\"=\"kindergarten\"](area.searchArea);way[\"amenity\"=\"kindergarten\"](area.searchArea);relation[\"amenity\"=\"kindergarten\"](area.searchArea);)->.kindergartens;(.kindergartens;if(\"created_by\"==\"www.ubos.org\");if(\"fixme\"~\".*\");if(\"created_at\">\"2010-01-01T00:00:00Z\");if(\"created_at\"<\"2015-01-01T00:00:00Z\"););out geom;>;out skel qt;out;>;out skel qt;",
-      "bbox": "46.232103,7.461090,46.621147,8.052979",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 24.9953
     },
     {
       "index": 949,
@@ -11182,17 +10456,6 @@
       "inference_seconds": 13.3796
     },
     {
-      "index": 949,
-      "nl": "ways in the current view that are called Calle, Privada, Avenida, Prolongación, Boulevard, Autopista, Callejón, Calzada, Camino or Carretera",
-      "gold_query": "(way[\"name\"=\"Calle\"]({{bbox}});way[\"name\"=\"Privada\"]({{bbox}});way[\"name\"=\"Avenida\"]({{bbox}});way[\"name\"=\"Prolongación\"]({{bbox}});way[\"name\"=\"Boulevard\"]({{bbox}});way[\"name\"=\"Autopista\"]({{bbox}});way[\"name\"=\"Callejón\"]({{bbox}});way[\"name\"=\"Calzada\"]({{bbox}});way[\"name\"=\"Camino\"]({{bbox}});way[\"name\"=\"Carretera\"]({{bbox}}););(._;>;);out;",
-      "raw_output": "[out:json][timeout:3600];(way({{bbox}})[\"name\"~\"^(Calle|Privada|Avenida|Prolongación|Boulevard|Autopista|Callejón|Calzada|Camino|Carretera)\"];);out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:3600];(way({{bbox}})[\"name\"~\"^(Calle|Privada|Avenida|Prolongación|Boulevard|Autopista|Callejón|Calzada|Camino|Carretera)\"];);out qt geom;>;out skel qt;",
-      "bbox": "46.232103,7.461090,46.621147,8.052979",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 12.6503
-    },
-    {
       "index": 950,
       "nl": "paths for pedestrians and cyclists that are not segregated, have no escalators or moving walkways, are not inside and publicly accessible in selected window",
       "gold_query": "[bbox:{{bbox}}];way[\"highway\"~\"^(path|footway|cycleway|bridleway|steps)$\"][\"surface\"!~\".*\"][\"segregated\"!=\"yes\"]->.w1;way.w1[\"conveying\"!~\".*\"]->.w2;way.w1[\"conveying\"=\"no\"]->.w3;(.w2;.w3;)->.w1;way.w1[\"indoor\"!~\".*\"]->.w4;way.w1[\"indoor\"=\"no\"]->.w5;(.w4;.w5;)->.w1;way.w1[\"access\"!~\"^(private|no)$\"];out meta geom;",
@@ -11202,17 +10465,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 23.1
-    },
-    {
-      "index": 950,
-      "nl": "paths for pedestrians and cyclists that are not segregated, have no escalators or moving walkways, are not inside and publicly accessible in selected window",
-      "gold_query": "[bbox:{{bbox}}];way[\"highway\"~\"^(path|footway|cycleway|bridleway|steps)$\"][\"surface\"!~\".*\"][\"segregated\"!=\"yes\"]->.w1;way.w1[\"conveying\"!~\".*\"]->.w2;way.w1[\"conveying\"=\"no\"]->.w3;(.w2;.w3;)->.w1;way.w1[\"indoor\"!~\".*\"]->.w4;way.w1[\"indoor\"=\"no\"]->.w5;(.w4;.w5;)->.w1;way.w1[\"access\"!~\"^(private|no)$\"];out meta geom;",
-      "raw_output": "[out:json][timeout:2500];(way[\"highway\"~\"footway|cycleway\"][\"segregated\"!~\"yes\"][\"escalator\"!~\"yes\"][\"moving_walkway\"!~\"yes\"][\"indoor\"!~\"yes\"][\"access\"=\"yes\"]({{bbox}});node[\"highway\"~\"footway|cycleway\"][\"segregated\"!~\"yes\"][\"escalator\"!~\"yes\"][\"moving_walkway\"!~\"yes\"][\"indoor\"!~\"yes\"][\"access\"=\"yes\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];(way[\"highway\"~\"footway|cycleway\"][\"segregated\"!~\"yes\"][\"escalator\"!~\"yes\"][\"moving_walkway\"!~\"yes\"][\"indoor\"!~\"yes\"][\"access\"=\"yes\"]({{bbox}});node[\"highway\"~\"footway|cycleway\"][\"segregated\"!~\"yes\"][\"escalator\"!~\"yes\"][\"moving_walkway\"!~\"yes\"][\"indoor\"!~\"yes\"][\"access\"=\"yes\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "bbox": "35.604556,139.727898,35.651159,139.796047",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 20.7921
     },
     {
       "index": 951,
@@ -11226,17 +10478,6 @@
       "inference_seconds": 12.0969
     },
     {
-      "index": 951,
-      "nl": "all objects  with house numbers in Rastatt",
-      "gold_query": "[out:csv(::type,::id,::lat,::lon,\"name\",\"addr:postcode\",\"addr:city\",\"addr:suburb\",\"addr:street\",\"addr:housenumber\")][timeout:600];{{geocodeArea:\"Rastatt\"}}->.searchArea;(node[\"addr:housenumber\"](area.searchArea);way[\"addr:housenumber\"](area.searchArea);relation[\"addr:housenumber\"](area.searchArea););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:125];{{geocodeArea:\"Rastatt\"}}->.searchArea;(node[\"addr:housenumber\"](area.searchArea);way[\"addr:housenumber\"](area.searchArea);relation[\"addr:housenumber\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:125];{{geocodeArea:\"Rastatt\"}}->.searchArea;(node[\"addr:housenumber\"](area.searchArea);way[\"addr:housenumber\"](area.searchArea);relation[\"addr:housenumber\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "52.472273,13.404350,52.505199,13.475761",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 11.5901
-    },
-    {
       "index": 952,
       "nl": "Relations of administrative boundaries with admin_level 6 on 2015-10-01 at 06:55:00 in current view",
       "gold_query": "[bbox:{{bbox}}][out:xml][timeout:905][date:\"2015-10-01T06:55:00Z\"];(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"6\"];);out meta;>;out meta qt;",
@@ -11246,17 +10487,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 15.1253
-    },
-    {
-      "index": 952,
-      "nl": "Relations of administrative boundaries with admin_level 6 on 2015-10-01 at 06:55:00 in current view",
-      "gold_query": "[bbox:{{bbox}}][out:xml][timeout:905][date:\"2015-10-01T06:55:00Z\"];(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"6\"];);out meta;>;out meta qt;",
-      "raw_output": "[out:json][timeout:3600];(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"6\"]({{bbox}}););out meta;>;out skel qt;date(\"2015-10-01T06:55:00Z\");out meta qt;",
-      "pred_query": "[out:json][timeout:3600];(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"6\"]({{bbox}}););out meta;>;out skel qt;date(\"2015-10-01T06:55:00Z\");out meta qt;",
-      "bbox": "-2.021408,30.103569,-1.931511,30.212746",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 13.5063
     },
     {
       "index": 953,
@@ -11270,17 +10500,6 @@
       "inference_seconds": 12.5844
     },
     {
-      "index": 953,
-      "nl": "shops for hearing aids in Germany",
-      "gold_query": "[out:json][timeout:250];{{geocodeArea:\"germany\"}}->.searchArea;(node[\"shop\"=\"hearing_aids\"](area.searchArea);way[\"shop\"=\"hearing_aids\"](area.searchArea);relation[\"shop\"=\"hearing_aids\"](area.searchArea););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Germany\"}}->.searchArea;(node[\"shop\"=\"hearing_aids\"](area.searchArea);)->.hearingAids;(.hearingAids;);out geom;>;out skel qt;out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Germany\"}}->.searchArea;(node[\"shop\"=\"hearing_aids\"](area.searchArea);)->.hearingAids;(.hearingAids;);out geom;>;out skel qt;out;>;out skel qt;",
-      "bbox": "40.755125,-73.986053,40.769687,-73.966141",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 11.788
-    },
-    {
       "index": 954,
       "nl": "Nodes with address not containing Sankt, Sct or Sanct  in 50 meters distance of streets that begin with Sankt, Sct or Sanct and streets that begin with Sankt, Sct or Sanct in Denmark",
       "gold_query": "[out:xml][timeout:2500];{{geocodeArea:\"Denmark\"}}->.searchArea;(way[\"highway\"][\"name\"~\"Sankt|Sct|Sanct\"](area.searchArea);)->.roads;(node[\"addr:street\"][\"addr:street\"!~\"Sankt|Sct|Sanct\"](around.roads:50);)->.matchingPoints;(.matchingPoints;.roads;);out meta;>;out skel qt;",
@@ -11290,17 +10509,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 31.588
-    },
-    {
-      "index": 954,
-      "nl": "Nodes with address not containing Sankt, Sct or Sanct  in 50 meters distance of streets that begin with Sankt, Sct or Sanct and streets that begin with Sankt, Sct or Sanct in Denmark",
-      "gold_query": "[out:xml][timeout:2500];{{geocodeArea:\"Denmark\"}}->.searchArea;(way[\"highway\"][\"name\"~\"Sankt|Sct|Sanct\"](area.searchArea);)->.roads;(node[\"addr:street\"][\"addr:street\"!~\"Sankt|Sct|Sanct\"](around.roads:50);)->.matchingPoints;(.matchingPoints;.roads;);out meta;>;out skel qt;",
-      "raw_output": "[out:json][timeout:2500];{{geocodeArea:\"Denmark\"}}->.searchArea;(way[\"name\"~\"^Sankt|^Sct|^Sanct\"]({{bbox}});)->.streets;(.streets;>;node[\"addr:housenumber\"](area.searchArea);)->.nodes;(node[\"addr:housenumber\"][\"addr:street\"~\"^Sankt|^Sct|^Sanct\"](area.searchArea);)->.filteredNodes;(.filteredNodes;);out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];{{geocodeArea:\"Denmark\"}}->.searchArea;(way[\"name\"~\"^Sankt|^Sct|^Sanct\"]({{bbox}});)->.streets;(.streets;>;node[\"addr:housenumber\"](area.searchArea);)->.nodes;(node[\"addr:housenumber\"][\"addr:street\"~\"^Sankt|^Sct|^Sanct\"](area.searchArea);)->.filteredNodes;(.filteredNodes;);out geom;>;out skel qt;",
-      "bbox": "31.271508,121.455917,31.552208,121.825333",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 20.7354
     },
     {
       "index": 955,
@@ -11314,17 +10522,6 @@
       "inference_seconds": 11.4885
     },
     {
-      "index": 955,
-      "nl": "highway with a major barrier",
-      "gold_query": "[bbox:{{bbox}}];way[\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary|unclassified|(motorway|trunk|primary|secondary)_link)$\"]->.major;node[\"barrier\"~\"^(gate|lift_gate|swing_gate)$\"][\"access\"!~\".*\"](w.major);out;",
-      "raw_output": "[out:json][timeout:250];(way[\"highway\"][\"barrier\"~\"block|bollard|gate|lift_gate|motorcycle_barrier|stile|turnstile|yes\"](););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(way[\"highway\"][\"barrier\"~\"block|bollard|gate|lift_gate|motorcycle_barrier|stile|turnstile|yes\"](););out;>;out skel qt;",
-      "bbox": "35.604556,139.727898,35.651159,139.796047",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 9.7334
-    },
-    {
       "index": 956,
       "nl": "cities, towns, or villages in the area with reference INSEE 69",
       "gold_query": "[out:csv(::id,\"name\")][timeout:600];area[\"ref:INSEE\"=\"69\"]->.departement;(node[\"place\"=\"city\"](area.departement);node[\"place\"=\"town\"](area.departement);node[\"place\"=\"village\"](area.departement););out;",
@@ -11334,17 +10531,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 14.0467
-    },
-    {
-      "index": 956,
-      "nl": "cities, towns, or villages in the area with reference INSEE 69",
-      "gold_query": "[out:csv(::id,\"name\")][timeout:600];area[\"ref:INSEE\"=\"69\"]->.departement;(node[\"place\"=\"city\"](area.departement);node[\"place\"=\"town\"](area.departement);node[\"place\"=\"village\"](area.departement););out;",
-      "raw_output": "[out:json][timeout:125];{{geocodeArea:\"69\"}}->.searchArea;(node[\"place\"~\"city|town|village\"](area.searchArea);)->.places;(.places;);out geom;>;out skel qt;out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:125];{{geocodeArea:\"69\"}}->.searchArea;(node[\"place\"~\"city|town|village\"](area.searchArea);)->.places;(.places;);out geom;>;out skel qt;out;>;out skel qt;",
-      "bbox": "52.472273,13.404350,52.505199,13.475761",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 9.0939
     },
     {
       "index": 957,
@@ -11358,17 +10544,6 @@
       "inference_seconds": 11.5818
     },
     {
-      "index": 957,
-      "nl": "public transit stops with the postal code S2000",
-      "gold_query": "area[type=boundary][boundary=postal_code][name=\"S2000\"]->.rosario;( node(area.rosario)[public_transport=platform]; way(area.rosario)[public_transport=platform]; )->.plataformas;node(area.rosario)[public_transport=stop_position]->.paradas; ( node.plataformas(around.paradas:50); way.plataformas(around.paradas:50);)->.p_completas;(.plataformas; - .p_completas;);(._;>;); out meta;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"S2000\"}}->.searchArea;(node[\"public_transport\"=\"stop_position\"](area.searchArea);way[\"public_transport\"=\"stop_position\"](area.searchArea);relation[\"public_transport\"=\"stop_position\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"S2000\"}}->.searchArea;(node[\"public_transport\"=\"stop_position\"](area.searchArea);way[\"public_transport\"=\"stop_position\"](area.searchArea);relation[\"public_transport\"=\"stop_position\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "35.604556,139.727898,35.651159,139.796047",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 13.9085
-    },
-    {
       "index": 958,
       "nl": "Places with \"opening_hours\" tag containing value \"20:40\" in Ivano-Frankivsk City Council",
       "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Івано-Франківська міська рада\"}}->.searchArea;(node[\"opening_hours\"~\"20:40\"](area.searchArea););out;>;out skel qt;",
@@ -11378,17 +10553,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 14.7097
-    },
-    {
-      "index": 958,
-      "nl": "Places with \"opening_hours\" tag containing value \"20:40\" in Ivano-Frankivsk City Council",
-      "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Івано-Франківська міська рада\"}}->.searchArea;(node[\"opening_hours\"~\"20:40\"](area.searchArea););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:125];{{geocodeArea:\"Ivano-Frankivsk City Council\"}}->.searchArea;(node[\"opening_hours\"~\"20:40\"](area.searchArea);way[\"opening_hours\"~\"20:40\"](area.searchArea);relation[\"opening_hours\"~\"20:40\"](area.searchArea););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:125];{{geocodeArea:\"Ivano-Frankivsk City Council\"}}->.searchArea;(node[\"opening_hours\"~\"20:40\"](area.searchArea);way[\"opening_hours\"~\"20:40\"](area.searchArea);relation[\"opening_hours\"~\"20:40\"](area.searchArea););out qt geom;>;out skel qt;",
-      "bbox": "-2.021408,30.103569,-1.931511,30.212746",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 12.9083
     },
     {
       "index": 959,
@@ -11402,17 +10566,6 @@
       "inference_seconds": 15.258
     },
     {
-      "index": 959,
-      "nl": "playground in area with attribute wikipedia and value fr:Saint-Étienne in current view",
-      "gold_query": "area[\"wikipedia\"=\"fr:Saint-Étienne\"]->.a;(node[\"leisure\"=\"playground\"]({{bbox}});way[\"leisure\"=\"playground\"]({{bbox}});relation[\"leisure\"=\"playground\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(node[\"leisure\"=\"playground\"](area.searchArea);way[\"leisure\"=\"playground\"](area.searchArea);relation[\"leisure\"=\"playground\"](area.searchArea);)->.playgrounds;(node[\"wikipedia\"=\"fr:Saint-Étienne\"](area.searchArea);way[\"wikipedia\"=\"fr:Saint-Étienne\"](area.searchArea);relation[\"wikipedia\"=\"fr:Saint-Étienne\"](area.searchArea);)->.wiki;(.playgrounds; .wiki;);out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"leisure\"=\"playground\"](area.searchArea);way[\"leisure\"=\"playground\"](area.searchArea);relation[\"leisure\"=\"playground\"](area.searchArea);)->.playgrounds;(node[\"wikipedia\"=\"fr:Saint-Étienne\"](area.searchArea);way[\"wikipedia\"=\"fr:Saint-Étienne\"](area.searchArea);relation[\"wikipedia\"=\"fr:Saint-Étienne\"](area.searchArea);)->.wiki;(.playgrounds; .wiki;);out geom;>;out skel qt;",
-      "bbox": "35.604556,139.727898,35.651159,139.796047",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 19.6065
-    },
-    {
       "index": 960,
       "nl": "Recycling in admin level 10 areas with the name Freisenbruch",
       "gold_query": "[out:json][timeout:90];area[\"name\"=\"Freisenbruch\"][\"admin_level\"=\"10\"]->.a;(node[\"amenity\"=\"recycling\"](area.a););out meta;>;out skel qt;",
@@ -11422,17 +10575,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 13.6874
-    },
-    {
-      "index": 960,
-      "nl": "Recycling in admin level 10 areas with the name Freisenbruch",
-      "gold_query": "[out:json][timeout:90];area[\"name\"=\"Freisenbruch\"][\"admin_level\"=\"10\"]->.a;(node[\"amenity\"=\"recycling\"](area.a););out meta;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Freisenbruch\"}}->.searchArea;(node[\"amenity\"=\"recycling\"](area.searchArea);way[\"amenity\"=\"recycling\"](area.searchArea);relation[\"amenity\"=\"recycling\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Freisenbruch\"}}->.searchArea;(node[\"amenity\"=\"recycling\"](area.searchArea);way[\"amenity\"=\"recycling\"](area.searchArea);relation[\"amenity\"=\"recycling\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "52.472273,13.404350,52.505199,13.475761",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 12.0445
     },
     {
       "index": 961,
@@ -11446,17 +10588,6 @@
       "inference_seconds": 9.5939
     },
     {
-      "index": 961,
-      "nl": "winter sports in current view",
-      "gold_query": "(node[\"landuse\"=\"winter_sports\"]({{bbox}});way[\"landuse\"=\"winter_sports\"]({{bbox}});relation[\"landuse\"=\"winter_sports\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(node[\"sport\"=\"winter_sports\"]({{bbox}});way[\"sport\"=\"winter_sports\"]({{bbox}});relation[\"sport\"=\"winter_sports\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"sport\"=\"winter_sports\"]({{bbox}});way[\"sport\"=\"winter_sports\"]({{bbox}});relation[\"sport\"=\"winter_sports\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "bbox": "46.232103,7.461090,46.621147,8.052979",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 12.7446
-    },
-    {
       "index": 962,
       "nl": "Hotels in Germany with an email address",
       "gold_query": "[out:csv(::id,::type,::lat,::lon,\"name\",::timestamp,\"addr:city\",\"addr:country\",\"addr:postcode\",\"addr:street\",\"email\",\"fax\",\"phone\",\"operator\",\"rooms\",\"stars\",\"website\")];area[\"name\"=\"Deutschland\"]->.a;(node[\"tourism\"=\"hotel\"][\"email\"](area.a);way[\"tourism\"=\"hotel\"][\"email\"](area.a);relation[\"tourism\"=\"hotel\"][\"email\"](area.a););out;",
@@ -11466,17 +10597,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 7.8414
-    },
-    {
-      "index": 962,
-      "nl": "Hotels in Germany with an email address",
-      "gold_query": "[out:csv(::id,::type,::lat,::lon,\"name\",::timestamp,\"addr:city\",\"addr:country\",\"addr:postcode\",\"addr:street\",\"email\",\"fax\",\"phone\",\"operator\",\"rooms\",\"stars\",\"website\")];area[\"name\"=\"Deutschland\"]->.a;(node[\"tourism\"=\"hotel\"][\"email\"](area.a);way[\"tourism\"=\"hotel\"][\"email\"](area.a);relation[\"tourism\"=\"hotel\"][\"email\"](area.a););out;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Germany\"}}->.searchArea;(node[\"tourism\"=\"hotel\"](area.searchArea);way[\"tourism\"=\"hotel\"](area.searchArea);relation[\"tourism\"=\"hotel\"](area.searchArea);)->.hotels;(.hotels;if(!has_attr(email));out;>;out skel qt;);out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Germany\"}}->.searchArea;(node[\"tourism\"=\"hotel\"](area.searchArea);way[\"tourism\"=\"hotel\"](area.searchArea);relation[\"tourism\"=\"hotel\"](area.searchArea);)->.hotels;(.hotels;if(!has_attr(email));out;>;out skel qt;);out;>;out skel qt;",
-      "bbox": "35.604556,139.727898,35.651159,139.796047",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 15.076
     },
     {
       "index": 963,
@@ -11490,17 +10610,6 @@
       "inference_seconds": 9.7669
     },
     {
-      "index": 963,
-      "nl": "landfill in current view",
-      "gold_query": "[out:json];(node[\"landuse\"=\"landfill\"]({{bbox}});way[\"landuse\"=\"landfill\"]({{bbox}});relation[\"landuse\"=\"landfill\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(node[\"landfill\"]({{bbox}});way[\"landfill\"]({{bbox}});relation[\"landfill\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"landfill\"]({{bbox}});way[\"landfill\"]({{bbox}});relation[\"landfill\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "bbox": "46.232103,7.461090,46.621147,8.052979",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 8.1793
-    },
-    {
       "index": 964,
       "nl": "drinking water or waste basked in Sarnen",
       "gold_query": "[out:json];relation[\"boundary\"=\"administrative\"][\"name\"=\"Sarnen\"];out;map_to_area;(node[\"amenity\"=\"drinking_water\"](area);node[\"amenity\"=\"waste_basket\"](area););(._;>;);out;",
@@ -11510,17 +10619,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 16.3379
-    },
-    {
-      "index": 964,
-      "nl": "drinking water or waste basked in Sarnen",
-      "gold_query": "[out:json];relation[\"boundary\"=\"administrative\"][\"name\"=\"Sarnen\"];out;map_to_area;(node[\"amenity\"=\"drinking_water\"](area);node[\"amenity\"=\"waste_basket\"](area););(._;>;);out;",
-      "raw_output": "[out:json][timeout:125];{{geocodeArea:\"Sarnen\"}}->.searchArea;(node[\"amenity\"~\"drinking_water|waste_basket\"](area.searchArea);)->.amenity;(.amenity;);out geom;>;out skel qt;out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:125];{{geocodeArea:\"Sarnen\"}}->.searchArea;(node[\"amenity\"~\"drinking_water|waste_basket\"](area.searchArea);)->.amenity;(.amenity;);out geom;>;out skel qt;out;>;out skel qt;",
-      "bbox": "31.271508,121.455917,31.552208,121.825333",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 10.3435
     },
     {
       "index": 965,
@@ -11534,17 +10632,6 @@
       "inference_seconds": 12.1103
     },
     {
-      "index": 965,
-      "nl": "major roads in New Caledonia",
-      "gold_query": "[out:xml][timeout:2500];{{geocodeArea:\"New Caledonia\"}}->.searchArea;(way[\"highway\"~\"motorway|trunk|primary|secondary|motorway_link|trunk_link|primary_link|secondary_link|tertiary|tertiary_link\"](area.searchArea););(._;>;);out meta;",
-      "raw_output": "[out:json][timeout:2500];{{geocodeArea:\"New Caledonia\"}}->.searchArea;(way[\"highway\"~\"motorway|trunk|primary|secondary|tertiary\"][\"name\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];{{geocodeArea:\"New Caledonia\"}}->.searchArea;(way[\"highway\"~\"motorway|trunk|primary|secondary|tertiary\"][\"name\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "46.232103,7.461090,46.621147,8.052979",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 9.7155
-    },
-    {
       "index": 966,
       "nl": "places with name abatedouro or matadouro in Brasil",
       "gold_query": "[out:json][timeout:900];{{geocodeArea:\"brazil\"}}->.searchArea;(node[\"name\"~\"^(abatedouro|matadouro)\",i](area.searchArea);way[\"name\"~\"^(abatedouro|matadouro)\",i](area.searchArea);relation[\"name\"~\"^(abatedouro|matadouro)\",i](area.searchArea););out;>;out skel qt;",
@@ -11554,17 +10641,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 16.0957
-    },
-    {
-      "index": 966,
-      "nl": "places with name abatedouro or matadouro in Brasil",
-      "gold_query": "[out:json][timeout:900];{{geocodeArea:\"brazil\"}}->.searchArea;(node[\"name\"~\"^(abatedouro|matadouro)\",i](area.searchArea);way[\"name\"~\"^(abatedouro|matadouro)\",i](area.searchArea);relation[\"name\"~\"^(abatedouro|matadouro)\",i](area.searchArea););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Brasil\"}}->.searchArea;(node[\"name\"~\"abatedouro|matadouro\"](area.searchArea);way[\"name\"~\"abatedouro|matadouro\"](area.searchArea);relation[\"name\"~\"abatedouro|matadouro\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Brasil\"}}->.searchArea;(node[\"name\"~\"abatedouro|matadouro\"](area.searchArea);way[\"name\"~\"abatedouro|matadouro\"](area.searchArea);relation[\"name\"~\"abatedouro|matadouro\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "46.232103,7.461090,46.621147,8.052979",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 14.3365
     },
     {
       "index": 967,
@@ -11578,17 +10654,6 @@
       "inference_seconds": 17.284
     },
     {
-      "index": 967,
-      "nl": "old names and current names of highways in English and Russian in Черкаси",
-      "gold_query": "[out:csv(::id,\"name\",\"name:uk\",\"old_name\",\"name:ru\",\"name:en\",\"highway\")];area[\"name\"=\"Черкаси\"]->.searchArea;(way[\"name\"][\"highway\"](area.searchArea);way[\"old_name\"][\"highway\"](area.searchArea);way[\"name:ru\"][\"highway\"](area.searchArea);way[\"name:en\"][\"highway\"](area.searchArea);way[\"name:uk\"][\"highway\"](area.searchArea););out;",
-      "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Черкаси\"}}->.searchArea;(way[\"highway\"][\"name\"](area.searchArea);way[\"highway\"][\"name:en\"](area.searchArea);way[\"highway\"][\"name:ru\"](area.searchArea);way[\"highway\"][\"old_name\"](area.searchArea);way[\"highway\"][\"old_name:en\"](area.searchArea);way[\"highway\"][\"old_name:ru\"](area.searchArea););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Черкаси\"}}->.searchArea;(way[\"highway\"][\"name\"](area.searchArea);way[\"highway\"][\"name:en\"](area.searchArea);way[\"highway\"][\"name:ru\"](area.searchArea);way[\"highway\"][\"old_name\"](area.searchArea);way[\"highway\"][\"old_name:en\"](area.searchArea);way[\"highway\"][\"old_name:ru\"](area.searchArea););out;>;out skel qt;",
-      "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 18.009
-    },
-    {
       "index": 968,
       "nl": "bicycle routes and highways with cycleway in current view",
       "gold_query": "[out:json];(relation[\"route\"=\"bicycle\"]({{bbox}})->.cr;way[\"highway\"=\"cycleway\"]({{bbox}});way[\"highway\"=\"path\"][\"bicycle\"=\"designated\"]({{bbox}}););(._;>;);out;(._;>;);out skel qt;",
@@ -11598,17 +10663,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 7.3975
-    },
-    {
-      "index": 968,
-      "nl": "bicycle routes and highways with cycleway in current view",
-      "gold_query": "[out:json];(relation[\"route\"=\"bicycle\"]({{bbox}})->.cr;way[\"highway\"=\"cycleway\"]({{bbox}});way[\"highway\"=\"path\"][\"bicycle\"=\"designated\"]({{bbox}}););(._;>;);out;(._;>;);out skel qt;",
-      "raw_output": "[out:json][timeout:2500];(way[\"route\"=\"bicycle\"]({{bbox}});way[\"highway\"][\"cycleway\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];(way[\"route\"=\"bicycle\"]({{bbox}});way[\"highway\"][\"cycleway\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "bbox": "40.755125,-73.986053,40.769687,-73.966141",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 8.2611
     },
     {
       "index": 969,
@@ -11622,17 +10676,6 @@
       "inference_seconds": 9.489
     },
     {
-      "index": 969,
-      "nl": "Tree-covered areas, single trees and lines of trees in current view",
-      "gold_query": "[out:json];(way[\"natural\"=\"tree_row\"]({{bbox}});node[\"natural\"=\"tree\"]({{bbox}});node[\"natural\"=\"wood\"]({{bbox}});area[\"natural\"=\"wood\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:250];(node[\"natural\"=\"tree\"](area.searchArea);way[\"natural\"=\"tree\"](area.searchArea);relation[\"natural\"=\"tree\"](area.searchArea););out geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:250];(node[\"natural\"=\"tree\"](area.searchArea);way[\"natural\"=\"tree\"](area.searchArea);relation[\"natural\"=\"tree\"](area.searchArea););out geom;>;out skel qt;",
-      "bbox": "52.472273,13.404350,52.505199,13.475761",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 7.4621
-    },
-    {
       "index": 970,
       "nl": "Cycleways and bicycle tracks that provide an information about their surface regularity in current view",
       "gold_query": "[out:json][timeout:25];(way[\"highway\"=\"cycleway\"][\"smoothness\"!~\".*\"]({{bbox}});way[~\"^cycleway:.*$\"~\"^lane$\"][\"smoothness\"!~\".*\"]({{bbox}});way[~\"^cycleway:.*$\"~\"^track$\"][\"cycleway:smoothness\"!~\".*\"]({{bbox}}););out;>;out skel qt;",
@@ -11642,17 +10685,6 @@
       "model": "qwen3-coder:30b",
       "gpu": "tesla",
       "inference_seconds": 11.6261
-    },
-    {
-      "index": 970,
-      "nl": "Cycleways and bicycle tracks that provide an information about their surface regularity in current view",
-      "gold_query": "[out:json][timeout:25];(way[\"highway\"=\"cycleway\"][\"smoothness\"!~\".*\"]({{bbox}});way[~\"^cycleway:.*$\"~\"^lane$\"][\"smoothness\"!~\".*\"]({{bbox}});way[~\"^cycleway:.*$\"~\"^track$\"][\"cycleway:smoothness\"!~\".*\"]({{bbox}}););out;>;out skel qt;",
-      "raw_output": "[out:json][timeout:3600];(node[\"highway\"~\"cycleway|bicycle_track\"][\"surface\"]({{bbox}});way[\"highway\"~\"cycleway|bicycle_track\"][\"surface\"]({{bbox}});relation[\"highway\"~\"cycleway|bicycle_track\"][\"surface\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "pred_query": "[out:json][timeout:3600];(node[\"highway\"~\"cycleway|bicycle_track\"][\"surface\"]({{bbox}});way[\"highway\"~\"cycleway|bicycle_track\"][\"surface\"]({{bbox}});relation[\"highway\"~\"cycleway|bicycle_track\"][\"surface\"]({{bbox}}););out qt geom;>;out skel qt;",
-      "bbox": "31.271508,121.455917,31.552208,121.825333",
-      "model": "qwen3-coder:30b",
-      "gpu": "tesla",
-      "inference_seconds": 11.5888
     },
     {
       "index": 971,
