@@ -1,4 +1,4 @@
-s# Cyto fully local EX/EXSOFT (+ OQS convert): Overpass + Nominatim on localhost.
+# Cyto fully local EX/EXSOFT (+ OQS convert): Overpass + Nominatim on localhost.
 #   bash scripts/deploy.sh
 #   # or:
 #   docker compose -f docker-compose.local-eval.yml up -d --build
