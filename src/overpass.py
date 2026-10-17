@@ -151,11 +151,12 @@ class Overpass:
         previous = self.cache.get(key)
         prev_bytes = _cache_entry_bytes(key, previous) if previous is not None else 0
         next_bytes = self._approx_bytes - prev_bytes + _cache_entry_bytes(key, value)
-        if next_bytes > _MAX_OVERPASS_CACHE_BYTES:
+        max_bytes = overpass_cache_max_bytes()
+        if next_bytes > max_bytes:
             if not self._cache_full_warned:
                 print(
                     "WARN: Overpass cache is full "
-                    f"({self._approx_bytes} bytes, limit={_MAX_OVERPASS_CACHE_BYTES}); "
+                    f"({self._approx_bytes} bytes, limit={max_bytes}); "
                     "leaving it unchanged and not storing more gold results.",
                     file=sys.stderr,
                 )
@@ -256,11 +257,23 @@ def _validate_cache_dict(cache: Any) -> None:
             raise TypeError(f"cache count must be int, got {type(value[1]).__name__}")
 
 
-# Loading multi‑GB pickles into RAM freezes desktops; refuse before pickle.load.
-_MAX_OVERPASS_CACHE_BYTES = 256 * 1024 * 1024  # 256 MiB
+# Loading multi‑GB pickles into RAM freezes desktops. Override on big hosts, e.g.:
+#   export OVERPASS_CACHE_MAX_MB=8192
+_DEFAULT_OVERPASS_CACHE_MAX_BYTES = 256 * 1024 * 1024  # 256 MiB
+
+
+def overpass_cache_max_bytes() -> int:
+    raw_mb = os.environ.get("OVERPASS_CACHE_MAX_MB")
+    if raw_mb is not None and str(raw_mb).strip() != "":
+        return max(1, int(raw_mb)) * 1024 * 1024
+    raw = os.environ.get("OVERPASS_CACHE_MAX_BYTES")
+    if raw is not None and str(raw).strip() != "":
+        return max(1, int(raw))
+    return _DEFAULT_OVERPASS_CACHE_MAX_BYTES
 
 
 def load_overpass_cache_file(cache_file: Path, *, repair: bool = False) -> dict[str, Any]:
+    max_bytes = overpass_cache_max_bytes()
     out: dict[str, Any] = {
         "ok": True,
         "path": str(cache_file),
@@ -278,10 +291,10 @@ def load_overpass_cache_file(cache_file: Path, *, repair: bool = False) -> dict[
     if out["size_bytes"] == 0:
         out["ok"] = False
         out["error"] = "empty_file"
-    elif out["size_bytes"] > _MAX_OVERPASS_CACHE_BYTES:
+    elif out["size_bytes"] > max_bytes:
         out["ok"] = False
         out["error"] = (
-            f"cache_too_large ({out['size_bytes']} bytes > {_MAX_OVERPASS_CACHE_BYTES}); "
+            f"cache_too_large ({out['size_bytes']} bytes > {max_bytes}); "
             "refusing to load into RAM"
         )
         out["cache"] = None
@@ -290,7 +303,7 @@ def load_overpass_cache_file(cache_file: Path, *, repair: bool = False) -> dict[
             out["cache"] = {}
             print(
                 f"WARN: Overpass cache is over the RAM limit "
-                f"({out['size_bytes']} bytes > {_MAX_OVERPASS_CACHE_BYTES}); "
+                f"({out['size_bytes']} bytes > {max_bytes}); "
                 f"left on disk and not loaded -> {cache_file}",
                 file=sys.stderr,
             )

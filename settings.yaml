@@ -25,6 +25,7 @@ overpass:
   #   OVERPASS_CONVERT_URL=http://127.0.0.1:18081/api/convert
   #   OVERPASS_NOMINATIM_URL=http://127.0.0.1:18080/search
   #   OVERPASS_INTERPRETER_URL=http://127.0.0.1:18081/api/interpreter
+  # Cyto gold EX (large cache OK): OVERPASS_CACHE_MAX_MB=8192
   convert_url: https://overpass-api.de/api/convert
   nominatim_url: https://nominatim.openstreetmap.org/search
   timeout_seconds: 600
