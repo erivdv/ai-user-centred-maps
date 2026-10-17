@@ -345,11 +345,20 @@ def replace_variables(query: str) -> str:
     return query
 
 
-def replace_bbox(query: str, bbox: str | None) -> str:
-    if bbox:
+def replace_bbox(query: str, bbox: str | None) -> tuple[str, dict[str, str] | None]:
+    """Substitute map viewport shortcuts. Dataset value ``none`` means no bbox."""
+    if bbox and bbox.strip().lower() != "none":
         query = query.replace("{{bbox}}", bbox)
+        query = query.replace("{{ bbox }}", bbox)
         query = query.replace("{{center}}", bbox)
-    return query
+        query = query.replace("{{ center }}", bbox)
+    if re.search(r"\{\{\s*(bbox|center)\s*\}\}", query):
+        return query, {
+            "type": "bbox",
+            "message": "query needs {{bbox}} but dataset bbox is missing",
+            "value": bbox or "",
+        }
+    return query, None
 
 
 def replace_date(query: str) -> tuple[str, dict[str, str] | None]:
@@ -455,7 +464,9 @@ def replace_overpass_turbo_shortcuts(query: str, nominatim: Nominatim, bbox: str
     query, error = replace_date(query)
     if error is not None:
         return query, error
-    query = replace_bbox(query, bbox=bbox)
+    query, error = replace_bbox(query, bbox=bbox)
+    if error is not None:
+        return query, error
     return query, None
 
 
