@@ -310,7 +310,7 @@ relation["ISO3166-2"~"^GB-HAM"]["admin_level"="6"]["type"="boundary"]["boundary"
 [out:json][timeout:25];{{geocodeArea:"Тюмень"}}->.searchArea;(relation["boundary"="administrative"]["admin_level"="9"](area.searchArea););out geom;
 (way(uid:9090085)(changed:"2019-01-04T00:00:00Z","2019-01-04T23:58:59Z");node(uid:9090085)(changed:"2019-01-04T00:00:00Z","2019-01-04T23:58:59Z"););out meta;>;out meta qt;
 [out:json][timeout:100];{{geocodeArea:"Одеса"}}->.searchArea;(node["admin_level"="7"](area.searchArea);way["admin_level"="7"](area.searchArea);relation["admin_level"="7"](area.searchArea););out;>;out skel qt;
-[out:json][timeout:25];{{geocodeArea:"Stadt Herrnhut"}}->.searchArea;(node["addr:housenumber"](area.searchArea);way["addr:housenumber"](area.searchArea);relation["addr:housenumber"](area.searchArea);relation["official_name"="Stadt Herrnhut"];);out count;out;>;out skel qt;
+[out:json][timeout:25];area(id:3600418716)->.searchArea;(node["addr:housenumber"](area.searchArea);way["addr:housenumber"](area.searchArea);relation["addr:housenumber"](area.searchArea);relation["official_name"="Stadt Herrnhut"];);out count;out;>;out skel qt;
 [out:json][timeout:25];(node["landuse"="quarry"]({{bbox}});way["landuse"="quarry"]({{bbox}});relation["landuse"="quarry"]({{bbox}}););out;>;out skel qt;
 [out:json];(node["highway"="primary"]({{bbox}});way["highway"="primary"]({{bbox}});relation["highway"="primary"]({{bbox}}););(._;>;);out;>;
 [out:csv(::type,::id,::version,"highway")][timeout:250][date:"2018-06-24T00:00:00Z"];{{geocodeArea:"Moldova"}}->.searchArea;(way["highway"~"motorway|trunk|primary|secondary|tertiary"](area.searchArea););out meta;>;out skel qt;

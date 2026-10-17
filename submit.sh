@@ -170,6 +170,11 @@ for MODEL in "${MODELS[@]}"; do
   JOB_NAME="overpass-${METHOD}-${MODEL//[:\/]/-}"
   JOB_NAME="${JOB_NAME:0:64}"
 
+  if squeue -u "$USER" -n "$JOB_NAME" -h -t PENDING,RUNNING,SUSPENDED,CONFIGURING 2>/dev/null | grep -q .; then
+    echo "SKIP (already in queue): $MODEL (have $N/$EXPECTED)"
+    continue
+  fi
+
   echo "SUBMIT: method=$METHOD model=$MODEL partition=$PARTITION mem=$MEM time=$TIME (have $N/$EXPECTED)"
   if [[ "${DRY_RUN:-0}" == "1" ]]; then
     continue

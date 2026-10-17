@@ -22,20 +22,20 @@ overpass:
   backend: paper
   # Desktop default: local paper interpreter; public Nominatim + convert.
   # Cyto fully local — override with:
-  #   OVERPASS_CONVERT_URL=http://127.0.0.1:12345/api/convert
-  #   OVERPASS_NOMINATIM_URL=http://127.0.0.1:8080/search
+  #   OVERPASS_CONVERT_URL=http://127.0.0.1:18081/api/convert
+  #   OVERPASS_NOMINATIM_URL=http://127.0.0.1:18080/search
+  #   OVERPASS_INTERPRETER_URL=http://127.0.0.1:18081/api/interpreter
   convert_url: https://overpass-api.de/api/convert
   nominatim_url: https://nominatim.openstreetmap.org/search
-  # Keep timeouts moderate on desktop — long hung queries + paper DB = host freeze
-  timeout_seconds: 60
-  pred_timeout_seconds: 60
-  http_timeout_seconds: 75
-  skip_unbounded_preds: true
+  timeout_seconds: 600
+  pred_timeout_seconds: 600
+  http_timeout_seconds: 720
+  skip_unbounded_preds: false
   transport_fail_abort_after: 3
   health_check_every: 25
   backends:
     paper:
-      interpreter_url: http://127.0.0.1:12345/api/interpreter
+      interpreter_url: http://127.0.0.1:18081/api/interpreter
       # Space out queries so Overpass/disk can breathe
       request_delay_seconds: 0.5
 

@@ -124,9 +124,12 @@ class Overpass:
             )
         self.save_frequency = save_frequency
         self.cache_modified = 0
+        self._approx_bytes = self.cache_file.stat().st_size if self.cache_file.exists() else 0
+        self._leave_file = bool(status.get("leave_file"))
+        self._cache_full_warned = self._leave_file
 
     def save_cache(self) -> None:
-        if self.cache_modified == 0:
+        if self._leave_file or self.cache_modified == 0:
             return
         # Atomic write: crash mid-dump must not leave a truncated pickle
         tmp = self.cache_file.with_suffix(".pickle.tmp")
@@ -138,16 +141,42 @@ class Overpass:
         backup = self.cache_file.with_name(self.cache_file.name + "_backup")
         shutil.copyfile(self.cache_file, backup)
         self.cache_modified = 0
+        self._approx_bytes = self.cache_file.stat().st_size
 
     def add_cache(self, key: str, value: tuple[Any, int]) -> None:
+        if self._leave_file:
+            return
         if key in self.cache and self.cache[key] == value:
             return
+        previous = self.cache.get(key)
+        prev_bytes = _cache_entry_bytes(key, previous) if previous is not None else 0
+        next_bytes = self._approx_bytes - prev_bytes + _cache_entry_bytes(key, value)
+        if next_bytes > _MAX_OVERPASS_CACHE_BYTES:
+            if not self._cache_full_warned:
+                print(
+                    "WARN: Overpass cache is full "
+                    f"({self._approx_bytes} bytes, limit={_MAX_OVERPASS_CACHE_BYTES}); "
+                    "leaving it unchanged and not storing more gold results.",
+                    file=sys.stderr,
+                )
+                self._cache_full_warned = True
+            return
+        if previous is not None:
+            self._approx_bytes = max(0, self._approx_bytes - prev_bytes)
         self.cache[key] = value
+        self._approx_bytes += _cache_entry_bytes(key, value)
         self.cache_modified += 1
         if self.save_frequency > 0 and self.cache_modified % self.save_frequency == 0:
             self.save_cache()
 
-    def query(self, query: str, use_cache: bool = True, timeout: int = 300) -> tuple[Any, int]:
+    def query(
+        self,
+        query: str,
+        use_cache: bool = True,
+        timeout: int = 300,
+        *,
+        store: bool = True,
+    ) -> tuple[Any, int]:
         if use_cache and query in self.cache:
             return self.cache[query]
 
@@ -161,10 +190,8 @@ class Overpass:
             result = ("unknown_error", -2)
 
         # Don't cache transport failures (would poison later runs)
-        if isinstance(result[0], str) and result[0] in TRANSPORT_FAILURES:
-            return result
-
-        self.add_cache(query, result)
+        if store and not (isinstance(result[0], str) and result[0] in TRANSPORT_FAILURES):
+            self.add_cache(query, result)
         return result
 
     def _query(self, query: str, timeout: int = 300) -> tuple[Any, int]:
@@ -180,15 +207,20 @@ class Overpass:
             error = "static_error_timestamp"
         elif "static error:" in text and "Invalid regular expression" in text:
             error = "static_error_re"
-        elif "runtime error:" in text and "Query timed out" in text:
-            error = "runtime_error_timeout"
         elif "static error:" in text and "in bounding boxes must be between" in text:
             error = "static_error_bbox"
         elif "static error:" in text:
             error = "static_error"
 
+        timed_out = "runtime error:" in text and "Query timed out" in text
         if error is not None:
             return error, -1
+        if timed_out:
+            partial = _partial_timeout_elements(text)
+            if partial is None:
+                return "runtime_error_timeout", -1
+            # Negative count: elements found before the timeout, set is incomplete.
+            return partial, -len(partial)
 
         payload = json.loads(text)
         elements = payload.get("elements", [])
@@ -198,6 +230,16 @@ class Overpass:
 
         types_ids = sorted(f"{element['type']}_{element['id']}" for element in elements)
         return types_ids, len(types_ids)
+
+
+def _cache_entry_bytes(key: str, value: tuple[Any, int]) -> int:
+    result = value[0]
+    size = len(key)
+    if isinstance(result, list):
+        size += sum(len(item) for item in result if isinstance(item, str))
+    elif isinstance(result, str):
+        size += len(result)
+    return size
 
 
 def _validate_cache_dict(cache: Any) -> None:
@@ -243,6 +285,16 @@ def load_overpass_cache_file(cache_file: Path, *, repair: bool = False) -> dict[
             "refusing to load into RAM"
         )
         out["cache"] = None
+        if repair:
+            out["leave_file"] = True
+            out["cache"] = {}
+            print(
+                f"WARN: Overpass cache is over the RAM limit "
+                f"({out['size_bytes']} bytes > {_MAX_OVERPASS_CACHE_BYTES}); "
+                f"left on disk and not loaded -> {cache_file}",
+                file=sys.stderr,
+            )
+            return out
     else:
         try:
             with cache_file.open("rb") as handle:
@@ -360,24 +412,7 @@ def replace_nominatim(query: str, nominatim: Nominatim) -> tuple[str, dict[str, 
         if output is None:
             return query, {"type": "nominatim", "message": "nominatimArea not found", "value": nominatim_area}
         query = query.replace("{{nominatimArea:" + nominatim_area + "}}", replacement(output))
-
-    for geocode_id in re.findall(r"{{geocodeId:(.*?)}}", query):
-        output = nominatim.query(geocode_id)
-        if output is None:
-            return query, {"type": "nominatim", "message": "geocodeId not found", "value": geocode_id}
-        query = query.replace(
-            "{{geocodeId:" + geocode_id + "}}",
-            f"{output['osm_type']}(id:{output['osm_id']})",
-        )
-
-    for geocode_coord in re.findall(r"{{geocodeCoords:(.*?)}}", query):
-        output = nominatim.query(geocode_coord, centre=True)
-        if output is None:
-            return query, {"type": "nominatim", "message": "geocodeCoords not found", "value": geocode_coord}
-        query = query.replace(
-            "{{geocodeCoords:" + geocode_coord + "}}",
-            f"{output['lat']},{output['lon']}",
-        )
+s
 
     for geocode_bbox in re.findall(r"{{geocodeBbox:(.*?)}}", query):
         output = nominatim.query(geocode_bbox, bbox=True)
@@ -417,7 +452,7 @@ def adjust_maxsize(query: str, maxsize: int = 1073741824) -> str:
 
 # around: radii above this are noise (planet-scale); shared with formalize strip policy
 _MAX_AROUND_METERS = 500_000.0
-_MAX_QL_TIMEOUT = 180
+_MAX_QL_TIMEOUT = 1000
 
 
 def adjust_timeout(query: str, timeout: int = 300) -> str:
@@ -443,9 +478,11 @@ _AROUND_RE = re.compile(
     re.I,
 )
 _ELEMENT_ID_RE = re.compile(r"\b(?:node|way|relation|nw|nr|wr|nwr)\s*\(\s*\d+", re.I)
+_ID_LIST_RE = re.compile(r"\(\s*id\s*:\s*\d+", re.I)
 _UID_CHANGED_RE = re.compile(r"\(\s*(?:uid|user)\s*:", re.I)
 _POLY_RE = re.compile(r"\bpoly\s*:", re.I)
 _BBOX_SHORTCUT_RE = re.compile(r"\{\{\s*bbox\s*\}\}", re.I)
+_BBOX_SETTING_RE = re.compile(r"\[\s*bbox\s*:", re.I)
 _MAX_PRED_QUERY_CHARS = 4000
 
 
@@ -477,9 +514,92 @@ def is_geographically_bounded(query: str) -> bool:
         or _AREA_FILTER_RE.search(query)
         or _has_reasonable_around(query)
         or _ELEMENT_ID_RE.search(query)
+        or _ID_LIST_RE.search(query)
         or _UID_CHANGED_RE.search(query)
         or _POLY_RE.search(query)
+        or _BBOX_SETTING_RE.search(query)
     )
+
+
+_QL_REGEX_RE = re.compile(r'(!~|~)\s*"((?:\\.|[^"\\])*)"')
+
+
+def _safe_ascii_range(prev: str | None, nxt: str | None) -> bool:
+    """Keep A-Z, a-z, and 0-9. Any other '-' is a literal, not a range."""
+    if prev is None or nxt is None or len(prev) != 1 or len(nxt) != 1:
+        return False
+    if not (prev.isascii() and nxt.isascii() and prev <= nxt):
+        return False
+    if prev.isdigit() and nxt.isdigit():
+        return True
+    return prev.isalpha() and nxt.isalpha() and prev.isupper() == nxt.isupper()
+
+
+def _repair_char_class(body: str) -> str:
+    """POSIX regcomp rejects a '-' range that ends on a multibyte character."""
+    tokens: list[str] = []
+    i = 0
+    while i < len(body):
+        if body[i] == "\\" and i + 1 < len(body):
+            tokens.append(body[i : i + 2])
+            i += 2
+        else:
+            tokens.append(body[i])
+            i += 1
+    rebuilt: list[str] = []
+    literal_hyphen = False
+    for idx, tok in enumerate(tokens):
+        if tok != "-":
+            rebuilt.append(tok)
+            continue
+        prev = tokens[idx - 1] if idx else None
+        nxt = tokens[idx + 1] if idx + 1 < len(tokens) else None
+        if _safe_ascii_range(prev, nxt):
+            rebuilt.append("-")
+        else:
+            literal_hyphen = True
+    if literal_hyphen and (not rebuilt or rebuilt[-1] != "-"):
+        rebuilt.append("-")
+    return "".join(rebuilt)
+
+
+def _repair_regex_pattern(pattern: str) -> str:
+    out: list[str] = []
+    i = 0
+    while i < len(pattern):
+        if pattern[i] == "\\" and i + 1 < len(pattern):
+            out.append(pattern[i : i + 2])
+            i += 2
+            continue
+        if pattern[i] != "[":
+            out.append(pattern[i])
+            i += 1
+            continue
+        j = i + 1
+        while j < len(pattern):
+            if pattern[j] == "\\" and j + 1 < len(pattern):
+                j += 2
+                continue
+            if pattern[j] == "]":
+                break
+            j += 1
+        out.append("[")
+        out.append(_repair_char_class(pattern[i + 1 : j]))
+        if j < len(pattern) and pattern[j] == "]":
+            out.append("]")
+            i = j + 1
+        else:
+            i = j
+    return "".join(out)
+
+
+def repair_overpass_regexes(query: str) -> str:
+    """Move a non-ASCII-range hyphen to the end of its character class."""
+
+    def repl(match: re.Match[str]) -> str:
+        return match.group(1) + '"' + _repair_regex_pattern(match.group(2)) + '"'
+
+    return _QL_REGEX_RE.sub(repl, query)
 
 
 def prepare_query(
@@ -489,6 +609,7 @@ def prepare_query(
     timeout: int = 300,
     replace_shortcuts: bool = True,
 ) -> tuple[str, dict[str, str] | None]:
+    query = repair_overpass_regexes(query)
     if replace_shortcuts:
         query, error = replace_overpass_turbo_shortcuts(query, nominatim, bbox=bbox)
         if error is not None:
@@ -654,20 +775,57 @@ def ping_overpass(interpreter_url: str, timeout: float = 10.0) -> tuple[bool, st
         return False, f"{type(exc).__name__}: {exc}"
 
 
+def _partial_timeout_elements(text: str) -> list[str] | None:
+    """Element ids already written when Overpass timed out. None if the body has none."""
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(payload, dict):
+        return None
+    elements = payload.get("elements")
+    if not isinstance(elements, list) or not elements:
+        return None
+    ids: list[str] = []
+    for element in elements:
+        if not isinstance(element, dict) or element.get("type") in (None, "count"):
+            continue
+        if "id" not in element:
+            continue
+        ids.append(f"{element['type']}_{element['id']}")
+    if not ids:
+        return None
+    return sorted(ids)
+
+
+def _unwrap_partial(results: Any, num: int) -> tuple[Any, int, bool]:
+    """A negative count is a timeout that still returned element ids."""
+    if isinstance(results, list) and num < 0:
+        return results, -num, True
+    return results, num, False
+
+
+def _is_count(value: Any) -> bool:
+    return isinstance(value, str) and value.startswith("count_")
+
+
 def compute_execution_scores(
     ref_results: Any,
     ref_num: int,
     out_results: Any,
     out_num: int,
 ) -> tuple[int, float]:
-    if ref_num == 0 or out_num == 0:
-        return 0, 0.0
+    # Identical count queries, including a count of zero.
+    if _is_count(ref_results) and _is_count(out_results):
+        same = ref_results == out_results
+        return int(same), float(same)
     if isinstance(ref_results, str) or isinstance(out_results, str):
         return 0, 0.0
+    # Identical element sets, including both empty.
     if ref_results == out_results:
         return 1, 1.0
-    if isinstance(ref_results, str) and ref_results.startswith("count_") and isinstance(out_results, str) and out_results.startswith("count_"):
-        return int(ref_num == out_num), float(ref_num == out_num)
+    if ref_num == 0 or out_num == 0:
+        return 0, 0.0
     if ref_num > 0 and out_num > 0:
         overlap = len(set(ref_results) & set(out_results))
         soft = overlap / max(len(set(ref_results)), len(set(out_results)))
@@ -686,14 +844,21 @@ class OverpassServices:
         self.pred_timeout = int(overpass_cfg.get("pred_timeout_seconds", self.timeout))
         self.http_timeout = int(overpass_cfg.get("http_timeout_seconds", max(self.timeout, self.pred_timeout) + 15))
         self.request_delay = float(overpass_cfg.get("request_delay_seconds", 0.05))
-        self.skip_unbounded_preds = bool(overpass_cfg.get("skip_unbounded_preds", True))
+        self.skip_unbounded_preds = bool(overpass_cfg.get("skip_unbounded_preds", False))
 
     def save_caches(self) -> None:
         self.converter.save_cache()
         self.nominatim.save_cache()
         self.overpass.save_cache()
 
-    def execute_pair(self, ref_query: str, out_query: str, bbox: str) -> dict[str, Any]:
+    def execute_pair(
+        self,
+        ref_query: str,
+        out_query: str,
+        bbox: str,
+        *,
+        skip_unbounded: bool | None = None,
+    ) -> dict[str, Any]:
         ref_prepared, ref_error = prepare_query(ref_query, self.nominatim, bbox=bbox, timeout=self.timeout)
         out_prepared, out_error = prepare_query(
             out_query, self.nominatim, bbox=bbox, timeout=self.pred_timeout
@@ -710,32 +875,38 @@ class OverpassServices:
             "EXSOFT": 0.0,
             "error": False,
             "transport_error": False,
+            "ref_partial": False,
+            "out_partial": False,
         }
 
         if ref_error or out_error:
             result["error"] = True
             return result
 
-        # Unbounded preds would scan the planet dump for minutes
-        if self.skip_unbounded_preds and not is_geographically_bounded(out_prepared):
+        skip = self.skip_unbounded_preds if skip_unbounded is None else skip_unbounded
+        if skip and not is_geographically_bounded(out_prepared):
             result["out_error"] = {"unbounded": "skipped_unbounded_pred"}
             # EX/EXSOFT stay 0; do not count as #Errors
             return result
 
         time.sleep(self.request_delay)
-        ref_results, ref_num = self.overpass.query(ref_prepared, timeout=self.http_timeout)
+        ref_results, ref_num = self.overpass.query(ref_prepared, timeout=self.http_timeout, store=True)
         time.sleep(self.request_delay)
-        out_results, out_num = self.overpass.query(out_prepared, timeout=self.http_timeout)
+        out_results, out_num = self.overpass.query(out_prepared, timeout=self.http_timeout, store=False)
+
+        if is_transport_failure(ref_results) or is_transport_failure(out_results):
+            result["ref_results"] = ref_results
+            result["out_results"] = out_results
+            result["ref_num"] = ref_num
+            result["out_num"] = out_num
+            result["error"] = True
+            result["transport_error"] = True
+            return result
 
         result["ref_results"] = ref_results
         result["out_results"] = out_results
         result["ref_num"] = ref_num
         result["out_num"] = out_num
-
-        if is_transport_failure(ref_results) or is_transport_failure(out_results):
-            result["error"] = True
-            result["transport_error"] = True
-            return result
 
         if isinstance(ref_results, str) and (
             ref_results.endswith("_error")
@@ -750,7 +921,20 @@ class OverpassServices:
             result["error"] = True
             return result
 
-        ex, exsoft = compute_execution_scores(ref_results, int(ref_num), out_results, int(out_num))
+        ref_results, ref_num, ref_partial = _unwrap_partial(ref_results, int(ref_num))
+        out_results, out_num, out_partial = _unwrap_partial(out_results, int(out_num))
+        result["ref_results"] = ref_results
+        result["out_results"] = out_results
+        result["ref_num"] = ref_num
+        result["out_num"] = out_num
+        result["ref_partial"] = ref_partial
+        result["out_partial"] = out_partial
+
+        ex, exsoft = compute_execution_scores(ref_results, ref_num, out_results, out_num)
+        if ref_partial or out_partial:
+            # Incomplete set: keep the overlap, do not treat it as an exact match.
+            result["error"] = True
+            ex = 0
         result["EX"] = ex
         result["EXSOFT"] = exsoft
         return result

@@ -8,7 +8,7 @@ services:
     container_name: overpass-paper
     build: ./overpass/paper
     ports:
-      - "127.0.0.1:12345:80"
+      - "127.0.0.1:18081:80"
     volumes:
       - ${OVERPASS_PAPER_DB:-/data/evandevyver/overpass-paper}:/db
     environment:
@@ -23,7 +23,7 @@ services:
     container_name: nominatim-world
     image: mediagis/nominatim:4.4
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:18080:8080"
     environment:
       PBF_PATH: /nominatim/data/planet-latest.osm.pbf
       REPLICATION_URL: https://planet.openstreetmap.org/replication/day/

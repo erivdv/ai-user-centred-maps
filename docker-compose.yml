@@ -11,7 +11,7 @@ services:
     container_name: overpass-paper
     build: ./overpass/paper
     ports:
-      - "127.0.0.1:12345:80"
+      - "127.0.0.1:18081:80"
     volumes:
       - ${OVERPASS_PAPER_DB}:/db
     environment:

@@ -22,8 +22,8 @@ submit.sh                         # ALAN: METHOD=zero_shot|few_shot|rag_few_shot
 
 | Machine | Compose | Local services | Public APIs |
 |---------|---------|----------------|-------------|
-| This PC | `docker-compose.yml` | Paper Overpass `:12345` | Nominatim + convert (defaults in `settings.yaml`) |
-| Cyto | `docker-compose.local-eval.yml` | Overpass `:12345` + Nominatim `:8080` | none (export local URLs) |
+| This PC | `docker-compose.yml` | Paper Overpass `:18081` | Nominatim + convert (defaults in `settings.yaml`) |
+| Cyto | `docker-compose.local-eval.yml` | Overpass `:18081` + Nominatim `:18080` | none (export local URLs) |
 
 ### Desktop (this PC)
 
@@ -38,9 +38,9 @@ python scripts/score_ex.py --source formalized
 
 ```bash
 bash scripts/deploy.sh
-export OVERPASS_INTERPRETER_URL=http://127.0.0.1:12345/api/interpreter
-export OVERPASS_NOMINATIM_URL=http://127.0.0.1:8080/search
-export OVERPASS_CONVERT_URL=http://127.0.0.1:12345/api/convert
+export OVERPASS_INTERPRETER_URL=http://127.0.0.1:18081/api/interpreter
+export OVERPASS_NOMINATIM_URL=http://127.0.0.1:18080/search
+export OVERPASS_CONVERT_URL=http://127.0.0.1:18081/api/convert
 python scripts/score_oqs.py --source formalized
 python scripts/score_ex.py --source formalized
 ```
