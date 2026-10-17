@@ -412,7 +412,24 @@ def replace_nominatim(query: str, nominatim: Nominatim) -> tuple[str, dict[str, 
         if output is None:
             return query, {"type": "nominatim", "message": "nominatimArea not found", "value": nominatim_area}
         query = query.replace("{{nominatimArea:" + nominatim_area + "}}", replacement(output))
-s
+
+    for geocode_id in re.findall(r"{{geocodeId:(.*?)}}", query):
+        output = nominatim.query(geocode_id)
+        if output is None:
+            return query, {"type": "nominatim", "message": "geocodeId not found", "value": geocode_id}
+        query = query.replace(
+            "{{geocodeId:" + geocode_id + "}}",
+            f"{output['osm_type']}(id:{output['osm_id']})",
+        )
+
+    for geocode_coord in re.findall(r"{{geocodeCoords:(.*?)}}", query):
+        output = nominatim.query(geocode_coord, centre=True)
+        if output is None:
+            return query, {"type": "nominatim", "message": "geocodeCoords not found", "value": geocode_coord}
+        query = query.replace(
+            "{{geocodeCoords:" + geocode_coord + "}}",
+            f"{output['lat']},{output['lon']}",
+        )
 
     for geocode_bbox in re.findall(r"{{geocodeBbox:(.*?)}}", query):
         output = nominatim.query(geocode_bbox, bbox=True)
