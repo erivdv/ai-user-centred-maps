@@ -49,7 +49,7 @@
   <div id="app">
     <aside>
       <h1>Custom OverpassQL</h1>
-      <p class="meta">MapLibre local; basemap OpenFreeMap (later: local world PMTiles). Geometry from local Overpass / Nominatim.</p>
+      <p class="meta" id="basemapNote">MapLibre; basemap from health check. Geometry from local Overpass / Nominatim.</p>
 
       <label>Bounding box (optional, south,west,north,east)</label>
       <input id="bbox" type="text" placeholder="46.23,7.46,46.62,8.05" />
@@ -66,14 +66,7 @@ out;'></textarea>
     <div id="map"></div>
   </div>
   <script>
-    // Basemap: OpenFreeMap for now (no API key). Later: local world PMTiles + /styles/offline.json pattern.
-    const map = new maplibregl.Map({
-      container: "map",
-      style: "https://tiles.openfreemap.org/styles/liberty",
-      center: [8.5, 47.4],
-      zoom: 7,
-    });
-    map.addControl(new maplibregl.NavigationControl(), "top-right");
+    let map = null;
 
     const statusEl = document.getElementById("status");
     const queryEl = document.getElementById("query");
@@ -162,16 +155,65 @@ out;'></textarea>
 
     document.getElementById("run").addEventListener("click", run);
 
-    fetch("/api/health")
-      .then(r => r.json())
-      .then(h => {
-        document.getElementById("health").textContent =
-          "Overpass: " + (h.interpreter_url || "?") +
-          " · Nominatim: " + (h.nominatim_url || "?") +
-          " · Convert: " + (h.convert_url || "?");
-        if (h.initial_query) queryEl.value = h.initial_query;
-      })
-      .catch(() => {});
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error("failed to load " + src));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function boot() {
+      let health = {};
+      try {
+        health = await (await fetch("/api/health")).json();
+      } catch (_) {}
+
+      document.getElementById("health").textContent =
+        "Overpass: " + (health.interpreter_url || "?") +
+        " · Nominatim: " + (health.nominatim_url || "?") +
+        " · Convert: " + (health.convert_url || "?");
+      if (health.initial_query) queryEl.value = health.initial_query;
+
+      let useLocal = false;
+      if (health.pmtiles_ok && health.pmtiles_js_ok) {
+        try {
+          await loadScript("/vendor/pmtiles.js");
+          useLocal = typeof pmtiles !== "undefined";
+        } catch (_) {
+          useLocal = false;
+        }
+      }
+
+      let style = "https://tiles.openfreemap.org/styles/liberty";
+      if (useLocal) {
+        const protocol = new pmtiles.Protocol();
+        maplibregl.addProtocol("pmtiles", protocol.tile);
+        const styleJson = await (await fetch("/styles/offline.json")).json();
+        const src = styleJson.sources && styleJson.sources.openmaptiles;
+        if (src) {
+          src.url = "pmtiles://" + location.origin + "/tiles/planet.pmtiles";
+        }
+        style = styleJson;
+        document.getElementById("basemapNote").textContent =
+          "MapLibre local; basemap local planet.pmtiles. Geometry from local Overpass / Nominatim.";
+      } else {
+        document.getElementById("basemapNote").textContent =
+          "MapLibre; basemap OpenFreeMap (local PMTiles not ready). Geometry from local Overpass / Nominatim.";
+      }
+
+      map = new maplibregl.Map({
+        container: "map",
+        style,
+        center: [8.5, 47.4],
+        zoom: 7,
+      });
+      map.addControl(new maplibregl.NavigationControl(), "top-right");
+    }
+
+    boot();
   </script>
 </body>
 </html>

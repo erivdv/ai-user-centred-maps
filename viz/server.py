@@ -1,13 +1,14 @@
 """Local MapLibre viewer for custom OverpassQL queries.
 
-MapLibre JS/CSS are vendored; query geometry uses local Overpass/Nominatim.
-Basemap tiles currently come from OpenFreeMap (swap later to local PMTiles).
+MapLibre JS/CSS and optional pmtiles.js are vendored. Query geometry uses
+local Overpass/Nominatim. Basemap uses local planet.pmtiles when present.
 """
 
 from __future__ import annotations
 
 import json
 import mimetypes
+import os
 import sys
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -25,11 +26,25 @@ VIZ_DIR = Path(__file__).resolve().parent
 VENDOR_DIR = VIZ_DIR / "vendor"
 STYLES_DIR = VIZ_DIR / "styles"
 
+_DEFAULT_PMTILES = Path("/data/evandevyver/tiles/planet.pmtiles")
+
+
+def resolve_pmtiles_path() -> Path | None:
+    raw = (os.environ.get("MAP_PMTILES") or "").strip()
+    if raw:
+        path = Path(raw).expanduser()
+        return path if path.is_file() else None
+    if _DEFAULT_PMTILES.is_file():
+        return _DEFAULT_PMTILES
+    local = VIZ_DIR / "tiles" / "planet.pmtiles"
+    return local if local.is_file() else None
+
 
 class VizHandler(BaseHTTPRequestHandler):
     cfg: dict
     nominatim: Nominatim
     initial_query: str = ""
+    pmtiles_path: Path | None = None
 
     def log_message(self, fmt: str, *args) -> None:
         return
@@ -55,6 +70,84 @@ class VizHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def _send_pmtiles(self) -> None:
+        path = self.pmtiles_path
+        if path is None or not path.is_file():
+            self.send_error(404, "planet.pmtiles not found")
+            return
+        size = path.stat().st_size
+        range_header = self.headers.get("Range")
+        if range_header and range_header.startswith("bytes="):
+            spec = range_header[len("bytes=") :].strip()
+            if "," in spec:
+                self.send_error(416)
+                return
+            start_s, _, end_s = spec.partition("-")
+            try:
+                if start_s == "":
+                    # suffix: bytes=-N
+                    length = int(end_s)
+                    start = max(0, size - length)
+                    end = size - 1
+                else:
+                    start = int(start_s)
+                    end = int(end_s) if end_s else size - 1
+            except ValueError:
+                self.send_error(416)
+                return
+            if start < 0 or end < start or start >= size:
+                self.send_error(416)
+                return
+            end = min(end, size - 1)
+            length = end - start + 1
+            with path.open("rb") as handle:
+                handle.seek(start)
+                data = handle.read(length)
+            self.send_response(206)
+            self.send_header("Content-Type", "application/octet-stream")
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+            self.wfile.write(data)
+            return
+
+        self.send_response(200)
+        self.send_header("Content-Type", "application/octet-stream")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(size))
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.end_headers()
+        with path.open("rb") as handle:
+            while True:
+                chunk = handle.read(1024 * 1024)
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+
+    def do_OPTIONS(self) -> None:  # noqa: N802
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS, HEAD")
+        self.send_header("Access-Control-Allow-Headers", "Range, Content-Type")
+        self.send_header("Access-Control-Expose-Headers", "Content-Range, Accept-Ranges, Content-Length")
+        self.end_headers()
+
+    def do_HEAD(self) -> None:  # noqa: N802
+        u = urlparse(self.path)
+        path = unquote(u.path)
+        if path == "/tiles/planet.pmtiles" and self.pmtiles_path and self.pmtiles_path.is_file():
+            size = self.pmtiles_path.stat().st_size
+            self.send_response(200)
+            self.send_header("Content-Type", "application/octet-stream")
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Length", str(size))
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+            return
+        self.send_error(404)
+
     def do_GET(self) -> None:  # noqa: N802
         u = urlparse(self.path)
         qs = parse_qs(u.query)
@@ -62,6 +155,9 @@ class VizHandler(BaseHTTPRequestHandler):
 
         if path in ("/", "/index.html"):
             return self._file(VIZ_DIR / "index.html", "text/html; charset=utf-8")
+
+        if path == "/tiles/planet.pmtiles":
+            return self._send_pmtiles()
 
         if path.startswith("/vendor/"):
             rel = path[len("/vendor/") :]
@@ -87,6 +183,12 @@ class VizHandler(BaseHTTPRequestHandler):
                     "convert_url": self.cfg["overpass"].get("convert_url"),
                     "initial_query": self.initial_query or "",
                     "vendor_ok": (VENDOR_DIR / "maplibre-gl.js").is_file(),
+                    "pmtiles_ok": bool(self.pmtiles_path and self.pmtiles_path.is_file()),
+                    "pmtiles_path": str(self.pmtiles_path) if self.pmtiles_path else None,
+                    "pmtiles_js_ok": (VENDOR_DIR / "pmtiles.js").is_file(),
+                    "basemap": "local-pmtiles"
+                    if (self.pmtiles_path and (VENDOR_DIR / "pmtiles.js").is_file())
+                    else "openfreemap",
                 },
             )
 
@@ -158,10 +260,21 @@ def run_viz_server(
         )
         sys.exit(1)
 
+    pmtiles_path = resolve_pmtiles_path()
+    pmtiles_js = VENDOR_DIR / "pmtiles.js"
+    if pmtiles_path and not pmtiles_js.is_file():
+        print(
+            "WARN: planet.pmtiles found but viz/vendor/pmtiles.js is missing.\n"
+            "  bash scripts/fetch_maplibre.sh\n"
+            "Falling back to OpenFreeMap until pmtiles.js is vendored.",
+            file=sys.stderr,
+        )
+
     nominatim = Nominatim(cfg["overpass"]["nominatim_url"], Path(cfg["cache_path"]))
     VizHandler.cfg = cfg
     VizHandler.nominatim = nominatim
     VizHandler.initial_query = initial_query or ""
+    VizHandler.pmtiles_path = pmtiles_path
 
     httpd = ThreadingHTTPServer((host, port), VizHandler)
     url = f"http://{host}:{port}/"
@@ -171,7 +284,12 @@ def run_viz_server(
     print(f"Overpass:  {cfg['overpass'].get('interpreter_url')}")
     print(f"Nominatim: {cfg['overpass'].get('nominatim_url')}")
     print(f"Convert:   {cfg['overpass'].get('convert_url')}")
-    print("Basemap: OpenFreeMap liberty (later: local world PMTiles)")
+    if pmtiles_path and pmtiles_js.is_file():
+        print(f"Basemap:   local PMTiles -> {pmtiles_path}")
+    elif pmtiles_path:
+        print(f"Basemap:   OpenFreeMap (PMTiles present, need pmtiles.js): {pmtiles_path}")
+    else:
+        print("Basemap:   OpenFreeMap liberty (no local planet.pmtiles)")
     print("Waiting for requests (Ctrl+C to stop)…")
     if open_browser:
         webbrowser.open(url)
