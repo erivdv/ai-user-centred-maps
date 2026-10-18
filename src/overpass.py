@@ -87,9 +87,17 @@ class Nominatim:
             return self.cache[cache_key]
 
         params = {"q": text, "format": "jsonv2", "limit": "1"}
-        response = requests.get(self.url, params=params, timeout=timeout, headers=DEFAULT_HEADERS)
-        response.raise_for_status()
-        results = response.json()
+        try:
+            response = requests.get(self.url, params=params, timeout=timeout, headers=DEFAULT_HEADERS)
+            response.raise_for_status()
+            results = response.json()
+        except (requests.RequestException, ValueError, KeyError, TypeError, IndexError) as exc:
+            print(
+                f"WARN: Nominatim request failed ({self.url}): {type(exc).__name__}: {exc}",
+                file=sys.stderr,
+            )
+            return None
+
         if not results:
             output = None
         elif centre:
