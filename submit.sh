@@ -122,7 +122,10 @@ PY
 
   python -m src.infer --env alan --split "$SPLIT" --model "$MODEL" --method "$METHOD" --resume \
     --host "http://127.0.0.1:${PORT}"
-  python scripts/score_oqs.py --split "$SPLIT" --model "$MODEL" --method "$METHOD" --source generations
+
+  # Do NOT run score_oqs here: it is CPU-only and kept GPUs idle for hours after
+  # generations were already complete (alan idle-GPU mail). Score later on Cyto/CPU:
+  #   python scripts/score_oqs.py --source generations --method … --model …
 
   echo "Done: model=$MODEL split=$SPLIT method=$METHOD"
   exit 0
