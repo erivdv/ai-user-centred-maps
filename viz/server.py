@@ -67,6 +67,9 @@ class VizHandler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
+        # Styles/HTML change often during thesis work — avoid sticky browser cache.
+        if path.suffix in {".html", ".json", ".js", ".css"}:
+            self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(data)
 
@@ -173,6 +176,27 @@ class VizHandler(BaseHTTPRequestHandler):
                 return
             return self._file(STYLES_DIR / rel, "application/json; charset=utf-8")
 
+        if path.startswith("/fonts/"):
+            rel = path[len("/fonts/") :]
+            if ".." in rel or rel.startswith(("/", "\\")):
+                self.send_error(400)
+                return
+            return self._file(VIZ_DIR / "fonts" / rel, "application/x-protobuf")
+
+        if path.startswith("/sprites/"):
+            rel = path[len("/sprites/") :]
+            if ".." in rel or rel.startswith(("/", "\\")):
+                self.send_error(400)
+                return
+            sprite_path = VIZ_DIR / "sprites" / rel
+            # MapLibre requests /sprites/.../ofm.json and ofm.png (and @2x)
+            ctype = None
+            if sprite_path.suffix == ".json":
+                ctype = "application/json; charset=utf-8"
+            elif sprite_path.suffix == ".png":
+                ctype = "image/png"
+            return self._file(sprite_path, ctype)
+
         if path == "/api/health":
             return self._json(
                 200,
@@ -186,9 +210,16 @@ class VizHandler(BaseHTTPRequestHandler):
                     "pmtiles_ok": bool(self.pmtiles_path and self.pmtiles_path.is_file()),
                     "pmtiles_path": str(self.pmtiles_path) if self.pmtiles_path else None,
                     "pmtiles_js_ok": (VENDOR_DIR / "pmtiles.js").is_file(),
+                    "fonts_ok": (VIZ_DIR / "fonts").is_dir()
+                    and any((VIZ_DIR / "fonts").iterdir()),
+                    "sprites_ok": (VIZ_DIR / "sprites" / "ofm_f384" / "ofm.json").is_file(),
                     "basemap": "local-pmtiles"
-                    if (self.pmtiles_path and (VENDOR_DIR / "pmtiles.js").is_file())
-                    else "openfreemap",
+                    if (
+                        self.pmtiles_path
+                        and (VENDOR_DIR / "pmtiles.js").is_file()
+                        and (VIZ_DIR / "sprites" / "ofm_f384" / "ofm.json").is_file()
+                    )
+                    else "incomplete-local",
                 },
             )
 

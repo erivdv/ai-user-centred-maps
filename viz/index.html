@@ -177,6 +177,7 @@ out;'></textarea>
         " · Convert: " + (health.convert_url || "?");
       if (health.initial_query) queryEl.value = health.initial_query;
 
+      // Fully local basemap: planet.pmtiles + local glyphs/sprites (no remote CDN).
       let useLocal = false;
       if (health.pmtiles_ok && health.pmtiles_js_ok) {
         try {
@@ -187,7 +188,7 @@ out;'></textarea>
         }
       }
 
-      let style = "https://tiles.openfreemap.org/styles/liberty";
+      let style;
       if (useLocal) {
         const protocol = new pmtiles.Protocol();
         maplibregl.addProtocol("pmtiles", protocol.tile);
@@ -196,12 +197,15 @@ out;'></textarea>
         if (src) {
           src.url = "pmtiles://" + location.origin + "/tiles/planet.pmtiles";
         }
+        styleJson.glyphs = location.origin + "/fonts/{fontstack}/{range}.pbf";
+        styleJson.sprite = location.origin + "/sprites/ofm_f384/ofm";
         style = styleJson;
         document.getElementById("basemapNote").textContent =
-          "MapLibre local; basemap local planet.pmtiles. Geometry from local Overpass / Nominatim.";
+          "Fully local: planet.pmtiles + local Liberty glyphs/sprites. Geometry from local Overpass / Nominatim.";
       } else {
         document.getElementById("basemapNote").textContent =
-          "MapLibre; basemap OpenFreeMap (local PMTiles not ready). Geometry from local Overpass / Nominatim.";
+          "Local basemap not ready (need planet.pmtiles, pmtiles.js, fonts/, sprites/). Run scripts/fetch_basemap_assets.sh";
+        throw new Error("Local basemap assets missing");
       }
 
       map = new maplibregl.Map({
