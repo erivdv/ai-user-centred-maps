@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# One-time download of Protomaps style + fonts + sprites for fully local MapLibre.
-# Your planet.pmtiles is Protomaps schema (roads/places/…), NOT OpenMapTiles.
+# One-time download of Protomaps fonts + sprites for fully local MapLibre.
+# planet.pmtiles is Protomaps schema (roads/places/…) — style JSON lives in
+# viz/styles/offline.json (committed; no npm required on Cyto).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 VIZ="$ROOT/viz"
@@ -8,14 +9,27 @@ TMP="${TMPDIR:-/tmp}/pm-assets-$$"
 mkdir -p "$VIZ/fonts" "$VIZ/sprites/v4" "$VIZ/styles" "$TMP"
 cd "$TMP"
 
-echo "Cloning protomaps/basemaps-assets (fonts + sprites)…"
-if [[ ! -d basemaps-assets/.git ]]; then
-  git clone --depth 1 https://github.com/protomaps/basemaps-assets.git
+if [[ ! -f "$VIZ/styles/offline.json" ]]; then
+  echo "ERROR: missing $VIZ/styles/offline.json — git pull the repo (Protomaps light style)." >&2
+  exit 1
 fi
+
+python3 - <<PY
+import json, sys
+from pathlib import Path
+s = json.loads(Path(r"$VIZ/styles/offline.json").read_text())
+src = list(s.get("sources") or {})
+if "protomaps" not in src:
+    print("ERROR: offline.json is not a Protomaps style (sources=%s). git pull." % src, file=sys.stderr)
+    sys.exit(1)
+print("OK style: sources=%s layers=%d" % (src, len(s.get("layers") or [])))
+PY
+
+echo "Cloning protomaps/basemaps-assets (fonts + sprites)…"
+git clone --depth 1 https://github.com/protomaps/basemaps-assets.git
 rm -rf "$VIZ/fonts"
 mkdir -p "$VIZ/fonts"
 cp -a basemaps-assets/fonts/. "$VIZ/fonts/"
-# light flavor sprites → viz/sprites/v4/light.{json,png,@2x…}
 mkdir -p "$VIZ/sprites/v4"
 cp -f basemaps-assets/sprites/v4/light.json \
       basemaps-assets/sprites/v4/light.png \
@@ -23,38 +37,8 @@ cp -f basemaps-assets/sprites/v4/light.json \
       basemaps-assets/sprites/v4/light@2x.png \
       "$VIZ/sprites/v4/"
 
-echo "Generating Protomaps light style JSON via @protomaps/basemaps…"
-mkdir -p gen && cd gen
-if [[ ! -d node_modules/@protomaps/basemaps ]]; then
-  npm init -y >/dev/null
-  npm install --silent @protomaps/basemaps@5
-fi
-node <<'NODE'
-const fs = require("fs");
-const { layers, namedFlavor } = require("@protomaps/basemaps");
-const style = {
-  version: 8,
-  name: "protomaps-light-local",
-  glyphs: "/fonts/{fontstack}/{range}.pbf",
-  sprite: "/sprites/v4/light",
-  sources: {
-    protomaps: {
-      type: "vector",
-      url: "pmtiles:///tiles/planet.pmtiles",
-      attribution:
-        '<a href="https://protomaps.com">Protomaps</a> © <a href="https://openstreetmap.org">OpenStreetMap</a>',
-    },
-  },
-  layers: layers("protomaps", namedFlavor("light"), { lang: "en" }),
-};
-fs.writeFileSync("offline.json", JSON.stringify(style, null, 2) + "\n");
-console.log("layers", style.layers.length);
-NODE
-cp -f offline.json "$VIZ/styles/offline.json"
-
 rm -rf "$TMP"
 echo
 echo "Fonts (sample):"; ls "$VIZ/fonts" | head
 echo "Sprites:"; ls -la "$VIZ/sprites/v4"
-echo "Style layers:"; python3 -c "import json;print(len(json.load(open('$VIZ/styles/offline.json'))['layers']))"
 echo "Done. Restart: python scripts/maplibre.py --host 127.0.0.1 --port 8765 --no-open-browser"
