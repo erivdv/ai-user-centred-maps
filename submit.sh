@@ -39,7 +39,18 @@ if [[ "${1:-}" == "--run" ]]; then
   cd "$ROOT"
 
   export OLLAMA_MODELS=/scratch/users/$USER/ollama_models
-  export PATH=$HOME/ollama/bin:$HOME/apps/ollama/bin:$PATH
+  export PATH=$HOME/ollama/bin:$HOME/apps/ollama/bin:$HOME/.local/bin:$PATH
+  # Newer Ollama packages ship shared libs next to the binary
+  for _ollama_lib in \
+      "$HOME/apps/ollama/lib/ollama" \
+      "$HOME/ollama/lib/ollama" \
+      "$HOME/.local/lib/ollama"; do
+    if [[ -d "$_ollama_lib" ]]; then
+      export LD_LIBRARY_PATH="${_ollama_lib}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+      break
+    fi
+  done
+  unset _ollama_lib
   export OLLAMA_LOAD_TIMEOUT=30m
   export INFERENCE_GPU="${SLURM_JOB_PARTITION:-unknown}"
 
