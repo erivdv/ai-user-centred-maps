@@ -54,6 +54,16 @@ if [[ "${1:-}" == "--run" ]]; then
   export OLLAMA_LOAD_TIMEOUT=30m
   export INFERENCE_GPU="${SLURM_JOB_PARTITION:-unknown}"
 
+  unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy || true
+  export NO_PROXY="127.0.0.1,localhost,::1"
+  export no_proxy="$NO_PROXY"
+
+  export HF_HOME=/scratch/users/$USER/hf
+  export TRANSFORMERS_CACHE="$HF_HOME/transformers"
+  export SENTENCE_TRANSFORMERS_HOME=/scratch/users/$USER/sentence-transformers
+  export HF_HUB_DISABLE_TELEMETRY=1
+  mkdir -p "$HF_HOME" "$TRANSFORMERS_CACHE" "$SENTENCE_TRANSFORMERS_HOME"
+
   PORT=$((11434 + ${SLURM_JOB_ID:-$$} % 2000))
   export OLLAMA_HOST="127.0.0.1:${PORT}"
 
@@ -75,26 +85,40 @@ if [[ "${1:-}" == "--run" ]]; then
   trap cleanup EXIT
 
   echo "Starting ollama on $OLLAMA_HOST (job=${SLURM_JOB_ID:-local} model=$MODEL method=$METHOD)"
+  command -v nvidia-smi >/dev/null && nvidia-smi -L || echo "WARN: nvidia-smi missing"
   ollama serve &
   OLLAMA_PID=$!
 
   for i in $(seq 1 90); do
-    if curl -sf "http://127.0.0.1:${PORT}/api/tags" >/dev/null 2>&1; then
+    if curl -sf --noproxy '*' "http://127.0.0.1:${PORT}/api/tags" >/dev/null 2>&1; then
       break
     fi
     sleep 2
   done
-  if ! curl -sf "http://127.0.0.1:${PORT}/api/tags" >/dev/null 2>&1; then
+  if ! curl -sf --noproxy '*' "http://127.0.0.1:${PORT}/api/tags" >/dev/null 2>&1; then
     echo "Ollama did not become ready on port $PORT"
     exit 1
   fi
 
   ollama pull "$MODEL"
-  curl -sf "http://127.0.0.1:${PORT}/api/chat" \
+  curl -sf --noproxy '*' "http://127.0.0.1:${PORT}/api/chat" \
     -d "{\"model\":\"$MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"stream\":false,\"options\":{\"num_predict\":8}}" \
     -o /tmp/ollama-warmup-${SLURM_JOB_ID:-local}.json \
     --max-time 300 \
     || echo "WARN: warmup failed (continuing)"
+
+  # Preload MiniLM once so rag_few_shot does not hit the Hub per item
+  if [[ "$METHOD" == "rag_few_shot" ]]; then
+    echo "Preloading sentence-transformers for rag_few_shot…"
+    python - <<'PY' || { echo "ERROR: sBERT preload failed"; exit 1; }
+from sentence_transformers import SentenceTransformer
+m = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+m.encode(["warmup"], convert_to_numpy=True)
+print("sBERT ready", flush=True)
+PY
+    export HF_HUB_OFFLINE=1
+    export TRANSFORMERS_OFFLINE=1
+  fi
 
   python -m src.infer --env alan --split "$SPLIT" --model "$MODEL" --method "$METHOD" --resume \
     --host "http://127.0.0.1:${PORT}"
@@ -174,8 +198,15 @@ for MODEL in "${MODELS[@]}"; do
     *)
       CONSTRAINT="rtx2080ti|a5000"; MEM=24G; TIME=24:00:00
       ;;
-
   esac
+
+  # RAG adds sBERT + longer prompts; 16h is too short if anything stalls (~60s/item).
+  if [[ "$METHOD" == "rag_few_shot" ]]; then
+    case "$TIME" in
+      16:00:00) TIME=48:00:00; MEM=24G ;;
+      24:00:00) TIME=48:00:00 ;;
+    esac
+  fi
 
   JOB_NAME="overpass-${METHOD}-${MODEL//[:\/]/-}"
   JOB_NAME="${JOB_NAME:0:64}"
