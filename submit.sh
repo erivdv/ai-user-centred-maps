@@ -149,20 +149,19 @@ for MODEL in "${MODELS[@]}"; do
       continue
       ;;
     *32b*|*30b*|*27b*|*25b*|*24b*|*20b*|*16b*|*15b*|*14b*)
-      # 24h was not enough for qwen3.8:27b zero_shot (TIMEOUT at ~1d)
-      PARTITION=tesla; MEM=32G; TIME=48:00:00
+      CONSTRAINT="v100|quadrortx6000|a5000"; MEM=32G; TIME=48:00:00
       ;;
     *9b*)
-      PARTITION=2080ti; MEM=24G; TIME=24:00:00
+      CONSTRAINT="rtx2080ti|quadrortx6000|a5000"; MEM=24G; TIME=24:00:00
       ;;
     *7b*|*8b*)
-      PARTITION=2080ti; MEM=24G; TIME=24:00:00
+      CONSTRAINT="rtx2080ti|quadrortx6000|a5000"; MEM=24G; TIME=24:00:00
       ;;
     *3.8b*|*3b*|*1.7b*|*1.5b*|*1b*)
-      PARTITION=2080ti; MEM=16G; TIME=16:00:00
+      CONSTRAINT="rtx2080ti|a5000"; MEM=16G; TIME=16:00:00
       ;;
     *)
-      PARTITION=2080ti; MEM=24G; TIME=24:00:00
+      CONSTRAINT="rtx2080ti|a5000"; MEM=24G; TIME=24:00:00
       ;;
 
   esac
@@ -175,14 +174,15 @@ for MODEL in "${MODELS[@]}"; do
     continue
   fi
 
-  echo "SUBMIT: method=$METHOD model=$MODEL partition=$PARTITION mem=$MEM time=$TIME (have $N/$EXPECTED)"
+  echo "SUBMIT: method=$METHOD model=$MODEL constraint=$CONSTRAINT mem=$MEM time=$TIME (have $N/$EXPECTED)"
   if [[ "${DRY_RUN:-0}" == "1" ]]; then
     continue
   fi
 
   sbatch \
-    --partition="$PARTITION" \
     --gres=gpu:1 \
+    --constraint="$CONSTRAINT" \
+    --cpus-per-task=4 \
     --mem="$MEM" \
     --time="$TIME" \
     --job-name="$JOB_NAME" \
