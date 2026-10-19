@@ -56,7 +56,8 @@ class VizHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Access-Control-Allow-Origin", "*")
         self.end_headers()
-        self.wfile.write(body)
+        if self.command != "HEAD":
+            self.wfile.write(body)
 
     def _file(self, path: Path, content_type: str | None = None) -> None:
         if not path.is_file():
@@ -71,7 +72,8 @@ class VizHandler(BaseHTTPRequestHandler):
         if path.suffix in {".html", ".json", ".js", ".css"}:
             self.send_header("Cache-Control", "no-store")
         self.end_headers()
-        self.wfile.write(data)
+        if self.command != "HEAD":
+            self.wfile.write(data)
 
     def _send_pmtiles(self) -> None:
         path = self.pmtiles_path
@@ -113,7 +115,8 @@ class VizHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
-            self.wfile.write(data)
+            if self.command != "HEAD":
+                self.wfile.write(data)
             return
 
         self.send_response(200)
@@ -122,6 +125,8 @@ class VizHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(size))
         self.send_header("Access-Control-Allow-Origin", "*")
         self.end_headers()
+        if self.command == "HEAD":
+            return
         with path.open("rb") as handle:
             while True:
                 chunk = handle.read(1024 * 1024)
@@ -138,18 +143,8 @@ class VizHandler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_HEAD(self) -> None:  # noqa: N802
-        u = urlparse(self.path)
-        path = unquote(u.path)
-        if path == "/tiles/planet.pmtiles" and self.pmtiles_path and self.pmtiles_path.is_file():
-            size = self.pmtiles_path.stat().st_size
-            self.send_response(200)
-            self.send_header("Content-Type", "application/octet-stream")
-            self.send_header("Accept-Ranges", "bytes")
-            self.send_header("Content-Length", str(size))
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.end_headers()
-            return
-        self.send_error(404)
+        # Same routes as GET; _file / _json / _send_pmtiles skip bodies when command is HEAD.
+        self.do_GET()
 
     def do_GET(self) -> None:  # noqa: N802
         u = urlparse(self.path)
