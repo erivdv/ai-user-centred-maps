@@ -193,15 +193,18 @@ out;'></textarea>
         const protocol = new pmtiles.Protocol();
         maplibregl.addProtocol("pmtiles", protocol.tile);
         const styleJson = await (await fetch("/styles/offline.json")).json();
-        const src = styleJson.sources && styleJson.sources.openmaptiles;
+        // Protomaps tiles use source "protomaps"; older OMT attempts used "openmaptiles".
+        const src =
+          (styleJson.sources && (styleJson.sources.protomaps || styleJson.sources.openmaptiles)) ||
+          null;
         if (src) {
           src.url = "pmtiles://" + location.origin + "/tiles/planet.pmtiles";
         }
         styleJson.glyphs = location.origin + "/fonts/{fontstack}/{range}.pbf";
-        styleJson.sprite = location.origin + "/sprites/ofm_f384/ofm";
+        styleJson.sprite = location.origin + "/sprites/v4/light";
         style = styleJson;
         document.getElementById("basemapNote").textContent =
-          "Fully local: planet.pmtiles + local Liberty glyphs/sprites. Geometry from local Overpass / Nominatim.";
+          "Fully local: Protomaps planet.pmtiles + local light style/fonts/sprites. Geometry from local Overpass / Nominatim.";
       } else {
         document.getElementById("basemapNote").textContent =
           "Local basemap not ready (need planet.pmtiles, pmtiles.js, fonts/, sprites/). Run scripts/fetch_basemap_assets.sh";

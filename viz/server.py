@@ -207,12 +207,12 @@ class VizHandler(BaseHTTPRequestHandler):
                     "pmtiles_js_ok": (VENDOR_DIR / "pmtiles.js").is_file(),
                     "fonts_ok": (VIZ_DIR / "fonts").is_dir()
                     and any((VIZ_DIR / "fonts").iterdir()),
-                    "sprites_ok": (VIZ_DIR / "sprites" / "ofm_f384" / "ofm.json").is_file(),
+                    "sprites_ok": (VIZ_DIR / "sprites" / "v4" / "light.json").is_file(),
                     "basemap": "local-pmtiles"
                     if (
                         self.pmtiles_path
                         and (VENDOR_DIR / "pmtiles.js").is_file()
-                        and (VIZ_DIR / "sprites" / "ofm_f384" / "ofm.json").is_file()
+                        and (VIZ_DIR / "sprites" / "v4" / "light.json").is_file()
                     )
                     else "incomplete-local",
                 },

@@ -1,65 +1,60 @@
 #!/usr/bin/env bash
-# One-time download of OpenFreeMap Liberty fonts + sprites for fully local MapLibre.
-# Runtime serves them from viz/fonts and viz/sprites (no remote CDN).
+# One-time download of Protomaps style + fonts + sprites for fully local MapLibre.
+# Your planet.pmtiles is Protomaps schema (roads/places/…), NOT OpenMapTiles.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 VIZ="$ROOT/viz"
-TMP="${TMPDIR:-/tmp}/ofm-assets-$$"
-mkdir -p "$VIZ/fonts" "$VIZ/sprites" "$TMP"
+TMP="${TMPDIR:-/tmp}/pm-assets-$$"
+mkdir -p "$VIZ/fonts" "$VIZ/sprites/v4" "$VIZ/styles" "$TMP"
 cd "$TMP"
 
-echo "Downloading OpenFreeMap fonts (ofm.tar.gz)…"
-curl -fL --retry 3 -o ofm-fonts.tar.gz https://assets.openfreemap.com/fonts/ofm.tar.gz
-echo "Downloading OpenFreeMap sprites (ofm_f384.tar.gz)…"
-curl -fL --retry 3 -o ofm-sprites.tar.gz https://assets.openfreemap.com/sprites/ofm_f384.tar.gz
-
-echo "Extracting fonts → viz/fonts/"
-tar -xzf ofm-fonts.tar.gz -C "$VIZ/fonts"
-# tarball may contain a top-level folder; flatten if needed
-if [[ ! -d "$VIZ/fonts/Noto Sans Regular" ]] && [[ -d "$VIZ/fonts/ofm" ]]; then
-  shopt -s dotglob nullglob
-  mv "$VIZ/fonts/ofm"/* "$VIZ/fonts/" 2>/dev/null || true
-  rmdir "$VIZ/fonts/ofm" 2>/dev/null || true
+echo "Cloning protomaps/basemaps-assets (fonts + sprites)…"
+if [[ ! -d basemaps-assets/.git ]]; then
+  git clone --depth 1 https://github.com/protomaps/basemaps-assets.git
 fi
+rm -rf "$VIZ/fonts"
+mkdir -p "$VIZ/fonts"
+cp -a basemaps-assets/fonts/. "$VIZ/fonts/"
+# light flavor sprites → viz/sprites/v4/light.{json,png,@2x…}
+mkdir -p "$VIZ/sprites/v4"
+cp -f basemaps-assets/sprites/v4/light.json \
+      basemaps-assets/sprites/v4/light.png \
+      basemaps-assets/sprites/v4/light@2x.json \
+      basemaps-assets/sprites/v4/light@2x.png \
+      "$VIZ/sprites/v4/"
 
-echo "Extracting sprites → viz/sprites/ofm_f384/"
-mkdir -p "$VIZ/sprites/ofm_f384"
-tar -xzf ofm-sprites.tar.gz -C "$VIZ/sprites/ofm_f384"
-if [[ ! -f "$VIZ/sprites/ofm_f384/ofm.json" ]]; then
-  # nested ofm_f384/ inside archive
-  if [[ -f "$VIZ/sprites/ofm_f384/ofm_f384/ofm.json" ]]; then
-    mv "$VIZ/sprites/ofm_f384/ofm_f384"/* "$VIZ/sprites/ofm_f384/"
-    rmdir "$VIZ/sprites/ofm_f384/ofm_f384"
-  elif [[ -f "$VIZ/sprites/ofm_f384/ofm/ofm.json" ]]; then
-    mv "$VIZ/sprites/ofm_f384/ofm"/* "$VIZ/sprites/ofm_f384/"
-    rmdir "$VIZ/sprites/ofm_f384/ofm"
-  fi
+echo "Generating Protomaps light style JSON via @protomaps/basemaps…"
+mkdir -p gen && cd gen
+if [[ ! -d node_modules/@protomaps/basemaps ]]; then
+  npm init -y >/dev/null
+  npm install --silent @protomaps/basemaps@5
 fi
-
-# Liberty style (glyphs/sprite rewritten to this origin at runtime in index.html)
-echo "Fetching Liberty style → viz/styles/offline.json"
-curl -fsSL https://tiles.openfreemap.org/styles/liberty -o "$VIZ/styles/offline.json"
-python3 - <<PY
-import json
-from pathlib import Path
-p = Path(r"$VIZ/styles/offline.json")
-s = json.loads(p.read_text())
-s["sources"]["openmaptiles"] = {
-    "type": "vector",
-    "url": "pmtiles:///tiles/planet.pmtiles",
-}
-s["sources"].pop("ne2_shaded", None)
-s["layers"] = [L for L in s["layers"] if L.get("source") != "ne2_shaded"]
-s["glyphs"] = "/fonts/{fontstack}/{range}.pbf"
-s["sprite"] = "/sprites/ofm_f384/ofm"
-p.write_text(json.dumps(s, indent=2) + "\n")
-print("style layers:", len(s["layers"]))
-PY
+node <<'NODE'
+const fs = require("fs");
+const { layers, namedFlavor } = require("@protomaps/basemaps");
+const style = {
+  version: 8,
+  name: "protomaps-light-local",
+  glyphs: "/fonts/{fontstack}/{range}.pbf",
+  sprite: "/sprites/v4/light",
+  sources: {
+    protomaps: {
+      type: "vector",
+      url: "pmtiles:///tiles/planet.pmtiles",
+      attribution:
+        '<a href="https://protomaps.com">Protomaps</a> © <a href="https://openstreetmap.org">OpenStreetMap</a>',
+    },
+  },
+  layers: layers("protomaps", namedFlavor("light"), { lang: "en" }),
+};
+fs.writeFileSync("offline.json", JSON.stringify(style, null, 2) + "\n");
+console.log("layers", style.layers.length);
+NODE
+cp -f offline.json "$VIZ/styles/offline.json"
 
 rm -rf "$TMP"
 echo
-echo "Fonts dirs (sample):"
-ls "$VIZ/fonts" | head
-echo "Sprites:"
-ls -la "$VIZ/sprites/ofm_f384"
+echo "Fonts (sample):"; ls "$VIZ/fonts" | head
+echo "Sprites:"; ls -la "$VIZ/sprites/v4"
+echo "Style layers:"; python3 -c "import json;print(len(json.load(open('$VIZ/styles/offline.json'))['layers']))"
 echo "Done. Restart: python scripts/maplibre.py --host 127.0.0.1 --port 8765 --no-open-browser"
