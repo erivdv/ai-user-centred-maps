@@ -86,33 +86,67 @@ class Nominatim:
         if cache_key in self.cache:
             return self.cache[cache_key]
 
-        params = {"q": text, "format": "jsonv2", "limit": "1"}
-        try:
-            response = requests.get(self.url, params=params, timeout=timeout, headers=DEFAULT_HEADERS)
-            response.raise_for_status()
-            results = response.json()
-        except (requests.RequestException, ValueError, KeyError, TypeError, IndexError) as exc:
-            print(
-                f"WARN: Nominatim request failed ({self.url}): {type(exc).__name__}: {exc}",
-                file=sys.stderr,
-            )
-            return None
+        attempts: list[dict[str, str]] = [{"q": text}]
+        m = re.match(r"^(\d{4,5})(?:\s+.+)?$", text)
+        if m:
+            plz = m.group(1)
+            attempts.append({"q": plz, "countrycodes": "de"})
+            if plz != text:
+                attempts.append({"q": text, "countrycodes": "de"})
+                attempts.append({"q": plz})
 
-        if not results:
-            output = None
-        elif centre:
-            output = {"lat": results[0]["lat"], "lon": results[0]["lon"]}
-        elif bbox:
-            output = {"bbox": results[0]["boundingbox"]}
-        elif "osm_id" not in results[0]:
-            output = None
-        else:
-            output = {"osm_id": results[0]["osm_id"], "osm_type": results[0]["osm_type"]}
+        output: dict[str, Any] | None = None
+        for extra in attempts:
+            results = self._nominatim_search(timeout=timeout, **extra)
+            output = self._nominatim_pick(results, centre=centre, bbox=bbox)
+            if output is not None:
+                break
 
         self.cache[cache_key] = output
         if self.save_frequency > 0 and len(self.cache) % self.save_frequency == 0:
             self.save_cache()
         return output
+
+    def _nominatim_search(self, timeout: int = 30, **extra: str) -> list[dict[str, Any]]:
+        params = {"format": "jsonv2", "limit": "5", **extra}
+        try:
+            response = requests.get(self.url, params=params, timeout=timeout, headers=DEFAULT_HEADERS)
+            response.raise_for_status()
+            results = response.json()
+        except (requests.RequestException, ValueError, TypeError) as exc:
+            print(
+                f"WARN: Nominatim request failed ({self.url}): {type(exc).__name__}: {exc}",
+                file=sys.stderr,
+            )
+            return []
+        return results if isinstance(results, list) else []
+
+    @staticmethod
+    def _nominatim_pick(
+        results: list[dict[str, Any]],
+        *,
+        centre: bool = False,
+        bbox: bool = False,
+    ) -> dict[str, Any] | None:
+        if not results:
+            return None
+        if centre:
+            for row in results:
+                if "lat" in row and "lon" in row:
+                    return {"lat": row["lat"], "lon": row["lon"]}
+            return None
+        if bbox:
+            for row in results:
+                if "boundingbox" in row:
+                    return {"bbox": row["boundingbox"]}
+            return None
+        for row in results:
+            if row.get("type") == "postal_code" and "osm_id" in row and "osm_type" in row:
+                return {"osm_id": row["osm_id"], "osm_type": row["osm_type"]}
+        for row in results:
+            if "osm_id" in row and "osm_type" in row:
+                return {"osm_id": row["osm_id"], "osm_type": row["osm_type"]}
+        return None
 
 
 class Overpass:
@@ -265,10 +299,7 @@ def _validate_cache_dict(cache: Any) -> None:
             raise TypeError(f"cache count must be int, got {type(value[1]).__name__}")
 
 
-# Loading multi‑GB pickles into RAM freezes desktops. Override on big hosts, e.g.:
-#   export OVERPASS_CACHE_MAX_MB=8192
 _DEFAULT_OVERPASS_CACHE_MAX_BYTES = 256 * 1024 * 1024  # 256 MiB
-
 
 def overpass_cache_max_bytes() -> int:
     raw_mb = os.environ.get("OVERPASS_CACHE_MAX_MB")
