@@ -7,3 +7,6 @@ docs/
 .env.*
 viz/vendor/
 logs/
+# local MapLibre assets (download with scripts/fetch_basemap_assets.sh)
+viz/fonts/
+viz/sprites/
