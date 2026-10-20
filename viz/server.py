@@ -19,7 +19,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.config import load_settings
+from src.data import Example
+from src.formalize import formalize_query
 from src.geojson_overpass import query_to_geojson
+from src.infer import Ollama, extract_query
+from src.methods import build_prompt_for_example
 from src.overpass import Nominatim
 
 VIZ_DIR = Path(__file__).resolve().parent
@@ -27,6 +31,24 @@ VENDOR_DIR = VIZ_DIR / "vendor"
 STYLES_DIR = VIZ_DIR / "styles"
 
 _DEFAULT_PMTILES = Path("/data/evandevyver/tiles/planet.pmtiles")
+
+
+def viz_ai_config(cfg: dict) -> dict[str, str]:
+    """Resolve MapLibre AI defaults from settings + OLLAMA_HOST."""
+    viz = dict(cfg.get("viz") or {})
+    host = (
+        os.environ.get("OLLAMA_HOST")
+        or os.environ.get("OVERPASS_OLLAMA_HOST")
+        or viz.get("ollama_host")
+        or "http://127.0.0.1:11434"
+    )
+    if not str(host).startswith("http"):
+        host = "http://" + str(host)
+    return {
+        "ai_model": str(viz.get("ai_model") or "qwen2.5-coder:14b"),
+        "ai_method": str(viz.get("ai_method") or "rag_few_shot"),
+        "ollama_host": str(host).rstrip("/"),
+    }
 
 
 def resolve_pmtiles_path() -> Path | None:
@@ -193,6 +215,9 @@ class VizHandler(BaseHTTPRequestHandler):
             return self._file(sprite_path, ctype)
 
         if path == "/api/health":
+            ai = viz_ai_config(self.cfg)
+            ollama = Ollama.from_cfg(ai["ollama_host"], self.cfg)
+            ollama_ok = ollama.up()
             return self._json(
                 200,
                 {
@@ -215,6 +240,10 @@ class VizHandler(BaseHTTPRequestHandler):
                         and (VIZ_DIR / "sprites" / "v4" / "light.json").is_file()
                     )
                     else "incomplete-local",
+                    "ollama_ok": ollama_ok,
+                    "ollama_host": ai["ollama_host"],
+                    "ai_model": ai["ai_model"],
+                    "ai_method": ai["ai_method"],
                 },
             )
 
@@ -242,15 +271,20 @@ class VizHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         u = urlparse(self.path)
-        if u.path != "/api/geojson":
-            self.send_error(404)
-            return
         length = int(self.headers.get("Content-Length", 0))
         raw = self.rfile.read(length) if length else b"{}"
         try:
             body = json.loads(raw.decode("utf-8"))
         except json.JSONDecodeError:
             return self._json(400, {"error": "invalid JSON"})
+
+        if u.path == "/api/generate":
+            return self._handle_generate(body)
+
+        if u.path != "/api/geojson":
+            self.send_error(404)
+            return
+
         query = (body.get("query") or "").strip()
         bbox = body.get("bbox") or None
         if not query:
@@ -269,6 +303,62 @@ class VizHandler(BaseHTTPRequestHandler):
             return self._json(200, fc)
         except Exception as exc:
             return self._json(400, {"error": str(exc)})
+
+    def _handle_generate(self, body: dict) -> None:
+        nl = (body.get("nl") or "").strip()
+        if not nl:
+            return self._json(400, {"error": "nl is required"})
+
+        bbox = body.get("bbox")
+        if isinstance(bbox, str):
+            bbox = bbox.strip() or None
+        else:
+            bbox = None
+
+        ai = viz_ai_config(self.cfg)
+        model = ai["ai_model"]
+        method = ai["ai_method"]
+        ollama = Ollama.from_cfg(ai["ollama_host"], self.cfg)
+
+        if not ollama.up():
+            return self._json(
+                503,
+                {
+                    "error": (
+                        f"Ollama is not reachable at {ai['ollama_host']}. "
+                        "Start it with: ollama serve"
+                    ),
+                    "ollama_ok": False,
+                    "ollama_host": ai["ollama_host"],
+                    "model": model,
+                    "method": method,
+                },
+            )
+
+        example = Example(index=-1, nl=nl, gold_query="", bbox=bbox or "")
+        try:
+            prompt = build_prompt_for_example(example, self.cfg, method=method)
+            gen = ollama.generate(model, prompt, self.cfg)
+            raw_out = gen.content or ""
+            extracted = extract_query(raw_out)
+            formalized = formalize_query(extracted)
+            query = (formalized.query or extracted or "").strip()
+            return self._json(
+                200,
+                {
+                    "query": query,
+                    "model": model,
+                    "method": method,
+                    "raw": raw_out,
+                },
+            )
+        except ImportError as exc:
+            return self._json(500, {"error": str(exc), "model": model, "method": method})
+        except Exception as exc:
+            return self._json(
+                500,
+                {"error": str(exc), "model": model, "method": method},
+            )
 
 
 def run_viz_server(
@@ -306,10 +396,12 @@ def run_viz_server(
     url = f"http://{host}:{port}/"
     if initial_query:
         url += "?prefill=1"
+    ai = viz_ai_config(cfg)
     print(f"MapLibre: {url}")
     print(f"Overpass:  {cfg['overpass'].get('interpreter_url')}")
     print(f"Nominatim: {cfg['overpass'].get('nominatim_url')}")
     print(f"Convert:   {cfg['overpass'].get('convert_url')}")
+    print(f"AI:        {ai['ai_model']} · {ai['ai_method']} @ {ai['ollama_host']}")
     if pmtiles_path and pmtiles_js.is_file():
         print(f"Basemap:   local PMTiles -> {pmtiles_path}")
     elif pmtiles_path:

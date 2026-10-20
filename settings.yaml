@@ -43,6 +43,12 @@ osm_disk:
   root: "D:/osm"
   paper_db: "D:/osm/overpass-paper"
 
+# MapLibre NL → Overpass (best Cyto EX: qwen2.5-coder:14b + rag_few_shot)
+viz:
+  ai_model: qwen2.5-coder:14b
+  ai_method: rag_few_shot
+  ollama_host: http://127.0.0.1:11434
+
 environments:
   local:
     ollama_host: http://localhost:11434

@@ -21,22 +21,37 @@
     aside {
       padding: 1rem 1.1rem; overflow: auto; background: var(--panel);
       border-right: 1px solid #35443a;
-      display: flex; flex-direction: column; gap: 0.6rem;
+      display: flex; flex-direction: column; gap: 0.45rem;
     }
     h1 { font-size: 1.05rem; margin: 0; font-weight: 650; letter-spacing: 0.02em; }
-    label { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.4rem; }
+    label { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.35rem; }
     input, textarea, button {
       width: 100%; padding: 0.45rem 0.55rem; border-radius: 6px;
       border: 1px solid #3d5246; background: #1c2420; color: var(--text);
       font: inherit;
     }
-    textarea { min-height: 220px; resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; }
+    textarea { resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; }
+    #nl { min-height: 72px; font-family: inherit; font-size: 0.9rem; }
+    #query { min-height: 180px; }
     button {
-      margin-top: 0.4rem; cursor: pointer; background: #2f5a42; border-color: #3f7a58;
+      margin-top: 0.25rem; cursor: pointer; background: #2f5a42; border-color: #3f7a58;
       font-weight: 600;
     }
-    button:hover { background: #3a6d50; }
+    button:hover:not(:disabled) { background: #3a6d50; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.secondary { background: #2a3830; border-color: #3d5246; font-weight: 500; }
+    button.secondary:hover:not(:disabled) { background: #33443a; }
+    .row { display: flex; gap: 0.4rem; align-items: stretch; }
+    .row input { flex: 1; }
+    .row button { width: auto; white-space:nowrap; margin-top: 0; flex-shrink: 0; }
+    .btn-row { display: flex; gap: 0.4rem; margin-top: 0.35rem; }
+    .btn-row button { flex: 1; }
     .meta { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+    .hint { font-size: 0.72rem; color: var(--muted); margin: 0; opacity: 0.9; }
+    .ai-badge {
+      font-size: 0.78rem; color: var(--accent); background: #1c2420;
+      border: 1px solid #3d5246; border-radius: 6px; padding: 0.35rem 0.55rem;
+    }
     .status { font-size: 0.8rem; color: var(--accent); min-height: 1.2em; }
     .err { color: #f0a0a0; }
     #map { width: 100%; height: 100%; }
@@ -48,18 +63,31 @@
 <body>
   <div id="app">
     <aside>
-      <h1>Custom OverpassQL</h1>
+      <h1>Ask → Edit → Run</h1>
       <p class="meta" id="basemapNote">MapLibre; basemap from health check. Geometry from local Overpass / Nominatim.</p>
+      <div class="ai-badge" id="aiBadge">AI: …</div>
 
-      <label>Bounding box (optional, south,west,north,east)</label>
-      <input id="bbox" type="text" placeholder="46.23,7.46,46.62,8.05" />
+      <label for="nl">Natural language</label>
+      <textarea id="nl" spellcheck="true" placeholder="Describe what to show on the map…"></textarea>
 
-      <label>Query</label>
+      <label for="bbox">Bounding box (empty = current map view)</label>
+      <div class="row">
+        <input id="bbox" type="text" placeholder="south,west,north,east" />
+        <button id="useMapView" type="button" class="secondary" title="Copy current map bounds">Use map view</button>
+      </div>
+      <p class="hint" id="mapBboxHint">map bbox: —</p>
+
+      <button id="generate" type="button">Generate query</button>
+
+      <label for="query">OverpassQL (editable)</label>
       <textarea id="query" spellcheck="false" placeholder='[out:json][timeout:25];
 node["amenity"="cafe"]({{bbox}});
 out;'></textarea>
 
-      <button id="run" type="button">Run query</button>
+      <div class="btn-row">
+        <button id="run" type="button">Run on map</button>
+        <button id="generateRun" type="button" class="secondary">Generate &amp; run</button>
+      </div>
       <div class="status" id="status"></div>
       <p class="meta" id="health"></p>
     </aside>
@@ -67,14 +95,50 @@ out;'></textarea>
   </div>
   <script>
     let map = null;
+    let busy = false;
 
     const statusEl = document.getElementById("status");
     const queryEl = document.getElementById("query");
     const bboxEl = document.getElementById("bbox");
+    const nlEl = document.getElementById("nl");
+    const aiBadge = document.getElementById("aiBadge");
+    const mapBboxHint = document.getElementById("mapBboxHint");
+    const generateBtn = document.getElementById("generate");
+    const runBtn = document.getElementById("run");
+    const generateRunBtn = document.getElementById("generateRun");
+    const useMapViewBtn = document.getElementById("useMapView");
 
     function setStatus(msg, isErr) {
       statusEl.textContent = msg || "";
       statusEl.className = "status" + (isErr ? " err" : "");
+    }
+
+    function setBusy(on) {
+      busy = on;
+      generateBtn.disabled = on;
+      runBtn.disabled = on;
+      generateRunBtn.disabled = on;
+      useMapViewBtn.disabled = on;
+    }
+
+    function currentBboxString() {
+      if (!map) return "";
+      const b = map.getBounds();
+      const s = b.getSouth().toFixed(5);
+      const w = b.getWest().toFixed(5);
+      const n = b.getNorth().toFixed(5);
+      const e = b.getEast().toFixed(5);
+      return `${s},${w},${n},${e}`;
+    }
+
+    function resolveBbox() {
+      const typed = bboxEl.value.trim();
+      return typed || currentBboxString() || null;
+    }
+
+    function updateMapBboxHint() {
+      const s = currentBboxString();
+      mapBboxHint.textContent = s ? `map bbox: ${s}` : "map bbox: —";
     }
 
     function ensureLayers(fc) {
@@ -124,10 +188,36 @@ out;'></textarea>
       }
     }
 
+    async function generateQuery() {
+      const nl = nlEl.value.trim();
+      if (!nl) {
+        setStatus("Enter natural language first.", true);
+        return null;
+      }
+      setStatus("Generating…");
+      const res = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nl, bbox: resolveBbox() }),
+      });
+      const data = await res.json();
+      if (!res.ok || data.error) {
+        setStatus(data.error || `Generate failed (${res.status})`, true);
+        return null;
+      }
+      queryEl.value = data.query || "";
+      if (!queryEl.value.trim()) {
+        setStatus("Model returned an empty query.", true);
+        return null;
+      }
+      setStatus("Query ready — edit if needed, then Run.");
+      return data.query;
+    }
+
     async function run() {
       const query = queryEl.value.trim();
       if (!query) {
-        setStatus("Enter a query.", true);
+        setStatus("Enter or generate a query first.", true);
         return;
       }
       setStatus("Running…");
@@ -135,7 +225,7 @@ out;'></textarea>
         const res = await fetch("/api/geojson", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query, bbox: bboxEl.value.trim() || null }),
+          body: JSON.stringify({ query, bbox: resolveBbox() }),
         });
         const fc = await res.json();
         if (fc.error && !(fc.features || []).length) {
@@ -153,7 +243,49 @@ out;'></textarea>
       }
     }
 
-    document.getElementById("run").addEventListener("click", run);
+    async function onGenerate() {
+      if (busy) return;
+      setBusy(true);
+      try {
+        await generateQuery();
+      } catch (e) {
+        setStatus(String(e), true);
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    async function onRun() {
+      if (busy) return;
+      setBusy(true);
+      try {
+        await run();
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    async function onGenerateRun() {
+      if (busy) return;
+      setBusy(true);
+      try {
+        const q = await generateQuery();
+        if (q) await run();
+      } catch (e) {
+        setStatus(String(e), true);
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    generateBtn.addEventListener("click", onGenerate);
+    runBtn.addEventListener("click", onRun);
+    generateRunBtn.addEventListener("click", onGenerateRun);
+    useMapViewBtn.addEventListener("click", () => {
+      const s = currentBboxString();
+      if (s) bboxEl.value = s;
+      updateMapBboxHint();
+    });
 
     function loadScript(src) {
       return new Promise((resolve, reject) => {
@@ -171,10 +303,20 @@ out;'></textarea>
         health = await (await fetch("/api/health")).json();
       } catch (_) {}
 
-      document.getElementById("health").textContent =
-        "Overpass: " + (health.interpreter_url || "?") +
-        " · Nominatim: " + (health.nominatim_url || "?") +
-        " · Convert: " + (health.convert_url || "?");
+      const model = health.ai_model || "qwen2.5-coder:14b";
+      const method = health.ai_method || "rag_few_shot";
+      aiBadge.textContent = `AI: ${model} · ${method}`;
+
+      let healthBits = [
+        "Overpass: " + (health.interpreter_url || "?"),
+        "Nominatim: " + (health.nominatim_url || "?"),
+      ];
+      if (health.ollama_ok === false) {
+        healthBits.push("Ollama: down (" + (health.ollama_host || "?") + ")");
+      } else if (health.ollama_ok === true) {
+        healthBits.push("Ollama: ok");
+      }
+      document.getElementById("health").textContent = healthBits.join(" · ");
       if (health.initial_query) queryEl.value = health.initial_query;
 
       // Fully local basemap: planet.pmtiles + local glyphs/sprites (no remote CDN).
@@ -218,6 +360,8 @@ out;'></textarea>
         zoom: 7,
       });
       map.addControl(new maplibregl.NavigationControl(), "top-right");
+      map.on("load", updateMapBboxHint);
+      map.on("moveend", updateMapBboxHint);
     }
 
     boot();

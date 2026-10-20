@@ -62,6 +62,22 @@ python scripts/score_ex.py --source formalized
 python scripts/maplibre.py --no-open-browser
 ```
 
+### MapLibre NL → Overpass
+
+Defaults: `settings.yaml` → `viz.ai_model` / `viz.ai_method` (`qwen2.5-coder:14b` · `rag_few_shot`).
+
+```bash
+ollama serve   # if not already running
+ollama pull qwen2.5-coder:14b
+
+python scripts/maplibre.py --host 127.0.0.1 --port 8765 --no-open-browser
+# From your laptop: ssh -L 8765:127.0.0.1:8765 …
+
+# In the UI: enter NL, leave bbox empty → Generate (uses map view bounds),
+# edit OverpassQL if needed, Run on map. Or use Generate & run.
+# Health should show Ollama: ok; Generate fails clearly if Ollama is down.
+```
+
 ALAN — submit inference for models in `settings.yaml` still missing a complete generations file:
 
 ```bash

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Launch MapLibre UI for a custom OverpassQL query (no AI)."""
+"""Launch MapLibre UI: NL → OverpassQL (Ollama) → map."""
 
 from __future__ import annotations
 
