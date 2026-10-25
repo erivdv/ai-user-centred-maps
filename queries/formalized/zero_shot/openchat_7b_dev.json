@@ -3569,14 +3569,13 @@
     "nl": "The first 1000 repair shops in the current view",
     "gold_query": "[timeout:60];node[\"craft\"~\".\"]({{bbox}});out 1000;way[\"craft\"~\".\"]({{bbox}});out 1000 geom;node[\"repair\"~\".\"]({{bbox}});out 1000;way[\"repair\"~\".\"]({{bbox}});out 1000 geom;node[\"shop\"~\"^(car_repair|motorcycle_repair)$\"]({{bbox}});out 1000;way[\"shop\"~\"^(car_repair|motorcycle_repair)$\"]({{bbox}});out 1000 geom;",
     "raw_output": "[out:json][timeout:1200][bbox:10.0,51.0,12.0,52.0];\n(\n  node[\"amenity\"=\"repair_shop\"]\n  ->.searchArea:boundingBox\n);\nout body;",
-    "pred_query": "[out:json][timeout:1200][bbox:10.0,51.0,12.0,52.0];\n(\n node[\"amenity\"=\"repair_shop\"]({{bbox}})\n ->.searchArea:boundingBox\n);\nout body;",
+    "pred_query": "[out:json][timeout:1200][bbox:10.0,51.0,12.0,52.0];\n(\n node[\"amenity\"=\"repair_shop\"]\n ->.searchArea:boundingBox\n);\nout body;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "openchat:7b",
     "gpu": "2080ti",
     "inference_seconds": 8.7825,
     "pred_query_raw": "[out:json][timeout:1200][bbox:10.0,51.0,12.0,52.0];\n(\n  node[\"amenity\"=\"repair_shop\"]\n  ->.searchArea:boundingBox\n);\nout body;",
     "formalize_ops": [
-      "inject_bbox:1",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -3939,14 +3938,13 @@
     "nl": "sewing shops in current view",
     "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"sewing\"]({{bbox}});way[\"shop\"=\"sewing\"]({{bbox}});relation[\"shop\"=\"sewing\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "[out:json][timeout:1200][bbox:bounding-box];\n(\n  node[\"shop\"=\"sewing\"]\n  ~bbox;\n);\nout body;",
-    "pred_query": "[out:json][timeout:1200][bbox:bounding-box];\n(\n node[\"shop\"=\"sewing\"]({{bbox}})\n ~bbox;\n);\nout body;",
+    "pred_query": "[out:json][timeout:1200][bbox:bounding-box];\n(\n node[\"shop\"=\"sewing\"]\n ~bbox;\n);\nout body;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "openchat:7b",
     "gpu": "2080ti",
     "inference_seconds": 5.573,
     "pred_query_raw": "[out:json][timeout:1200][bbox:bounding-box];\n(\n  node[\"shop\"=\"sewing\"]\n  ~bbox;\n);\nout body;",
     "formalize_ops": [
-      "inject_bbox:1",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -6558,14 +6556,13 @@
     "nl": "Places of Worship in China",
     "gold_query": "[out:xml][timeout:8600];{{geocodeArea:\"China\"}}->.searchArea;(node[\"amenity\"=\"place_of_worship\"](area.searchArea);>;way[\"amenity\"=\"place_of_worship\"](area.searchArea);>;relation[\"amenity\"=\"place_of_worship\"](area.searchArea);>;);out;",
     "raw_output": "[out:json][timeout:1200][bbox:116.404359,34.747401,123.169688,49.212813];\n(\n  node[\"amenity\"=\"place_of_worship\"]\n  ;\n  way[\"amenity\"=\"place_of_worship\"]\n  ;\n  relation[\"amenity\"=\"place_of_worship\"]\n);\n[>;116.404359,34.747401,123.169688,49.212813];",
-    "pred_query": "[out:json][timeout:1200][bbox:116.404359,34.747401,123.169688,49.212813];\n(\n node[\"amenity\"=\"place_of_worship\"]({{bbox}})\n ;\n way[\"amenity\"=\"place_of_worship\"]({{bbox}})\n ;\n relation[\"amenity\"=\"place_of_worship\"]({{bbox}})\n);\n[>;116.404359,34.747401,123.169688,49.212813];",
+    "pred_query": "[out:json][timeout:1200][bbox:116.404359,34.747401,123.169688,49.212813];\n(\n node[\"amenity\"=\"place_of_worship\"]\n ;\n way[\"amenity\"=\"place_of_worship\"]\n ;\n relation[\"amenity\"=\"place_of_worship\"]\n);\n[>;116.404359,34.747401,123.169688,49.212813];",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "openchat:7b",
     "gpu": "2080ti",
     "inference_seconds": 17.2877,
     "pred_query_raw": "[out:json][timeout:1200][bbox:116.404359,34.747401,123.169688,49.212813];\n(\n  node[\"amenity\"=\"place_of_worship\"]\n  ;\n  way[\"amenity\"=\"place_of_worship\"]\n  ;\n  relation[\"amenity\"=\"place_of_worship\"]\n);\n[>;116.404359,34.747401,123.169688,49.212813];",
     "formalize_ops": [
-      "inject_bbox:3",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -8301,7 +8298,7 @@
     "nl": "Entities last modified by user CaResteOuvert_visitor in Finland",
     "gold_query": "[out:json];{{geocodeArea:\"Finland\"}}->.searchArea;(node(user:\"CaResteOuvert_visitor\")(area.searchArea);way(user:\"CaResteOuvert_visitor\")(area.searchArea);relation(user:\"CaResteOuvert_visitor\")(area.searchArea););out;>;out skel qt;",
     "raw_output": "[out:json][timeout:1200][bbox:58.414999,20.714999,63.449999,30.364999];\n(\n  node[\"user\"=\"CaResteOuvert_visitor\"]\n  way[\"user\"=\"CaResteOuvert_visitor\"]\n  relation[\"user\"=\"CaResteOuvert_visitor\"]\n);\nout body;",
-    "pred_query": "[out:json][timeout:1200][bbox:58.414999,20.714999,63.449999,30.364999];\n(\n node[\"user\"=\"CaResteOuvert_visitor\"]({{bbox}})\n way[\"user\"=\"CaResteOuvert_visitor\"]({{bbox}})\n relation[\"user\"=\"CaResteOuvert_visitor\"]({{bbox}})\n);\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][timeout:1200][bbox:58.414999,20.714999,63.449999,30.364999];\n(\n node[\"user\"=\"CaResteOuvert_visitor\"]\n way[\"user\"=\"CaResteOuvert_visitor\"]\n relation[\"user\"=\"CaResteOuvert_visitor\"]\n);\nout; >;\nout skel qt;",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
     "model": "openchat:7b",
     "gpu": "2080ti",
@@ -8309,7 +8306,6 @@
     "pred_query_raw": "[out:json][timeout:1200][bbox:58.414999,20.714999,63.449999,30.364999];\n(\n  node[\"user\"=\"CaResteOuvert_visitor\"]\n  way[\"user\"=\"CaResteOuvert_visitor\"]\n  relation[\"user\"=\"CaResteOuvert_visitor\"]\n);\nout body;",
     "formalize_ops": [
       "ensure_recurse_out",
-      "inject_bbox:3",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -9404,7 +9400,7 @@
     "nl": "Megalith archaeological site in Deutschland",
     "gold_query": "[out:json][timeout:180];{{geocodeArea:\"Deutschland\"}}->.searchArea;(node[\"historic\"=\"archaeological_site\"][\"site_type\"=\"megalith\"](area.searchArea););out;>;out skel qt;",
     "raw_output": "[out:json][timeout:1200][bbox:10.75 50.0 11.25 51.5];\n(\n  node[\"historic\"=\"yes\"][\"archaeological\"=\"site\"][\"name\"=\"Megalith\"]\n  ->.searchArea;\n  way[\"historic\"=\"yes\"][\"archaeological\"=\"site\"][\"name\"=\"Megalith\"]\n  ->.searchArea;\n  relation[\"historic\"=\"yes\"][\"archaeological\"=\"site\"][\"name\"=\"Megalith\"]\n  ->.searchArea;\n);\nout body;",
-    "pred_query": "[out:json][timeout:1200][bbox:10.75 50.0 11.25 51.5];\n(\n node[\"historic\"=\"yes\"][\"archaeological\"=\"site\"][\"name\"=\"Megalith\"]({{bbox}})\n ->.searchArea;\n way[\"historic\"=\"yes\"][\"archaeological\"=\"site\"][\"name\"=\"Megalith\"]({{bbox}})\n ->.searchArea;\n relation[\"historic\"=\"yes\"][\"archaeological\"=\"site\"][\"name\"=\"Megalith\"]({{bbox}})\n ->.searchArea;\n);\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][timeout:1200][bbox:10.75 50.0 11.25 51.5];\n(\n node[\"historic\"=\"yes\"][\"archaeological\"=\"site\"][\"name\"=\"Megalith\"]\n ->.searchArea;\n way[\"historic\"=\"yes\"][\"archaeological\"=\"site\"][\"name\"=\"Megalith\"]\n ->.searchArea;\n relation[\"historic\"=\"yes\"][\"archaeological\"=\"site\"][\"name\"=\"Megalith\"]\n ->.searchArea;\n);\nout; >;\nout skel qt;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "openchat:7b",
     "gpu": "2080ti",
@@ -9412,7 +9408,6 @@
     "pred_query_raw": "[out:json][timeout:1200][bbox:10.75 50.0 11.25 51.5];\n(\n  node[\"historic\"=\"yes\"][\"archaeological\"=\"site\"][\"name\"=\"Megalith\"]\n  ->.searchArea;\n  way[\"historic\"=\"yes\"][\"archaeological\"=\"site\"][\"name\"=\"Megalith\"]\n  ->.searchArea;\n  relation[\"historic\"=\"yes\"][\"archaeological\"=\"site\"][\"name\"=\"Megalith\"]\n  ->.searchArea;\n);\nout body;",
     "formalize_ops": [
       "ensure_recurse_out",
-      "inject_bbox:3",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -12533,14 +12528,13 @@
     "nl": "Doctors or clinics in Bath and North East Somerset",
     "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Bath and North East Somerset\"}}->.Area;(node[\"amenity\"~\"doctors|clinic\"](area.Area);way[\"amenity\"~\"doctors|clinic\"](area.Area);relation[\"amenity\"~\"doctors|clinic\"](area.Area););out center;",
     "raw_output": "[out:json][timeout:1200][bbox:51.3769,2.3500,51.5300,2.5300];\n(\n  node[\"amenity\"=\"medical_facility\"]\n  ;\n  way[\"amenity\"=\"medical_facility\"]\n  ;\n  relation[\"amenity\"=\"medical_facility\"]\n);\n[>;51.3769;2.3500,51.5300;2.5300];",
-    "pred_query": "[out:json][timeout:1200][bbox:51.3769,2.3500,51.5300,2.5300];\n(\n node[\"amenity\"=\"medical_facility\"]({{bbox}})\n ;\n way[\"amenity\"=\"medical_facility\"]({{bbox}})\n ;\n relation[\"amenity\"=\"medical_facility\"]({{bbox}})\n);\n[>;51.3769;2.3500,51.5300;2.5300];",
+    "pred_query": "[out:json][timeout:1200][bbox:51.3769,2.3500,51.5300,2.5300];\n(\n node[\"amenity\"=\"medical_facility\"]\n ;\n way[\"amenity\"=\"medical_facility\"]\n ;\n relation[\"amenity\"=\"medical_facility\"]\n);\n[>;51.3769;2.3500,51.5300;2.5300];",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "openchat:7b",
     "gpu": "2080ti",
     "inference_seconds": 12.5342,
     "pred_query_raw": "[out:json][timeout:1200][bbox:51.3769,2.3500,51.5300,2.5300];\n(\n  node[\"amenity\"=\"medical_facility\"]\n  ;\n  way[\"amenity\"=\"medical_facility\"]\n  ;\n  relation[\"amenity\"=\"medical_facility\"]\n);\n[>;51.3769;2.3500,51.5300;2.5300];",
     "formalize_ops": [
-      "inject_bbox:3",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -13004,16 +12998,16 @@
     "nl": "Charging stations in Provence-Alpes-Côte d'Azur",
     "gold_query": "[out:json][timeout:25];area[\"name\"=\"Provence-Alpes-Côte d'Azur\"]->.a;(node[\"amenity\"=\"charging_station\"](area.a);way[\"amenity\"=\"charging_station\"](area.a);relation[\"amenity\"=\"charging_station\"](area.a););out;",
     "raw_output": "[out:json][timeout:1200][bbox:43.999999999999996,4.999999999999999,47.99999999999999,6.999999999999999][(\nnode[\"charging_station\"=\"yes\"]\n:::\n)];",
-    "pred_query": "[out:json][timeout:1200][bbox:43.999999999999996,4.999999999999999,47.99999999999999,6.999999999999999][(\nnode[\"charging_station\"=\"yes\"]({{bbox}})\n:::\n)];",
+    "pred_query": "[out:json][timeout:1200][bbox:43.999999999999996,4.999999999999999,47.99999999999999,6.999999999999999][(\nnode[\"charging_station\"=\"yes\"]\n:::\n)];",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "openchat:7b",
     "gpu": "2080ti",
     "inference_seconds": 11.7295,
     "pred_query_raw": "[out:json][timeout:1200][bbox:43.999999999999996,4.999999999999999,47.99999999999999,6.999999999999999][(\nnode[\"charging_station\"=\"yes\"]\n:::\n)];",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 771,
@@ -13987,15 +13981,14 @@
     "nl": "Searching for a snackbar in Belgium.",
     "gold_query": "[out:xml][timeout:600];{{geocodeArea:\"Belgium\"}}->.searchArea;(node[\"name\"~\"frituur\",i](area.searchArea);way[\"name\"~\"frituur\",i](area.searchArea);relation[\"name\"~\"frituur\",i](area.searchArea););out meta;>;out meta;",
     "raw_output": "[out:json][timeout:1200][bbox:5.25,50.85,5.9,51.5][having:amenity=snack_bar][(node[\"amenity\"=\"snack_bar\"]);(way[\"amenity\"=\"snack_bar\"]);(relation[\"amenity\"=\"snack_bar\"]);];out body;",
-    "pred_query": "[out:json][timeout:1200][bbox:5.25,50.85,5.9,51.5][having:amenity=snack_bar][(node[\"amenity\"=\"snack_bar\"]({{bbox}}));(way[\"amenity\"=\"snack_bar\"]({{bbox}}));(relation[\"amenity\"=\"snack_bar\"]({{bbox}}));];\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][timeout:1200][bbox:5.25,50.85,5.9,51.5][having:amenity=snack_bar][(node[\"amenity\"=\"snack_bar\"]);(way[\"amenity\"=\"snack_bar\"]);(relation[\"amenity\"=\"snack_bar\"]);];\nout; >;\nout skel qt;",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
     "model": "openchat:7b",
     "gpu": "2080ti",
     "inference_seconds": 8.8905,
     "pred_query_raw": "[out:json][timeout:1200][bbox:5.25,50.85,5.9,51.5][having:amenity=snack_bar][(node[\"amenity\"=\"snack_bar\"]);(way[\"amenity\"=\"snack_bar\"]);(relation[\"amenity\"=\"snack_bar\"]);];out body;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:3"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -14225,14 +14218,13 @@
     "nl": "bicycle parking in paris",
     "gold_query": "[out:json][timeout:25];{{geocodeArea:\"paris\"}}->.searchArea;(node[\"amenity\"=\"bicycle_parking\"](newer:\"{{date:4 weeks}}\")(area.searchArea);way[\"amenity\"=\"bicycle_parking\"](newer:\"{{date:4 weeks}}\")(area.searchArea););out;>;out skel qt;",
     "raw_output": "[out:json][timeout:1200][bbox:54.99999999999999,-0.19999999999999999,48.839999999999994,2.3999999999999997];(\n  way(\n    relation\n    [\n      \"highway\"=\"bicycle_parking\"\n    ]\n    [\n      \"city\"=\"Paris\"\n    ]\n  );\n);",
-    "pred_query": "[out:json][timeout:1200][bbox:54.99999999999999,-0.19999999999999999,48.839999999999994,2.3999999999999997];(\n way(\n relation\n [\n \"highway\"=\"bicycle_parking\"\n ]\n [\n \"city\"=\"Paris\"\n ]({{bbox}})\n );\n);",
+    "pred_query": "[out:json][timeout:1200][bbox:54.99999999999999,-0.19999999999999999,48.839999999999994,2.3999999999999997];(\n way(\n relation\n [\n \"highway\"=\"bicycle_parking\"\n ]\n [\n \"city\"=\"Paris\"\n ]\n );\n);",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "openchat:7b",
     "gpu": "2080ti",
     "inference_seconds": 13.8801,
     "pred_query_raw": "[out:json][timeout:1200][bbox:54.99999999999999,-0.19999999999999999,48.839999999999994,2.3999999999999997];(\n  way(\n    relation\n    [\n      \"highway\"=\"bicycle_parking\"\n    ]\n    [\n      \"city\"=\"Paris\"\n    ]\n  );\n);",
     "formalize_ops": [
-      "inject_bbox:1",
       "normalize_whitespace"
     ],
     "formalize_changed": true

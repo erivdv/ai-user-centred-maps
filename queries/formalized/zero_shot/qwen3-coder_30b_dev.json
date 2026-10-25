@@ -4818,14 +4818,13 @@
     "nl": "Roads, streets and paths with turn restrictions in Paris",
     "gold_query": "[out:json][timeout:600];{{geocodeArea:\"Paris\"}}->.searchArea;relation[\"type\"=\"restriction\"](area.searchArea)->.relation;way[\"highway\"](r.relation:\"from\");(._;>;);out qt;",
     "raw_output": "[timeout:300][out:json][bbox:2.224,48.815,2.469,48.902];\n(\n  way[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|living_street|road|track|path|footway|cycleway\"][\"oneway\"!~\"no\"][\"turn:lanes\"][\"turn:lanes:forward\"][\"turn:lanes:backward\"];\n  relation[\"type\"=\"restriction\"][\"restriction\"][\"from\"][\"to\"];\n);\nout body;\n>; \nout skel qt;",
-    "pred_query": "[out:json][bbox:2.224,48.815,2.469,48.902];\n(\n way[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|living_street|road|track|path|footway|cycleway\"][\"oneway\"!~\"no\"][\"turn:lanes\"][\"turn:lanes:forward\"][\"turn:lanes:backward\"]({{bbox}});\n relation[\"type\"=\"restriction\"][\"restriction\"][\"from\"][\"to\"]({{bbox}});\n);\nout body;\n>; \nout skel qt;",
+    "pred_query": "[out:json][bbox:2.224,48.815,2.469,48.902];\n(\n way[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|living_street|road|track|path|footway|cycleway\"][\"oneway\"!~\"no\"][\"turn:lanes\"][\"turn:lanes:forward\"][\"turn:lanes:backward\"];\n relation[\"type\"=\"restriction\"][\"restriction\"][\"from\"][\"to\"];\n);\nout body;\n>; \nout skel qt;",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
     "model": "qwen3-coder:30b",
     "gpu": "tesla",
     "inference_seconds": 20.2954,
     "pred_query_raw": "[out:json][bbox:2.224,48.815,2.469,48.902];\n(\n  way[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|living_street|road|track|path|footway|cycleway\"][\"oneway\"!~\"no\"][\"turn:lanes\"][\"turn:lanes:forward\"][\"turn:lanes:backward\"];\n  relation[\"type\"=\"restriction\"][\"restriction\"][\"from\"][\"to\"];\n);\nout body;\n>; \nout skel qt;",
     "formalize_ops": [
-      "inject_bbox:2",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -9971,14 +9970,13 @@
     "nl": "places called Dollis Valley Green walk in the area of bbox:51,-1,52,1",
     "gold_query": "[bbox:51,-1,52,1];way[\"name\"~\"Dollis Valley Greens*walk\",i];>;out meta;relation[\"name\"~\"Dollis Valley Greens*walk\",i];>;out meta;node[\"name\"~\"Dollis Valley Greens*walk\",i];>;out meta;",
     "raw_output": "[timeout:25][bbox:51,-1,52,1];\n(\n  node[\"name\"=\"Dollis Valley Green\"];\n  way[\"name\"=\"Dollis Valley Green\"];\n  relation[\"name\"=\"Dollis Valley Green\"];\n);\nout body;\n>;out skel qt;",
-    "pred_query": "[timeout:25][bbox:51,-1,52,1];\n(\n node[\"name\"=\"Dollis Valley Green\"]({{bbox}});\n way[\"name\"=\"Dollis Valley Green\"]({{bbox}});\n relation[\"name\"=\"Dollis Valley Green\"]({{bbox}});\n);\nout body;\n>;out skel qt;",
+    "pred_query": "[timeout:25][bbox:51,-1,52,1];\n(\n node[\"name\"=\"Dollis Valley Green\"];\n way[\"name\"=\"Dollis Valley Green\"];\n relation[\"name\"=\"Dollis Valley Green\"];\n);\nout body;\n>;out skel qt;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen3-coder:30b",
     "gpu": "tesla",
     "inference_seconds": 10.6495,
     "pred_query_raw": "[timeout:25][bbox:51,-1,52,1];\n(\n  node[\"name\"=\"Dollis Valley Green\"];\n  way[\"name\"=\"Dollis Valley Green\"];\n  relation[\"name\"=\"Dollis Valley Green\"];\n);\nout body;\n>;out skel qt;",
     "formalize_ops": [
-      "inject_bbox:3",
       "normalize_whitespace"
     ],
     "formalize_changed": true

@@ -73,14 +73,15 @@ def _chrf(pred: str, gold: str) -> float:
     return _chrf_scorer.corpus_score([pred], [[gold]]).score / 100.0
 
 
-def score_query_pair(pred: str, gold: str, services: OverpassServices) -> Scores:
+def score_query_pair(pred: str, gold: str, converter: Any) -> Scores:
+    """OQS metrics only — needs XML converter (not interpreter / Nominatim)."""
     em = _exact_match(pred, gold)
     chrf = _chrf(pred, gold)
     try:
         from .overpass import get_key_value_overlap_score, get_overpass_xml, get_xml_overlap_score
 
-        ref_xml = get_overpass_xml(gold, services.converter)
-        out_xml = get_overpass_xml(pred, services.converter)
+        ref_xml = get_overpass_xml(gold, converter)
+        out_xml = get_overpass_xml(pred, converter)
         kvs = get_key_value_overlap_score(ref_xml, out_xml)
         trees = get_xml_overlap_score(ref_xml, out_xml)
         err = False
@@ -94,7 +95,7 @@ def score_query_pair(pred: str, gold: str, services: OverpassServices) -> Scores
 def score_prediction(
     pred: Prediction, services: OverpassServices, run_execution: bool = False
 ) -> Scores:
-    s = score_query_pair(pred.pred_query, pred.gold_query, services)
+    s = score_query_pair(pred.pred_query, pred.gold_query, services.converter)
     if not run_execution or not pred.gold_query:
         return s
 

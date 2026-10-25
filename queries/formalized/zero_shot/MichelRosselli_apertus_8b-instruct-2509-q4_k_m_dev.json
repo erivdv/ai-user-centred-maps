@@ -3927,14 +3927,13 @@
     "nl": "Places with a housenumber in the current view",
     "gold_query": "[out:csv(::count,::count:nodes,::count:ways,::count:relations)][timeout:25];(node[\"addr:housenumber\"]({{bbox}});way[\"addr:housenumber\"]({{bbox}});relation[\"addr:housenumber\"]({{bbox}}););out count;",
     "raw_output": "[out:json][bbox:48.8525,2.3529,48.8535,22.3539][relation[\"place\"]][way[\"addr:housenumber\"]]",
-    "pred_query": "[out:json][bbox:48.8525,2.3529,48.8535,22.3539][relation[\"place\"]({{bbox}})][way[\"addr:housenumber\"]({{bbox}})];",
+    "pred_query": "[out:json][bbox:48.8525,2.3529,48.8535,22.3539][relation[\"place\"]][way[\"addr:housenumber\"]];",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
     "model": "MichelRosselli/apertus:8b-instruct-2509-q4_k_m",
     "gpu": "2080ti",
     "inference_seconds": 10.3941,
     "pred_query_raw": "[out:json][bbox:48.8525,2.3529,48.8535,22.3539][relation[\"place\"]][way[\"addr:housenumber\"]]",
     "formalize_ops": [
-      "inject_bbox:2",
       "add_trailing_semicolon"
     ],
     "formalize_changed": true
@@ -7919,15 +7918,14 @@
     "nl": "motorway or trunk in Guangdong",
     "gold_query": "[maxsize:800000000][out:csv(::type,::id,\"name\",\"highway\",\"ref\")][timeout:2500];{{geocodeArea:\"Guangdong\"}}->.searchArea;(way[\"highway\"~\"motorway|trunk\"](area.searchArea););(._;>;);out;",
     "raw_output": "[out:way][bbox:112.5,22.5,115,24.5]; way[\"highway\"=\"motorway\" or \"highway\"=\"trunk\"]; out body; out skel;",
-    "pred_query": "[out:way][bbox:112.5,22.5,115,24.5]; way[\"highway\"=\"motorway\" or \"highway\"=\"trunk\"]({{bbox}}); out body; \nout; >;\nout skel qt;",
+    "pred_query": "[out:way][bbox:112.5,22.5,115,24.5]; way[\"highway\"=\"motorway\" or \"highway\"=\"trunk\"]; out body; \nout; >;\nout skel qt;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "MichelRosselli/apertus:8b-instruct-2509-q4_k_m",
     "gpu": "2080ti",
     "inference_seconds": 8.7645,
     "pred_query_raw": "[out:way][bbox:112.5,22.5,115,24.5]; way[\"highway\"=\"motorway\" or \"highway\"=\"trunk\"]; out body; out skel;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:1"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -9853,14 +9851,13 @@
     "nl": "Bicycle ways and cycleways on the left or right or both sides of the lane in current view",
     "gold_query": "[out:json][timeout:40];(way[\"bicycle\"][\"bicycle\"!=\"no\"]({{bbox}});way[\"cycleway\"][\"cycleway\"!=\"no\"]({{bbox}});way[\"cycleway:right\"][\"cycleway:right\"!=\"no\"]({{bbox}});way[\"cycleway:left\"][\"cycleway:left\"!=\"no\"]({{bbox}});way[\"cycleway:both\"][\"cycleway:both\"!=\"no\"]({{bbox}}););out geom;",
     "raw_output": "[out:json][bbox:12.493056,48.138621,12.513056,48.158621][relation[\"type\"=\"cycleway\"][bbox:12.493056,48.138621,12.513056,48.158621];relation[\"type\"=\"cycleway\"][side=\"left\"][bbox:12.493056,48.138621,12.513056,48.158621];relation[\"type\"=\"cycleway\"][side=\"right\"][bbox:12.493056,48.138621,12.513056,48.158621];relation[\"type\"=\"cycleway\"][side=\"both\"][bbox:12.493056,48.138621,12.513056,48.158621]]",
-    "pred_query": "[out:json][bbox:12.493056,48.138621,12.513056,48.158621][relation[\"type\"=\"cycleway\"][bbox:12.493056,48.138621,12.513056,48.158621]({{bbox}});relation[\"type\"=\"cycleway\"][side=\"left\"][bbox:12.493056,48.138621,12.513056,48.158621]({{bbox}});relation[\"type\"=\"cycleway\"][side=\"right\"][bbox:12.493056,48.138621,12.513056,48.158621]({{bbox}});relation[\"type\"=\"cycleway\"][side=\"both\"][bbox:12.493056,48.138621,12.513056,48.158621]({{bbox}})];",
+    "pred_query": "[out:json][bbox:12.493056,48.138621,12.513056,48.158621][relation[\"type\"=\"cycleway\"][bbox:12.493056,48.138621,12.513056,48.158621];relation[\"type\"=\"cycleway\"][side=\"left\"][bbox:12.493056,48.138621,12.513056,48.158621];relation[\"type\"=\"cycleway\"][side=\"right\"][bbox:12.493056,48.138621,12.513056,48.158621];relation[\"type\"=\"cycleway\"][side=\"both\"][bbox:12.493056,48.138621,12.513056,48.158621]];",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
     "model": "MichelRosselli/apertus:8b-instruct-2509-q4_k_m",
     "gpu": "2080ti",
     "inference_seconds": 37.9955,
     "pred_query_raw": "[out:json][bbox:12.493056,48.138621,12.513056,48.158621][relation[\"type\"=\"cycleway\"][bbox:12.493056,48.138621,12.513056,48.158621];relation[\"type\"=\"cycleway\"][side=\"left\"][bbox:12.493056,48.138621,12.513056,48.158621];relation[\"type\"=\"cycleway\"][side=\"right\"][bbox:12.493056,48.138621,12.513056,48.158621];relation[\"type\"=\"cycleway\"][side=\"both\"][bbox:12.493056,48.138621,12.513056,48.158621]]",
     "formalize_ops": [
-      "inject_bbox:4",
       "add_trailing_semicolon"
     ],
     "formalize_changed": true
@@ -10133,14 +10130,13 @@
     "nl": "Adresses with housenumber 4 in postal code 42781.",
     "gold_query": "area[\"postal_code\"=\"42781\"][\"boundary\"=\"postal_code\"]->.code;(node[\"addr:housenumber\"][\"addr:housenumber\"=\"4\"](area.code);way[\"addr:housenumber\"][\"addr:housenumber\"=\"4\"](area.code);relation[\"addr:housenumber\"][\"addr:housenumber\"=\"4\"](area.code););(._;>;);out;",
     "raw_output": "[out:json][bbox:42781,42781,42781,42781][node[\"addr:housenumber\"=\"4\"]]",
-    "pred_query": "[out:json][bbox:42781,42781,42781,42781][node[\"addr:housenumber\"=\"4\"]({{bbox}})];",
+    "pred_query": "[out:json][bbox:42781,42781,42781,42781][node[\"addr:housenumber\"=\"4\"]];",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
     "model": "MichelRosselli/apertus:8b-instruct-2509-q4_k_m",
     "gpu": "2080ti",
     "inference_seconds": 7.7075,
     "pred_query_raw": "[out:json][bbox:42781,42781,42781,42781][node[\"addr:housenumber\"=\"4\"]]",
     "formalize_ops": [
-      "inject_bbox:1",
       "add_trailing_semicolon"
     ],
     "formalize_changed": true
@@ -11394,15 +11390,14 @@
     "nl": "Motorway links and trunk links in the United Kingdom",
     "gold_query": "[out:csv(::id,\"highway\",\"destination\",\"destination:ref\",\"destination:to\",\"destination:name\")];area[\"name\"=\"United Kingdom\"]->.uk;(way[\"highway\"=\"motorway_link\"](area.uk);way[\"highway\"=\"trunk_link\"](area.uk);)->.uk_links;out;",
     "raw_output": "[out:way][bbox:53.38,-2.23,55.98,-0.74]; way[\"highway\"=\"motorway_link\" or \"highway\"=\"trunk_link\"]; out body; out skel;",
-    "pred_query": "[out:way][bbox:53.38,-2.23,55.98,-0.74]; way[\"highway\"=\"motorway_link\" or \"highway\"=\"trunk_link\"]({{bbox}}); out body; \nout; >;\nout skel qt;",
+    "pred_query": "[out:way][bbox:53.38,-2.23,55.98,-0.74]; way[\"highway\"=\"motorway_link\" or \"highway\"=\"trunk_link\"]; out body; \nout; >;\nout skel qt;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "MichelRosselli/apertus:8b-instruct-2509-q4_k_m",
     "gpu": "2080ti",
     "inference_seconds": 7.6548,
     "pred_query_raw": "[out:way][bbox:53.38,-2.23,55.98,-0.74]; way[\"highway\"=\"motorway_link\" or \"highway\"=\"trunk_link\"]; out body; out skel;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:1"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -11872,15 +11867,14 @@
     "nl": "place of worship ways in biskra, pharmacy nodes and ways in bejaia and school ways in setif",
     "gold_query": "[out:xml][timeout:325];{{geocodeArea:\"biskra\"}}->.biskra;{{geocodeArea:\"setif\"}}->.setif;{{geocodeArea:\"bejaia\"}}->.bejaia;(way[\"amenity\"=\"place_of_worship\"](area.biskra);way[\"amenity\"=\"pharmacy\"](area.bejaia);node[\"amenity\"=\"pharmacy\"](area.bejaia);way[\"amenity\"=\"school\"](area.setif););out meta;>;out meta qt;",
     "raw_output": "[out:way][bbox:35.75,35.65,8.55,85.85];(way[\"amenity\"=\"place_of_worship\"]);(way[\"amenity\"=\"pharmacy\"]);(way[\"amenity\"=\"school\"]);out;",
-    "pred_query": "[out:way][bbox:35.75,35.65,8.55,85.85];(way[\"amenity\"=\"place_of_worship\"]({{bbox}}));(way[\"amenity\"=\"pharmacy\"]({{bbox}}));(way[\"amenity\"=\"school\"]({{bbox}}));\nout; >;\nout skel qt;",
+    "pred_query": "[out:way][bbox:35.75,35.65,8.55,85.85];(way[\"amenity\"=\"place_of_worship\"]);(way[\"amenity\"=\"pharmacy\"]);(way[\"amenity\"=\"school\"]);\nout; >;\nout skel qt;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "MichelRosselli/apertus:8b-instruct-2509-q4_k_m",
     "gpu": "2080ti",
     "inference_seconds": 11.0526,
     "pred_query_raw": "[out:way][bbox:35.75,35.65,8.55,85.85];(way[\"amenity\"=\"place_of_worship\"]);(way[\"amenity\"=\"pharmacy\"]);(way[\"amenity\"=\"school\"]);out;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:3"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -13791,14 +13785,13 @@
     "nl": "bicycle parking spots located in both Vlaanderen (admin level 4) and Halle (admin level 8)",
     "gold_query": "[out:json][timeout:25];(area[\"name\"=\"Vlaanderen\"][\"admin_level\"=\"4\"];)->.b;(area[\"name\"=\"Halle\"][\"admin_level\"=\"8\"](area.b);)->.a;(node[\"amenity\"=\"bicycle_parking\"](area.a)(area.b);way[\"amenity\"=\"bicycle_parking\"](area.a)(area.b);relation[\"amenity\"=\"bicycle_parking\"](area.a)(area.b););out;>;out skel qt;",
     "raw_output": "[out:json][bbox:1.1953125,50.859375,5.078125,51.226562][relation[\"type\"=\"bicycle_parking\"][area=\"yes\"][admin_level=\"4\"][name=\"Vlaanderen\"]][way][area][bicycle_parking];out;] [out:json][bbox:1.1953125,50.859375,5.078125,51.226562][relation[\"type\"=\"bicycle_parking\"][area=\"yes\"][admin_level=\"8\"][name=\"Halle\"]][way][area][bicycle_parking];out;]",
-    "pred_query": "[out:json][bbox:1.1953125,50.859375,5.078125,51.226562][relation[\"type\"=\"bicycle_parking\"][area=\"yes\"][admin_level=\"4\"][name=\"Vlaanderen\"]({{bbox}})][way][area][bicycle_parking];out; [out:json][bbox:1.1953125,50.859375,5.078125,51.226562][relation[\"type\"=\"bicycle_parking\"][area=\"yes\"][admin_level=\"8\"][name=\"Halle\"]({{bbox}})][way][area][bicycle_parking];out;",
+    "pred_query": "[out:json][bbox:1.1953125,50.859375,5.078125,51.226562][relation[\"type\"=\"bicycle_parking\"][area=\"yes\"][admin_level=\"4\"][name=\"Vlaanderen\"]][way][area][bicycle_parking];out; [out:json][bbox:1.1953125,50.859375,5.078125,51.226562][relation[\"type\"=\"bicycle_parking\"][area=\"yes\"][admin_level=\"8\"][name=\"Halle\"]][way][area][bicycle_parking];out;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "MichelRosselli/apertus:8b-instruct-2509-q4_k_m",
     "gpu": "2080ti",
     "inference_seconds": 27.1407,
     "pred_query_raw": "[out:json][bbox:1.1953125,50.859375,5.078125,51.226562][relation[\"type\"=\"bicycle_parking\"][area=\"yes\"][admin_level=\"4\"][name=\"Vlaanderen\"]][way][area][bicycle_parking];out;] [out:json][bbox:1.1953125,50.859375,5.078125,51.226562][relation[\"type\"=\"bicycle_parking\"][area=\"yes\"][admin_level=\"8\"][name=\"Halle\"]][way][area][bicycle_parking];out;]",
     "formalize_ops": [
-      "inject_bbox:2",
       "balance_brackets:+0/-2"
     ],
     "formalize_changed": true
@@ -16232,14 +16225,13 @@
     "nl": "drinking water spots, fountains or springs in the selected window",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"drinking_water\"]({{bbox}});node[\"amenity\"=\"fountain\"]({{bbox}});node[\"natural\"=\"spring\"]({{bbox}});node[\"drinking_water\"=\"yes\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "[out:waterway;relation;node][bbox:37.41605,-122.07986,37.41635,-122.07956][relation[\"type\"]=\"waterway\"][relation[\"waterway\"]=\"spring\" or relation[\"waterway\"]=\"fountain\" or relation[\"waterway\"]=\"drinking_water\"];out meta;>;out skos",
-    "pred_query": "[out:waterway;relation;node][bbox:37.41605,-122.07986,37.41635,-122.07956][relation[\"type\"]({{bbox}})=\"waterway\"][relation[\"waterway\"]({{bbox}})=\"spring\" or relation[\"waterway\"]({{bbox}})=\"fountain\" or relation[\"waterway\"]({{bbox}})=\"drinking_water\"];out meta;>;out skos;",
+    "pred_query": "[out:waterway;relation;node][bbox:37.41605,-122.07986,37.41635,-122.07956][relation[\"type\"]=\"waterway\"][relation[\"waterway\"]=\"spring\" or relation[\"waterway\"]=\"fountain\" or relation[\"waterway\"]=\"drinking_water\"];out meta;>;out skos;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "MichelRosselli/apertus:8b-instruct-2509-q4_k_m",
     "gpu": "2080ti",
     "inference_seconds": 15.2221,
     "pred_query_raw": "[out:waterway;relation;node][bbox:37.41605,-122.07986,37.41635,-122.07956][relation[\"type\"]=\"waterway\"][relation[\"waterway\"]=\"spring\" or relation[\"waterway\"]=\"fountain\" or relation[\"waterway\"]=\"drinking_water\"];out meta;>;out skos",
     "formalize_ops": [
-      "inject_bbox:4",
       "add_trailing_semicolon"
     ],
     "formalize_changed": true

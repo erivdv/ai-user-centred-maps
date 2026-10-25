@@ -5036,14 +5036,13 @@
     "nl": "Turn restrictions in Singapore",
     "gold_query": "[out:json][timeout:250];{{geocodeArea:\"Singapore\"}}->.searchArea;(relation[\"type\"=\"restriction\"](if:count_members()<3)(area.searchArea);relation[\"type\"=\"restriction\"](if:count_members()>4)(area.searchArea););out;>;out skel qt;",
     "raw_output": "<osm xmlns=\"http://www.openstreetmap.org/2007 osm\">\n  [out:xml]\n  [timeout:25]\n  [bbox:1.3521,1.1779,1.3526,1.1784]\n  [filter:\n    \"node[highway='service']\"\n  ]\n</osm>",
-    "pred_query": "[out:xml]\n [timeout:25]\n [bbox:1.3521,1.1779,1.3526,1.1784]\n [filter:\n \"node[highway='service']({{bbox}})\"\n ]\n</osm>;",
+    "pred_query": "[out:xml]\n [timeout:25]\n [bbox:1.3521,1.1779,1.3526,1.1784]\n [filter:\n \"node[highway='service']\"\n ]\n</osm>;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "llama3.2:3b",
     "gpu": "2080ti",
     "inference_seconds": 6.0464,
     "pred_query_raw": "[out:xml]\n  [timeout:25]\n  [bbox:1.3521,1.1779,1.3526,1.1784]\n  [filter:\n    \"node[highway='service']\"\n  ]\n</osm>",
     "formalize_ops": [
-      "inject_bbox:1",
       "add_trailing_semicolon",
       "normalize_whitespace"
     ],

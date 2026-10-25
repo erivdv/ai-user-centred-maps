@@ -12064,16 +12064,16 @@
     "nl": "Relation with id 8838471 and relations with an administrative level of 9 in Радивонівська сільська рада",
     "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Радивонівська сільська рада\"}}->.searchArea;(relation(8838471);relation[\"admin_level\"=\"9\"](area.searchArea););out;>;out skel qt;",
     "raw_output": "[out:json][timeout:1200];(relation(id:8838471);relation[admin_level=9][name=\"Радивонівська сільська рада\"];);out;>;out skel qt;",
-    "pred_query": "[out:json][timeout:1200];(relation(id:8838471);relation[admin_level=9][name=\"Радивонівська сільська рада\"]({{bbox}}););out;>;out skel qt;",
+    "pred_query": "[out:json][timeout:1200];(relation(id:8838471);relation[admin_level=9][name=\"Радивонівська сільська рада\"];);out;>;out skel qt;",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
     "model": "openchat:7b",
     "gpu": "2080ti",
     "inference_seconds": 8.8468,
     "pred_query_raw": "[out:json][timeout:1200];(relation(id:8838471);relation[admin_level=9][name=\"Радивонівська сільська рада\"];);out;>;out skel qt;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 749,

@@ -164,16 +164,16 @@
     "nl": "Office buildings in current view",
     "gold_query": "[out:json][timeout:25];(node[\"building\"=\"office\"]({{bbox}});way[\"building\"=\"office\"]({{bbox}});relation[\"building\"=\"office\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];node[\"building\"=\"office\"];out;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];node[\"building\"=\"office\"]({{bbox}});out;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];node[\"building\"=\"office\"];out;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.3058,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];node[\"building\"=\"office\"];out;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 10,
@@ -457,16 +457,16 @@
     "nl": "All Hemes post offices in current view",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"post_office\"][\"operator\"=\"Hermes\"]({{bbox}});way[\"amenity\"=\"post_office\"][\"operator\"=\"Hermes\"]({{bbox}});relation[\"amenity\"=\"post_office\"][\"operator\"=\"Hermes\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.0574,37.9899];\nnode[\"amenity\"=\"post_office\"][\"name~\"Hemes\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.0574,37.9899];\nnode[\"amenity\"=\"post_office\"][\"name~\"Hemes\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.0574,37.9899];\nnode[\"amenity\"=\"post_office\"][\"name~\"Hemes\"];\nout;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.4131,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.0574,37.9899];\nnode[\"amenity\"=\"post_office\"][\"name~\"Hemes\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 27,
@@ -509,15 +509,14 @@
     "nl": "Minor power lines in current view",
     "gold_query": "[out:json][timeout:25];(node[\"power\"=\"minor_line\"]({{bbox}});way[\"power\"=\"minor_line\"]({{bbox}});relation[\"power\"=\"minor_line\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"power_line\"];way[\"highway\"=\"power_line\"];relation[\"highway\"=\"power_line\"];);out;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"power_line\"]({{bbox}});way[\"highway\"=\"power_line\"]({{bbox}});relation[\"highway\"=\"power_line\"]({{bbox}}););\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"power_line\"];way[\"highway\"=\"power_line\"];relation[\"highway\"=\"power_line\"];);\nout; >;\nout skel qt;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 6.0463,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"power_line\"];way[\"highway\"=\"power_line\"];relation[\"highway\"=\"power_line\"];);out;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:3"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -542,16 +541,16 @@
     "nl": "Bicycle parking in current view",
     "gold_query": "[out:json];(node[\"amenity\"=\"bicycle_parking\"]({{bbox}});relation[\"amenity\"=\"bicycle_parking\"]({{bbox}});way[\"amenity\"=\"bicycle_parking\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-90,90,-180,180];\nnode[\"amenity\"=\"bicycle_parking\"];\nout center;\n```",
-    "pred_query": "[out:json][bbox:-90,90,-180,180];\nnode[\"amenity\"=\"bicycle_parking\"]({{bbox}});\nout center;",
+    "pred_query": "[out:json][bbox:-90,90,-180,180];\nnode[\"amenity\"=\"bicycle_parking\"];\nout center;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.1146,
     "pred_query_raw": "[out:json][bbox:-90,90,-180,180];\nnode[\"amenity\"=\"bicycle_parking\"];\nout center;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 32,
@@ -736,16 +735,16 @@
     "nl": "Find Zamenhof and Esperanto in current view",
     "gold_query": "[out:xml][timeout:60000];(node[\"name\"~\"Zamenhof\"]({{bbox}});way[\"name\"~\"Zamenhof\"]({{bbox}});node[\"name\"~\"Esperanto\"]({{bbox}});way[\"name\"~\"Esperanto\"]({{bbox}}););out meta;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"name\"=\"Zamenhof\" or \"name\"=\"Esperanto\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"name\"=\"Zamenhof\" or \"name\"=\"Esperanto\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"name\"=\"Zamenhof\" or \"name\"=\"Esperanto\"];\nout;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.3343,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"name\"=\"Zamenhof\" or \"name\"=\"Esperanto\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 43,
@@ -807,17 +806,16 @@
     "nl": "designated bicycle path in the current view also for walking by foot",
     "gold_query": "way[\"highway\"=\"path\"][\"bicycle\"=\"designated\"]({{bbox}})->.bike;(way.bike;-(way.bike[\"foot\"=\"yes\"];way.bike[\"foot\"=\"designated\"];););out meta geom; {{bbox=area:3606195356}}",
     "raw_output": "```\n[out:json][bbox:-90,90,-180,180];\nway[\"highway\"=\"cycleway\"];\nway[\"highway\"=\"footway\"];\nway[\"highway\"=\"path\"];\nway[\"highway\"=\"pedestrian\"];\nway[\"highway\"=\"track\"];\nway[\"highway\"=\"bridleway\"];\nway[\"highway\"=\"steps\"];\nway[\"highway\"=\"cycleway:shared\"];\nway[\"highway\"=\"footway:shared\"];\nway[\"highway\"=\"path:shared\"];\nway[\"highway\"=\"pedestrian:shared\"];\nway[\"highway\"=\"track:shared\"];\nway[\"highway\"=\"bridleway:shared\"];\nway[\"highway\"=\"steps:shared\"];\nway[\"highway\"=\"cycleway:both\"];\nway[\"highway\"=\"footway:both\"];\nway[\"highway\"=\"path:both\"];\nway[\"highway\"=\"pedestrian:both\"];\nway[\"highway\"=\"track:both\"];\nway[\"highway\"=\"bridleway:both\"];\nway[\"highway\"=\"steps:both\"];\nway[\"highway\"=\"cycleway:residential\"];\nway[\"highway\"=\"footway:residential\"];\nway[\"highway\"=\"path:residential\"];\nway[\"highway\"=\"pedestrian:residential\"];\nway[\"highway\"=\"track:residential\"];\nway[\"highway\"=\"bridleway:residential\"];\nway[\"highway\"=\"steps:residential\"];\nway[\"highway\"=\"cycleway:unclassified\"];\nway[\"highway\"=\"footway:unclassified\"];\nway[\"highway\"=\"path:unclassified\"];\nway[\"highway\"=\"pedestrian:unclassified\"];\nway[\"highway\"=\"track:unclassified\"];\nway[\"highway\"=\"bridleway:unclassified\"];\nway[\"highway\"=\"steps:unclassified\"];\nway[\"highway\"=\"cycleway:primary\"];\nway[\"highway\"=\"footway:primary\"];\nway[\"highway\"=\"path:primary\"];\nway[\"highway\"=\"pedestrian:primary\"];\nway[\"highway\"=\"track:primary\"];\nway[\"highway\"=\"bridleway:primary\"];\nway[\"highway\"=\"steps:primary\"];\nway[\"highway\"=\"cycleway:secondary\"];\nway[\"highway\"=\"footway:secondary\"];\nway[\"highway\"=\"path:secondary\"];\nway[\"highway\"=\"pedestrian:secondary\"];\nway[\"highway\"=\"track:secondary\"];\nway[\"highway\"=\"bridleway:secondary\"];\nway[\"highway\"=\"steps:secondary\"];\nway[\"highway\"=\"cycleway:tertiary\"];\nway[\"highway\"=\"footway:tertiary\"];\nway[\"highway\"=\"path:tertiary\"];\nway[\"highway\"=\"pedestrian:tertiary\"];\nway[\"highway\"=\"track:tertiary\"];\nway[\"highway\"=\"bridleway:tertiary\"];\nway[\"highway\"=\"steps:tertiary\"];\nway[\"highway\"=\"cycleway:residential\"];\nway[\"highway\"=\"footway:residential\"];\nway[\"highway\"=\"path:residential\"];\nway[\"highway\"=\"pedestrian:residential\"];\nway[\"highway\"=\"track:residential\"];\nway[\"highway\"=\"bridleway:residential\"];\nway[\"highway\"=\"steps:residential\"];\nway[\"highway\"=\"cycleway:unclassified\"];\nway[\"highway\"=\"footway:unclassified\"];\nway[\"highway\"=\"path:unclassified\"];\nway[\"highway\"=\"pedestrian:unclassified\"];\nway[\"highway\"=\"track:unclassified\"];\nway[\"highway\"=\"bridleway:unclassified\"];\nway[\"highway\"=\"steps:unclassified\"];\nway[\"highway\"=\"cycleway:primary\"];\nway[\"highway\"=\"footway:primary\"];\nway[\"highway\"=\"path:primary\"];\nway[\"highway\"=\"pedestrian:primary\"];\nway[\"highway\"=\"track:primary\"];\nway[\"highway\"=\"bridleway:primary\"];\nway[\"highway\"=\"steps:primary\"];\nway[\"highway\"=\"cycleway:secondary\"];\nway[\"highway\"=\"footway:secondary\"];\nway[\"highway\"=\"path:secondary\"];\nway[\"highway\"=\"pedestrian:secondary\"];\nway[\"highway\"=\"track:secondary\"];\nway[\"highway\"=\"bridleway:secondary\"];\nway[\"highway\"=\"steps:secondary\"];\nway[\"highway\"=\"cycleway:tertiary\"];\nway[\"highway\"=\"footway:tertiary\"];\nway[\"highway\"=\"path:tertiary\"];\nway[\"highway\"=\"pedestrian:tertiary\"];\nway[\"highway\"=\"track:tertiary\"];\nway[\"highway\"=\"bridleway:tertiary\"];\nway[\"highway\"=\"steps:tertiary\"];\n```",
-    "pred_query": "",
+    "pred_query": "[out:json][bbox:-90,90,-180,180];\nway[\"highway\"=\"cycleway\"];\nway[\"highway\"=\"footway\"];\nway[\"highway\"=\"path\"];\nway[\"highway\"=\"pedestrian\"];\nway[\"highway\"=\"track\"];\nway[\"highway\"=\"bridleway\"];\nway[\"highway\"=\"steps\"];\nway[\"highway\"=\"cycleway:shared\"];\nway[\"highway\"=\"footway:shared\"];\nway[\"highway\"=\"path:shared\"];\nway[\"highway\"=\"pedestrian:shared\"];\nway[\"highway\"=\"track:shared\"];\nway[\"highway\"=\"bridleway:shared\"];\nway[\"highway\"=\"steps:shared\"];\nway[\"highway\"=\"cycleway:both\"];\nway[\"highway\"=\"footway:both\"];\nway[\"highway\"=\"path:both\"];\nway[\"highway\"=\"pedestrian:both\"];\nway[\"highway\"=\"track:both\"];\nway[\"highway\"=\"bridleway:both\"];\nway[\"highway\"=\"steps:both\"];\nway[\"highway\"=\"cycleway:residential\"];\nway[\"highway\"=\"footway:residential\"];\nway[\"highway\"=\"path:residential\"];\nway[\"highway\"=\"pedestrian:residential\"];\nway[\"highway\"=\"track:residential\"];\nway[\"highway\"=\"bridleway:residential\"];\nway[\"highway\"=\"steps:residential\"];\nway[\"highway\"=\"cycleway:unclassified\"];\nway[\"highway\"=\"footway:unclassified\"];\nway[\"highway\"=\"path:unclassified\"];\nway[\"highway\"=\"pedestrian:unclassified\"];\nway[\"highway\"=\"track:unclassified\"];\nway[\"highway\"=\"bridleway:unclassified\"];\nway[\"highway\"=\"steps:unclassified\"];\nway[\"highway\"=\"cycleway:primary\"];\nway[\"highway\"=\"footway:primary\"];\nway[\"highway\"=\"path:primary\"];\nway[\"highway\"=\"pedestrian:primary\"];\nway[\"highway\"=\"track:primary\"];\nway[\"highway\"=\"bridleway:primary\"];\nway[\"highway\"=\"steps:primary\"];\nway[\"highway\"=\"cycleway:secondary\"];\nway[\"highway\"=\"footway:secondary\"];\nway[\"highway\"=\"path:secondary\"];\nway[\"highway\"=\"pedestrian:secondary\"];\nway[\"highway\"=\"track:secondary\"];\nway[\"highway\"=\"bridleway:secondary\"];\nway[\"highway\"=\"steps:secondary\"];\nway[\"highway\"=\"cycleway:tertiary\"];\nway[\"highway\"=\"footway:tertiary\"];\nway[\"highway\"=\"path:tertiary\"];\nway[\"highway\"=\"pedestrian:tertiary\"];\nway[\"highway\"=\"track:tertiary\"];\nway[\"highway\"=\"bridleway:tertiary\"];\nway[\"highway\"=\"steps:tertiary\"];\nway[\"highway\"=\"cycleway:residential\"];\nway[\"highway\"=\"footway:residential\"];\nway[\"highway\"=\"path:residential\"];\nway[\"highway\"=\"pedestrian:residential\"];\nway[\"highway\"=\"track:residential\"];\nway[\"highway\"=\"bridleway:residential\"];\nway[\"highway\"=\"steps:residential\"];\nway[\"highway\"=\"cycleway:unclassified\"];\nway[\"highway\"=\"footway:unclassified\"];\nway[\"highway\"=\"path:unclassified\"];\nway[\"highway\"=\"pedestrian:unclassified\"];\nway[\"highway\"=\"track:unclassified\"];\nway[\"highway\"=\"bridleway:unclassified\"];\nway[\"highway\"=\"steps:unclassified\"];\nway[\"highway\"=\"cycleway:primary\"];\nway[\"highway\"=\"footway:primary\"];\nway[\"highway\"=\"path:primary\"];\nway[\"highway\"=\"pedestrian:primary\"];\nway[\"highway\"=\"track:primary\"];\nway[\"highway\"=\"bridleway:primary\"];\nway[\"highway\"=\"steps:primary\"];\nway[\"highway\"=\"cycleway:secondary\"];\nway[\"highway\"=\"footway:secondary\"];\nway[\"highway\"=\"path:secondary\"];\nway[\"highway\"=\"pedestrian:secondary\"];\nway[\"highway\"=\"track:secondary\"];\nway[\"highway\"=\"bridleway:secondary\"];\nway[\"highway\"=\"steps:secondary\"];\nway[\"highway\"=\"cycleway:tertiary\"];\nway[\"highway\"=\"footway:tertiary\"];\nway[\"highway\"=\"path:tertiary\"];\nway[\"highway\"=\"pedestrian:tertiary\"];\nway[\"highway\"=\"track:tertiary\"];\nway[\"highway\"=\"bridleway:tertiary\"];\nway[\"highway\"=\"steps:tertiary\"];",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 74.5153,
     "pred_query_raw": "[out:json][bbox:-90,90,-180,180];\nway[\"highway\"=\"cycleway\"];\nway[\"highway\"=\"footway\"];\nway[\"highway\"=\"path\"];\nway[\"highway\"=\"pedestrian\"];\nway[\"highway\"=\"track\"];\nway[\"highway\"=\"bridleway\"];\nway[\"highway\"=\"steps\"];\nway[\"highway\"=\"cycleway:shared\"];\nway[\"highway\"=\"footway:shared\"];\nway[\"highway\"=\"path:shared\"];\nway[\"highway\"=\"pedestrian:shared\"];\nway[\"highway\"=\"track:shared\"];\nway[\"highway\"=\"bridleway:shared\"];\nway[\"highway\"=\"steps:shared\"];\nway[\"highway\"=\"cycleway:both\"];\nway[\"highway\"=\"footway:both\"];\nway[\"highway\"=\"path:both\"];\nway[\"highway\"=\"pedestrian:both\"];\nway[\"highway\"=\"track:both\"];\nway[\"highway\"=\"bridleway:both\"];\nway[\"highway\"=\"steps:both\"];\nway[\"highway\"=\"cycleway:residential\"];\nway[\"highway\"=\"footway:residential\"];\nway[\"highway\"=\"path:residential\"];\nway[\"highway\"=\"pedestrian:residential\"];\nway[\"highway\"=\"track:residential\"];\nway[\"highway\"=\"bridleway:residential\"];\nway[\"highway\"=\"steps:residential\"];\nway[\"highway\"=\"cycleway:unclassified\"];\nway[\"highway\"=\"footway:unclassified\"];\nway[\"highway\"=\"path:unclassified\"];\nway[\"highway\"=\"pedestrian:unclassified\"];\nway[\"highway\"=\"track:unclassified\"];\nway[\"highway\"=\"bridleway:unclassified\"];\nway[\"highway\"=\"steps:unclassified\"];\nway[\"highway\"=\"cycleway:primary\"];\nway[\"highway\"=\"footway:primary\"];\nway[\"highway\"=\"path:primary\"];\nway[\"highway\"=\"pedestrian:primary\"];\nway[\"highway\"=\"track:primary\"];\nway[\"highway\"=\"bridleway:primary\"];\nway[\"highway\"=\"steps:primary\"];\nway[\"highway\"=\"cycleway:secondary\"];\nway[\"highway\"=\"footway:secondary\"];\nway[\"highway\"=\"path:secondary\"];\nway[\"highway\"=\"pedestrian:secondary\"];\nway[\"highway\"=\"track:secondary\"];\nway[\"highway\"=\"bridleway:secondary\"];\nway[\"highway\"=\"steps:secondary\"];\nway[\"highway\"=\"cycleway:tertiary\"];\nway[\"highway\"=\"footway:tertiary\"];\nway[\"highway\"=\"path:tertiary\"];\nway[\"highway\"=\"pedestrian:tertiary\"];\nway[\"highway\"=\"track:tertiary\"];\nway[\"highway\"=\"bridleway:tertiary\"];\nway[\"highway\"=\"steps:tertiary\"];\nway[\"highway\"=\"cycleway:residential\"];\nway[\"highway\"=\"footway:residential\"];\nway[\"highway\"=\"path:residential\"];\nway[\"highway\"=\"pedestrian:residential\"];\nway[\"highway\"=\"track:residential\"];\nway[\"highway\"=\"bridleway:residential\"];\nway[\"highway\"=\"steps:residential\"];\nway[\"highway\"=\"cycleway:unclassified\"];\nway[\"highway\"=\"footway:unclassified\"];\nway[\"highway\"=\"path:unclassified\"];\nway[\"highway\"=\"pedestrian:unclassified\"];\nway[\"highway\"=\"track:unclassified\"];\nway[\"highway\"=\"bridleway:unclassified\"];\nway[\"highway\"=\"steps:unclassified\"];\nway[\"highway\"=\"cycleway:primary\"];\nway[\"highway\"=\"footway:primary\"];\nway[\"highway\"=\"path:primary\"];\nway[\"highway\"=\"pedestrian:primary\"];\nway[\"highway\"=\"track:primary\"];\nway[\"highway\"=\"bridleway:primary\"];\nway[\"highway\"=\"steps:primary\"];\nway[\"highway\"=\"cycleway:secondary\"];\nway[\"highway\"=\"footway:secondary\"];\nway[\"highway\"=\"path:secondary\"];\nway[\"highway\"=\"pedestrian:secondary\"];\nway[\"highway\"=\"track:secondary\"];\nway[\"highway\"=\"bridleway:secondary\"];\nway[\"highway\"=\"steps:secondary\"];\nway[\"highway\"=\"cycleway:tertiary\"];\nway[\"highway\"=\"footway:tertiary\"];\nway[\"highway\"=\"path:tertiary\"];\nway[\"highway\"=\"pedestrian:tertiary\"];\nway[\"highway\"=\"track:tertiary\"];\nway[\"highway\"=\"bridleway:tertiary\"];\nway[\"highway\"=\"steps:tertiary\"];",
     "formalize_ops": [
-      "inject_bbox:91",
-      "reject_garbage:too_long"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 47,
@@ -858,16 +856,16 @@
     "nl": "sand in current view",
     "gold_query": "[out:json][timeout:25];(node[\"natural\"=\"sand\"]({{bbox}});way[\"natural\"=\"sand\"]({{bbox}});relation[\"natural\"=\"sand\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"landuse\"=\"sand\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"landuse\"=\"sand\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"landuse\"=\"sand\"];\nout;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.83,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"landuse\"=\"sand\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 50,
@@ -910,16 +908,16 @@
     "nl": "E-cigarette shops in current view",
     "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"e-cigarette\"]({{bbox}});way[\"shop\"=\"e-cigarette\"]({{bbox}});relation[\"shop\"=\"e-cigarette\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"vending_machine\"][\"amenity:electricity\"=\"yes\"];\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"vending_machine\"][\"amenity:electricity\"=\"yes\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"vending_machine\"][\"amenity:electricity\"=\"yes\"];",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.7138,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"vending_machine\"][\"amenity:electricity\"=\"yes\"];",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 53,
@@ -962,16 +960,16 @@
     "nl": "social facility in current view",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"social_facility\"]({{bbox}});way[\"amenity\"=\"social_facility\"]({{bbox}});relation[\"amenity\"=\"social_facility\"]({{bbox}}););out center;",
     "raw_output": "```\n[out:json][bbox:-90,-180,90,180];\nnode[\"amenity\"=\"social_facility\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-90,-180,90,180];\nnode[\"amenity\"=\"social_facility\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-90,-180,90,180];\nnode[\"amenity\"=\"social_facility\"];\nout;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.4937,
     "pred_query_raw": "[out:json][bbox:-90,-180,90,180];\nnode[\"amenity\"=\"social_facility\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 56,
@@ -1030,16 +1028,16 @@
     "nl": "florist in current view",
     "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"florist\"]({{bbox}});way[\"shop\"=\"florist\"]({{bbox}});relation[\"shop\"=\"florist\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"florist\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"florist\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"florist\"];\nout;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.765,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"florist\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 60,
@@ -1620,16 +1618,16 @@
     "nl": "sports centre in current view",
     "gold_query": "[out:json][timeout:25];(node[\"leisure\"=\"sports_centre\"]({{bbox}});way[\"leisure\"=\"sports_centre\"]({{bbox}});relation[\"leisure\"=\"sports_centre\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-90,-180,90,180];\nnode[\"amenity\"=\"sports_centre\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-90,-180,90,180];\nnode[\"amenity\"=\"sports_centre\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-90,-180,90,180];\nnode[\"amenity\"=\"sports_centre\"];\nout;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.6856,
     "pred_query_raw": "[out:json][bbox:-90,-180,90,180];\nnode[\"amenity\"=\"sports_centre\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 94,
@@ -1672,16 +1670,16 @@
     "nl": "Streets with addr:postcode in current view",
     "gold_query": "[out:xml][timeout:60];(node[~\"^addr:postcode$\"~\".\"][\"highway\"]({{bbox}});way[~\"^addr:postcode$\"~\".\"][\"highway\"]({{bbox}});relation[~\"^addr:postcode$\"~\".\"][\"highway\"]({{bbox}}););(._;>;);out meta qt;",
     "raw_output": "```\n[out:json][bbox:-90,-180,90,180];\nway[addr:postcode][bbox:-90,-180,90,180];\n```",
-    "pred_query": "[out:json][bbox:-90,-180,90,180];\nway[addr:postcode][bbox:-90,-180,90,180]({{bbox}});",
+    "pred_query": "[out:json][bbox:-90,-180,90,180];\nway[addr:postcode][bbox:-90,-180,90,180];",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.8498,
     "pred_query_raw": "[out:json][bbox:-90,-180,90,180];\nway[addr:postcode][bbox:-90,-180,90,180];",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 97,
@@ -1806,15 +1804,14 @@
     "nl": "Places with an admin level of 2 in the current view",
     "gold_query": "[out:json][timeout:1000];(node[\"admin_level\"=\"2\"]({{bbox}});way[\"admin_level\"=\"2\"]({{bbox}});relation[\"admin_level\"=\"2\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "[out:json][bbox:-122.4194,37.7749,-122.0574,37.9899];node[admin_level=2];way[admin_level=2];relation[admin_level=2];area[admin_level=2];(._;>;);out;",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.0574,37.9899];node[admin_level=2]({{bbox}});way[admin_level=2]({{bbox}});relation[admin_level=2]({{bbox}});(._;>;);out;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.0574,37.9899];node[admin_level=2];way[admin_level=2];relation[admin_level=2];(._;>;);out;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 6.927,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.0574,37.9899];node[admin_level=2];way[admin_level=2];relation[admin_level=2];area[admin_level=2];(._;>;);out;",
     "formalize_ops": [
-      "strip_bare_area_stmt:1",
-      "inject_bbox:3"
+      "strip_bare_area_stmt:1"
     ],
     "formalize_changed": true
   },
@@ -1965,16 +1962,16 @@
     "nl": "Do-It-Yourself-stores in current view",
     "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"doityourself\"]({{bbox}});way[\"shop\"=\"doityourself\"]({{bbox}});relation[\"shop\"=\"doityourself\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.0574,37.9899];\nnode[\"amenity\"=\"do-it-yourself\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.0574,37.9899];\nnode[\"amenity\"=\"do-it-yourself\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.0574,37.9899];\nnode[\"amenity\"=\"do-it-yourself\"];\nout;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 7.2085,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.0574,37.9899];\nnode[\"amenity\"=\"do-it-yourself\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 114,
@@ -2016,16 +2013,16 @@
     "nl": "marketplace in current view",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"marketplace\"]({{bbox}});way[\"amenity\"=\"marketplace\"]({{bbox}});relation[\"amenity\"=\"marketplace\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"marketplace\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"marketplace\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"marketplace\"];\nout;",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.1317,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"marketplace\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 117,
@@ -2133,14 +2130,13 @@
     "nl": "Find the changes made by the user id 8392776 from 2018-07-04 06:00:00 to 2018-07-04 11:59:59",
     "gold_query": "[out:xml][timeout:600];(way(uid:8392776)(changed:\"2018-07-04T06:00:00Z\",\"2018-07-04T11:59:59Z\");node(uid:8392776)(changed:\"2018-07-04T06:00:00Z\",\"2018-07-04T11:59:59Z\"););out meta;>;out meta qt;",
     "raw_output": "[out:json][bbox:-180,-90,180,90][timeout:25][maxsize:2500000];\n(\n  way[changeset][user=8392776][timestamp>=\"2018-07-04T06:00:00Z\"][timestamp<=\"2018-07-04T11:59:59Z\"];\n  node[changeset][user=8392776][timestamp>=\"2018-07-04T06:00:00Z\"][timestamp<=\"2018-07-04T11:59:59Z\"];\n);\n(._;>;);out;",
-    "pred_query": "[out:json][bbox:-180,-90,180,90][timeout:25][maxsize:2500000];\n(\n way[changeset][user=8392776][timestamp>=\"2018-07-04T06:00:00Z\"][timestamp<=\"2018-07-04T11:59:59Z\"]({{bbox}});\n node[changeset][user=8392776][timestamp>=\"2018-07-04T06:00:00Z\"][timestamp<=\"2018-07-04T11:59:59Z\"]({{bbox}});\n);\n(._;>;);out;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90][timeout:25][maxsize:2500000];\n(\n way[changeset][user=8392776][timestamp>=\"2018-07-04T06:00:00Z\"][timestamp<=\"2018-07-04T11:59:59Z\"];\n node[changeset][user=8392776][timestamp>=\"2018-07-04T06:00:00Z\"][timestamp<=\"2018-07-04T11:59:59Z\"];\n);\n(._;>;);out;",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 15.3698,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90][timeout:25][maxsize:2500000];\n(\n  way[changeset][user=8392776][timestamp>=\"2018-07-04T06:00:00Z\"][timestamp<=\"2018-07-04T11:59:59Z\"];\n  node[changeset][user=8392776][timestamp>=\"2018-07-04T06:00:00Z\"][timestamp<=\"2018-07-04T11:59:59Z\"];\n);\n(._;>;);out;",
     "formalize_ops": [
-      "inject_bbox:2",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -2220,16 +2216,16 @@
     "nl": "county in current view",
     "gold_query": "[out:json];(node[\"place\"=\"county\"]({{bbox}});way[\"place\"=\"county\"]({{bbox}});relation[\"place\"=\"county\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-90,-180,90,180];\n(way[\"boundary\"=\"administrative\"=\"county\"];node[\"boundary\"=\"administrative\"=\"county\"];);\nout center;\n```",
-    "pred_query": "[out:json][bbox:-90,-180,90,180];\n(way[\"boundary\"=\"administrative\"=\"county\"]({{bbox}});node[\"boundary\"=\"administrative\"=\"county\"]({{bbox}}););\nout center;",
+    "pred_query": "[out:json][bbox:-90,-180,90,180];\n(way[\"boundary\"=\"administrative\"=\"county\"];node[\"boundary\"=\"administrative\"=\"county\"];);\nout center;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.7228,
     "pred_query_raw": "[out:json][bbox:-90,-180,90,180];\n(way[\"boundary\"=\"administrative\"=\"county\"];node[\"boundary\"=\"administrative\"=\"county\"];);\nout center;",
     "formalize_ops": [
-      "inject_bbox:2"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 129,
@@ -2254,16 +2250,16 @@
     "nl": "rail in current view",
     "gold_query": "[out:json][timeout:25];(node[\"railway\"=\"rail\"]({{bbox}});way[\"railway\"=\"rail\"]({{bbox}});relation[\"railway\"=\"rail\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-90,-180,90,180];\nway[railway][railway~\"^(rail|tram|subway|light_rail)$\"];\n```",
-    "pred_query": "[out:json][bbox:-90,-180,90,180];\nway[railway][railway~\"^(rail|tram|subway|light_rail)$\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-90,-180,90,180];\nway[railway][railway~\"^(rail|tram|subway|light_rail)$\"];",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.7085,
     "pred_query_raw": "[out:json][bbox:-90,-180,90,180];\nway[railway][railway~\"^(rail|tram|subway|light_rail)$\"];",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 131,
@@ -2342,16 +2338,16 @@
     "nl": "hairdresser in current view",
     "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"hairdresser\"]({{bbox}});way[\"shop\"=\"hairdresser\"]({{bbox}});relation[\"shop\"=\"hairdresser\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"hairdresser\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"hairdresser\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"hairdresser\"];\nout;",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.7441,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"hairdresser\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 136,
@@ -2568,16 +2564,16 @@
     "nl": "All benches without backrests and material tags in current area in current view",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"bench\"][\"backrest\"!~\".*\"]({{bbox}});way[\"amenity\"=\"bench\"][\"backrest\"!~\".*\"]({{bbox}});node[\"amenity\"=\"bench\"][\"material\"!~\".*\"]({{bbox}});way[\"amenity\"=\"bench\"][\"material\"!~\".*\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"bench\"][\"backrests\"=\"no\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"bench\"][\"backrests\"=\"no\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"bench\"][\"backrests\"=\"no\"];\nout;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.6849,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"bench\"][\"backrests\"=\"no\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 149,
@@ -2601,16 +2597,16 @@
     "nl": "Entities with the name Zara in current view",
     "gold_query": "[out:json][timeout:25];(node[\"name\"=\"Zara\"]({{bbox}});way[\"name\"=\"Zara\"]({{bbox}});relation[\"name\"=\"Zara\"]({{bbox}});<;);out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-90,90,-180,180];\nnode[\"name\"=\"Zara\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-90,90,-180,180];\nnode[\"name\"=\"Zara\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-90,90,-180,180];\nnode[\"name\"=\"Zara\"];\nout;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 2.8836,
     "pred_query_raw": "[out:json][bbox:-90,90,-180,180];\nnode[\"name\"=\"Zara\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 151,
@@ -2793,16 +2789,16 @@
     "nl": "building without levels and parts in the current view",
     "gold_query": "[out:json][timeout:25];(way[\"building\"][\"building:levels\"!~\".*\"][\"building:parts\"!~\".*\"]({{bbox}});relation[\"building\"][\"building:levels\"!~\".*\"][\"building:parts\"!~\".*\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"building\"=\"yes\"][\"levels\"=\"0\"][\"part\"=\"no\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"building\"=\"yes\"][\"levels\"=\"0\"][\"part\"=\"no\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"building\"=\"yes\"][\"levels\"=\"0\"][\"part\"=\"no\"];\nout;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.5057,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"building\"=\"yes\"][\"levels\"=\"0\"][\"part\"=\"no\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 162,
@@ -2861,16 +2857,16 @@
     "nl": "alcohol shops in current view",
     "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"alcohol\"]({{bbox}});way[\"shop\"=\"alcohol\"]({{bbox}});relation[\"shop\"=\"alcohol\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"alcohol\"][\"shop\"=\"yes\"];\nout body;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"alcohol\"][\"shop\"=\"yes\"]({{bbox}});\nout body;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"alcohol\"][\"shop\"=\"yes\"];\nout body;",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.2085,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"alcohol\"][\"shop\"=\"yes\"];\nout body;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 166,
@@ -3056,16 +3052,16 @@
     "nl": "vineyard in current view",
     "gold_query": "[out:json][timeout:25];(node[\"landuse\"=\"vineyard\"]({{bbox}});way[\"landuse\"=\"vineyard\"]({{bbox}});relation[\"landuse\"=\"vineyard\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"landuse\"=\"vineyard\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"landuse\"=\"vineyard\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"landuse\"=\"vineyard\"];\nout;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 2.7735,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"landuse\"=\"vineyard\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 177,
@@ -3479,16 +3475,16 @@
     "nl": "Parking lots in current view that have space for wheelchair",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"parking\"][\"wheelchair\"=\"yes\"]({{bbox}});way[\"amenity\"=\"parking\"][\"wheelchair\"=\"yes\"]({{bbox}});relation[\"amenity\"=\"parking\"][\"wheelchair\"=\"yes\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"parking\"][\"wheelchair=yes\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"parking\"][\"wheelchair=yes\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"parking\"][\"wheelchair=yes\"];\nout;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.7539,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"parking\"][\"wheelchair=yes\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 201,
@@ -3585,7 +3581,7 @@
     "nl": "Show every water, bay, strait and reef at the coordinates (37.999122,-121.949074,38.128907,-121.576962)",
     "gold_query": "(way[\"natural\"~\"water|bay|strait|reef\"](37.999122,-121.949074,38.128907,-121.576962);relation[\"natural\"~\"water|bay|strait|reef\"](37.999122,-121.949074,38.128907,-121.576962););(._;>;);out;",
     "raw_output": "```\n[out:json][bbox:37.999122,-121.949074,38.128907,-121.576962];\n(\n  node[\"water\"=\"lake\" or \"water\"=\"river\" or \"water\"=\"stream\" or \"water\"=\"canal\" or \"water\"=\"ocean\" or \"water\"=\"sea\" or \"water\"=\"pond\" or \"water\"=\"lake\" or \"water\"=\"bay\" or \"water\"=\"strait\" or \"water\"=\"reef\"];\n  way[\"water\"=\"lake\" or \"water\"=\"river\" or \"water\"=\"stream\" or \"water\"=\"canal\" or \"water\"=\"ocean\" or \"water\"=\"sea\" or \"water\"=\"pond\" or \"water\"=\"lake\" or \"water\"=\"bay\" or \"water\"=\"strait\" or \"water\"=\"reef\"];\n  relation[\"water\"=\"lake\" or \"water\"=\"river\" or \"water\"=\"stream\" or \"water\"=\"canal\" or \"water\"=\"ocean\" or \"water\"=\"sea\" or \"water\"=\"pond\" or \"water\"=\"lake\" or \"water\"=\"bay\" or \"water\"=\"strait\" or \"water\"=\"reef\"];\n);\nout body qt;\n```",
-    "pred_query": "[out:json][bbox:37.999122,-121.949074,38.128907,-121.576962];\n(\n node[\"water\"=\"lake\" or \"water\"=\"river\" or \"water\"=\"stream\" or \"water\"=\"canal\" or \"water\"=\"ocean\" or \"water\"=\"sea\" or \"water\"=\"pond\" or \"water\"=\"lake\" or \"water\"=\"bay\" or \"water\"=\"strait\" or \"water\"=\"reef\"]({{bbox}});\n way[\"water\"=\"lake\" or \"water\"=\"river\" or \"water\"=\"stream\" or \"water\"=\"canal\" or \"water\"=\"ocean\" or \"water\"=\"sea\" or \"water\"=\"pond\" or \"water\"=\"lake\" or \"water\"=\"bay\" or \"water\"=\"strait\" or \"water\"=\"reef\"]({{bbox}});\n relation[\"water\"=\"lake\" or \"water\"=\"river\" or \"water\"=\"stream\" or \"water\"=\"canal\" or \"water\"=\"ocean\" or \"water\"=\"sea\" or \"water\"=\"pond\" or \"water\"=\"lake\" or \"water\"=\"bay\" or \"water\"=\"strait\" or \"water\"=\"reef\"]({{bbox}});\n);\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:37.999122,-121.949074,38.128907,-121.576962];\n(\n node[\"water\"=\"lake\" or \"water\"=\"river\" or \"water\"=\"stream\" or \"water\"=\"canal\" or \"water\"=\"ocean\" or \"water\"=\"sea\" or \"water\"=\"pond\" or \"water\"=\"lake\" or \"water\"=\"bay\" or \"water\"=\"strait\" or \"water\"=\"reef\"];\n way[\"water\"=\"lake\" or \"water\"=\"river\" or \"water\"=\"stream\" or \"water\"=\"canal\" or \"water\"=\"ocean\" or \"water\"=\"sea\" or \"water\"=\"pond\" or \"water\"=\"lake\" or \"water\"=\"bay\" or \"water\"=\"strait\" or \"water\"=\"reef\"];\n relation[\"water\"=\"lake\" or \"water\"=\"river\" or \"water\"=\"stream\" or \"water\"=\"canal\" or \"water\"=\"ocean\" or \"water\"=\"sea\" or \"water\"=\"pond\" or \"water\"=\"lake\" or \"water\"=\"bay\" or \"water\"=\"strait\" or \"water\"=\"reef\"];\n);\nout; >;\nout skel qt;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
@@ -3593,7 +3589,6 @@
     "pred_query_raw": "[out:json][bbox:37.999122,-121.949074,38.128907,-121.576962];\n(\n  node[\"water\"=\"lake\" or \"water\"=\"river\" or \"water\"=\"stream\" or \"water\"=\"canal\" or \"water\"=\"ocean\" or \"water\"=\"sea\" or \"water\"=\"pond\" or \"water\"=\"lake\" or \"water\"=\"bay\" or \"water\"=\"strait\" or \"water\"=\"reef\"];\n  way[\"water\"=\"lake\" or \"water\"=\"river\" or \"water\"=\"stream\" or \"water\"=\"canal\" or \"water\"=\"ocean\" or \"water\"=\"sea\" or \"water\"=\"pond\" or \"water\"=\"lake\" or \"water\"=\"bay\" or \"water\"=\"strait\" or \"water\"=\"reef\"];\n  relation[\"water\"=\"lake\" or \"water\"=\"river\" or \"water\"=\"stream\" or \"water\"=\"canal\" or \"water\"=\"ocean\" or \"water\"=\"sea\" or \"water\"=\"pond\" or \"water\"=\"lake\" or \"water\"=\"bay\" or \"water\"=\"strait\" or \"water\"=\"reef\"];\n);\nout body qt;",
     "formalize_ops": [
       "ensure_recurse_out",
-      "inject_bbox:3",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -3603,16 +3598,16 @@
     "nl": "Places of worship within the coordinates -90, -180, -48, 180",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"place_of_worship\"](-90,-180,-48,180);way[\"amenity\"=\"place_of_worship\"](-90,-180,-48,180););out;>;out skel qt;",
     "raw_output": "[out:json][bbox:-90,-180,-48,180];\nnode[\"amenity\"=\"place_of_worship\"];\nway[\"amenity\"=\"place_of_worship\"];\nrelation[\"amenity\"=\"place_of_worship\"];\nprint;",
-    "pred_query": "[out:json][bbox:-90,-180,-48,180];\nnode[\"amenity\"=\"place_of_worship\"]({{bbox}});\nway[\"amenity\"=\"place_of_worship\"]({{bbox}});\nrelation[\"amenity\"=\"place_of_worship\"]({{bbox}});\nprint;",
+    "pred_query": "[out:json][bbox:-90,-180,-48,180];\nnode[\"amenity\"=\"place_of_worship\"];\nway[\"amenity\"=\"place_of_worship\"];\nrelation[\"amenity\"=\"place_of_worship\"];\nprint;",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.5529,
     "pred_query_raw": "[out:json][bbox:-90,-180,-48,180];\nnode[\"amenity\"=\"place_of_worship\"];\nway[\"amenity\"=\"place_of_worship\"];\nrelation[\"amenity\"=\"place_of_worship\"];\nprint;",
     "formalize_ops": [
-      "inject_bbox:3"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 208,
@@ -3775,16 +3770,16 @@
     "nl": "Places tagged with a name only in speific languages in current view",
     "gold_query": "[out:json][timeout:25];((node[~\"^name:.*$\"~\".\"]({{bbox}});-node[~\"^name$\"~\".\"]({{bbox}}););(way[~\"^name:.*$\"~\".\"]({{bbox}});-way[~\"^name$\"~\".\"]({{bbox}}););(relation[~\"^name:.*$\"~\".\"]({{bbox}});-relation[~\"^name$\"~\".\"]({{bbox}});););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"name\"][name~\"^[a-zA-Z\\s]+$\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"name\"][name~\"^[a-zA-Z\\s]({{bbox}})+$\"];\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"name\"][name~\"^[a-zA-Z\\s]+$\"];\nout;",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.4423,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"name\"][name~\"^[a-zA-Z\\s]+$\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 218,
@@ -4057,16 +4052,16 @@
     "nl": "sewing shops in current view",
     "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"sewing\"]({{bbox}});way[\"shop\"=\"sewing\"]({{bbox}});relation[\"shop\"=\"sewing\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"sewing_shop\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"sewing_shop\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"sewing_shop\"];\nout;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.1415,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"sewing_shop\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 234,
@@ -4140,16 +4135,16 @@
     "nl": "Shelters in current view",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"shelter\"]({{bbox}});way[\"amenity\"=\"shelter\"]({{bbox}});relation[\"amenity\"=\"shelter\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"shelter\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"shelter\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"shelter\"];\nout;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.4086,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"shelter\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 239,
@@ -4223,31 +4218,30 @@
     "nl": "playgrounds with a seesaw in current view",
     "gold_query": "[out:json];area[\"leisure\"=\"playground\"]({{bbox}})->.a;out qt;(node[\"playground\"=\"seesaw\"](area.a););out qt;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"playground\"][\"seesaw\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"playground\"][\"seesaw\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"playground\"][\"seesaw\"];\nout;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.2633,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"playground\"][\"seesaw\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 244,
     "nl": "corridors in current view",
     "gold_query": "[out:json][timeout:25];(node[\"highway\"=\"corridor\"]({{bbox}});way[\"highway\"=\"corridor\"]({{bbox}});relation[\"highway\"=\"corridor\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nway[\"highway\"~\"corridor\"];\nout body;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nway[\"highway\"~\"corridor\"]({{bbox}});\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nway[\"highway\"~\"corridor\"];\nout; >;\nout skel qt;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 2.9756,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nway[\"highway\"~\"corridor\"];\nout body;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:1"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -4345,30 +4339,29 @@
     "nl": "citywalls in current view",
     "gold_query": "[out:json][timeout:25];(node[\"historic\"=\"citywalls\"]({{bbox}});way[\"historic\"=\"citywalls\"]({{bbox}});relation[\"historic\"=\"citywalls\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-90,-180,90,180];\nway[\"name\"~\"city wall\"][natural=\"wall\"];\n```",
-    "pred_query": "[out:json][bbox:-90,-180,90,180];\nway[\"name\"~\"city wall\"][natural=\"wall\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-90,-180,90,180];\nway[\"name\"~\"city wall\"][natural=\"wall\"];",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.7597,
     "pred_query_raw": "[out:json][bbox:-90,-180,90,180];\nway[\"name\"~\"city wall\"][natural=\"wall\"];",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 251,
     "nl": "Forests in the current view as well as orchards in the current view",
     "gold_query": "[out:json][timeout:25];(node[\"natural\"=\"wood\"]({{bbox}});way[\"natural\"=\"wood\"]({{bbox}});relation[\"natural\"=\"wood\"]({{bbox}}););out;>;out skel qt;(node[\"landuse\"=\"orchard\"]({{bbox}});way[\"landuse\"=\"orchard\"]({{bbox}});relation[\"landuse\"=\"orchard\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\n(\n  way[\"landuse\"=\"forest\"];\n  way[\"landuse\"=\"orchard\"];\n);\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n way[\"landuse\"=\"forest\"]({{bbox}});\n way[\"landuse\"=\"orchard\"]({{bbox}});\n);",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n way[\"landuse\"=\"forest\"];\n way[\"landuse\"=\"orchard\"];\n);",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 6.0584,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\n(\n  way[\"landuse\"=\"forest\"];\n  way[\"landuse\"=\"orchard\"];\n);",
     "formalize_ops": [
-      "inject_bbox:2",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -4921,16 +4914,16 @@
     "nl": "highway with a bus stop in current view",
     "gold_query": "[out:json];(node[\"highway\"=\"bus_stop\"]({{bbox}});node[\"public_transport\"=\"station\"]({{bbox}});node[\"public_transport\"=\"stop_position\"]({{bbox}});node[\"public_transport\"=\"platform\"]({{bbox}}););out;>;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"bus_stop\"];);out;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"bus_stop\"]({{bbox}}););out;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"bus_stop\"];);out;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.6735,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"bus_stop\"];);out;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 284,
@@ -5025,16 +5018,16 @@
     "nl": "All convenience stores in the current view",
     "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"convenience\"]({{bbox}});way[\"shop\"=\"convenience\"]({{bbox}});relation[\"shop\"=\"convenience\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"convenience_store\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"convenience_store\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"convenience_store\"];\nout;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.6027,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"convenience_store\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 290,
@@ -5093,14 +5086,13 @@
     "nl": "places with a given name that are marked as highways, places, tourism, emergency or leisure spots, or amenities or shops but do not have any tags in the selected window",
     "gold_query": "[out:json][timeout:25];(node[\"name\"~\".*\"][\"highway\"!~\".\"][\"tourism\"!~\".\"][\"emergency\"!~\".\"][\"place\"!~\".\"][\"amenity\"!~\".*\"][\"leisure\"!~\".*\"][\"shop\"!~\".*\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\n(\n  node[\"name\"=\"YourName\"][\"highway\"];\n  node[\"name\"=\"YourName\"][\"place\"];\n  node[\"name\"=\"YourName\"][\"tourism\"];\n  node[\"name\"=\"YourName\"][\"emergency\"];\n  node[\"name\"=\"YourName\"][\"leisure\"];\n  node[\"name\"=\"YourName\"][\"amenity\"];\n  node[\"name\"=\"YourName\"][\"shop\"];\n);\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n node[\"name\"=\"YourName\"][\"highway\"]({{bbox}});\n node[\"name\"=\"YourName\"][\"place\"]({{bbox}});\n node[\"name\"=\"YourName\"][\"tourism\"]({{bbox}});\n node[\"name\"=\"YourName\"][\"emergency\"]({{bbox}});\n node[\"name\"=\"YourName\"][\"leisure\"]({{bbox}});\n node[\"name\"=\"YourName\"][\"amenity\"]({{bbox}});\n node[\"name\"=\"YourName\"][\"shop\"]({{bbox}});\n);\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n node[\"name\"=\"YourName\"][\"highway\"];\n node[\"name\"=\"YourName\"][\"place\"];\n node[\"name\"=\"YourName\"][\"tourism\"];\n node[\"name\"=\"YourName\"][\"emergency\"];\n node[\"name\"=\"YourName\"][\"leisure\"];\n node[\"name\"=\"YourName\"][\"amenity\"];\n node[\"name\"=\"YourName\"][\"shop\"];\n);\nout;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 9.5681,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\n(\n  node[\"name\"=\"YourName\"][\"highway\"];\n  node[\"name\"=\"YourName\"][\"place\"];\n  node[\"name\"=\"YourName\"][\"tourism\"];\n  node[\"name\"=\"YourName\"][\"emergency\"];\n  node[\"name\"=\"YourName\"][\"leisure\"];\n  node[\"name\"=\"YourName\"][\"amenity\"];\n  node[\"name\"=\"YourName\"][\"shop\"];\n);\nout;",
     "formalize_ops": [
-      "inject_bbox:7",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -5126,16 +5118,16 @@
     "nl": "cycleways and other designated bicycle paths in the bbox that are tagged with a width",
     "gold_query": "[out:json][timeout:25];((node[\"highway\"=\"cycleway\"][\"width\"]({{bbox}});way[\"highway\"=\"cycleway\"][\"width\"]({{bbox}});relation[\"highway\"=\"cycleway\"][\"width\"]({{bbox}}););(node[\"bicycle\"=\"designated\"][\"width\"]({{bbox}});way[\"bicycle\"=\"designated\"][\"width\"]({{bbox}});relation[\"bicycle\"=\"designated\"][\"width\"]({{bbox}});););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nway[\"highway\"=\"cycleway\"|\"cycleway:right\"|\"cycleway:left\"|\"cycleway:both\"];\nway[\"width\"];\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nway[\"highway\"=\"cycleway\"|\"cycleway:right\"|\"cycleway:left\"|\"cycleway:both\"]({{bbox}});\nway[\"width\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nway[\"highway\"=\"cycleway\"|\"cycleway:right\"|\"cycleway:left\"|\"cycleway:both\"];\nway[\"width\"];",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 6.227,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nway[\"highway\"=\"cycleway\"|\"cycleway:right\"|\"cycleway:left\"|\"cycleway:both\"];\nway[\"width\"];",
     "formalize_ops": [
-      "inject_bbox:2"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 296,
@@ -5438,32 +5430,32 @@
     "nl": "Quarries in current view",
     "gold_query": "[out:json][timeout:25];(node[\"landuse\"=\"quarry\"]({{bbox}});way[\"landuse\"=\"quarry\"]({{bbox}});relation[\"landuse\"=\"quarry\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"landuse\"=\"quarry\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"landuse\"=\"quarry\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"landuse\"=\"quarry\"];\nout;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.3116,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"landuse\"=\"quarry\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 314,
     "nl": "primary in current view",
     "gold_query": "[out:json];(node[\"highway\"=\"primary\"]({{bbox}});way[\"highway\"=\"primary\"]({{bbox}});relation[\"highway\"=\"primary\"]({{bbox}}););(._;>;);out;>;",
     "raw_output": "```\n[out:json][bbox:-90,-180,90,180];\nway[\"highway\"=\"primary\"];\n```",
-    "pred_query": "[out:json][bbox:-90,-180,90,180];\nway[\"highway\"=\"primary\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-90,-180,90,180];\nway[\"highway\"=\"primary\"];",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.4906,
     "pred_query_raw": "[out:json][bbox:-90,-180,90,180];\nway[\"highway\"=\"primary\"];",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 315,
@@ -5804,16 +5796,16 @@
     "nl": "participation in the current view",
     "gold_query": "[out:json][timeout:25];(node[\"provides\"~\"participation\"]({{bbox}});way[\"provides\"~\"participation\"]({{bbox}});relation[\"provides\"~\"participation\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```overpass\n[out:json][bbox:-90,-180,90,180];\nnode[amenity=place_of_worship];\nnode[amenity=place_of_worship][religion=christian];\nnode[amenity=place_of_worship][religion=islamic];\nnode[amenity=place_of_worship][religion=jewish];\nnode[amenity=place_of_worship][religion=other];\nnode[amenity=place_of_worship][religion=unknown];\nnode[amenity=place_of_worship][religion=christian][amenity=place_of_worship];\nnode[amenity=place_of_worship][religion=islamic][amenity=place_of_worship];\nnode[amenity=place_of_worship][religion=jewish][amenity=place_of_worship];\nnode[amenity=place_of_worship][religion=other][amenity=place_of_worship];\nnode[amenity=place_of_worship][religion=unknown][amenity=place_of_worship];\n```",
-    "pred_query": "[out:json][bbox:-90,-180,90,180];\nnode[amenity=place_of_worship]({{bbox}});\nnode[amenity=place_of_worship][religion=christian]({{bbox}});\nnode[amenity=place_of_worship][religion=islamic]({{bbox}});\nnode[amenity=place_of_worship][religion=jewish]({{bbox}});\nnode[amenity=place_of_worship][religion=other]({{bbox}});\nnode[amenity=place_of_worship][religion=unknown]({{bbox}});\nnode[amenity=place_of_worship][religion=christian][amenity=place_of_worship]({{bbox}});\nnode[amenity=place_of_worship][religion=islamic][amenity=place_of_worship]({{bbox}});\nnode[amenity=place_of_worship][religion=jewish][amenity=place_of_worship]({{bbox}});\nnode[amenity=place_of_worship][religion=other][amenity=place_of_worship]({{bbox}});\nnode[amenity=place_of_worship][religion=unknown][amenity=place_of_worship]({{bbox}});",
+    "pred_query": "[out:json][bbox:-90,-180,90,180];\nnode[amenity=place_of_worship];\nnode[amenity=place_of_worship][religion=christian];\nnode[amenity=place_of_worship][religion=islamic];\nnode[amenity=place_of_worship][religion=jewish];\nnode[amenity=place_of_worship][religion=other];\nnode[amenity=place_of_worship][religion=unknown];\nnode[amenity=place_of_worship][religion=christian][amenity=place_of_worship];\nnode[amenity=place_of_worship][religion=islamic][amenity=place_of_worship];\nnode[amenity=place_of_worship][religion=jewish][amenity=place_of_worship];\nnode[amenity=place_of_worship][religion=other][amenity=place_of_worship];\nnode[amenity=place_of_worship][religion=unknown][amenity=place_of_worship];",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 19.3478,
     "pred_query_raw": "[out:json][bbox:-90,-180,90,180];\nnode[amenity=place_of_worship];\nnode[amenity=place_of_worship][religion=christian];\nnode[amenity=place_of_worship][religion=islamic];\nnode[amenity=place_of_worship][religion=jewish];\nnode[amenity=place_of_worship][religion=other];\nnode[amenity=place_of_worship][religion=unknown];\nnode[amenity=place_of_worship][religion=christian][amenity=place_of_worship];\nnode[amenity=place_of_worship][religion=islamic][amenity=place_of_worship];\nnode[amenity=place_of_worship][religion=jewish][amenity=place_of_worship];\nnode[amenity=place_of_worship][religion=other][amenity=place_of_worship];\nnode[amenity=place_of_worship][religion=unknown][amenity=place_of_worship];",
     "formalize_ops": [
-      "inject_bbox:11"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 335,
@@ -5854,15 +5846,14 @@
     "nl": "hedge in current view",
     "gold_query": "[out:json][timeout:25];(node[\"barrier\"=\"hedge\"]({{bbox}});way[\"barrier\"=\"hedge\"]({{bbox}});relation[\"barrier\"=\"hedge\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"landuse\"=\"hedge\"];way[\"landuse\"=\"hedge\"];relation[\"landuse\"=\"hedge\"];);out body;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"landuse\"=\"hedge\"]({{bbox}});way[\"landuse\"=\"hedge\"]({{bbox}});relation[\"landuse\"=\"hedge\"]({{bbox}}););\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"landuse\"=\"hedge\"];way[\"landuse\"=\"hedge\"];relation[\"landuse\"=\"hedge\"];);\nout; >;\nout skel qt;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.4262,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"landuse\"=\"hedge\"];way[\"landuse\"=\"hedge\"];relation[\"landuse\"=\"hedge\"];);out body;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:3"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -5922,14 +5913,13 @@
     "nl": "park, garden or meadow in the current view",
     "gold_query": "[out:json][timeout:25];(way[\"leisure\"=\"park\"][\"name\"]({{bbox}});way[\"leisure\"=\"garden\"][\"name\"]({{bbox}});way[\"landuse\"=\"meadow\"][\"name\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\n(\n  node[\"leisure=park\"];\n  node[\"leisure=garden\"];\n  node[\"leisure=meadow\"];\n);\nout center;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n node[\"leisure=park\"]({{bbox}});\n node[\"leisure=garden\"]({{bbox}});\n node[\"leisure=meadow\"]({{bbox}});\n);\nout center;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n node[\"leisure=park\"];\n node[\"leisure=garden\"];\n node[\"leisure=meadow\"];\n);\nout center;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 8.5816,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\n(\n  node[\"leisure=park\"];\n  node[\"leisure=garden\"];\n  node[\"leisure=meadow\"];\n);\nout center;",
     "formalize_ops": [
-      "inject_bbox:3",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -5939,32 +5929,32 @@
     "nl": "Video games shops in current view",
     "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"video_games\"]({{bbox}});way[\"shop\"=\"video_games\"]({{bbox}});relation[\"shop\"=\"video_games\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"video_game_shop\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"video_game_shop\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"video_game_shop\"];\nout;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.6318,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"video_game_shop\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 343,
     "nl": "bench in the current view",
     "gold_query": "[out:json][timeout:250];(node[\"amenity\"=\"bench\"][\"name\"]({{bbox}});way[\"amenity\"=\"bench\"][\"name\"]({{bbox}});relation[\"amenity\"=\"bench\"][\"name\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-90,90,-180,180];\nnode[\"amenity\"=\"bench\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-90,90,-180,180];\nnode[\"amenity\"=\"bench\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-90,90,-180,180];\nnode[\"amenity\"=\"bench\"];\nout;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 2.9113,
     "pred_query_raw": "[out:json][bbox:-90,90,-180,180];\nnode[\"amenity\"=\"bench\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 344,
@@ -6163,31 +6153,30 @@
     "nl": "bicycle ways in current view",
     "gold_query": "[out:json];(relation[\"route\"=\"bicycle\"]({{bbox}});way[\"highway\"=\"cycleway\"]({{bbox}});way[\"highway\"=\"path\"][\"bicycle\"=\"designated\"]({{bbox}});way[\"highway\"!=\"cycleway\"][~\"^cycleway\"~\"lane$\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-90,-180,90,180];\nway[\"highway\"=\"cycleway\"];\n```",
-    "pred_query": "[out:json][bbox:-90,-180,90,180];\nway[\"highway\"=\"cycleway\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-90,-180,90,180];\nway[\"highway\"=\"cycleway\"];",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.3593,
     "pred_query_raw": "[out:json][bbox:-90,-180,90,180];\nway[\"highway\"=\"cycleway\"];",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 356,
     "nl": "Easy to intermediate mountain bike trails in current view",
     "gold_query": "[out:json][timeout:25];(node[\"mtb:scale\"~\"0|1|2|3\"]({{bbox}});way[\"mtb:scale\"~\"0|1|2|3\"]({{bbox}});relation[\"mtb:scale\"~\"0|1|2|3\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(way[\"highway\"=\"cycleway\"][\"surface\"=\"paved\"][\"grade\"<=2];node[\"highway\"=\"cycleway\"][\"surface\"=\"paved\"][\"grade\"<=2];);out;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(way[\"highway\"=\"cycleway\"][\"surface\"=\"paved\"][\"grade\"<=2]({{bbox}});node[\"highway\"=\"cycleway\"][\"surface\"=\"paved\"][\"grade\"<=2]({{bbox}}););\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(way[\"highway\"=\"cycleway\"][\"surface\"=\"paved\"][\"grade\"<=2];node[\"highway\"=\"cycleway\"][\"surface\"=\"paved\"][\"grade\"<=2];);\nout; >;\nout skel qt;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 6.892,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(way[\"highway\"=\"cycleway\"][\"surface\"=\"paved\"][\"grade\"<=2];node[\"highway\"=\"cycleway\"][\"surface\"=\"paved\"][\"grade\"<=2];);out;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:2"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -6196,16 +6185,16 @@
     "nl": "Atms and banks with Atms in current view",
     "gold_query": "[out:csv(::id,::lat,::lon,\"operator\")][timeout:25];(node[\"amenity\"=\"atm\"]({{bbox}});node[\"amenity\"=\"bank\"][\"atm\"=\"yes\"]({{bbox}}););out;out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"atm\"];\nnode[\"amenity\"=\"bank\"];\nnode[\"atm\"=\"yes\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"atm\"]({{bbox}});\nnode[\"amenity\"=\"bank\"]({{bbox}});\nnode[\"atm\"=\"yes\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"atm\"];\nnode[\"amenity\"=\"bank\"];\nnode[\"atm\"=\"yes\"];\nout;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.9331,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"atm\"];\nnode[\"amenity\"=\"bank\"];\nnode[\"atm\"=\"yes\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:3"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 358,
@@ -6248,16 +6237,16 @@
     "nl": "Residential area in current view",
     "gold_query": "[date:\"2017-01-00T00:00:00Z\"];(relation[\"landuse\"=\"residential\"]({{bbox}});way[\"landuse\"=\"residential\"]({{bbox}});node[\"landuse\"=\"residential\"]({{bbox}}););out meta qt geom;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];node[\"landuse\"=\"residential\"];out;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];node[\"landuse\"=\"residential\"]({{bbox}});out;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];node[\"landuse\"=\"residential\"];out;",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.4836,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];node[\"landuse\"=\"residential\"];out;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 361,
@@ -6331,16 +6320,16 @@
     "nl": "Objects intended for Muslims in current view",
     "gold_query": "[out:json][timeout:25];(node[\"religion\"=\"muslim\"]({{bbox}});way[\"religion\"=\"muslim\"]({{bbox}});relation[\"religion\"=\"muslim\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"mosque\"];\nway[\"amenity\"=\"mosque\"];\nrelation[\"amenity\"=\"mosque\"];\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"mosque\"]({{bbox}});\nway[\"amenity\"=\"mosque\"]({{bbox}});\nrelation[\"amenity\"=\"mosque\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"mosque\"];\nway[\"amenity\"=\"mosque\"];\nrelation[\"amenity\"=\"mosque\"];",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 6.3117,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"mosque\"];\nway[\"amenity\"=\"mosque\"];\nrelation[\"amenity\"=\"mosque\"];",
     "formalize_ops": [
-      "inject_bbox:3"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 366,
@@ -6507,14 +6496,13 @@
     "nl": "Places not within a 100m radius of a road, street or path in current view",
     "gold_query": "[out:json][bbox:{{bbox}}][timeout:800];node[place]->.places;way[highway]->.highways;node.places(around.highways:100)->.reachablePlaces;(.places; - .reachablePlaces;);out geom meta;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(\n  way[highway][name][area=0];\n  node[highway][name][area=0];\n  relation[highway][name][area=0];\n);\n(\n  way[highway][name][area=0][!highway][!name][!area];\n  node[highway][name][area=0][!highway][!name][!area];\n  relation[highway][name][area=0][!highway][!name][!area];\n);\n-;\nout center;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(\n way[highway][name][area=0]({{bbox}});\n node[highway][name][area=0]({{bbox}});\n relation[highway][name][area=0]({{bbox}});\n);\n(\n way[highway][name][area=0][!highway][!name][!area]({{bbox}});\n node[highway][name][area=0][!highway][!name][!area]({{bbox}});\n relation[highway][name][area=0][!highway][!name][!area]({{bbox}});\n);\n-;\nout center;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(\n way[highway][name][area=0];\n node[highway][name][area=0];\n relation[highway][name][area=0];\n);\n(\n way[highway][name][area=0][!highway][!name][!area];\n node[highway][name][area=0][!highway][!name][!area];\n relation[highway][name][area=0][!highway][!name][!area];\n);\n-;\nout center;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 12.9912,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(\n  way[highway][name][area=0];\n  node[highway][name][area=0];\n  relation[highway][name][area=0];\n);\n(\n  way[highway][name][area=0][!highway][!name][!area];\n  node[highway][name][area=0][!highway][!name][!area];\n  relation[highway][name][area=0][!highway][!name][!area];\n);\n-;\nout center;",
     "formalize_ops": [
-      "inject_bbox:6",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -6542,15 +6530,14 @@
     "nl": "hiking route in current view",
     "gold_query": "[out:json][timeout:25];(node[\"route\"=\"hiking\"]({{bbox}});way[\"route\"=\"hiking\"]({{bbox}});relation[\"route\"=\"hiking\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(way[\"highway\"=\"path\" or \"highway\"=\"footway\" or \"highway\"=\"cycleway\" or \"highway\"=\"pedestrian\"];node(w););out body;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(way[\"highway\"=\"path\" or \"highway\"=\"footway\" or \"highway\"=\"cycleway\" or \"highway\"=\"pedestrian\"]({{bbox}});node(w););\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(way[\"highway\"=\"path\" or \"highway\"=\"footway\" or \"highway\"=\"cycleway\" or \"highway\"=\"pedestrian\"];node(w););\nout; >;\nout skel qt;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 9.2817,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(way[\"highway\"=\"path\" or \"highway\"=\"footway\" or \"highway\"=\"cycleway\" or \"highway\"=\"pedestrian\"];node(w););out body;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:1"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -6685,16 +6672,16 @@
     "nl": "clock in current view",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"clock\"]({{bbox}});way[\"amenity\"=\"clock\"]({{bbox}});relation[\"amenity\"=\"clock\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```overpass\n[out:json][bbox:-180,-90,180,90];\nnode[amenity=clock];\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[amenity=clock]({{bbox}});",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[amenity=clock];",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.7969,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[amenity=clock];",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 386,
@@ -7054,15 +7041,14 @@
     "nl": "surface of a feature made of cobblestones in current view",
     "gold_query": "[out:json][timeout:25];(node[\"surface=cobblestone\"]({{bbox}});way[\"surface\"]({{bbox}});relation[\"surface=cobblestone\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"surface\"=\"cobblestone\"];way[\"surface\"=\"cobblestone\"];relation[\"surface\"=\"cobblestone\"];);out;",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"surface\"=\"cobblestone\"]({{bbox}});way[\"surface\"=\"cobblestone\"]({{bbox}});relation[\"surface\"=\"cobblestone\"]({{bbox}}););\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"surface\"=\"cobblestone\"];way[\"surface\"=\"cobblestone\"];relation[\"surface\"=\"cobblestone\"];);\nout; >;\nout skel qt;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.657,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"surface\"=\"cobblestone\"];way[\"surface\"=\"cobblestone\"];relation[\"surface\"=\"cobblestone\"];);out;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:3"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -7192,16 +7178,16 @@
     "nl": "Art galleries in current view",
     "gold_query": "[out:json][timeout:25];(node[\"tourism\"=\"gallery\"]({{bbox}});way[\"tourism\"=\"gallery\"]({{bbox}});relation[\"tourism\"=\"gallery\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"gallery\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"gallery\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"gallery\"];\nout;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.0377,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"gallery\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 415,
@@ -7349,16 +7335,16 @@
     "nl": "Free flying practice sites in current view",
     "gold_query": "[out:json][timeout:25];(node[\"sport\"=\"free_flying\"]({{bbox}});way[\"sport\"=\"free_flying\"]({{bbox}});relation[\"sport\"=\"free_flying\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nway[\"sport\"=\"free_flying\"];\nnode[\"sport\"=\"free_flying\"];\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nway[\"sport\"=\"free_flying\"]({{bbox}});\nnode[\"sport\"=\"free_flying\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nway[\"sport\"=\"free_flying\"];\nnode[\"sport\"=\"free_flying\"];",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.9577,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nway[\"sport\"=\"free_flying\"];\nnode[\"sport\"=\"free_flying\"];",
     "formalize_ops": [
-      "inject_bbox:2"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 424,
@@ -7490,15 +7476,14 @@
     "nl": "All highways in the coordinates 40.751974, -73.976419, 40.769960, -73.952673 that have no steps, are no footways, not for pedstrians, not for service, are no paths, no tracks, have no crossing and are no cycleways.",
     "gold_query": "[out:json][timeout:25];(way[\"highway\"][\"highway\"!=\"steps\"][\"highway\"!=\"footway\"][\"highway\"!=\"pedestrian\"][\"highway\"!=\"service\"][\"highway\"!=\"path\"][\"highway\"!=\"track\"][\"highway\"!=\"crossing\"][\"highway\"!=\"cycleway\"](40.751974,-73.976419,40.76996,-73.952673););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:40.751974,-73.976419,40.769960,-73.952673];\nway[\"highway\"!~\"steps|footway|pedestrian|service|path|track|crossing|cycleway\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:40.751974,-73.976419,40.769960,-73.952673];\nway[\"highway\"!~\"steps|footway|pedestrian|service|path|track|crossing|cycleway\"]({{bbox}});\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:40.751974,-73.976419,40.769960,-73.952673];\nway[\"highway\"!~\"steps|footway|pedestrian|service|path|track|crossing|cycleway\"];\nout; >;\nout skel qt;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 8.2332,
     "pred_query_raw": "[out:json][bbox:40.751974,-73.976419,40.769960,-73.952673];\nway[\"highway\"!~\"steps|footway|pedestrian|service|path|track|crossing|cycleway\"];\nout;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:1"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -7666,16 +7651,16 @@
     "nl": "frame shops in current view",
     "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"frame\"]({{bbox}});way[\"shop\"=\"frame\"]({{bbox}});relation[\"shop\"=\"frame\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"frame_shop\"];\nout body qt;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"frame_shop\"]({{bbox}});\nout body qt;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"frame_shop\"];\nout body qt;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 2.9157,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"frame_shop\"];\nout body qt;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 442,
@@ -7715,16 +7700,16 @@
     "nl": "Shops for hearing aids in current view",
     "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"hearing_aids\"]({{bbox}});way[\"shop\"=\"hearing_aids\"]({{bbox}});relation[\"shop\"=\"hearing_aids\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"shop\"][\"shop\"=\"hearing_aids\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"shop\"][\"shop\"=\"hearing_aids\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"shop\"][\"shop\"=\"hearing_aids\"];\nout;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.0509,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"shop\"][\"shop\"=\"hearing_aids\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 445,
@@ -7973,16 +7958,16 @@
     "nl": "Places in the current view offering zero-waste, vegan, vegetarian or organic goods or bulk purchases",
     "gold_query": "[out:json][timeout:25];(nwr[\"zero_waste\"~\"(yes|only|limited)\"]({{bbox}});nwr[~\"diet:(vegan|vegetarian)\"~\"(yes|limited|only)\"]({{bbox}});nwr[\"organic\"~\"(yes|limited|only)\"]({{bbox}});nwr[\"bulk_purchase\"~\"(yes|limited|only)\"]({{bbox}}););out tags qt center;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"supermarket\"!(\"zero_waste\"=\"yes\"|\"vegan\"=\"yes\"|\"vegetarian\"=\"yes\"|\"organic\"=\"yes\"|\"bulk\"=\"yes\")];\nout body;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"supermarket\"!(\"zero_waste\"=\"yes\"|\"vegan\"=\"yes\"|\"vegetarian\"=\"yes\"|\"organic\"=\"yes\"|\"bulk\"=\"yes\")]({{bbox}});\nout body;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"supermarket\"!(\"zero_waste\"=\"yes\"|\"vegan\"=\"yes\"|\"vegetarian\"=\"yes\"|\"organic\"=\"yes\"|\"bulk\"=\"yes\")];\nout body;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.9137,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"supermarket\"!(\"zero_waste\"=\"yes\"|\"vegan\"=\"yes\"|\"vegetarian\"=\"yes\"|\"organic\"=\"yes\"|\"bulk\"=\"yes\")];\nout body;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 460,
@@ -8007,14 +7992,13 @@
     "nl": "Buildings with no addr:housenumber that is not a garage, shed, carport or roof in current view",
     "gold_query": "[out:json][timeout:25];(way[\"addr:housenumber\"!~\".*\"][\"building\"][\"building\"!=\"garage\"][\"building\"!=\"shed\"][\"building\"!=\"carport\"][\"building\"!=\"roof\"]({{bbox}}););out meta;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\n(\n  node[\"building\"=\"garage\" \"addr:housenumber\"];\n  node[\"building\"=\"shed\" \"addr:housenumber\"];\n  node[\"building\"=\"carport\" \"addr:housenumber\"];\n  node[\"building\"=\"roof\" \"addr:housenumber\"];\n);\nnode[\"building\"!~\"garage|shed|carport|roof\"][\"addr:housenumber\"];\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n node[\"building\"=\"garage\" \"addr:housenumber\"]({{bbox}});\n node[\"building\"=\"shed\" \"addr:housenumber\"]({{bbox}});\n node[\"building\"=\"carport\" \"addr:housenumber\"]({{bbox}});\n node[\"building\"=\"roof\" \"addr:housenumber\"]({{bbox}});\n);\nnode[\"building\"!~\"garage|shed|carport|roof\"][\"addr:housenumber\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n node[\"building\"=\"garage\" \"addr:housenumber\"];\n node[\"building\"=\"shed\" \"addr:housenumber\"];\n node[\"building\"=\"carport\" \"addr:housenumber\"];\n node[\"building\"=\"roof\" \"addr:housenumber\"];\n);\nnode[\"building\"!~\"garage|shed|carport|roof\"][\"addr:housenumber\"];",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 8.7544,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\n(\n  node[\"building\"=\"garage\" \"addr:housenumber\"];\n  node[\"building\"=\"shed\" \"addr:housenumber\"];\n  node[\"building\"=\"carport\" \"addr:housenumber\"];\n  node[\"building\"=\"roof\" \"addr:housenumber\"];\n);\nnode[\"building\"!~\"garage|shed|carport|roof\"][\"addr:housenumber\"];",
     "formalize_ops": [
-      "inject_bbox:5",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -8024,16 +8008,16 @@
     "nl": "A publicly visible clock in an area in current view",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"clock\"]({{bbox}});area[\"amenity\"=\"clock\"]({{bbox}});relation[\"amenity\"=\"clock\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"clock\"=\"public\"][\"visible\"=\"yes\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"clock\"=\"public\"][\"visible\"=\"yes\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"clock\"=\"public\"][\"visible\"=\"yes\"];\nout;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.6891,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"clock\"=\"public\"][\"visible\"=\"yes\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 463,
@@ -8057,16 +8041,16 @@
     "nl": "greece center drive 100 in the area with coordinates 43.178417,-77.790014,43.343738,-77.614592",
     "gold_query": "[bbox:43.178417,-77.790014,43.343738,-77.614592][out:json];(node[\"addr:housenumber\"=\"100\"][\"addr:street\"~\"greece center drive\",i];way[\"addr:housenumber\"=\"100\"][\"addr:street\"~\"greece center drive\",i];>;);out;",
     "raw_output": "```overpass\n[out:json][bbox:43.178417,-77.790014,43.343738,-77.614592];\nway[\"highway\"=\"primary\"][\"name\"=\"Greece Center Drive\"][\"maxspeed\"=\"100\"];\nnode(w);\n```",
-    "pred_query": "[out:json][bbox:43.178417,-77.790014,43.343738,-77.614592];\nway[\"highway\"=\"primary\"][\"name\"=\"Greece Center Drive\"][\"maxspeed\"=\"100\"]({{bbox}});\nnode(w);",
+    "pred_query": "[out:json][bbox:43.178417,-77.790014,43.343738,-77.614592];\nway[\"highway\"=\"primary\"][\"name\"=\"Greece Center Drive\"][\"maxspeed\"=\"100\"];\nnode(w);",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 6.7178,
     "pred_query_raw": "[out:json][bbox:43.178417,-77.790014,43.343738,-77.614592];\nway[\"highway\"=\"primary\"][\"name\"=\"Greece Center Drive\"][\"maxspeed\"=\"100\"];\nnode(w);",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 465,
@@ -8127,32 +8111,32 @@
     "nl": "craft shops in current view",
     "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"craft\"]({{bbox}});way[\"shop\"=\"craft\"]({{bbox}});relation[\"shop\"=\"craft\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"shop\"][\"shop\"=\"craft\"];\nout body;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"shop\"][\"shop\"=\"craft\"]({{bbox}});\nout body;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"shop\"][\"shop\"=\"craft\"];\nout body;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.2486,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"shop\"][\"shop\"=\"craft\"];\nout body;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 469,
     "nl": "arts centre in current view",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"arts_centre\"]({{bbox}});way[\"amenity\"=\"arts_centre\"]({{bbox}});relation[\"amenity\"=\"arts_centre\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"arts_centre\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"arts_centre\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"arts_centre\"];\nout;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.4489,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"arts_centre\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 470,
@@ -8312,16 +8296,16 @@
     "nl": "Waste baskets in current map view that provide bags and that don't have any further specification or are waste baskets for dog excrement in current view",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"waste_basket\"][\"waste\"!~\".\"]({{bbox}});node[\"amenity\"=\"waste_basket\"][\"waste\"=\"dog_excrement\"]({{bbox}});node[\"bin\"=\"yes\"]({{bbox}});node[\"waste_basket:excrement_bags\"=\"yes\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-90,90,-180,180];\nnode[\"amenity\"=\"waste_basket\"][\"bags\"];\nnode[\"amenity\"=\"waste_basket\"][\"dog_excrement\"];\n```",
-    "pred_query": "[out:json][bbox:-90,90,-180,180];\nnode[\"amenity\"=\"waste_basket\"][\"bags\"]({{bbox}});\nnode[\"amenity\"=\"waste_basket\"][\"dog_excrement\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-90,90,-180,180];\nnode[\"amenity\"=\"waste_basket\"][\"bags\"];\nnode[\"amenity\"=\"waste_basket\"][\"dog_excrement\"];",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.7107,
     "pred_query_raw": "[out:json][bbox:-90,90,-180,180];\nnode[\"amenity\"=\"waste_basket\"][\"bags\"];\nnode[\"amenity\"=\"waste_basket\"][\"dog_excrement\"];",
     "formalize_ops": [
-      "inject_bbox:2"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 480,
@@ -8364,16 +8348,16 @@
     "nl": "water park in current view",
     "gold_query": "[out:json][timeout:25];(node[\"leisure\"=\"water_park\"]({{bbox}});way[\"leisure\"=\"water_park\"]({{bbox}});relation[\"leisure\"=\"water_park\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-90,-180,90,180];\nnode[\"leisure\"=\"water_park\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-90,-180,90,180];\nnode[\"leisure\"=\"water_park\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-90,-180,90,180];\nnode[\"leisure\"=\"water_park\"];\nout;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.7087,
     "pred_query_raw": "[out:json][bbox:-90,-180,90,180];\nnode[\"leisure\"=\"water_park\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 483,
@@ -8505,16 +8489,16 @@
     "nl": "Entities with a name matching \"venue\" in current view",
     "gold_query": "[out:json][timeout:25];(node[\"name\"~\"venue\"]({{bbox}});way[\"name\"~\"venue\"]({{bbox}});relation[\"name\"~\"venue\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"venue\"];\nway[\"amenity\"=\"venue\"];\nrelation[\"amenity\"=\"venue\"];\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"venue\"]({{bbox}});\nway[\"amenity\"=\"venue\"]({{bbox}});\nrelation[\"amenity\"=\"venue\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"venue\"];\nway[\"amenity\"=\"venue\"];\nrelation[\"amenity\"=\"venue\"];",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.0793,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"venue\"];\nway[\"amenity\"=\"venue\"];\nrelation[\"amenity\"=\"venue\"];",
     "formalize_ops": [
-      "inject_bbox:3"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 491,
@@ -8556,48 +8540,48 @@
     "nl": "city of hamlet in current view",
     "gold_query": "[out:json][timeout:25];(node[\"place\"=\"city\"][\"name\"]({{bbox}});node[\"place\"=\"town\"][\"name\"]({{bbox}});node[\"place\"=\"village\"][\"name\"]({{bbox}});node[\"place\"=\"hamlet\"][\"name\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"place\"=\"hamlet\"];\nout geom;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"place\"=\"hamlet\"]({{bbox}});\nout geom;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"place\"=\"hamlet\"];\nout geom;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.0977,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"place\"=\"hamlet\"];\nout geom;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 494,
     "nl": "platform in current view",
     "gold_query": "[out:json][timeout:100];(node[\"public_transport\"=\"platform\"]({{bbox}});way[\"public_transport\"=\"platform\"]({{bbox}});relation[\"public_transport\"=\"platform\"]({{bbox}}););out tags center;",
     "raw_output": "```\n[out:json][bbox:-90,-180,90,180];\nnode[\"platform\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-90,-180,90,180];\nnode[\"platform\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-90,-180,90,180];\nnode[\"platform\"];\nout;",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.8393,
     "pred_query_raw": "[out:json][bbox:-90,-180,90,180];\nnode[\"platform\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 495,
     "nl": "Grit bins in current view",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"grit_bin\"]({{bbox}});way[\"amenity\"=\"grit_bin\"]({{bbox}});relation[\"amenity\"=\"grit_bin\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];node[\"amenity\"=\"grit_bin\"];out;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];node[\"amenity\"=\"grit_bin\"]({{bbox}});out;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];node[\"amenity\"=\"grit_bin\"];out;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.8529,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];node[\"amenity\"=\"grit_bin\"];out;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 496,
@@ -8655,16 +8639,16 @@
     "nl": "carpet shops in current view",
     "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"carpet\"]({{bbox}});way[\"shop\"=\"carpet\"]({{bbox}});relation[\"shop\"=\"carpet\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"shop\"=\"carpet\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"shop\"=\"carpet\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"shop\"=\"carpet\"];\nout;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.1894,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"shop\"=\"carpet\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 500,
@@ -8983,16 +8967,16 @@
     "nl": "Fire hydrants in current view",
     "gold_query": "[out:csv(::id,::timestamp,\"ref\",\"fire_hydrant:diameter\",\"fire_hydrant:position\")][timeout:25];(node[\"emergency\"=\"fire_hydrant\"]({{bbox}});way[\"emergency\"=\"fire_hydrant\"]({{bbox}});relation[\"emergency\"=\"fire_hydrant\"]({{bbox}}););out meta;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"fire_hydrant\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"fire_hydrant\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"fire_hydrant\"];\nout;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 2.7475,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"fire_hydrant\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 519,
@@ -9193,7 +9177,7 @@
     "nl": "parls, farmland, forests, gardens, golf courses, grassland, meadows, nature reserves, wetland and industrial areas in the current view",
     "gold_query": "[bbox:{{bbox}}][timeout:620][date:\"2016-07-17T00:00:00Z\"];(way[\"leisure\"=\"park\"];way[\"landuse\"=\"farmland\"];way[\"landuse\"=\"forest\"];way[\"leisure\"=\"garden\"];way[\"leisure\"=\"golf_course\"];way[\"natural\"=\"wood\"];way[\"natural\"=\"grassland\"];way[\"landuse\"=\"meadow\"];way[\"leisure\"=\"nature_reserve\"];way[\"natural\"=\"wetland\"];way[\"landuse\"=\"industrial\"];);out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-90,-180,90,180];\n(\n  way[\"landuse\"=\"parls\"];\n  way[\"landuse\"=\"farmland\"];\n  way[\"landuse\"=\"forest\"];\n  way[\"landuse\"=\"garden\"];\n  way[\"landuse\"=\"golf_course\"];\n  way[\"landuse\"=\"grassland\"];\n  way[\"landuse\"=\"meadow\"];\n  way[\"landuse\"=\"nature_reserve\"];\n  way[\"landuse\"=\"wetland\"];\n  way[\"landuse\"=\"industrial\"];\n);\nout body;\n```",
-    "pred_query": "[out:json][bbox:-90,-180,90,180];\n(\n way[\"landuse\"=\"parls\"]({{bbox}});\n way[\"landuse\"=\"farmland\"]({{bbox}});\n way[\"landuse\"=\"forest\"]({{bbox}});\n way[\"landuse\"=\"garden\"]({{bbox}});\n way[\"landuse\"=\"golf_course\"]({{bbox}});\n way[\"landuse\"=\"grassland\"]({{bbox}});\n way[\"landuse\"=\"meadow\"]({{bbox}});\n way[\"landuse\"=\"nature_reserve\"]({{bbox}});\n way[\"landuse\"=\"wetland\"]({{bbox}});\n way[\"landuse\"=\"industrial\"]({{bbox}});\n);\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:-90,-180,90,180];\n(\n way[\"landuse\"=\"parls\"];\n way[\"landuse\"=\"farmland\"];\n way[\"landuse\"=\"forest\"];\n way[\"landuse\"=\"garden\"];\n way[\"landuse\"=\"golf_course\"];\n way[\"landuse\"=\"grassland\"];\n way[\"landuse\"=\"meadow\"];\n way[\"landuse\"=\"nature_reserve\"];\n way[\"landuse\"=\"wetland\"];\n way[\"landuse\"=\"industrial\"];\n);\nout; >;\nout skel qt;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
@@ -9201,7 +9185,6 @@
     "pred_query_raw": "[out:json][bbox:-90,-180,90,180];\n(\n  way[\"landuse\"=\"parls\"];\n  way[\"landuse\"=\"farmland\"];\n  way[\"landuse\"=\"forest\"];\n  way[\"landuse\"=\"garden\"];\n  way[\"landuse\"=\"golf_course\"];\n  way[\"landuse\"=\"grassland\"];\n  way[\"landuse\"=\"meadow\"];\n  way[\"landuse\"=\"nature_reserve\"];\n  way[\"landuse\"=\"wetland\"];\n  way[\"landuse\"=\"industrial\"];\n);\nout body;",
     "formalize_ops": [
       "ensure_recurse_out",
-      "inject_bbox:10",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -9282,15 +9265,14 @@
     "nl": "All ditches in the current view",
     "gold_query": "[out:json][timeout:25];(node[\"waterway\"=\"ditch\"]({{bbox}});way[\"waterway\"=\"ditch\"]({{bbox}});relation[\"waterway\"=\"ditch\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"waterway\"=\"ditch\"];way[\"waterway\"=\"ditch\"];relation[\"waterway\"=\"ditch\"];);out;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"waterway\"=\"ditch\"]({{bbox}});way[\"waterway\"=\"ditch\"]({{bbox}});relation[\"waterway\"=\"ditch\"]({{bbox}}););\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"waterway\"=\"ditch\"];way[\"waterway\"=\"ditch\"];relation[\"waterway\"=\"ditch\"];);\nout; >;\nout skel qt;",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 6.5276,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"waterway\"=\"ditch\"];way[\"waterway\"=\"ditch\"];relation[\"waterway\"=\"ditch\"];);out;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:3"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -9350,16 +9332,16 @@
     "nl": "clinic in current view",
     "gold_query": "[out:json][timeout:2565];(node[\"healthcare\"=\"clinic\"]({{bbox}});way[\"healthcare\"=\"clinic\"]({{bbox}});relation[\"healthcare\"=\"clinic\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"clinic\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"clinic\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"clinic\"];\nout;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.4933,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"clinic\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 540,
@@ -9772,14 +9754,13 @@
     "nl": "Objects in current view with \"colour\" tags not starting with \"#\" and not containing values \"brown\", \"gray\", \"red\", \"green\", \"yellow\", \"white\", \"blue\", \"black\", \"orange\", \"grey\", \"silver\" or \"purple\"",
     "gold_query": "[out:json][timeout:900];(nwr[\"colour\"][\"colour\"!~\"^#\"][\"colour\"!~\"brown|gray|red|green|yellow|white|blue|black|orange|grey|silver|purple\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-90,-180,90,180];\n(\n  node[\"colour\"!~\"^#\"][colour!~\"brown|gray|red|green|yellow|white|blue|black|orange|grey|silver|purple\"];\n  way[\"colour\"!~\"^#\"][colour!~\"brown|gray|red|green|yellow|white|blue|black|orange|grey|silver|purple\"];\n  relation[\"colour\"!~\"^#\"][colour!~\"brown|gray|red|green|yellow|white|blue|black|orange|grey|silver|purple\"];\n);\n```",
-    "pred_query": "[out:json][bbox:-90,-180,90,180];\n(\n node[\"colour\"!~\"^#\"][colour!~\"brown|gray|red|green|yellow|white|blue|black|orange|grey|silver|purple\"]({{bbox}});\n way[\"colour\"!~\"^#\"][colour!~\"brown|gray|red|green|yellow|white|blue|black|orange|grey|silver|purple\"]({{bbox}});\n relation[\"colour\"!~\"^#\"][colour!~\"brown|gray|red|green|yellow|white|blue|black|orange|grey|silver|purple\"]({{bbox}});\n);",
+    "pred_query": "[out:json][bbox:-90,-180,90,180];\n(\n node[\"colour\"!~\"^#\"][colour!~\"brown|gray|red|green|yellow|white|blue|black|orange|grey|silver|purple\"];\n way[\"colour\"!~\"^#\"][colour!~\"brown|gray|red|green|yellow|white|blue|black|orange|grey|silver|purple\"];\n relation[\"colour\"!~\"^#\"][colour!~\"brown|gray|red|green|yellow|white|blue|black|orange|grey|silver|purple\"];\n);",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 9.9109,
     "pred_query_raw": "[out:json][bbox:-90,-180,90,180];\n(\n  node[\"colour\"!~\"^#\"][colour!~\"brown|gray|red|green|yellow|white|blue|black|orange|grey|silver|purple\"];\n  way[\"colour\"!~\"^#\"][colour!~\"brown|gray|red|green|yellow|white|blue|black|orange|grey|silver|purple\"];\n  relation[\"colour\"!~\"^#\"][colour!~\"brown|gray|red|green|yellow|white|blue|black|orange|grey|silver|purple\"];\n);",
     "formalize_ops": [
-      "inject_bbox:3",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -9895,16 +9876,16 @@
     "nl": "Garages in current view",
     "gold_query": "[out:json][timeout:25];(node[\"building\"=\"garages\"]({{bbox}});way[\"building\"=\"garages\"]({{bbox}});relation[\"building\"=\"garages\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```overpass\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"garage\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"garage\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"garage\"];\nout;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.2859,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"garage\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 571,
@@ -10069,16 +10050,16 @@
     "nl": "mall in current view",
     "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"mall\"]({{bbox}});way[\"shop\"=\"mall\"]({{bbox}});relation[\"shop\"=\"mall\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"mall\"];\nout body;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"mall\"]({{bbox}});\nout body;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"mall\"];\nout body;",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.8027,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"mall\"];\nout body;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 581,
@@ -10371,15 +10352,14 @@
     "nl": "tram route in current view",
     "gold_query": "[out:json][timeout:25];(node[\"route\"=\"tram\"]({{bbox}});way[\"route\"=\"tram\"]({{bbox}});relation[\"route\"=\"tram\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-90,-180,90,180];\nway[\"highway\"=\"tram\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-90,-180,90,180];\nway[\"highway\"=\"tram\"]({{bbox}});\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:-90,-180,90,180];\nway[\"highway\"=\"tram\"];\nout; >;\nout skel qt;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.5065,
     "pred_query_raw": "[out:json][bbox:-90,-180,90,180];\nway[\"highway\"=\"tram\"];\nout;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:1"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -10458,16 +10438,16 @@
     "nl": "Bridges with a name in current view",
     "gold_query": "[bbox:{{bbox}}][out:xml][timeout:25];(node[\"name\"][\"man_made\"=\"bridge\"];way[\"name\"][\"man_made\"=\"bridge\"];relation[\"name\"][\"man_made\"=\"bridge\"];);(._;>;);out meta qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nway[\"name\"~\".*\"][bridge=yes];\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nway[\"name\"~\".*\"][bridge=yes]({{bbox}});",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nway[\"name\"~\".*\"][bridge=yes];",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.8306,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nway[\"name\"~\".*\"][bridge=yes];",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 603,
@@ -10558,16 +10538,16 @@
     "nl": "Show a way that isnt a track, path, pedestrian way, footway, steps, and living street. in current view",
     "gold_query": "[out:xml];(way[\"highway\"][\"name\"][\"highway\"!=\"track\"][\"highway\"!=\"path\"][\"highway\"!=\"pedestrian\"][\"highway\"!=\"footway\"][\"highway\"!=\"steps\"][\"highway\"!=\"living_street\"][\"maxspeed\"!~\".*\"]({{bbox}}););(._;>;);out meta;",
     "raw_output": "```\n[out:json][bbox:-90,-180,90,180];\nway[highway!=track][highway!=path][highway!=pedestrian][highway!=footway][highway!=steps][highway!=living_street];\n```",
-    "pred_query": "[out:json][bbox:-90,-180,90,180];\nway[highway!=track][highway!=path][highway!=pedestrian][highway!=footway][highway!=steps][highway!=living_street]({{bbox}});",
+    "pred_query": "[out:json][bbox:-90,-180,90,180];\nway[highway!=track][highway!=path][highway!=pedestrian][highway!=footway][highway!=steps][highway!=living_street];",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.9857,
     "pred_query_raw": "[out:json][bbox:-90,-180,90,180];\nway[highway!=track][highway!=path][highway!=pedestrian][highway!=footway][highway!=steps][highway!=living_street];",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 609,
@@ -10838,32 +10818,32 @@
     "nl": "a non-religious monastery in the area :3606195356 in current view",
     "gold_query": "node[\"amenity\"=\"monastery\"][\"religion\"!~\".*\"]({{bbox}});out meta geom; {{bbox=area:3606195356}}",
     "raw_output": "```\n[out:json][bbox:-36.06195356,-36.06195356,-36.06195356,-36.06195356];\nnode[\"religion\"!~\"christian|jewish|muslim|buddhist|hindu|atheist|agnostic\"];\n```",
-    "pred_query": "[out:json][bbox:-36.06195356,-36.06195356,-36.06195356,-36.06195356];\nnode[\"religion\"!~\"christian|jewish|muslim|buddhist|hindu|atheist|agnostic\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-36.06195356,-36.06195356,-36.06195356,-36.06195356];\nnode[\"religion\"!~\"christian|jewish|muslim|buddhist|hindu|atheist|agnostic\"];",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 7.5017,
     "pred_query_raw": "[out:json][bbox:-36.06195356,-36.06195356,-36.06195356,-36.06195356];\nnode[\"religion\"!~\"christian|jewish|muslim|buddhist|hindu|atheist|agnostic\"];",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 625,
     "nl": "dry cleaning in current view",
     "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"dry_cleaning\"]({{bbox}});way[\"shop\"=\"dry_cleaning\"]({{bbox}});relation[\"shop\"=\"dry_cleaning\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"dry_cleaning\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"dry_cleaning\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"dry_cleaning\"];\nout;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.0237,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"dry_cleaning\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 626,
@@ -10971,16 +10951,16 @@
     "nl": "beehive in current view",
     "gold_query": "[out:json][timeout:25];(node[\"man_made\"=\"beehive\"]({{bbox}});way[\"man_made\"=\"beehive\"]({{bbox}});relation[\"man_made\"=\"beehive\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"beehive\"];\nout geom;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"beehive\"]({{bbox}});\nout geom;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"beehive\"];\nout geom;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.5352,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"beehive\"];\nout geom;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 633,
@@ -11053,14 +11033,13 @@
     "nl": "Power plants, power lines, power cables and generators in current view",
     "gold_query": "[out:json];(way[\"power\"=\"generator\"]({{bbox}});way[\"power\"=\"line\"]({{bbox}});way[\"power\"=\"cable\"]({{bbox}});relation[\"power\"=\"plant\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\n(\n  node[\"power\"=\"generator\"];\n  node[\"power\"=\"power_plant\"];\n  node[\"power\"=\"power_line\"];\n  node[\"power\"=\"power_cable\"];\n);\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n node[\"power\"=\"generator\"]({{bbox}});\n node[\"power\"=\"power_plant\"]({{bbox}});\n node[\"power\"=\"power_line\"]({{bbox}});\n node[\"power\"=\"power_cable\"]({{bbox}});\n);",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n node[\"power\"=\"generator\"];\n node[\"power\"=\"power_plant\"];\n node[\"power\"=\"power_line\"];\n node[\"power\"=\"power_cable\"];\n);",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.4177,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\n(\n  node[\"power\"=\"generator\"];\n  node[\"power\"=\"power_plant\"];\n  node[\"power\"=\"power_line\"];\n  node[\"power\"=\"power_cable\"];\n);",
     "formalize_ops": [
-      "inject_bbox:4",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -11278,15 +11257,14 @@
     "nl": "highway with access to briddle path in current view",
     "gold_query": "[out:json][timeout:25];(node[\"highway\"=\"bridleway\"]({{bbox}});way[\"highway\"=\"bridleway\"]({{bbox}});relation[\"highway\"=\"bridleway\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-90,90,-180,180];\nway[\"highway\"=\"bridle_path\"][\"access\"=\"yes\"];\nout body;\n```",
-    "pred_query": "[out:json][bbox:-90,90,-180,180];\nway[\"highway\"=\"bridle_path\"][\"access\"=\"yes\"]({{bbox}});\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:-90,90,-180,180];\nway[\"highway\"=\"bridle_path\"][\"access\"=\"yes\"];\nout; >;\nout skel qt;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.9329,
     "pred_query_raw": "[out:json][bbox:-90,90,-180,180];\nway[\"highway\"=\"bridle_path\"][\"access\"=\"yes\"];\nout body;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:1"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -11629,16 +11607,16 @@
     "nl": "Firepits, bbq, picnic, benches or viewpoints in current view",
     "gold_query": "(node[\"leisure\"=\"firepit\"]({{bbox}});node[\"amenity\"=\"bbq\"]({{bbox}});node[\"leisure\"=\"picnic_table\"]({{bbox}});node[\"amenity\"=\"bench\"]({{bbox}});node[\"tourism\"=\"viewpoint\"]({{bbox}});node[\"tourism\"=\"picnic_site\"]({{bbox}}););out;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"~\"firepit|bbq|picnic|bench|viewpoint\"];\nout center;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"~\"firepit|bbq|picnic|bench|viewpoint\"]({{bbox}});\nout center;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"~\"firepit|bbq|picnic|bench|viewpoint\"];\nout center;",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.3755,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"~\"firepit|bbq|picnic|bench|viewpoint\"];\nout center;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 671,
@@ -11681,15 +11659,14 @@
     "nl": "All cycleways and footpaths in the current view",
     "gold_query": "[out:xml][timeout:25];(way[\"highway\"=\"cycleway\"]({{bbox}});way[\"cycleway\"]({{bbox}});way[\"cycleway:left\"]({{bbox}});way[\"cycleway:right\"]({{bbox}});way[\"bicycle\"=\"designated\"]({{bbox}});way[\"bicycle\"=\"yes\"][\"highway\"=\"footway\"]({{bbox}});way[\"highway\"=\"pedestrian\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nway[\"highway\"~\"cycleway|footway\"];\nout body;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nway[\"highway\"~\"cycleway|footway\"]({{bbox}});\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nway[\"highway\"~\"cycleway|footway\"];\nout; >;\nout skel qt;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.6777,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nway[\"highway\"~\"cycleway|footway\"];\nout body;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:1"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -12068,15 +12045,14 @@
     "nl": "Culverts in current view",
     "gold_query": "[out:json][timeout:25];(node[\"tunnel\"=\"culvert\"]({{bbox}});way[\"tunnel\"=\"culvert\"]({{bbox}});relation[\"tunnel\"=\"culvert\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"culvert\"];way[\"highway\"=\"culvert\"];relation[\"highway\"=\"culvert\"];);out;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"culvert\"]({{bbox}});way[\"highway\"=\"culvert\"]({{bbox}});relation[\"highway\"=\"culvert\"]({{bbox}}););\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"culvert\"];way[\"highway\"=\"culvert\"];relation[\"highway\"=\"culvert\"];);\nout; >;\nout skel qt;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 6.7688,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"culvert\"];way[\"highway\"=\"culvert\"];relation[\"highway\"=\"culvert\"];);out;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:3"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -12414,16 +12390,16 @@
     "nl": "Christian places of worship in the current view",
     "gold_query": "[bbox:{{bbox}}][out:json][timeout:25];(way[\"amenity\"=\"place_of_worship\"][\"religion\"=\"christian\"];way(pivot););out center;node[\"amenity\"=\"place_of_worship\"][\"religion\"=\"christian\"];out;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"place_of_worship\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"place_of_worship\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"place_of_worship\"];\nout;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.2047,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"place_of_worship\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 716,
@@ -12502,15 +12478,14 @@
     "nl": "mtb route in current view",
     "gold_query": "[out:json][timeout:25];(node[\"route\"=\"mtb\"]({{bbox}});way[\"route\"=\"mtb\"]({{bbox}});relation[\"route\"=\"mtb\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nway[\"highway\"=\"cycleway\" or \"cycleway\"=\"track\" or \"cycleway\"=\"path\" or \"cycleway\"=\"cycleway:track\" or \"cycleway\"=\"cycleway:path\"][area:=current];\nout body;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nway[\"highway\"=\"cycleway\" or \"cycleway\"=\"track\" or \"cycleway\"=\"path\" or \"cycleway\"=\"cycleway:track\" or \"cycleway\"=\"cycleway:path\"][area:=current]({{bbox}});\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nway[\"highway\"=\"cycleway\" or \"cycleway\"=\"track\" or \"cycleway\"=\"path\" or \"cycleway\"=\"cycleway:track\" or \"cycleway\"=\"cycleway:path\"][area:=current];\nout; >;\nout skel qt;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 8.3753,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nway[\"highway\"=\"cycleway\" or \"cycleway\"=\"track\" or \"cycleway\"=\"path\" or \"cycleway\"=\"cycleway:track\" or \"cycleway\"=\"cycleway:path\"][area:=current];\nout body;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:1"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -12803,14 +12778,13 @@
     "nl": "town, village, hamlet or square in current view",
     "gold_query": "[out:json];(node[\"place\"=\"town\"]({{bbox}});node[\"place\"=\"village\"]({{bbox}});node[\"place\"=\"hamlet\"]({{bbox}});node[\"place\"=\"square\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\n(\n  node[\"place\"~\"town|village|hamlet|square\"];\n  way[\"place\"~\"town|village|hamlet|square\"];\n  relation[\"place\"~\"town|village|hamlet|square\"];\n);\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n node[\"place\"~\"town|village|hamlet|square\"]({{bbox}});\n way[\"place\"~\"town|village|hamlet|square\"]({{bbox}});\n relation[\"place\"~\"town|village|hamlet|square\"]({{bbox}});\n);",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n node[\"place\"~\"town|village|hamlet|square\"];\n way[\"place\"~\"town|village|hamlet|square\"];\n relation[\"place\"~\"town|village|hamlet|square\"];\n);",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.7075,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\n(\n  node[\"place\"~\"town|village|hamlet|square\"];\n  way[\"place\"~\"town|village|hamlet|square\"];\n  relation[\"place\"~\"town|village|hamlet|square\"];\n);",
     "formalize_ops": [
-      "inject_bbox:3",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -12820,16 +12794,16 @@
     "nl": "a node with a traffic sign NL:C1 in Netherlands in current view",
     "gold_query": "[out:xml];{{geocodeArea:\"Nederland\"}}->.searchArea;(node[\"traffic_sign\"=\"NL:C1\"](area.searchArea););out meta;>;out meta qt;",
     "raw_output": "```\n[out:json][bbox:-100,-100,100,100];\nnode[\"traffic_sign\"=\"NL:C1\"][\"country\"=\"Netherlands\"];\n```",
-    "pred_query": "[out:json][bbox:-100,-100,100,100];\nnode[\"traffic_sign\"=\"NL:C1\"][\"country\"=\"Netherlands\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-100,-100,100,100];\nnode[\"traffic_sign\"=\"NL:C1\"][\"country\"=\"Netherlands\"];",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.7732,
     "pred_query_raw": "[out:json][bbox:-100,-100,100,100];\nnode[\"traffic_sign\"=\"NL:C1\"][\"country\"=\"Netherlands\"];",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 739,
@@ -13257,16 +13231,16 @@
     "nl": "department store in current view",
     "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"department_store\"]({{bbox}});way[\"shop\"=\"department_store\"]({{bbox}});relation[\"shop\"=\"department_store\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"shop\"=\"department_store\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"shop\"=\"department_store\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"shop\"=\"department_store\"];\nout;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.6869,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"shop\"=\"department_store\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 764,
@@ -13310,14 +13284,13 @@
     "nl": "Forests in CHKO Moravský kras",
     "gold_query": "[out:json][timeout:120];area[\"name\"=\"CHKO Moravský kras\"][\"protect_class\"=\"5\"][\"boundary\"=\"protected_area\"]->.morkras;(relation[\"natural\"~\"wood\"](area.morkras);relation[\"landuse\"~\"forest\"](area.morkras););out;>;out skel qt;",
     "raw_output": "[out:json][bbox:49.5,15.5,50.5,16.5];\n(\n  way[\"landuse\"=\"forest\"][\"name\"~\"CHKO Moravský kras\"];\n  relation[\"landuse\"=\"forest\"][\"name\"~\"CHKO Moravský kras\"];\n);\n(._;>;);out;",
-    "pred_query": "[out:json][bbox:49.5,15.5,50.5,16.5];\n(\n way[\"landuse\"=\"forest\"][\"name\"~\"CHKO Moravský kras\"]({{bbox}});\n relation[\"landuse\"=\"forest\"][\"name\"~\"CHKO Moravský kras\"]({{bbox}});\n);\n(._;>;);out;",
+    "pred_query": "[out:json][bbox:49.5,15.5,50.5,16.5];\n(\n way[\"landuse\"=\"forest\"][\"name\"~\"CHKO Moravský kras\"];\n relation[\"landuse\"=\"forest\"][\"name\"~\"CHKO Moravský kras\"];\n);\n(._;>;);out;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 7.4958,
     "pred_query_raw": "[out:json][bbox:49.5,15.5,50.5,16.5];\n(\n  way[\"landuse\"=\"forest\"][\"name\"~\"CHKO Moravský kras\"];\n  relation[\"landuse\"=\"forest\"][\"name\"~\"CHKO Moravský kras\"];\n);\n(._;>;);out;",
     "formalize_ops": [
-      "inject_bbox:2",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -13327,14 +13300,13 @@
     "nl": "Barriers on bicycle paths in the current view",
     "gold_query": "[out:json];way[\"bicycle\"~\"yes|designated\"]({{bbox}});node[\"barrier\"~\"yes|kerb|crush|squeeze|block|horse_barrier|step|chicane|stile|cycle_barrier|gate\"](w)({{bbox}});out geom;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(\n  way[bicycle=yes][barrier=*];\n  node[bicycle=yes][barrier=*];\n);\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(\n way[bicycle=yes][barrier=*]({{bbox}});\n node[bicycle=yes][barrier=*]({{bbox}});\n);",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(\n way[bicycle=yes][barrier=*];\n node[bicycle=yes][barrier=*];\n);",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.4535,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(\n  way[bicycle=yes][barrier=*];\n  node[bicycle=yes][barrier=*];\n);",
     "formalize_ops": [
-      "inject_bbox:2",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -13467,32 +13439,32 @@
     "nl": "Gambling places in the current view",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"gambling\"]({{bbox}});area[\"amenity\"=\"gambling\"]({{bbox}});relation[\"amenity\"=\"gambling\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"gambling\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"gambling\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"gambling\"];\nout;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.0215,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"gambling\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 776,
     "nl": "waste basked with a specific purpose for example with the name \"Hundekot\" in the current view",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"waste_basket\"][\"waste\"!~\".\"]({{bbox}});node[\"bin\"=\"yes\"]({{bbox}});node[\"amenity\"=\"waste_basket\"][\"name\"~\"Hundekot\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-90,90,-180,180];\nnode[\"waste_basket\"][\"name\"=\"Hundekot\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-90,90,-180,180];\nnode[\"waste_basket\"][\"name\"=\"Hundekot\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-90,90,-180,180];\nnode[\"waste_basket\"][\"name\"=\"Hundekot\"];\nout;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.2867,
     "pred_query_raw": "[out:json][bbox:-90,90,-180,180];\nnode[\"waste_basket\"][\"name\"=\"Hundekot\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 777,
@@ -13533,16 +13505,16 @@
     "nl": "Cycleways with \"smoothness\" tag in bounding box area 50.86, 77,4.6784, 50.8902,4.7282",
     "gold_query": "[bbox:50.86,77,4.6784,50.8902][out:csv(::id,\"name\",\"highway\",\"cycleway\",\"cyclestreet\",\"traffic_sign\")][timeout:25];(way[\"cycleway:smoothness\"];);out;",
     "raw_output": "```\n[out:json][bbox:50.86,77.4684,50.8902,4.7282];\nway[\"smoothness\"=\"smooth\"][highway~\"cycleway\"];\n```",
-    "pred_query": "[out:json][bbox:50.86,77.4684,50.8902,4.7282];\nway[\"smoothness\"=\"smooth\"][highway~\"cycleway\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:50.86,77.4684,50.8902,4.7282];\nway[\"smoothness\"=\"smooth\"][highway~\"cycleway\"];",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.6766,
     "pred_query_raw": "[out:json][bbox:50.86,77.4684,50.8902,4.7282];\nway[\"smoothness\"=\"smooth\"][highway~\"cycleway\"];",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 780,
@@ -13691,16 +13663,16 @@
     "nl": "aeroway terminal in the current view",
     "gold_query": "[out:json][timeout:50];(node[\"aeroway\"=\"terminal\"][\"name\"]({{bbox}});way[\"aeroway\"=\"terminal\"][\"name\"]({{bbox}});relation[\"aeroway\"=\"terminal\"][\"name\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nway[aeroway=terminal];\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nway[aeroway=terminal]({{bbox}});",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nway[aeroway=terminal];",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 2.8907,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nway[aeroway=terminal];",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 789,
@@ -13810,30 +13782,29 @@
     "nl": "highway with bus stop and railway station in current view",
     "gold_query": "[out:json];(node[\"highway\"=\"bus_stop\"]({{bbox}});node[\"highway\"=\"stop_position\"]({{bbox}});node[\"railway\"=\"station\"]({{bbox}});node[\"railway\"=\"stop\"]({{bbox}});node[\"railway\"=\"tram_stop\"]({{bbox}});node[\"railway\"=\"metro\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-90,90,-180,180];\nway[\"highway\"=\"bus_stop\"];\nway[\"highway\"=\"railway\"];\n```",
-    "pred_query": "[out:json][bbox:-90,90,-180,180];\nway[\"highway\"=\"bus_stop\"]({{bbox}});\nway[\"highway\"=\"railway\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-90,90,-180,180];\nway[\"highway\"=\"bus_stop\"];\nway[\"highway\"=\"railway\"];",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.7133,
     "pred_query_raw": "[out:json][bbox:-90,90,-180,180];\nway[\"highway\"=\"bus_stop\"];\nway[\"highway\"=\"railway\"];",
     "formalize_ops": [
-      "inject_bbox:2"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 796,
     "nl": "Commercial, industrial and university land in the current view",
     "gold_query": "[out:json][timeout:25];(way[\"landuse\"=\"commercial\"]({{bbox}});relation[\"landuse\"=\"commercial\"]({{bbox}});way[\"landuse\"=\"industrial\"]({{bbox}});relation[\"landuse\"=\"industrial\"]({{bbox}});way[\"amenity\"=\"university\"]({{bbox}});relation[\"amenity\"=\"university\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\n(\n  node[\"landuse\"=\"commercial\"];\n  node[\"landuse\"=\"industrial\"];\n  node[\"landuse\"=\"university\"];\n);\nout center;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n node[\"landuse\"=\"commercial\"]({{bbox}});\n node[\"landuse\"=\"industrial\"]({{bbox}});\n node[\"landuse\"=\"university\"]({{bbox}});\n);\nout center;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n node[\"landuse\"=\"commercial\"];\n node[\"landuse\"=\"industrial\"];\n node[\"landuse\"=\"university\"];\n);\nout center;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.6435,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\n(\n  node[\"landuse\"=\"commercial\"];\n  node[\"landuse\"=\"industrial\"];\n  node[\"landuse\"=\"university\"];\n);\nout center;",
     "formalize_ops": [
-      "inject_bbox:3",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -14038,16 +14009,16 @@
     "nl": "Harbour use areas in current view",
     "gold_query": "[out:json][timeout:25];(node[\"landuse\"=\"harbour\"]({{bbox}});way[\"landuse\"=\"harbour\"]({{bbox}});relation[\"landuse\"=\"harbour\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"harbour\"];\nway[\"amenity\"=\"harbour\"];\nrelation[\"amenity\"=\"harbour\"];\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"harbour\"]({{bbox}});\nway[\"amenity\"=\"harbour\"]({{bbox}});\nrelation[\"amenity\"=\"harbour\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"harbour\"];\nway[\"amenity\"=\"harbour\"];\nrelation[\"amenity\"=\"harbour\"];",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.1627,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"harbour\"];\nway[\"amenity\"=\"harbour\"];\nrelation[\"amenity\"=\"harbour\"];",
     "formalize_ops": [
-      "inject_bbox:3"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 809,
@@ -14376,15 +14347,14 @@
     "nl": "Motorway, trunks, primary, secondary, tertiary, unclassified or residential roads in the bounding box 43.6432, -79.4012, 43.6632, -79.3652",
     "gold_query": "[bbox:43.6432,-79.4012,43.6632,-79.3652];(nwr[\"highway\"=\"motorway\"];nwr[\"highway\"=\"trunk\"];nwr[\"highway\"=\"primary\"];nwr[\"highway\"=\"secondary\"];nwr[\"highway\"=\"tertiary\"];nwr[\"highway\"=\"unclassified\"];nwr[\"highway\"=\"residential\"];);(._;>;);out;",
     "raw_output": "```\n[out:json][bbox:43.6432,-79.4012,43.6632,-79.3652];\nway[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:43.6432,-79.4012,43.6632,-79.3652];\nway[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential\"]({{bbox}});\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:43.6432,-79.4012,43.6632,-79.3652];\nway[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential\"];\nout; >;\nout skel qt;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.7707,
     "pred_query_raw": "[out:json][bbox:43.6432,-79.4012,43.6632,-79.3652];\nway[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential\"];\nout;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:1"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -14731,16 +14701,16 @@
     "nl": "grave yard in current view",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"grave_yard\"]({{bbox}});way[\"amenity\"=\"grave_yard\"]({{bbox}});relation[\"amenity\"=\"grave_yard\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"graveyard\"];\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"graveyard\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"graveyard\"];",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.9135,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"graveyard\"];",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 848,
@@ -14888,15 +14858,14 @@
     "nl": "Natural bodies of water in the current area in current view",
     "gold_query": "[out:json][timeout:25];(node[\"natural\"=\"water\"]({{bbox}});way[\"natural\"=\"water\"]({{bbox}});relation[\"natural\"=\"water\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\narea[boundary=administrative][admin_level=2];\nway[water][natural=water];\nnode[water][natural=water];\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\n\nway[water][natural=water]({{bbox}});\nnode[water][natural=water]({{bbox}});",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\n\nway[water][natural=water];\nnode[water][natural=water];",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.5965,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\narea[boundary=administrative][admin_level=2];\nway[water][natural=water];\nnode[water][natural=water];",
     "formalize_ops": [
-      "strip_bare_area_stmt:1",
-      "inject_bbox:2"
+      "strip_bare_area_stmt:1"
     ],
     "formalize_changed": true
   },
@@ -15028,14 +14997,13 @@
     "nl": "All quarters in the current view",
     "gold_query": "[out:json][timeout:2500];(node[\"place\"=\"quarter\"]({{bbox}});way[\"place\"=\"quarter\"]({{bbox}});relation[\"place\"=\"quarter\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```overpass\n[out:json][bbox:-180,-90,180,90];\n(\n  way[\"boundary\"=\"administrative\"][\"admin_level\"=\"4\"];\n  relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"4\"];\n);\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n way[\"boundary\"=\"administrative\"][\"admin_level\"=\"4\"]({{bbox}});\n relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"4\"]({{bbox}});\n);",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n way[\"boundary\"=\"administrative\"][\"admin_level\"=\"4\"];\n relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"4\"];\n);",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.677,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\n(\n  way[\"boundary\"=\"administrative\"][\"admin_level\"=\"4\"];\n  relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"4\"];\n);",
     "formalize_ops": [
-      "inject_bbox:2",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -15062,16 +15030,16 @@
     "nl": "dojo in current view",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"dojo\"]({{bbox}});way[\"amenity\"=\"dojo\"]({{bbox}});relation[\"amenity\"=\"dojo\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"dojo\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"dojo\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"dojo\"];\nout;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.6529,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"dojo\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 867,
@@ -15321,16 +15289,16 @@
     "nl": "Shops for water sports in current view",
     "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"water_sports\"]({{bbox}});way[\"shop\"=\"water_sports\"]({{bbox}});relation[\"shop\"=\"water_sports\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"shop\"][\"sport\"=\"water\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"shop\"][\"sport\"=\"water\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"shop\"][\"sport\"=\"water\"];\nout;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.5947,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];\nnode[\"amenity\"=\"shop\"][\"sport\"=\"water\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 882,
@@ -15422,15 +15390,14 @@
     "nl": "Driveways in current view",
     "gold_query": "[out:json][timeout:25];(node[\"service\"=\"driveway\"]({{bbox}});way[\"service\"=\"driveway\"]({{bbox}});relation[\"service\"=\"driveway\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(way[\"highway\"=\"driveway\"];node[\"highway\"=\"driveway\"];);out;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(way[\"highway\"=\"driveway\"]({{bbox}});node[\"highway\"=\"driveway\"]({{bbox}}););\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(way[\"highway\"=\"driveway\"];node[\"highway\"=\"driveway\"];);\nout; >;\nout skel qt;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.5355,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(way[\"highway\"=\"driveway\"];node[\"highway\"=\"driveway\"];);out;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:2"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -15508,15 +15475,14 @@
     "nl": "Meadows in current view",
     "gold_query": "[out:json][timeout:25];(node[\"landuse\"=\"meadow\"]({{bbox}});way[\"landuse\"=\"meadow\"]({{bbox}});relation[\"landuse\"=\"meadow\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"natural\"=\"meadow\"];way[\"natural\"=\"meadow\"];relation[\"natural\"=\"meadow\"];);out;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"natural\"=\"meadow\"]({{bbox}});way[\"natural\"=\"meadow\"]({{bbox}});relation[\"natural\"=\"meadow\"]({{bbox}}););\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"natural\"=\"meadow\"];way[\"natural\"=\"meadow\"];relation[\"natural\"=\"meadow\"];);\nout; >;\nout skel qt;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 8.3449,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"natural\"=\"meadow\"];way[\"natural\"=\"meadow\"];relation[\"natural\"=\"meadow\"];);out;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:3"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -15580,16 +15546,16 @@
     "nl": "Beaches and grit bins in current view",
     "gold_query": "[out:json][timeout:25];(node[\"natural\"=\"beach\"]({{bbox}});way[\"natural\"=\"beach\"]({{bbox}});relation[\"natural\"=\"beach\"]({{bbox}});node[\"amenity\"=\"grit_bin\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];node[\"amenity\"=\"beach\"];node[\"amenity\"=\"grit_bin\"];out;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];node[\"amenity\"=\"beach\"]({{bbox}});node[\"amenity\"=\"grit_bin\"]({{bbox}});out;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];node[\"amenity\"=\"beach\"];node[\"amenity\"=\"grit_bin\"];out;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.9747,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];node[\"amenity\"=\"beach\"];node[\"amenity\"=\"grit_bin\"];out;",
     "formalize_ops": [
-      "inject_bbox:2"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 897,
@@ -15633,16 +15599,16 @@
     "nl": "Adresses with name place  in current view in Austria.",
     "gold_query": "[bbox:{{bbox}}][out:xml][timeout:25];{{geocodeArea:\"Austria\"}}->.searchArea;(way[\"place\"]({{bbox}});node[\"addr:place\"](area.searchArea)({{bbox}});way[\"addr:place\"](area.searchArea)({{bbox}});relation[\"addr:place\"](area.searchArea)({{bbox}}););(._;>;);out meta;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"place\"=\"city\"][\"name\"];\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"place\"=\"city\"][\"name\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"place\"=\"city\"][\"name\"];",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 2.6438,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"place\"=\"city\"][\"name\"];",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 900,
@@ -15739,16 +15705,16 @@
     "nl": "Sidewalks and footways in tunnels in current view",
     "gold_query": "[out:json][timeout:25];(way[\"footpath\"=\"sidewalk\"]({{bbox}});way[\"sidewalk\"=\"separate\"]({{bbox}});way[\"sidewalk\"=\"none\"]({{bbox}});way[\"highgway\"=\"footway\"][\"tunnel\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nway[\"highway\"=\"sidewalk\" or \"highway\"=\"footway\"]{.};\nway[\"highway\"=\"sidewalk\" or \"highway\"=\"footway\"][\"tunnel\"=\"yes\"]{.};\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nway[\"highway\"=\"sidewalk\" or \"highway\"=\"footway\"]({{bbox}}){.};\nway[\"highway\"=\"sidewalk\" or \"highway\"=\"footway\"][\"tunnel\"=\"yes\"]({{bbox}}){.};",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nway[\"highway\"=\"sidewalk\" or \"highway\"=\"footway\"]{.};\nway[\"highway\"=\"sidewalk\" or \"highway\"=\"footway\"][\"tunnel\"=\"yes\"]{.};",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 7.1088,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nway[\"highway\"=\"sidewalk\" or \"highway\"=\"footway\"]{.};\nway[\"highway\"=\"sidewalk\" or \"highway\"=\"footway\"][\"tunnel\"=\"yes\"]{.};",
     "formalize_ops": [
-      "inject_bbox:2"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 906,
@@ -15871,16 +15837,16 @@
     "nl": "nearby highway milestone in current view",
     "gold_query": "node[\"highway\"=\"milestone\"]({{bbox}})->.milestones;node[\"highway\"=\"milestone\"]({{bbox}})(around.milestones:50)->.nearbystone;((.nearbystone;);>;);out meta;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"milestone\"];);out;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"milestone\"]({{bbox}}););out;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"milestone\"];);out;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.6647,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"milestone\"];);out;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 914,
@@ -15980,16 +15946,16 @@
     "nl": "post office in current view",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"post_office\"]({{bbox}});way[\"amenity\"=\"post_office\"]({{bbox}});relation[\"amenity\"=\"post_office\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"post_office\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"post_office\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"post_office\"];\nout;",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.8536,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"post_office\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 920,
@@ -16200,15 +16166,14 @@
     "nl": "Objects with parking lanes on both sides in current view",
     "gold_query": "[out:json][timeout:25];(node[\"parking:lane:both\"]({{bbox}});way[\"parking:lane:both\"]({{bbox}});relation[\"parking:lane:both\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"parking\"];way[\"highway\"=\"parking\"];relation[\"highway\"=\"parking\"];);out;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"parking\"]({{bbox}});way[\"highway\"=\"parking\"]({{bbox}});relation[\"highway\"=\"parking\"]({{bbox}}););\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"parking\"];way[\"highway\"=\"parking\"];relation[\"highway\"=\"parking\"];);\nout; >;\nout skel qt;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 6.6515,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"parking\"];way[\"highway\"=\"parking\"];relation[\"highway\"=\"parking\"];);out;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:3"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -16217,15 +16182,14 @@
     "nl": "highway with cycling lane in current view",
     "gold_query": "[out:json][timeout:25];(way[\"highway\"=\"cycleway\"]({{bbox}});relation[\"highway\"=\"cycleway\"]({{bbox}});node[\"highway\"=\"cycleway\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"cycleway\"];way[\"highway\"=\"cycleway\"];relation[\"highway\"=\"cycleway\"];);out;\n```",
-    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"cycleway\"]({{bbox}});way[\"highway\"=\"cycleway\"]({{bbox}});relation[\"highway\"=\"cycleway\"]({{bbox}}););\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"cycleway\"];way[\"highway\"=\"cycleway\"];relation[\"highway\"=\"cycleway\"];);\nout; >;\nout skel qt;",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 6.6026,
     "pred_query_raw": "[out:json][bbox:-122.4194,37.7749,-122.4194,37.7749];(node[\"highway\"=\"cycleway\"];way[\"highway\"=\"cycleway\"];relation[\"highway\"=\"cycleway\"];);out;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:3"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -16253,16 +16217,16 @@
     "nl": "Mobile phone shops in current view",
     "gold_query": "[out:json][timeout:25];(node[\"shop\"=\"mobile_phone\"]({{bbox}});way[\"shop\"=\"mobile_phone\"]({{bbox}});relation[\"shop\"=\"mobile_phone\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"mobile_phone_shop\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"mobile_phone_shop\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"mobile_phone_shop\"];\nout;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.1086,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"amenity\"=\"mobile_phone_shop\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 936,
@@ -16341,15 +16305,14 @@
     "nl": "All roads for bicycles in bounding box (40.70545,-73.95106,40.72425,-73.93335)",
     "gold_query": "[bbox:40.70545,-73.95106,40.72425,-73.93335][out:json][timeout:25];(way[~\"cycleway\"~\"lane|track|opposite|shared_lane|shared|crossing|opposite_lane|yes|share_busway\"];way[\"highway\"=\"cycleway\"];way[\"bicycle\"~\"yes|permissive|designated\"];);out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:40.70545,-73.95106,40.72425,-73.93335];\nway[\"highway\"~\"cycleway|path|track|footway\"];\nout body;\n```",
-    "pred_query": "[out:json][bbox:40.70545,-73.95106,40.72425,-73.93335];\nway[\"highway\"~\"cycleway|path|track|footway\"]({{bbox}});\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:40.70545,-73.95106,40.72425,-73.93335];\nway[\"highway\"~\"cycleway|path|track|footway\"];\nout; >;\nout skel qt;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.7998,
     "pred_query_raw": "[out:json][bbox:40.70545,-73.95106,40.72425,-73.93335];\nway[\"highway\"~\"cycleway|path|track|footway\"];\nout body;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:1"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -16503,16 +16466,16 @@
     "nl": "ways in the current view that are called Calle, Privada, Avenida, Prolongación, Boulevard, Autopista, Callejón, Calzada, Camino or Carretera",
     "gold_query": "(way[\"name\"=\"Calle\"]({{bbox}});way[\"name\"=\"Privada\"]({{bbox}});way[\"name\"=\"Avenida\"]({{bbox}});way[\"name\"=\"Prolongación\"]({{bbox}});way[\"name\"=\"Boulevard\"]({{bbox}});way[\"name\"=\"Autopista\"]({{bbox}});way[\"name\"=\"Callejón\"]({{bbox}});way[\"name\"=\"Calzada\"]({{bbox}});way[\"name\"=\"Camino\"]({{bbox}});way[\"name\"=\"Carretera\"]({{bbox}}););(._;>;);out;",
     "raw_output": "```\n[out:json][bbox:-90,90,-180,180];\nway[\"name\"~\"Calle|Privada|Avenida|Prolongación|Boulevard|Autopista|Callejón|Calzada|Camino|Carretera\"];\n```",
-    "pred_query": "[out:json][bbox:-90,90,-180,180];\nway[\"name\"~\"Calle|Privada|Avenida|Prolongación|Boulevard|Autopista|Callejón|Calzada|Camino|Carretera\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-90,90,-180,180];\nway[\"name\"~\"Calle|Privada|Avenida|Prolongación|Boulevard|Autopista|Callejón|Calzada|Camino|Carretera\"];",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 6.3646,
     "pred_query_raw": "[out:json][bbox:-90,90,-180,180];\nway[\"name\"~\"Calle|Privada|Avenida|Prolongación|Boulevard|Autopista|Callejón|Calzada|Camino|Carretera\"];",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 950,
@@ -16828,30 +16791,29 @@
     "nl": "bicycle routes and highways with cycleway in current view",
     "gold_query": "[out:json];(relation[\"route\"=\"bicycle\"]({{bbox}})->.cr;way[\"highway\"=\"cycleway\"]({{bbox}});way[\"highway\"=\"path\"][\"bicycle\"=\"designated\"]({{bbox}}););(._;>;);out;(._;>;);out skel qt;",
     "raw_output": "```\n[out:json][bbox:-90,90,-180,180];\nway[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|track|cycleway\"][\"cycleway\"];\nnode[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|track|cycleway\"][\"cycleway\"];\n```",
-    "pred_query": "[out:json][bbox:-90,90,-180,180];\nway[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|track|cycleway\"][\"cycleway\"]({{bbox}});\nnode[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|track|cycleway\"][\"cycleway\"]({{bbox}});",
+    "pred_query": "[out:json][bbox:-90,90,-180,180];\nway[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|track|cycleway\"][\"cycleway\"];\nnode[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|track|cycleway\"][\"cycleway\"];",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 6.5622,
     "pred_query_raw": "[out:json][bbox:-90,90,-180,180];\nway[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|track|cycleway\"][\"cycleway\"];\nnode[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|track|cycleway\"][\"cycleway\"];",
     "formalize_ops": [
-      "inject_bbox:2"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 969,
     "nl": "Tree-covered areas, single trees and lines of trees in current view",
     "gold_query": "[out:json];(way[\"natural\"=\"tree_row\"]({{bbox}});node[\"natural\"=\"tree\"]({{bbox}});node[\"natural\"=\"wood\"]({{bbox}});area[\"natural\"=\"wood\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\n(\n  way[\"natural\"=\"tree\"];\n  node[\"natural\"=\"tree\"];\n);\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n way[\"natural\"=\"tree\"]({{bbox}});\n node[\"natural\"=\"tree\"]({{bbox}});\n);",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n way[\"natural\"=\"tree\"];\n node[\"natural\"=\"tree\"];\n);",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 3.6225,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\n(\n  way[\"natural\"=\"tree\"];\n  node[\"natural\"=\"tree\"];\n);",
     "formalize_ops": [
-      "inject_bbox:2",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -16982,16 +16944,16 @@
     "nl": "warehouse in current view",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"warehouse\"]({{bbox}});way[\"amenity\"=\"warehouse\"]({{bbox}});relation[\"amenity\"=\"warehouse\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\nnode[\"building\"=\"warehouse\"];\nout;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"building\"=\"warehouse\"]({{bbox}});\nout;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\nnode[\"building\"=\"warehouse\"];\nout;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 6.4383,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\nnode[\"building\"=\"warehouse\"];\nout;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 978,
@@ -17154,16 +17116,16 @@
     "nl": "Nodes in the current view that do not have addr:street, amenity, barrier, highway, man_made, natural, shop or tourism tags and are not part of any ways or relations in the current view",
     "gold_query": "way({{bbox}})->.w;(node[\"addr:street\"!~\".*\"][\"amenity\"!~\".*\"][\"barrier\"!~\".*\"][\"highway\"!~\".*\"][\"man_made\"!~\".*\"][\"natural\"!~\".*\"][\"shop\"!~\".*\"][\"tourism\"!~\".*\"]({{bbox}}););relation({{bbox}})->.r;(._;);out;",
     "raw_output": "```\n[out:json][bbox:-90,-180,90,180];\nnode[!addr:street][!amenity][!barrier][!highway][!man_made][!natural][!shop][!tourism];\n```",
-    "pred_query": "[out:json][bbox:-90,-180,90,180];\nnode[!addr:street][!amenity][!barrier][!highway][!man_made][!natural][!shop][!tourism]({{bbox}});",
+    "pred_query": "[out:json][bbox:-90,-180,90,180];\nnode[!addr:street][!amenity][!barrier][!highway][!man_made][!natural][!shop][!tourism];",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 4.7059,
     "pred_query_raw": "[out:json][bbox:-90,-180,90,180];\nnode[!addr:street][!amenity][!barrier][!highway][!man_made][!natural][!shop][!tourism];",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 988,
@@ -17205,14 +17167,13 @@
     "nl": "museums, galleries, historic objects and roads in the bounding box in current view",
     "gold_query": "[out:json][timeout:25];(node[\"tourism\"~\"museum|gallery\"]({{bbox}});way[\"tourism\"~\"museum|gallery\"]({{bbox}});relation[\"tourism\"~\"museum|gallery\"]({{bbox}}););out;>;out skel qt;(node[\"historic\"]({{bbox}});way[\"historic\"]({{bbox}});relation[\"historic\"]({{bbox}}););out;>;out skel qt;way[\"highway\"]({{bbox}});out;>;out skel qt;",
     "raw_output": "```\n[out:json][bbox:-180,-90,180,90];\n(\n  node[\"amenity\"~\"museum|gallery|historic_object\"];\n  way[\"highway\"~\"road\"];\n);\nout center;\n```",
-    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n node[\"amenity\"~\"museum|gallery|historic_object\"]({{bbox}});\n way[\"highway\"~\"road\"]({{bbox}});\n);\nout center;",
+    "pred_query": "[out:json][bbox:-180,-90,180,90];\n(\n node[\"amenity\"~\"museum|gallery|historic_object\"];\n way[\"highway\"~\"road\"];\n);\nout center;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
     "inference_seconds": 5.5837,
     "pred_query_raw": "[out:json][bbox:-180,-90,180,90];\n(\n  node[\"amenity\"~\"museum|gallery|historic_object\"];\n  way[\"highway\"~\"road\"];\n);\nout center;",
     "formalize_ops": [
-      "inject_bbox:2",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -17241,7 +17202,7 @@
     "nl": "roads 10 meters around coordinates 798213, 5.522851",
     "gold_query": "[out:json];(way[\"highway\"~\"^(primary|secondary|tertiary|motorway|trunk|residential|trunk_link|primary_link|secondary_link|tertiary_link|living_street)$\"](around:10,49.798213,5.522851);>;);out;",
     "raw_output": "[out:json][bbox:798213-5.522851-798213-5.522851];\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);",
-    "pred_query": "[out:json][bbox:798213-5.522851-798213-5.522851];\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});\nnode[highway][area=around:10]({{bbox}});\nway[highway][area=around:10]({{bbox}});",
+    "pred_query": "",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen2.5-coder:3b",
     "gpu": "2080ti",
@@ -17249,7 +17210,7 @@
     "pred_query_raw": "[out:json][bbox:798213-5.522851-798213-5.522851];\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);\nnode[highway][area=around:10](around:798213,5.522851);\nway[highway][area=around:10](around:798213,5.522851);",
     "formalize_ops": [
       "strip_absurd_around:67",
-      "inject_bbox:67"
+      "reject_garbage:repetition"
     ],
     "formalize_changed": true
   },

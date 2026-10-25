@@ -481,15 +481,14 @@
     "nl": "Minor power lines in current view",
     "gold_query": "[out:json][timeout:25];(node[\"power\"=\"minor_line\"]({{bbox}});way[\"power\"=\"minor_line\"]({{bbox}});relation[\"power\"=\"minor_line\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "[out:json][bbox:lat1,lon1,lat2,lon2];\nway[power=line][voltage~\"^[0-9]{1,4}$\"];\nout;",
-    "pred_query": "[out:json][bbox:lat1,lon1,lat2,lon2];\nway[power=line][voltage~\"^[0-9]({{bbox}}){1,4}$\"];\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:lat1,lon1,lat2,lon2];\nway[power=line][voltage~\"^[0-9]{1,4}$\"];\nout; >;\nout skel qt;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen3.8:27b",
     "gpu": "tesla",
     "inference_seconds": 128.0293,
     "pred_query_raw": "[out:json][bbox:lat1,lon1,lat2,lon2];\nway[power=line][voltage~\"^[0-9]{1,4}$\"];\nout;",
     "formalize_ops": [
-      "ensure_recurse_out",
-      "inject_bbox:1"
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },
@@ -4233,15 +4232,14 @@
     "nl": "Building height in current view",
     "gold_query": "[out:json][timeout:25];(node[\"building\"][\"height\"]({{bbox}});way[\"building\"][\"height\"]({{bbox}});relation[\"building\"][\"height\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "[out:json][bbox:lat1,lon1,lat2,lon2];\n(\n  way[\"building\"][\"height\"];\n  node[\"building\"][\"height\"];\n  area[\"building\"][\"height\"];\n);\nout geom;",
-    "pred_query": "[out:json][bbox:lat1,lon1,lat2,lon2];\n(\n way[\"building\"][\"height\"]({{bbox}});\n node[\"building\"][\"height\"]({{bbox}});\n \n);\nout geom;",
+    "pred_query": "[out:json][bbox:lat1,lon1,lat2,lon2];\n(\n way[\"building\"][\"height\"];\n node[\"building\"][\"height\"];\n \n);\nout geom;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen3.8:27b",
     "gpu": "tesla",
     "inference_seconds": 39.6557,
     "pred_query_raw": "[out:json][bbox:lat1,lon1,lat2,lon2];\n(\n  way[\"building\"][\"height\"];\n  node[\"building\"][\"height\"];\n  area[\"building\"][\"height\"];\n);\nout geom;",
     "formalize_ops": [
-      "strip_bare_area_stmt:1",
-      "inject_bbox:2"
+      "strip_bare_area_stmt:1"
     ],
     "formalize_changed": true
   },
@@ -6548,7 +6546,7 @@
     "nl": "All information from bounding box excluding mean high water lines in current view",
     "gold_query": "[out:json][timeout:3600];( node({{bbox}}); <;)->.a;( node[natural=coastline]({{bbox}}); way[natural=coastline]({{bbox}}); relation[natural=coastline]({{bbox}}); )->.b;(.a; - .b;);out body;>;out meta qt;",
     "raw_output": "Overpass Query:\n[out:json][bbox:lat1,lon1,lat2,lon2];\n(\n  node[!waterway=mean_high_water_line];\n  way[!waterway=mean_high_water_line];\n  relation[!waterway=mean_high_water_line];\n);\nout;",
-    "pred_query": "[out:json][bbox:lat1,lon1,lat2,lon2];\n(\n node[!waterway=mean_high_water_line]({{bbox}});\n way[!waterway=mean_high_water_line]({{bbox}});\n relation[!waterway=mean_high_water_line]({{bbox}});\n);\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:lat1,lon1,lat2,lon2];\n(\n node[!waterway=mean_high_water_line];\n way[!waterway=mean_high_water_line];\n relation[!waterway=mean_high_water_line];\n);\nout; >;\nout skel qt;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "qwen3.8:27b",
     "gpu": "tesla",
@@ -6556,7 +6554,6 @@
     "pred_query_raw": "[out:json][bbox:lat1,lon1,lat2,lon2];\n(\n  node[!waterway=mean_high_water_line];\n  way[!waterway=mean_high_water_line];\n  relation[!waterway=mean_high_water_line];\n);\nout;",
     "formalize_ops": [
       "ensure_recurse_out",
-      "inject_bbox:3",
       "normalize_whitespace"
     ],
     "formalize_changed": true
@@ -13136,7 +13133,7 @@
     "nl": "places with an email address in the selected window",
     "gold_query": "[bbox:{{bbox}}][out:json][timeout:25];(node[\"email\"];way[\"email\"];relation[\"email\"];node[\"contact:email\"];way[\"contact:email\"];relation[\"contact:email\"];);out center;",
     "raw_output": "[out:json][bbox:{{south}},{{west}},{{north}},{{east}}];\n(\n  node[\"contact:email\"];\n  way[\"contact:email\"];\n  relation[\"contact:email\"];\n);\nout;",
-    "pred_query": "[out:json][bbox:{{south}},{{west}},{{north}},{{east}}];\n(\n node[\"contact:email\"]({{bbox}});\n way[\"contact:email\"]({{bbox}});\n relation[\"contact:email\"]({{bbox}});\n);\nout; >;\nout skel qt;",
+    "pred_query": "[out:json][bbox:{{south}},{{west}},{{north}},{{east}}];\n(\n node[\"contact:email\"];\n way[\"contact:email\"];\n relation[\"contact:email\"];\n);\nout; >;\nout skel qt;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "qwen3.8:27b",
     "gpu": "tesla",
@@ -13144,7 +13141,6 @@
     "pred_query_raw": "[out:json][bbox:{{south}},{{west}},{{north}},{{east}}];\n(\n  node[\"contact:email\"];\n  way[\"contact:email\"];\n  relation[\"contact:email\"];\n);\nout;",
     "formalize_ops": [
       "ensure_recurse_out",
-      "inject_bbox:3",
       "normalize_whitespace"
     ],
     "formalize_changed": true

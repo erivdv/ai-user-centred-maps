@@ -3367,16 +3367,16 @@
     "nl": "Show every water, bay, strait and reef at the coordinates (37.999122,-121.949074,38.128907,-121.576962)",
     "gold_query": "(way[\"natural\"~\"water|bay|strait|reef\"](37.999122,-121.949074,38.128907,-121.576962);relation[\"natural\"~\"water|bay|strait|reef\"](37.999122,-121.949074,38.128907,-121.576962););(._;>;);out;",
     "raw_output": "```overpass\n[out:json][bbox:37.999122,-121.949074,38.128907,-121.576962];\nway[\"natural\"~\"water|bay|strait|reef\"];\nout body;\n>;\nout skel qt;\n```",
-    "pred_query": "[out:json][bbox:37.999122,-121.949074,38.128907,-121.576962];\nway[\"natural\"~\"water|bay|strait|reef\"]({{bbox}});\nout body;\n>;\nout skel qt;",
+    "pred_query": "[out:json][bbox:37.999122,-121.949074,38.128907,-121.576962];\nway[\"natural\"~\"water|bay|strait|reef\"];\nout body;\n>;\nout skel qt;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "deepseek-coder-v2:16b",
     "gpu": "tesla",
     "inference_seconds": 10.7205,
     "pred_query_raw": "[out:json][bbox:37.999122,-121.949074,38.128907,-121.576962];\nway[\"natural\"~\"water|bay|strait|reef\"];\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 207,
@@ -10578,16 +10578,16 @@
     "nl": "Buildings in the area described by the coordinates 34.9546744933, -85.136109716, 35.1386003185, -84.9168020016",
     "gold_query": "[out:json][timeout:30];(way[\"building\"](34.9546744933,-85.136109716,35.1386003185,-84.9168020016);relation[\"building\"][\"type\"=\"multipolygon\"](34.9546744933,-85.136109716,35.1386003185,-84.9168020016););out;>;out qt;",
     "raw_output": "```overpass\n[out:json][bbox:34.9546744933,-85.136109716,35.1386003185,-84.9168020016];\nway[\"building\"=\"*\"];\nout body;\n>;\nout skel qt;\n```",
-    "pred_query": "[out:json][bbox:34.9546744933,-85.136109716,35.1386003185,-84.9168020016];\nway[\"building\"=\"*\"]({{bbox}});\nout body;\n>;\nout skel qt;",
+    "pred_query": "[out:json][bbox:34.9546744933,-85.136109716,35.1386003185,-84.9168020016];\nway[\"building\"=\"*\"];\nout body;\n>;\nout skel qt;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "deepseek-coder-v2:16b",
     "gpu": "tesla",
     "inference_seconds": 10.317,
     "pred_query_raw": "[out:json][bbox:34.9546744933,-85.136109716,35.1386003185,-84.9168020016];\nway[\"building\"=\"*\"];\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 648,
@@ -12738,16 +12738,16 @@
     "nl": "Cycleways with \"smoothness\" tag in bounding box area 50.86, 77,4.6784, 50.8902,4.7282",
     "gold_query": "[bbox:50.86,77,4.6784,50.8902][out:csv(::id,\"name\",\"highway\",\"cycleway\",\"cyclestreet\",\"traffic_sign\")][timeout:25];(way[\"cycleway:smoothness\"];);out;",
     "raw_output": "```overpass\n[out:json][bbox:4.6784,50.86,4.7282,50.8902];\nway[\"smoothness\"=\"smooth\"];\nout body;\n>;\nout skel qt;\n```",
-    "pred_query": "[out:json][bbox:4.6784,50.86,4.7282,50.8902];\nway[\"smoothness\"=\"smooth\"]({{bbox}});\nout body;\n>;\nout skel qt;",
+    "pred_query": "[out:json][bbox:4.6784,50.86,4.7282,50.8902];\nway[\"smoothness\"=\"smooth\"];\nout body;\n>;\nout skel qt;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
     "model": "deepseek-coder-v2:16b",
     "gpu": "tesla",
     "inference_seconds": 7.7234,
     "pred_query_raw": "[out:json][bbox:4.6784,50.86,4.7282,50.8902];\nway[\"smoothness\"=\"smooth\"];\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 780,
@@ -13533,16 +13533,16 @@
     "nl": "Motorway, trunks, primary, secondary, tertiary, unclassified or residential roads in the bounding box 43.6432, -79.4012, 43.6632, -79.3652",
     "gold_query": "[bbox:43.6432,-79.4012,43.6632,-79.3652];(nwr[\"highway\"=\"motorway\"];nwr[\"highway\"=\"trunk\"];nwr[\"highway\"=\"primary\"];nwr[\"highway\"=\"secondary\"];nwr[\"highway\"=\"tertiary\"];nwr[\"highway\"=\"unclassified\"];nwr[\"highway\"=\"residential\"];);(._;>;);out;",
     "raw_output": "```overpass\n[out:json][bbox: 43.6432, -79.4012, 43.6632, -79.3652];\nway[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential\"];\nout body;\n>;\nout skel qt;\n```",
-    "pred_query": "[out:json][bbox: 43.6432, -79.4012, 43.6632, -79.3652];\nway[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential\"]({{bbox}});\nout body;\n>;\nout skel qt;",
+    "pred_query": "[out:json][bbox: 43.6432, -79.4012, 43.6632, -79.3652];\nway[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential\"];\nout body;\n>;\nout skel qt;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "deepseek-coder-v2:16b",
     "gpu": "tesla",
     "inference_seconds": 11.2555,
     "pred_query_raw": "[out:json][bbox: 43.6432, -79.4012, 43.6632, -79.3652];\nway[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential\"];\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 828,

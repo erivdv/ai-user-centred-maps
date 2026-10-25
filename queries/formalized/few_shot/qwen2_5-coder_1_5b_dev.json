@@ -8493,16 +8493,16 @@
     "nl": "Hiking routes in Burggrafenamt.",
     "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Burggrafenamt\"}}->.searchArea;(relation[\"route\"=\"hiking\"](area.searchArea););out;>;out skel qt;",
     "raw_output": "[out:json][timeout:2500];(way[\"highway\"=\"track\"][\"name\"~\"hiking|trekking|cycling|mountainbike|hiking_route|trekking_route|cycling_route|mountainbike_route\"])[bbox:47.75000000000000,8.500000000000000,47.80000000000000,8.550000000000000];out;>;out skel qt;",
-    "pred_query": "[out:json][timeout:2500];(way[\"highway\"=\"track\"][\"name\"~\"hiking|trekking|cycling|mountainbike|hiking_route|trekking_route|cycling_route|mountainbike_route\"]({{bbox}}))[bbox:47.75000000000000,8.500000000000000,47.80000000000000,8.550000000000000];out;>;out skel qt;",
+    "pred_query": "[out:json][timeout:2500];(way[\"highway\"=\"track\"][\"name\"~\"hiking|trekking|cycling|mountainbike|hiking_route|trekking_route|cycling_route|mountainbike_route\"])[bbox:47.75000000000000,8.500000000000000,47.80000000000000,8.550000000000000];out;>;out skel qt;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "qwen2.5-coder:1.5b",
     "gpu": "2080ti",
     "inference_seconds": 8.4292,
     "pred_query_raw": "[out:json][timeout:2500];(way[\"highway\"=\"track\"][\"name\"~\"hiking|trekking|cycling|mountainbike|hiking_route|trekking_route|cycling_route|mountainbike_route\"])[bbox:47.75000000000000,8.500000000000000,47.80000000000000,8.550000000000000];out;>;out skel qt;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 529,

@@ -13304,16 +13304,16 @@
     "nl": "Motorway, trunks, primary, secondary, tertiary, unclassified or residential roads in the bounding box 43.6432, -79.4012, 43.6632, -79.3652",
     "gold_query": "[bbox:43.6432,-79.4012,43.6632,-79.3652];(nwr[\"highway\"=\"motorway\"];nwr[\"highway\"=\"trunk\"];nwr[\"highway\"=\"primary\"];nwr[\"highway\"=\"secondary\"];nwr[\"highway\"=\"tertiary\"];nwr[\"highway\"=\"unclassified\"];nwr[\"highway\"=\"residential\"];);(._;>;);out;",
     "raw_output": "[out:json][bbox:43.6432,-79.4012,43.6632,-79.3652];(way[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential\"];);(._;>;);out;",
-    "pred_query": "[out:json][bbox:43.6432,-79.4012,43.6632,-79.3652];(way[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential\"]({{bbox}}););(._;>;);out;",
+    "pred_query": "[out:json][bbox:43.6432,-79.4012,43.6632,-79.3652];(way[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential\"];);(._;>;);out;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "qwen3-coder:30b",
     "gpu": "tesla",
     "inference_seconds": 15.0875,
     "pred_query_raw": "[out:json][bbox:43.6432,-79.4012,43.6632,-79.3652];(way[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential\"];);(._;>;);out;",
     "formalize_ops": [
-      "inject_bbox:1"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 828,

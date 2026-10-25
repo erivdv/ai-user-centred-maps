@@ -6030,16 +6030,16 @@
     "nl": "Pitches and tennis courts in Utah",
     "gold_query": "area[\"boundary\"=\"administrative\"][\"name:en\"=\"Utah\"];(way[\"leisure\"=\"pitch\"][\"sport\"=\"tennis\"](area);node[\"leisure\"=\"pitch\"][\"sport\"=\"tennis\"](area););(._;>;);out;",
     "raw_output": "[bbox:38.5818,-112.0921,40.5818,-110.0921];(way[\"leisure\"=\"pitch\"];way[\"sport\"=\"tennis\"];);out;>;out skel qt;",
-    "pred_query": "[bbox:38.5818,-112.0921,40.5818,-110.0921];(way[\"leisure\"=\"pitch\"]({{bbox}});way[\"sport\"=\"tennis\"]({{bbox}}););out;>;out skel qt;",
+    "pred_query": "[bbox:38.5818,-112.0921,40.5818,-110.0921];(way[\"leisure\"=\"pitch\"];way[\"sport\"=\"tennis\"];);out;>;out skel qt;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "deepseek-coder-v2:16b",
     "gpu": "tesla",
     "inference_seconds": 11.2175,
     "pred_query_raw": "[bbox:38.5818,-112.0921,40.5818,-110.0921];(way[\"leisure\"=\"pitch\"];way[\"sport\"=\"tennis\"];);out;>;out skel qt;",
     "formalize_ops": [
-      "inject_bbox:2"
+      "noop"
     ],
-    "formalize_changed": true
+    "formalize_changed": false
   },
   {
     "index": 374,

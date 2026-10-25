@@ -3272,14 +3272,13 @@
     "nl": "Maritime borders of Sweden, sea borders between France and the UK, and the way with the ID 65710125",
     "gold_query": "[out:json];(way[\"boundary\"~\"administrative\"][\"maritime\"~\"yes\"][\"left:country\"=\"Sweden\"];way[\"boundary\"~\"administrative\"][\"name\"=\"France - United Kingdom\"][\"border_type\"=\"territorial\"];way(65710125););out;>;out geom;",
     "raw_output": "[out:json];\n(\n  way[\"boundary\"=\"maritime\"][\"country\"=\"Sweden\"];\n  way[\"boundary\"=\"maritime\"][\"country\"=\"France\"][\"country\"=\"United Kingdom\"];\n  way(id:65710125);\n);\nout body;\n>;\nout skel qt;",
-    "pred_query": "[out:json];\n(\n way[\"boundary\"=\"maritime\"][\"country\"=\"Sweden\"]({{bbox}});\n way[\"boundary\"=\"maritime\"][\"country\"=\"France\"][\"country\"=\"United Kingdom\"]({{bbox}});\n way(id:65710125);\n);\nout body;\n>;\nout skel qt;",
+    "pred_query": "[out:json];\n(\n way[\"boundary\"=\"maritime\"][\"country\"=\"Sweden\"];\n way[\"boundary\"=\"maritime\"][\"country\"=\"France\"][\"country\"=\"United Kingdom\"];\n way(id:65710125);\n);\nout body;\n>;\nout skel qt;",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
     "model": "qwen2.5-coder:14b",
     "gpu": "tesla",
     "inference_seconds": 15.6775,
     "pred_query_raw": "[out:json];\n(\n  way[\"boundary\"=\"maritime\"][\"country\"=\"Sweden\"];\n  way[\"boundary\"=\"maritime\"][\"country\"=\"France\"][\"country\"=\"United Kingdom\"];\n  way(id:65710125);\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
-      "inject_bbox:2",
       "normalize_whitespace"
     ],
     "formalize_changed": true

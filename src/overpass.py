@@ -20,8 +20,16 @@ DEFAULT_HEADERS = {"User-Agent": "OverpassNL-benchmark/1.0 (master-thesis)"}
 
 
 class OverpassXMLConverter:
-    def __init__(self, url: str, cache_dir: Path, save_frequency: int = 100):
+    def __init__(
+        self,
+        url: str,
+        cache_dir: Path,
+        save_frequency: int = 100,
+        *,
+        cache_only: bool = False,
+    ):
         self.url = url
+        self.cache_only = cache_only
         self.pre_pattern = re.compile(r"<pre>(.*?)</pre>", flags=re.DOTALL)
         cache_dir.mkdir(parents=True, exist_ok=True)
         self.cache_file = cache_dir / "xml_converter_cache.json"
@@ -39,6 +47,12 @@ class OverpassXMLConverter:
     def convert(self, query: str, timeout: int = 60) -> str:
         if query in self.cache:
             return self.cache[query]
+
+        if self.cache_only:
+            raise KeyError(
+                "XML convert cache miss (cache_only=True; no network). "
+                f"Query starts: {query[:80]!r}"
+            )
 
         url = self.url + "?data=" + requests.utils.quote(query) + "&target=xml"
         response = requests.get(url, timeout=timeout, headers=DEFAULT_HEADERS)

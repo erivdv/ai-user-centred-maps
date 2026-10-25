@@ -26,10 +26,10 @@ from src.evaluate import (
     build_summary_payload,
     mean_scores,
     save_summary,
-    score_prediction,
+    score_query_pair,
 )
 from src.infer import load_predictions, majority_gpu
-from src.overpass import OverpassServices
+from src.overpass import OverpassXMLConverter
 
 
 def _inputs(cfg: dict, args: argparse.Namespace, split: str) -> list[Path]:
@@ -48,6 +48,21 @@ def _inputs(cfg: dict, args: argparse.Namespace, split: str) -> list[Path]:
     )
 
 
+def _oqs_complete(path: Path, n_preds: int) -> bool:
+    """True if summary exists with OQS mean and one row per prediction."""
+    if not path.is_file() or n_preds <= 0:
+        return False
+    try:
+        import json
+
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return False
+    scores = data.get("scores") or {}
+    rows = data.get("rows") or []
+    return scores.get("OQS") is not None and len(rows) >= n_preds
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description="Score OQS metrics (chrF, KVS, TreeS, OQS, EM)")
     p.add_argument("--model", default=None)
@@ -59,6 +74,25 @@ def main() -> None:
         choices=["generations", "formalized"],
         help="Which query folder to score",
     )
+    p.add_argument(
+        "--skip-existing",
+        action="store_true",
+        help="Skip models that already have a complete OQS summary",
+    )
+    p.add_argument(
+        "--limit",
+        type=int,
+        default=None,
+        help="Score only the first N predictions (smoke test)",
+    )
+    p.add_argument(
+        "--cache-only",
+        action="store_true",
+        help=(
+            "Never call the convert HTTP API; use cache/xml_converter_cache.json only. "
+            "Cache misses → KVS/TreeS error for that row (chrF/EM still computed)."
+        ),
+    )
     args = p.parse_args()
 
     cfg = load_settings()
@@ -67,7 +101,20 @@ def main() -> None:
     if not files:
         sys.exit(f"No {args.source} files for method={args.method} split={split}")
 
-    services = OverpassServices(cfg)
+    # OQS = chrF + EM (strings) + KVS/TreeS (QL→XML). No interpreter / Nominatim.
+    convert_url = cfg["overpass"]["convert_url"]
+    cache_only = bool(args.cache_only)
+    print(f"OQS convert: {'CACHE ONLY (no network)' if cache_only else convert_url}")
+    converter = OverpassXMLConverter(
+        convert_url, Path(cfg["cache_path"]), cache_only=cache_only
+    )
+    print(f"Convert cache entries: {len(converter.cache)}")
+    if cache_only and not converter.cache:
+        print(
+            "WARN: empty xml_converter_cache.json — KVS/TreeS will fail every row. "
+            "Copy cache/xml_converter_cache.json from Cyto first.",
+            file=sys.stderr,
+        )
 
     for src in files:
         if not src.exists():
@@ -79,11 +126,19 @@ def main() -> None:
             continue
 
         model = preds[0].model
+        out = summary_json_path(
+            cfg, model, split, source=args.source, method=args.method
+        )
+        if args.skip_existing and args.limit is None and _oqs_complete(out, len(preds)):
+            print(f"SKIP existing OQS ({len(preds)}): {model} -> {out}")
+            continue
+
         rows: list[dict] = []
         scores_list: list[Scores] = []
+        work = preds if args.limit is None else preds[: max(0, args.limit)]
 
-        for pred in tqdm(preds, desc=f"oqs [{model}]"):
-            s = score_prediction(pred, services, run_execution=False)
+        for pred in tqdm(work, desc=f"oqs [{model}]"):
+            s = score_query_pair(pred.pred_query, pred.gold_query, converter)
             scores_list.append(s)
             row = {
                 "index": pred.index,
@@ -97,6 +152,13 @@ def main() -> None:
             }
             rows.append(row)
 
+        if args.limit is not None:
+            print(
+                f"SMOKE: scored {len(work)}/{len(preds)} for {model} "
+                f"(not saving full summary)"
+            )
+            continue
+
         times = [p.inference_seconds for p in preds if p.inference_seconds is not None]
         score_means = mean_scores(scores_list, include_execution=False)
         errors = int(sum(1 for r in scores_list if r.error))
@@ -109,13 +171,10 @@ def main() -> None:
             scores=score_means,
             rows=rows,
         )
-        out = summary_json_path(
-            cfg, model, split, source=args.source, method=args.method
-        )
         save_summary(out, payload)
         print(f"Saved: {out}")
 
-    services.save_caches()
+    converter.save_cache()
 
 
 if __name__ == "__main__":
