@@ -125,6 +125,13 @@ class Ollama:
             "temperature": temperature,
             "top_p": gen.get("top_p", 1.0),
             "num_predict": gen.get("max_tokens", 2048),
+            # Stop prompt-echo loops (common on starcoder / few-shot / rag)
+            "stop": [
+                "\nInput:",
+                "\nNatural Language Input:",
+                "\n\nInput:",
+            ],
+            "repeat_penalty": float(gen.get("repeat_penalty", 1.1)),
         }
 
         user_content = prompt.strip()
@@ -177,6 +184,23 @@ class Ollama:
         return (payload.get("response") or "").strip()
 
 
+def _cut_prompt_echo(text: str) -> str:
+    """Drop degenerated prompt echoes (Input: / Overpass Query: loops)."""
+    # Keep text before the first *second* prompt-style block.
+    for pat in (
+        r"\n\s*Input\s*:",
+        r"\n\s*Overpass Query\s*:",
+        r"\n\s*Natural Language Input\s*:",
+    ):
+        m = re.search(pat, text, re.I)
+        if m and m.start() > 0:
+            # Only cut if we already have an Overpass skeleton before the echo
+            head = text[: m.start()].strip()
+            if re.search(r"\[out:|^\(|^node|^way|^relation|^area", head, re.I | re.M):
+                return head
+    return text
+
+
 def extract_query(text: str) -> str:
     text = (text or "").strip()
     if not text:
@@ -193,6 +217,12 @@ def extract_query(text: str) -> str:
         if not text:
             return ""
 
+    # After "Overpass Query:" header (few-shot / rag completions)
+    if re.match(r"(?i)overpass query\s*:", text):
+        text = re.split(r"(?i)overpass query\s*:", text, maxsplit=1)[1].strip()
+
+    text = _cut_prompt_echo(text)
+
     text = re.sub(
         r"(?:^|\n)\s*(?:Note:|Explanation:|This query|Hope this).*$",
         "",
@@ -205,10 +235,12 @@ def extract_query(text: str) -> str:
     for m in re.finditer(r"(\[out:[^\]]+\][\s\S]*)", text, re.I):
         if re.search(r"https?://\S*$", text[: m.start()], re.I):
             continue
-        return m.group(1).strip()
+        chunk = _cut_prompt_echo(m.group(1).strip())
+        # Prefer the first complete-looking query (stop at echo if any slipped through)
+        return chunk
 
     if text.startswith(("(", "node", "way", "relation", "area", "[")):
-        return text
+        return _cut_prompt_echo(text)
 
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
     return lines[0] if lines else ""
