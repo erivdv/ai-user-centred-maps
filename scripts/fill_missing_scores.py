@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.config import load_settings, results_dir  # noqa: E402
 from src.infer import load_predictions  # noqa: E402
-from src.methods import ALAN_METHODS  # noqa: E402
+from src.methods import ALAN_METHODS, FT_METHODS  # noqa: E402
 from src.overpass import ping_overpass  # noqa: E402
 
 OQS_KEYS = ("chrF", "KVS", "TreeS", "OQS", "EM")
@@ -118,7 +118,7 @@ def main() -> None:
     p.add_argument(
         "--method",
         default="zero_shot",
-        help="one method name, or 'all' for ALAN methods",
+        help="one method name, 'all' (ICL+FT), or 'ft' (finetuned_lora)",
     )
     p.add_argument("--split", default=None, choices=["dev", "test"])
     p.add_argument("--dry-run", action="store_true", help="only list what would run")
@@ -133,7 +133,12 @@ def main() -> None:
 
     cfg = load_settings()
     split = args.split or str(cfg.get("default_split", "dev"))
-    methods = list(ALAN_METHODS) if args.method == "all" else [args.method]
+    if args.method == "all":
+        methods = list(ALAN_METHODS) + list(FT_METHODS)
+    elif args.method == "ft":
+        methods = list(FT_METHODS)
+    else:
+        methods = [args.method]
 
     jobs: list[tuple[str, str, str, Path]] = []  # (kind, method, model, qpath)
 

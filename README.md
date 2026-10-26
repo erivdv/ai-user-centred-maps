@@ -62,6 +62,10 @@ python scripts/score_ex.py --source formalized
 python scripts/maplibre.py --no-open-browser
 ```
 
+## Fine-tuning (QLoRA top-5 OQS)
+
+See [FINETUNE.md](FINETUNE.md): build SFT data, submit QLoRA on ALAN (`./submit_ft.sh`), infer, then formalize + `fill_missing_scores` on Cyto.
+
 ### MapLibre NL → Overpass
 
 Defaults: `settings.yaml` → `viz.ai_model` / `viz.ai_method` (`qwen2.5-coder:14b` · `rag_few_shot`).

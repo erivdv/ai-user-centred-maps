@@ -7,6 +7,8 @@ docs/
 .env.*
 viz/vendor/
 logs/
+checkpoints/
+data/sft/*.jsonl
 # local MapLibre assets (download with scripts/fetch_basemap_assets.sh)
 viz/fonts/
 viz/sprites/

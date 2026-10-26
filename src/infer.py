@@ -125,7 +125,6 @@ class Ollama:
             "temperature": temperature,
             "top_p": gen.get("top_p", 1.0),
             "num_predict": gen.get("max_tokens", 2048),
-            # Stop prompt-echo loops (common on starcoder / few-shot / rag)
             "stop": [
                 "\nInput:",
                 "\nNatural Language Input:",
@@ -185,8 +184,6 @@ class Ollama:
 
 
 def _cut_prompt_echo(text: str) -> str:
-    """Drop degenerated prompt echoes (Input: / Overpass Query: loops)."""
-    # Keep text before the first *second* prompt-style block.
     for pat in (
         r"\n\s*Input\s*:",
         r"\n\s*Overpass Query\s*:",
@@ -217,7 +214,6 @@ def extract_query(text: str) -> str:
         if not text:
             return ""
 
-    # After "Overpass Query:" header (few-shot / rag completions)
     if re.match(r"(?i)overpass query\s*:", text):
         text = re.split(r"(?i)overpass query\s*:", text, maxsplit=1)[1].strip()
 

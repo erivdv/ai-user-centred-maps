@@ -26,7 +26,10 @@ ALAN_METHODS = ("zero_shot", "few_shot", "rag_few_shot")
 # Post-ALAN / needs paper Overpass (cyto) — documented, not default submit
 CYTO_METHODS = ("feedback",)
 
-ALL_METHODS = ALAN_METHODS + CYTO_METHODS
+# QLoRA fine-tunes — see FINETUNE.md
+FT_METHODS = ("finetuned_lora",)
+
+ALL_METHODS = ALAN_METHODS + CYTO_METHODS + FT_METHODS
 
 # Default matches common Sentence-BERT setups (Staniek: sBERT + cosine on NL)
 DEFAULT_SBERT_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
