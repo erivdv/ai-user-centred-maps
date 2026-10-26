@@ -1,3 +1,11 @@
+#!/bin/bash
+# Submit ALAN QLoRA fine-tunes (priority: 7B first).
+#
+# Usage:
+#   ./submit_ft.sh qwen2_5_coder_7b
+#   DRY_RUN=1 ./submit_ft.sh
+#   ./submit_ft.sh --run CONFIG   # sbatch job body
+
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
