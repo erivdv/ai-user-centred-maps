@@ -64,7 +64,7 @@ python scripts/maplibre.py --no-open-browser
 
 ## Fine-tuning (QLoRA top-5 OQS)
 
-See [FINETUNE.md](FINETUNE.md): build SFT data, submit QLoRA on ALAN (`./submit_ft.sh`), infer, then formalize + `fill_missing_scores` on Cyto.
+See [FINETUNE.md](FINETUNE.md): build SFT data, QLoRA on ALAN (`./submit_ft.sh`), then HF+LoRA infer via sbatch (`./submit_infer_hf.sh qwen2_5_coder_7b`), then formalize + `fill_missing_scores` on Cyto.
 
 ### MapLibre NL → Overpass
 

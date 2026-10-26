@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """Run HF causal LM (+ optional LoRA adapter) → queries/generations/finetuned_lora/.
 
-Usage:
+Prefer ALAN sbatch (same idea as submit.sh for Ollama):
+
+  ./submit_infer_hf.sh qwen2_5_coder_7b
+  ./submit_infer_hf.sh qwen2_5_coder_7b test
+
+Direct (must be on a GPU node):
+
   python scripts/infer_hf.py \\
     --base Qwen/Qwen2.5-Coder-7B-Instruct \\
     --adapter checkpoints/lora/qwen2_5-coder_7b \\
     --model-name qwen2.5-coder:7b-lora \\
-    --split dev --resume
+    --split dev --resume --load-in-4bit
 """
 
 from __future__ import annotations
@@ -151,8 +157,10 @@ def main() -> None:
             gpu="cuda" if torch.cuda.is_available() else "cpu",
         )
         append_prediction(jsonl, pred)
-        if i % 10 == 0 or i == len(todo):
-            print(f"{i}/{len(todo)}", flush=True)
+        print(
+            f"{i}/{len(todo)} idx={ex.index} {elapsed:.1f}s",
+            flush=True,
+        )
 
     final = finalize_generations(
         jsonl, json_out, expected_count=len(examples), split=args.split
