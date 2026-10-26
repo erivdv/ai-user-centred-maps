@@ -8,36 +8,27 @@
 
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")" && pwd)"
-cd "$ROOT"
-mkdir -p logs checkpoints/lora
-
-# Config stem → yaml (priority order)
-declare -a ORDER=(
-  qwen2_5_coder_7b
-  qwen2_5_coder_14b
-  qwen2_5_coder_32b
-  qwen3_8_27b
-  qwen3_coder_30b
-)
-
-# ── Job body ───────────────────────────────────────────────────────────────
+# ── Job body (invoked via sbatch) ──────────────────────────────────────────
 if [[ "${1:-}" == "--run" ]]; then
   CONFIG=${2:?Usage: ./submit_ft.sh --run <config_stem>}
+
+  if [[ -n "${SLURM_SUBMIT_DIR:-}" ]]; then
+    ROOT="$SLURM_SUBMIT_DIR"
+  else
+    ROOT="$(cd "$(dirname "$0")" && pwd)"
+  fi
+  cd "$ROOT"
+
   YAML="$ROOT/ft/llama_factory/${CONFIG}_qlora.yaml"
   if [[ ! -f "$YAML" ]]; then
     echo "ERROR: missing $YAML" >&2
     exit 1
   fi
 
-  if [[ -n "${SLURM_SUBMIT_DIR:-}" ]]; then
-    cd "$SLURM_SUBMIT_DIR"
-  fi
-
   export HF_HOME="${HF_HOME:-/scratch/users/$USER/hf}"
   export TRANSFORMERS_CACHE="${TRANSFORMERS_CACHE:-$HF_HOME/transformers}"
   export HF_HUB_DISABLE_TELEMETRY=1
-  mkdir -p "$HF_HOME" "$TRANSFORMERS_CACHE" logs
+  mkdir -p "$HF_HOME" "$TRANSFORMERS_CACHE" logs checkpoints/lora
 
   unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy || true
   export NO_PROXY="127.0.0.1,localhost,::1"
@@ -48,7 +39,6 @@ if [[ "${1:-}" == "--run" ]]; then
     source "$ROOT/.venv/bin/activate"
   fi
 
-  # Ensure dataset_info sits next to ShareGPT jsonl
   cp -f "$ROOT/ft/llama_factory/dataset_info.json" "$ROOT/data/sft/dataset_info.json"
 
   if ! command -v llamafactory-cli >/dev/null 2>&1; then
@@ -56,14 +46,27 @@ if [[ "${1:-}" == "--run" ]]; then
     exit 1
   fi
 
-  echo "Starting QLoRA: config=$CONFIG yaml=$YAML job=${SLURM_JOB_ID:-local}"
+  echo "Starting QLoRA: config=$CONFIG yaml=$YAML root=$ROOT job=${SLURM_JOB_ID:-local}"
   command -v nvidia-smi >/dev/null && nvidia-smi -L || true
+  # Train from repo root so relative dataset_dir / output_dir in YAML resolve
   llamafactory-cli train "$YAML"
   echo "Done: $CONFIG"
   exit 0
 fi
 
-# ── Submitter ──────────────────────────────────────────────────────────────
+# ── Submitter (login node) ─────────────────────────────────────────────────
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT"
+mkdir -p logs checkpoints/lora
+
+declare -a ORDER=(
+  qwen2_5_coder_7b
+  qwen2_5_coder_14b
+  qwen2_5_coder_32b
+  qwen3_8_27b
+  qwen3_coder_30b
+)
+
 cp -f "$ROOT/ft/llama_factory/dataset_info.json" "$ROOT/data/sft/dataset_info.json" 2>/dev/null || true
 if [[ ! -f "$ROOT/data/sft/llm_train_sharegpt.jsonl" ]]; then
   echo "Building SFT data…"
@@ -117,7 +120,8 @@ for CONFIG in "${STEMS[@]}"; do
     --mem="$MEM" \
     --time="$TIME" \
     --job-name="$JOB_NAME" \
-    --output="logs/%x_%j.out" \
+    --chdir="$ROOT" \
+    --output="$ROOT/logs/%x_%j.out" \
     "$ROOT/submit_ft.sh" --run "$CONFIG"
   sleep 1
 done
