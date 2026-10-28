@@ -3,15 +3,15 @@
   "split": "dev",
   "gpu": "tesla",
   "mean_inference_seconds": 13.77,
-  "errors": 258,
+  "errors": 255,
   "scores": {
-    "chrF": 51.151369203746945,
+    "chrF": 51.15314446408653,
     "KVS": 45.62399522381643,
     "TreeS": 48.78473824276915,
-    "OQS": 48.52003422344418,
+    "OQS": 48.520625976890706,
     "EM": 3.5000000000000004,
-    "EX": 10.7,
-    "EXSOFT": 17.10960987943419
+    "EX": 10.5,
+    "EXSOFT": 17.074466122056684
   },
   "rows": [
     {
@@ -776,8 +776,8 @@
       "TreeS": 0.5,
       "OQS": 0.4598059454184628,
       "EM": 0.0,
-      "EX": 1,
-      "EXSOFT": 1.0
+      "EX": 0,
+      "EXSOFT": 0.9375
     },
     {
       "index": 45,
@@ -1372,7 +1372,7 @@
       "OQS": 0.38104532469294417,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.4945054945054945
+      "EXSOFT": 0.20833333333333334
     },
     {
       "index": 80,
@@ -1457,7 +1457,7 @@
       "OQS": 0.47384159481481386,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.45517241379310347
+      "EXSOFT": 0.05904565739787161
     },
     {
       "index": 85,
@@ -1559,7 +1559,7 @@
       "OQS": 0.5477259951700678,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.44112478031634444
+      "EXSOFT": 0.0
     },
     {
       "index": 91,
@@ -3317,14 +3317,14 @@
       "nl": "Maritime borders of Sweden, sea borders between France and the UK, and the way with the ID 65710125",
       "gold_query": "[out:json];(way[\"boundary\"~\"administrative\"][\"maritime\"~\"yes\"][\"left:country\"=\"Sweden\"];way[\"boundary\"~\"administrative\"][\"name\"=\"France - United Kingdom\"][\"border_type\"=\"territorial\"];way(65710125););out;>;out geom;",
       "raw_output": "[out:json][timeout:2500];(relation[\"maritime\"=\"yes\"][\"boundary\"=\"maritime\"][\"name\"=\"Sweden\"];relation[\"maritime\"=\"yes\"][\"boundary\"=\"maritime\"][\"name\"=\"France, UK\"];way(id:65710125););out;",
-      "pred_query": "[out:json][timeout:2500];(relation[\"maritime\"=\"yes\"][\"boundary\"=\"maritime\"][\"name\"=\"Sweden\"]({{bbox}});relation[\"maritime\"=\"yes\"][\"boundary\"=\"maritime\"][\"name\"=\"France, UK\"]({{bbox}});way(id:65710125););\nout; >;\nout skel qt;",
+      "pred_query": "[out:json][timeout:2500];(relation[\"maritime\"=\"yes\"][\"boundary\"=\"maritime\"][\"name\"=\"Sweden\"];relation[\"maritime\"=\"yes\"][\"boundary\"=\"maritime\"][\"name\"=\"France, UK\"];way(id:65710125););\nout; >;\nout skel qt;",
       "bbox": "-2.021408,30.103569,-1.931511,30.212746",
       "inference_seconds": 10.5641,
       "error": false,
-      "chrF": 0.4948760871982391,
+      "chrF": 0.5126286905941043,
       "KVS": 0.4,
       "TreeS": 0.6428571428571429,
-      "OQS": 0.5125777433517941,
+      "OQS": 0.5184952778170824,
       "EM": 0.0,
       "EX": 0,
       "EXSOFT": 0.0
@@ -3785,8 +3785,8 @@
       "TreeS": 0.6923076923076923,
       "OQS": 0.5582561871095274,
       "EM": 0.0,
-      "EX": 0,
-      "EXSOFT": 0.0
+      "EX": 1,
+      "EXSOFT": 1.0
     },
     {
       "index": 222,
@@ -4313,7 +4313,7 @@
       "OQS": 0.4038229863616298,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0
+      "EXSOFT": 0.13609467455621302
     },
     {
       "index": 253,
@@ -4652,8 +4652,8 @@
       "TreeS": 0.875,
       "OQS": 0.7208687339425794,
       "EM": 0.0,
-      "EX": 1,
-      "EXSOFT": 1.0
+      "EX": 0,
+      "EXSOFT": 0.8421052631578947
     },
     {
       "index": 273,
@@ -5265,7 +5265,7 @@
       "OQS": 0.4469283466499701,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.8929193267556588
+      "EXSOFT": 0.9996751137102015
     },
     {
       "index": 309,
@@ -6557,7 +6557,7 @@
       "OQS": 0.5950496497139851,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.019204584207683326
+      "EXSOFT": 0.0
     },
     {
       "index": 385,
@@ -9022,7 +9022,7 @@
       "OQS": 0.36360248839302334,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0001578460775249735
+      "EXSOFT": 0.0
     },
     {
       "index": 530,
@@ -11310,14 +11310,14 @@
       "pred_query": "[out:json][timeout:2500];(node[\"place\"=\"neighbourhood\"];way[\"place\"=\"neighbourhood\"];relation[\"place\"=\"neighbourhood\"];)->.neighbourhood;(node[\"place\"=\"neighbourhood\"](area.neighbourhood);way[\"place\"=\"neighbourhood\"](area.neighbourhood);relation[\"place\"=\"neighbourhood\"](area.neighbourhood);)->.neighbourhood;(.neighbourhood;);out geom;>;out skel qt;out;>;out skel qt;",
       "bbox": "35.604556,139.727898,35.651159,139.796047",
       "inference_seconds": 19.6758,
-      "error": true,
+      "error": false,
       "chrF": 0.5430764907429637,
       "KVS": 0.3333333333333333,
       "TreeS": 0.5454545454545454,
       "OQS": 0.4739547898436141,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0
+      "EXSOFT": 0.0004534829798699674
     },
     {
       "index": 665,
@@ -11334,7 +11334,7 @@
       "OQS": 0.603539405803668,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.036350505536831966
+      "EXSOFT": 0.7542930508746589
     },
     {
       "index": 666,
@@ -12609,7 +12609,7 @@
       "OQS": 0.4463720979853563,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 3.0687188439795146e-05
+      "EXSOFT": 0.0
     },
     {
       "index": 741,
@@ -12789,7 +12789,7 @@
       "pred_query": "[out:json][timeout:3600];(way[\"highway\"~\"path\"][\"name\"~\"Pokemon\"];node[\"leisure\"=\"park\"];node[\"leisure\"=\"playground\"];node[\"natural\"=\"wood\"];node[\"natural\"=\"grass\"];node[\"landuse\"=\"recreation_ground\"];node[\"landuse\"=\"park\"];node[\"man_made\"=\"monument\"];node[\"footway\"]({{bbox}}););\nout; >;\nout skel qt;",
       "bbox": "-2.021408,30.103569,-1.931511,30.212746",
       "inference_seconds": 11.8783,
-      "error": true,
+      "error": false,
       "chrF": 0.4447708297300399,
       "KVS": 0.5416666666666666,
       "TreeS": 0.5384615384615384,
@@ -13458,8 +13458,8 @@
       "TreeS": 0.5263157894736842,
       "OQS": 0.41804588870959,
       "EM": 0.0,
-      "EX": 1,
-      "EXSOFT": 1.0
+      "EX": 0,
+      "EXSOFT": 0.050505050505050504
     },
     {
       "index": 791,
@@ -13561,7 +13561,7 @@
       "OQS": 0.6747685789254283,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0
+      "EXSOFT": 2.243809090311713e-05
     },
     {
       "index": 797,
@@ -14319,7 +14319,7 @@
       "pred_query": "[out:json][timeout:3600];(node[\"highway\"~\"motorway|trunk\"][\"ref\"=\"\"](poly);way[\"highway\"~\"motorway|trunk\"][\"ref\"=\"\"](poly););out qt geom;",
       "bbox": "46.232103,7.461090,46.621147,8.052979",
       "inference_seconds": 6.7546,
-      "error": true,
+      "error": false,
       "chrF": 0.4021069352557985,
       "KVS": 0.16666666666666666,
       "TreeS": 0.17647058823529413,

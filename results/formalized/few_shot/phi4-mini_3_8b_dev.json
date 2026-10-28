@@ -3,15 +3,15 @@
   "split": "dev",
   "gpu": "2080ti",
   "mean_inference_seconds": 21.45,
-  "errors": 539,
+  "errors": 535,
   "scores": {
     "chrF": 36.2143454838803,
     "KVS": 32.32184565401032,
     "TreeS": 35.11897526651061,
     "OQS": 34.55172213480041,
     "EM": 0.0,
-    "EX": 2.0,
-    "EXSOFT": 4.130450997454578
+    "EX": 2.3,
+    "EXSOFT": 4.391023542571681
   },
   "rows": [
     {
@@ -776,8 +776,8 @@
       "TreeS": 0.5625,
       "OQS": 0.4923158537218175,
       "EM": 0.0,
-      "EX": 1,
-      "EXSOFT": 1.0
+      "EX": 0,
+      "EXSOFT": 0.9375
     },
     {
       "index": 45,
@@ -981,7 +981,7 @@
       "OQS": 0.6969040421336556,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.7271105826397146
+      "EXSOFT": 0.4845018450184502
     },
     {
       "index": 57,
@@ -1372,7 +1372,7 @@
       "OQS": 0.38155648302640394,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.4945054945054945
+      "EXSOFT": 0.20833333333333334
     },
     {
       "index": 80,
@@ -4431,8 +4431,8 @@
       "TreeS": 0.7,
       "OQS": 0.8480215046318448,
       "EM": 0.0,
-      "EX": 0,
-      "EXSOFT": 0.9032258064516129
+      "EX": 1,
+      "EXSOFT": 1.0
     },
     {
       "index": 260,
@@ -5265,7 +5265,7 @@
       "OQS": 0.4469283466499701,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.8929193267556588
+      "EXSOFT": 0.9996751137102015
     },
     {
       "index": 309,
@@ -6540,7 +6540,7 @@
       "OQS": 0.5671289617214358,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.009638749392515794
+      "EXSOFT": 0.0011339046953103592
     },
     {
       "index": 384,
@@ -6641,8 +6641,8 @@
       "TreeS": 0.0,
       "OQS": 0.0,
       "EM": 0.0,
-      "EX": 0,
-      "EXSOFT": 0.0
+      "EX": 1,
+      "EXSOFT": 1.0
     },
     {
       "index": 390,
@@ -8205,8 +8205,8 @@
       "TreeS": 0.5833333333333334,
       "OQS": 0.48406459735560575,
       "EM": 0.0,
-      "EX": 0,
-      "EXSOFT": 0.0
+      "EX": 1,
+      "EXSOFT": 1.0
     },
     {
       "index": 482,
@@ -8546,7 +8546,7 @@
       "OQS": 0.1875186289167224,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0
+      "EXSOFT": 5.4085056927666894e-05
     },
     {
       "index": 502,
@@ -10620,7 +10620,7 @@
       "OQS": 0.482170268194335,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0002955956251847473
+      "EXSOFT": 0.0002924831822170225
     },
     {
       "index": 624,
@@ -11412,7 +11412,7 @@
       "pred_query": "[out:json][timeout:3600];(node[\"amenity\"=\"firepit\"];node[\"amenity\"=\"bbq\"];node[\"amenity\"=\"picnic\"];node[\"amenity\"=\"bench\"];node[\"amenity\"=\"viewpoint\"]({{bbox}}););out qt geom;",
       "bbox": "-2.021408,30.103569,-1.931511,30.212746",
       "inference_seconds": 8.6824,
-      "error": true,
+      "error": false,
       "chrF": 0.48406617192800444,
       "KVS": 0.4666666666666667,
       "TreeS": 0.8571428571428571,
@@ -13527,7 +13527,7 @@
       "OQS": 0.47917412639623813,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0
+      "EXSOFT": 8.658758334054896e-05
     },
     {
       "index": 795,
@@ -13588,7 +13588,7 @@
       "pred_query": "[out:json][timeout:125];{{geocodeArea:\"North West of Florida, USA\"}}->.searchArea;(node[\"amenity\"=\"golf_course\"](area.searchArea););out skel qt;",
       "bbox": "31.271508,121.455917,31.552208,121.825333",
       "inference_seconds": 4.0442,
-      "error": true,
+      "error": false,
       "chrF": 0.33987753438126395,
       "KVS": 0.3333333333333333,
       "TreeS": 0.2857142857142857,
@@ -15991,8 +15991,8 @@
       "TreeS": 0.0,
       "OQS": 0.0,
       "EM": 0.0,
-      "EX": 0,
-      "EXSOFT": 0.0
+      "EX": 1,
+      "EXSOFT": 1.0
     },
     {
       "index": 940,
@@ -16036,14 +16036,14 @@
       "pred_query": "[out:json][timeout:125];{{geocodeArea:\"Formosa, Argentina\"}}->.searchArea;(node[\"amenity\"=\"school\"];node[\"amenity\"=\"kindergarten\"];node[\"amenity\"=\"university\"] (area.searchArea););out skel qt;",
       "bbox": "31.271508,121.455917,31.552208,121.825333",
       "inference_seconds": 7.0782,
-      "error": true,
+      "error": false,
       "chrF": 0.7516901992994647,
       "KVS": 1.0,
       "TreeS": 0.5625,
       "OQS": 0.7713967330998216,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0
+      "EXSOFT": 0.0017028158920717154
     },
     {
       "index": 943,
@@ -16597,14 +16597,14 @@
       "pred_query": "[out:json][timeout:3600];(node[\"amenity\"=\"drinking_water\"];node[\"amenity\"=\"fountain\"];node[\"amenity\"=\"spring\"]({{bbox}}););out qt geom;",
       "bbox": "35.604556,139.727898,35.651159,139.796047",
       "inference_seconds": 7.989,
-      "error": true,
+      "error": false,
       "chrF": 0.5780363674446471,
       "KVS": 0.6,
       "TreeS": 0.7058823529411765,
       "OQS": 0.6279729067952746,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0
+      "EXSOFT": 0.00014083806935860687
     },
     {
       "index": 976,

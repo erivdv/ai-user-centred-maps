@@ -91,7 +91,7 @@
     "inference_seconds": 2.5017,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -283,7 +283,7 @@
     "inference_seconds": 1.7788,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -347,7 +347,7 @@
     "inference_seconds": 2.0941,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -715,7 +715,7 @@
     "inference_seconds": 2.6737,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -811,7 +811,7 @@
     "inference_seconds": 1.6928,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -1115,7 +1115,7 @@
     "inference_seconds": 1.9562,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -1275,7 +1275,7 @@
     "inference_seconds": 2.1176,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -1323,7 +1323,7 @@
     "inference_seconds": 2.2084,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -1524,16 +1524,16 @@
     "nl": "WInd power generators in France that are not wind turbines",
     "gold_query": "[timeout:9000];area[\"wikidata\"=\"Q212429\"][\"admin_level\"=\"3\"]->.france;(way[\"generator:source\"=\"wind\"][\"generator:method\"!=\"wind_turbine\"](area.france);node[\"generator:source\"=\"wind\"][\"generator:method\"!=\"wind_turbine\"](area.france););out;>;out skel qt;",
     "raw_output": "Overpass Query: [timeout:9000];area[\"wikidata\"=\"Q212429\"][\"admin_level\"=\"3\"]->.france;(relation[\"generator:source\"=\"wind\"][\"generator:method\"!=\"wind_turbine\"](area.france);way[\"generator:source\"=\"wind\"][\"generator:method\"!=\"wind_turbine\"](area.france);node[\"generator:source\"=\"wind\"][\"generator:method\"!=\"wind_turbine\"](area.france););out;>;out skel qt;",
-    "pred_query": "Overpass Query: [timeout:9000];area[\"wikidata\"=\"Q212429\"][\"admin_level\"=\"3\"]->.france;(relation[\"generator:source\"=\"wind\"][\"generator:method\"!=\"wind_turbine\"](area.france);way[\"generator:source\"=\"wind\"][\"generator:method\"!=\"wind_turbine\"](area.france);node[\"generator:source\"=\"wind\"][\"generator:method\"!=\"wind_turbine\"](area.france););out;>;out skel qt;",
+    "pred_query": "[timeout:9000];area[\"wikidata\"=\"Q212429\"][\"admin_level\"=\"3\"]->.france;(relation[\"generator:source\"=\"wind\"][\"generator:method\"!=\"wind_turbine\"](area.france);way[\"generator:source\"=\"wind\"][\"generator:method\"!=\"wind_turbine\"](area.france);node[\"generator:source\"=\"wind\"][\"generator:method\"!=\"wind_turbine\"](area.france););out;>;out skel qt;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "llama3.1:8b",
     "gpu": "main",
     "inference_seconds": 3.4597,
     "pred_query_raw": "Overpass Query: [timeout:9000];area[\"wikidata\"=\"Q212429\"][\"admin_level\"=\"3\"]->.france;(relation[\"generator:source\"=\"wind\"][\"generator:method\"!=\"wind_turbine\"](area.france);way[\"generator:source\"=\"wind\"][\"generator:method\"!=\"wind_turbine\"](area.france);node[\"generator:source\"=\"wind\"][\"generator:method\"!=\"wind_turbine\"](area.france););out;>;out skel qt;",
     "formalize_ops": [
-      "noop"
+      "extract_query"
     ],
-    "formalize_changed": false
+    "formalize_changed": true
   },
   {
     "index": 96,
@@ -1959,13 +1959,14 @@
     "nl": "a highway called Aachener Straße 200 meters around coordinates 50.937468375711916,6.887891440378863",
     "gold_query": "way[\"highway\"][\"name\"=\"Aachener Straße\"](around:200,50.937468375712,6.8878914403789);complete{._;way[\"highway\"][\"name\"=\"Aachener Straße\"](around:100);}out geom;",
     "raw_output": "Overpass Query: [timeout:60];{{geocodeArea:\"Aachener Straße\"}}->.searchArea;way[\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary|motorway_link|primary_link|unclassified|road|residential|service|living_street)$\"](around:50.937468375711916,6.887891440378863,200);out;>;out skel qt;",
-    "pred_query": "Overpass Query: [timeout:60];way[\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary|motorway_link|primary_link|unclassified|road|residential|service|living_street)$\"](around:50.937468375711916,6.887891440378863,200);out;>;out skel qt;",
+    "pred_query": "[timeout:60];way[\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary|motorway_link|primary_link|unclassified|road|residential|service|living_street)$\"](around:50.937468375711916,6.887891440378863,200);out;>;out skel qt;",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
     "model": "llama3.1:8b",
     "gpu": "main",
     "inference_seconds": 3.1353,
     "pred_query_raw": "Overpass Query: [timeout:60];{{geocodeArea:\"Aachener Straße\"}}->.searchArea;way[\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary|motorway_link|primary_link|unclassified|road|residential|service|living_street)$\"](around:50.937468375711916,6.887891440378863,200);out;>;out skel qt;",
     "formalize_ops": [
+      "extract_query",
       "strip_unused_geocode_pivot:1"
     ],
     "formalize_changed": true
@@ -1998,7 +1999,7 @@
     "inference_seconds": 2.6402,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -2110,6 +2111,7 @@
     "inference_seconds": 62.0639,
     "pred_query_raw": "Overpass Query: [bbox:{{bbox}}][timeout:120];(way[\"leisure\"=\"golf_course\"];way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{bbox}});way[\"leisure\"=\"golf_course\"]({{",
     "formalize_ops": [
+      "extract_query",
       "reject_garbage:too_long"
     ],
     "formalize_changed": true
@@ -2302,7 +2304,7 @@
     "inference_seconds": 1.9067,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -2448,7 +2450,7 @@
     "inference_seconds": 2.9797,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -2913,7 +2915,7 @@
     "inference_seconds": 1.9519,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -2929,7 +2931,7 @@
     "inference_seconds": 2.6074,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -3090,7 +3092,7 @@
     "inference_seconds": 2.7825,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -3171,7 +3173,7 @@
     "inference_seconds": 4.2826,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -3331,7 +3333,7 @@
     "inference_seconds": 2.6826,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -3347,7 +3349,7 @@
     "inference_seconds": 3.7213,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -3379,7 +3381,7 @@
     "inference_seconds": 2.8625,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -3411,7 +3413,7 @@
     "inference_seconds": 3.0317,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -3443,7 +3445,7 @@
     "inference_seconds": 1.0465,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -3475,7 +3477,7 @@
     "inference_seconds": 1.5985,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -3484,13 +3486,14 @@
     "nl": "Places tagged with a name only in speific languages in current view",
     "gold_query": "[out:json][timeout:25];((node[~\"^name:.*$\"~\".\"]({{bbox}});-node[~\"^name$\"~\".\"]({{bbox}}););(way[~\"^name:.*$\"~\".\"]({{bbox}});-way[~\"^name$\"~\".\"]({{bbox}}););(relation[~\"^name:.*$\"~\".\"]({{bbox}});-relation[~\"^name$\"~\".\"]({{bbox}});););out;>;out skel qt;",
     "raw_output": "Overpass Query: [bbox:{{bbox}}];((node[\"name:en\"=\"name\"][\"name:fr\"=\"name\"][\"name:de\"=\"name\"][\"name:es\"=\"name\"][\"name:it\"=\"name\"][\"name:pt\"=\"name\"][\"name:ru\"=\"name\"][\"name:zh\"=\"name\"][\"name:ja\"=\"name\"][\"name:ko\"=\"name\"][\"name:ar\"=\"name\"][\"name:he\"=\"name\"][\"name:tr\"=\"name\"][\"name:fa\"=\"name\"][\"name:sv\"=\"name\"][\"name:da\"=\"name\"][\"name:nl\"=\"name\"][\"name:pl\"=\"name\"][\"name:cs\"=\"name\"][\"name:hu\"=\"name\"][\"name:el\"=\"name\"][\"name:ro\"=\"name\"][\"name:uk\"=\"name\"][\"name:fi\"!~\"name\"][\"name:ca\"!~\"name\"][\"name:gl\"!~\"name\"][\"name:oc\"!~\"name\"][\"name:sl\"!~\"name\"][\"name:sk\"!~\"name\"][\"name:hr\"!~\"name\"][\"name:lv\"!~\"name\"][\"name:lt\"!~\"name\"][\"name:et\"!~\"name\"][\"name:be\"!~\"name\"][\"name:mk\"!~\"name\"][\"name:bg\"!~\"name\"];way[\"name:en\"=\"name\"][\"name:fr\"=\"name\"][\"name:de\"=\"name\"][\"name:es\"=\"name\"][\"name:it\"=\"name\"][\"name:pt\"=\"name\"][\"name:ru\"=\"name\"][\"name:zh\"=\"name\"][\"name:ja\"=\"name\"][\"name:ko\"=\"name\"][\"name:ar\"=\"name\"][\"name:he\"=\"name\"][\"name:tr\"=\"name\"][\"name:fa\"=\"name\"][\"name:sv\"=\"name\"][\"name:da\"=\"name\"][\"name:nl\"=\"name\"][\"name:pl\"=\"name\"][\"name:cs\"=\"name\"][\"name:hu\"=\"name\"][\"name:el\"=\"name\"][\"name:ro\"=\"name\"][\"name:uk\"=\"name\"][\"name:fi\"!~\"name\"][\"name:ca\"!~\"name\"][\"name:gl\"!~\"name\"][\"name:oc\"!~\"name\"][\"name:sl\"!~\"name\"][\"name:sk\"!~\"name\"][\"name:hr\"!~\"name\"][\"name:lv\"!~\"name\"][\"name:lt\"!~\"name\"][\"name:et\"!~\"name\"][\"name:be\"!~\"name\"][\"name:mk\"!~\"name\"][\"name:bg\"!~\"name\"];relation[\"name:en\"=\"name\"][\"name:fr\"=\"name\"][\"name:de\"=\"name\"][\"name:es\"=\"name\"][\"name:it\"=\"name\"][\"name:pt\"=\"name\"][\"name:ru\"=\"name\"][\"name:zh\"=\"name\"][\"name:ja\"=\"name\"][\"name:ko\"=\"name\"][\"name:ar\"=\"name\"][\"name:he\"=\"name\"][\"name:tr\"=\"name\"][\"name:fa\"=\"name\"][\"name:sv\"=\"name\"][\"name:da\"=\"name\"][\"name:nl\"=\"name\"][\"name:pl\"=\"name\"][\"name:cs\"=\"name\"][\"name:hu\"=\"name\"][\"name:el\"=\"name\"][\"name:ro\"=\"name\"][\"name:uk\"=\"name\"][\"name:fi\"!~\"name\"][\"name:ca\"!~\"name\"][\"name:gl\"!~\"name\"][\"name:oc\"!~\"name\"][\"name:sl\"!~\"name\"][\"name:sk\"!~\"name\"][\"name:hr\"!~\"name\"][\"name:lv\"!~\"name\"][\"name:lt\"!~\"name\"][\"name:et\"!~\"name\"][\"name:be\"!~\"name\"][\"name:mk\"!~\"name\"][\"name:bg\"!~\"name\"];);out;>;out skel qt;",
-    "pred_query": "Overpass Query: [bbox:{{bbox}}];((node[\"name:en\"=\"name\"][\"name:fr\"=\"name\"][\"name:de\"=\"name\"][\"name:es\"=\"name\"][\"name:it\"=\"name\"][\"name:pt\"=\"name\"][\"name:ru\"=\"name\"][\"name:zh\"=\"name\"][\"name:ja\"=\"name\"][\"name:ko\"=\"name\"][\"name:ar\"=\"name\"][\"name:he\"=\"name\"][\"name:tr\"=\"name\"][\"name:fa\"=\"name\"][\"name:sv\"=\"name\"][\"name:da\"=\"name\"][\"name:nl\"=\"name\"][\"name:pl\"=\"name\"][\"name:cs\"=\"name\"][\"name:hu\"=\"name\"][\"name:el\"=\"name\"][\"name:ro\"=\"name\"][\"name:uk\"=\"name\"][\"name:fi\"!~\"name\"][\"name:ca\"!~\"name\"][\"name:gl\"!~\"name\"][\"name:oc\"!~\"name\"][\"name:sl\"!~\"name\"][\"name:sk\"!~\"name\"][\"name:hr\"!~\"name\"][\"name:lv\"!~\"name\"][\"name:lt\"!~\"name\"][\"name:et\"!~\"name\"][\"name:be\"!~\"name\"][\"name:mk\"!~\"name\"][\"name:bg\"!~\"name\"];way[\"name:en\"=\"name\"][\"name:fr\"=\"name\"][\"name:de\"=\"name\"][\"name:es\"=\"name\"][\"name:it\"=\"name\"][\"name:pt\"=\"name\"][\"name:ru\"=\"name\"][\"name:zh\"=\"name\"][\"name:ja\"=\"name\"][\"name:ko\"=\"name\"][\"name:ar\"=\"name\"][\"name:he\"=\"name\"][\"name:tr\"=\"name\"][\"name:fa\"=\"name\"][\"name:sv\"=\"name\"][\"name:da\"=\"name\"][\"name:nl\"=\"name\"][\"name:pl\"=\"name\"][\"name:cs\"=\"name\"][\"name:hu\"=\"name\"][\"name:el\"=\"name\"][\"name:ro\"=\"name\"][\"name:uk\"=\"name\"][\"name:fi\"!~\"name\"][\"name:ca\"!~\"name\"][\"name:gl\"!~\"name\"][\"name:oc\"!~\"name\"][\"name:sl\"!~\"name\"][\"name:sk\"!~\"name\"][\"name:hr\"!~\"name\"][\"name:lv\"!~\"name\"][\"name:lt\"!~\"name\"][\"name:et\"!~\"name\"][\"name:be\"!~\"name\"][\"name:mk\"!~\"name\"][\"name:bg\"!~\"name\"];relation[\"name:en\"=\"name\"][\"name:fr\"=\"name\"][\"name:de\"=\"name\"][\"name:es\"=\"name\"][\"name:it\"=\"name\"][\"name:pt\"=\"name\"][\"name:ru\"=\"name\"][\"name:zh\"=\"name\"][\"name:ja\"=\"name\"][\"name:ko\"=\"name\"][\"name:ar\"=\"name\"][\"name:he\"=\"name\"][\"name:tr\"=\"name\"][\"name:fa\"=\"name\"][\"name:sv\"=\"name\"][\"name:da\"=\"name\"][\"name:nl\"=\"name\"][\"name:pl\"=\"name\"][\"name:cs\"=\"name\"][\"name:hu\"=\"name\"][\"name:el\"=\"name\"][\"name:ro\"=\"name\"][\"name:uk\"=\"name\"][\"name:fi\"!~\"name\"][\"name:ca\"!~\"name\"][\"name:gl\"!~\"name\"][\"name:oc\"!~\"name\"][\"name:sl\"!~\"name\"][\"name:sk\"!~\"name\"][\"name:hr\"!~\"name\"][\"name:lv\"!~\"name\"][\"name:lt\"!~\"name\"][\"name:et\"!~\"name\"][\"name:be\"!~\"name\"][\"name:mk\"!~\"name\"][\"name:bg\"!~\"name\"];);out;>;out skel qt;);",
+    "pred_query": "[bbox:{{bbox}}];((node[\"name:en\"=\"name\"][\"name:fr\"=\"name\"][\"name:de\"=\"name\"][\"name:es\"=\"name\"][\"name:it\"=\"name\"][\"name:pt\"=\"name\"][\"name:ru\"=\"name\"][\"name:zh\"=\"name\"][\"name:ja\"=\"name\"][\"name:ko\"=\"name\"][\"name:ar\"=\"name\"][\"name:he\"=\"name\"][\"name:tr\"=\"name\"][\"name:fa\"=\"name\"][\"name:sv\"=\"name\"][\"name:da\"=\"name\"][\"name:nl\"=\"name\"][\"name:pl\"=\"name\"][\"name:cs\"=\"name\"][\"name:hu\"=\"name\"][\"name:el\"=\"name\"][\"name:ro\"=\"name\"][\"name:uk\"=\"name\"][\"name:fi\"!~\"name\"][\"name:ca\"!~\"name\"][\"name:gl\"!~\"name\"][\"name:oc\"!~\"name\"][\"name:sl\"!~\"name\"][\"name:sk\"!~\"name\"][\"name:hr\"!~\"name\"][\"name:lv\"!~\"name\"][\"name:lt\"!~\"name\"][\"name:et\"!~\"name\"][\"name:be\"!~\"name\"][\"name:mk\"!~\"name\"][\"name:bg\"!~\"name\"];way[\"name:en\"=\"name\"][\"name:fr\"=\"name\"][\"name:de\"=\"name\"][\"name:es\"=\"name\"][\"name:it\"=\"name\"][\"name:pt\"=\"name\"][\"name:ru\"=\"name\"][\"name:zh\"=\"name\"][\"name:ja\"=\"name\"][\"name:ko\"=\"name\"][\"name:ar\"=\"name\"][\"name:he\"=\"name\"][\"name:tr\"=\"name\"][\"name:fa\"=\"name\"][\"name:sv\"=\"name\"][\"name:da\"=\"name\"][\"name:nl\"=\"name\"][\"name:pl\"=\"name\"][\"name:cs\"=\"name\"][\"name:hu\"=\"name\"][\"name:el\"=\"name\"][\"name:ro\"=\"name\"][\"name:uk\"=\"name\"][\"name:fi\"!~\"name\"][\"name:ca\"!~\"name\"][\"name:gl\"!~\"name\"][\"name:oc\"!~\"name\"][\"name:sl\"!~\"name\"][\"name:sk\"!~\"name\"][\"name:hr\"!~\"name\"][\"name:lv\"!~\"name\"][\"name:lt\"!~\"name\"][\"name:et\"!~\"name\"][\"name:be\"!~\"name\"][\"name:mk\"!~\"name\"][\"name:bg\"!~\"name\"];relation[\"name:en\"=\"name\"][\"name:fr\"=\"name\"][\"name:de\"=\"name\"][\"name:es\"=\"name\"][\"name:it\"=\"name\"][\"name:pt\"=\"name\"][\"name:ru\"=\"name\"][\"name:zh\"=\"name\"][\"name:ja\"=\"name\"][\"name:ko\"=\"name\"][\"name:ar\"=\"name\"][\"name:he\"=\"name\"][\"name:tr\"=\"name\"][\"name:fa\"=\"name\"][\"name:sv\"=\"name\"][\"name:da\"=\"name\"][\"name:nl\"=\"name\"][\"name:pl\"=\"name\"][\"name:cs\"=\"name\"][\"name:hu\"=\"name\"][\"name:el\"=\"name\"][\"name:ro\"=\"name\"][\"name:uk\"=\"name\"][\"name:fi\"!~\"name\"][\"name:ca\"!~\"name\"][\"name:gl\"!~\"name\"][\"name:oc\"!~\"name\"][\"name:sl\"!~\"name\"][\"name:sk\"!~\"name\"][\"name:hr\"!~\"name\"][\"name:lv\"!~\"name\"][\"name:lt\"!~\"name\"][\"name:et\"!~\"name\"][\"name:be\"!~\"name\"][\"name:mk\"!~\"name\"][\"name:bg\"!~\"name\"];);out;>;out skel qt;);",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
     "model": "llama3.1:8b",
     "gpu": "main",
     "inference_seconds": 26.4898,
     "pred_query_raw": "Overpass Query: [bbox:{{bbox}}];((node[\"name:en\"=\"name\"][\"name:fr\"=\"name\"][\"name:de\"=\"name\"][\"name:es\"=\"name\"][\"name:it\"=\"name\"][\"name:pt\"=\"name\"][\"name:ru\"=\"name\"][\"name:zh\"=\"name\"][\"name:ja\"=\"name\"][\"name:ko\"=\"name\"][\"name:ar\"=\"name\"][\"name:he\"=\"name\"][\"name:tr\"=\"name\"][\"name:fa\"=\"name\"][\"name:sv\"=\"name\"][\"name:da\"=\"name\"][\"name:nl\"=\"name\"][\"name:pl\"=\"name\"][\"name:cs\"=\"name\"][\"name:hu\"=\"name\"][\"name:el\"=\"name\"][\"name:ro\"=\"name\"][\"name:uk\"=\"name\"][\"name:fi\"!~\"name\"][\"name:ca\"!~\"name\"][\"name:gl\"!~\"name\"][\"name:oc\"!~\"name\"][\"name:sl\"!~\"name\"][\"name:sk\"!~\"name\"][\"name:hr\"!~\"name\"][\"name:lv\"!~\"name\"][\"name:lt\"!~\"name\"][\"name:et\"!~\"name\"][\"name:be\"!~\"name\"][\"name:mk\"!~\"name\"][\"name:bg\"!~\"name\"];way[\"name:en\"=\"name\"][\"name:fr\"=\"name\"][\"name:de\"=\"name\"][\"name:es\"=\"name\"][\"name:it\"=\"name\"][\"name:pt\"=\"name\"][\"name:ru\"=\"name\"][\"name:zh\"=\"name\"][\"name:ja\"=\"name\"][\"name:ko\"=\"name\"][\"name:ar\"=\"name\"][\"name:he\"=\"name\"][\"name:tr\"=\"name\"][\"name:fa\"=\"name\"][\"name:sv\"=\"name\"][\"name:da\"=\"name\"][\"name:nl\"=\"name\"][\"name:pl\"=\"name\"][\"name:cs\"=\"name\"][\"name:hu\"=\"name\"][\"name:el\"=\"name\"][\"name:ro\"=\"name\"][\"name:uk\"=\"name\"][\"name:fi\"!~\"name\"][\"name:ca\"!~\"name\"][\"name:gl\"!~\"name\"][\"name:oc\"!~\"name\"][\"name:sl\"!~\"name\"][\"name:sk\"!~\"name\"][\"name:hr\"!~\"name\"][\"name:lv\"!~\"name\"][\"name:lt\"!~\"name\"][\"name:et\"!~\"name\"][\"name:be\"!~\"name\"][\"name:mk\"!~\"name\"][\"name:bg\"!~\"name\"];relation[\"name:en\"=\"name\"][\"name:fr\"=\"name\"][\"name:de\"=\"name\"][\"name:es\"=\"name\"][\"name:it\"=\"name\"][\"name:pt\"=\"name\"][\"name:ru\"=\"name\"][\"name:zh\"=\"name\"][\"name:ja\"=\"name\"][\"name:ko\"=\"name\"][\"name:ar\"=\"name\"][\"name:he\"=\"name\"][\"name:tr\"=\"name\"][\"name:fa\"=\"name\"][\"name:sv\"=\"name\"][\"name:da\"=\"name\"][\"name:nl\"=\"name\"][\"name:pl\"=\"name\"][\"name:cs\"=\"name\"][\"name:hu\"=\"name\"][\"name:el\"=\"name\"][\"name:ro\"=\"name\"][\"name:uk\"=\"name\"][\"name:fi\"!~\"name\"][\"name:ca\"!~\"name\"][\"name:gl\"!~\"name\"][\"name:oc\"!~\"name\"][\"name:sl\"!~\"name\"][\"name:sk\"!~\"name\"][\"name:hr\"!~\"name\"][\"name:lv\"!~\"name\"][\"name:lt\"!~\"name\"][\"name:et\"!~\"name\"][\"name:be\"!~\"name\"][\"name:mk\"!~\"name\"][\"name:bg\"!~\"name\"];);out;>;out skel qt;",
     "formalize_ops": [
+      "extract_query",
       "balance_parens:+1/-0",
       "add_trailing_semicolon"
     ],
@@ -3524,7 +3527,7 @@
     "inference_seconds": 2.1025,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -3688,7 +3691,7 @@
     "inference_seconds": 2.5742,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -4009,7 +4012,7 @@
     "inference_seconds": 1.9476,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -4066,16 +4069,16 @@
     "nl": "veterinary around 10000 meters",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"veterinary\"](around:10000,{{bbox}});way[\"amenity\"=\"veterinary\"](around:10000,{{bbox}});relation[\"amenity\"=\"veterinary\"](around:10000,{{bbox}}););out;>;out skel qt;",
     "raw_output": "Overpass Query: (node[\"amenity\"=\"veterinary\"](around:10000);way[\"amenity\"=\"veterinary\"](around:10000);relation[\"amenity\"=\"veterinary\"](around:10000););out;>;out skel qt;",
-    "pred_query": "Overpass Query: (node[\"amenity\"=\"veterinary\"](around:10000);way[\"amenity\"=\"veterinary\"](around:10000);relation[\"amenity\"=\"veterinary\"](around:10000););out;>;out skel qt;",
+    "pred_query": "(node[\"amenity\"=\"veterinary\"](around:10000);way[\"amenity\"=\"veterinary\"](around:10000);relation[\"amenity\"=\"veterinary\"](around:10000););out;>;out skel qt;",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
     "model": "llama3.1:8b",
     "gpu": "main",
     "inference_seconds": 2.2407,
     "pred_query_raw": "Overpass Query: (node[\"amenity\"=\"veterinary\"](around:10000);way[\"amenity\"=\"veterinary\"](around:10000);relation[\"amenity\"=\"veterinary\"](around:10000););out;>;out skel qt;",
     "formalize_ops": [
-      "noop"
+      "extract_query"
     ],
-    "formalize_changed": false
+    "formalize_changed": true
   },
   {
     "index": 254,
@@ -4413,7 +4416,7 @@
     "inference_seconds": 1.244,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -4445,7 +4448,7 @@
     "inference_seconds": 3.1875,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -5262,7 +5265,7 @@
     "inference_seconds": 1.1016,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -5278,7 +5281,7 @@
     "inference_seconds": 3.5498,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -5303,13 +5306,14 @@
     "nl": "All ferry routes in Italy tagged with a duration",
     "gold_query": "[timeout:600];area[\"name\"=\"Italia\"];(way[\"route\"=\"ferry\"][\"duration\"!=\"*/.\"](area);node[\"route\"=\"ferry\"][\"duration\"!=\"*/.\"](area);relation[\"route\"=\"ferry\"][\"duration\"!=\"*/.\"](area););(._;>;);out meta qt;",
     "raw_output": "Overpass Query: [timeout:600];area[\"name\"=\"Italy\"];(way[\"route\"=\"ferry\"][\"duration\"](area);relation[\"route\"=\"ferry\"][\"duration\"](area););out meta qt;",
-    "pred_query": "{{geocodeArea:Italy}}->.searchArea;\nOverpass Query: [timeout:600];(way[\"route\"=\"ferry\"][\"duration\"]({{bbox}});relation[\"route\"=\"ferry\"][\"duration\"]({{bbox}}););\nout; >;\nout skel qt;",
+    "pred_query": "[timeout:600]\n{{geocodeArea:Italy}}->.searchArea;\n(way[\"route\"=\"ferry\"][\"duration\"]({{bbox}});relation[\"route\"=\"ferry\"][\"duration\"]({{bbox}}););\nout; >;\nout skel qt;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "llama3.1:8b",
     "gpu": "main",
     "inference_seconds": 1.706,
     "pred_query_raw": "Overpass Query: [timeout:600];area[\"name\"=\"Italy\"];(way[\"route\"=\"ferry\"][\"duration\"](area);relation[\"route\"=\"ferry\"][\"duration\"](area););out meta qt;",
     "formalize_ops": [
+      "extract_query",
       "bare_area_filter_to_bbox:2",
       "strip_bare_area_stmt:1",
       "bare_area_to_geocode:1",
@@ -5585,7 +5589,7 @@
     "inference_seconds": 3.4772,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -5601,7 +5605,7 @@
     "inference_seconds": 2.274,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -5633,7 +5637,7 @@
     "inference_seconds": 2.3357,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -6244,7 +6248,7 @@
     "inference_seconds": 2.7398,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -6276,7 +6280,7 @@
     "inference_seconds": 1.1904,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -6617,7 +6621,7 @@
     "inference_seconds": 2.3217,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -7049,7 +7053,7 @@
     "inference_seconds": 1.9594,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -7449,7 +7453,7 @@
     "inference_seconds": 2.0803,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -7689,7 +7693,7 @@
     "inference_seconds": 2.4412,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -8009,7 +8013,7 @@
     "inference_seconds": 2.2272,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -8185,7 +8189,7 @@
     "inference_seconds": 2.4736,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -8217,7 +8221,7 @@
     "inference_seconds": 2.0636,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -8441,7 +8445,7 @@
     "inference_seconds": 3.2355,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -8489,7 +8493,7 @@
     "inference_seconds": 1.6134,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -8669,7 +8673,7 @@
     "inference_seconds": 2.0371,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -9727,7 +9731,7 @@
     "inference_seconds": 1.9142,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -9775,7 +9779,7 @@
     "inference_seconds": 1.8378,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -9791,7 +9795,7 @@
     "inference_seconds": 2.6251,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -10160,7 +10164,7 @@
     "inference_seconds": 2.1175,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -10208,7 +10212,7 @@
     "inference_seconds": 1.1963,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -10313,16 +10317,16 @@
     "nl": "All aerodromes in the current view",
     "gold_query": "[out:json];(node[\"aeroway\"=\"aerodrome\"]({{bbox}});way[\"aeroway\"=\"aerodrome\"]({{bbox}});relation[\"aeroway\"=\"aerodrome\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "Overpass Query: [timeout:25];(node[\"aeroway\"=\"aerodrome\"]({{bbox}});way[\"aeroway\"=\"aerodrome\"]({{bbox}});relation[\"aeroway\"=\"aerodrome\"]({{bbox}}););out;>;out skel qt;",
-    "pred_query": "Overpass Query: [timeout:25];(node[\"aeroway\"=\"aerodrome\"]({{bbox}});way[\"aeroway\"=\"aerodrome\"]({{bbox}});relation[\"aeroway\"=\"aerodrome\"]({{bbox}}););out;>;out skel qt;",
+    "pred_query": "[timeout:25];(node[\"aeroway\"=\"aerodrome\"]({{bbox}});way[\"aeroway\"=\"aerodrome\"]({{bbox}});relation[\"aeroway\"=\"aerodrome\"]({{bbox}}););out;>;out skel qt;",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
     "model": "llama3.1:8b",
     "gpu": "main",
     "inference_seconds": 2.5455,
     "pred_query_raw": "Overpass Query: [timeout:25];(node[\"aeroway\"=\"aerodrome\"]({{bbox}});way[\"aeroway\"=\"aerodrome\"]({{bbox}});relation[\"aeroway\"=\"aerodrome\"]({{bbox}}););out;>;out skel qt;",
     "formalize_ops": [
-      "noop"
+      "extract_query"
     ],
-    "formalize_changed": false
+    "formalize_changed": true
   },
   {
     "index": 643,
@@ -10499,7 +10503,7 @@
     "inference_seconds": 3.2566,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -10899,7 +10903,7 @@
     "inference_seconds": 1.104,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -11027,7 +11031,7 @@
     "inference_seconds": 3.0686,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -11220,7 +11224,7 @@
     "inference_seconds": 2.2611,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -11496,7 +11500,7 @@
     "inference_seconds": 3.1946,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -11608,7 +11612,7 @@
     "inference_seconds": 2.582,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -11656,7 +11660,7 @@
     "inference_seconds": 2.7055,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -11672,7 +11676,7 @@
     "inference_seconds": 2.0912,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -11752,7 +11756,7 @@
     "inference_seconds": 2.5604,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -11979,7 +11983,7 @@
     "inference_seconds": 1.6686,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -12101,16 +12105,16 @@
     "nl": "Looking for a moped in Belgium.",
     "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Belgium\"}}->.searchArea;(node[~\"moped_[abp]\"~\".\"](area.searchArea);way[~\"moped_[abp]\"~\".\"](area.searchArea);relation[~\"moped_[abp]\"~\".\"](area.searchArea););out;>;out skel qt;",
     "raw_output": "Overpass Query: [timeout:600];{{geocodeArea:\"Belgium\"}}->.searchArea;(node[\"moped\"](area.searchArea);way[\"moped\"](area.searchArea);relation[\"moped\"](area.searchArea););out;>;out skel qt;",
-    "pred_query": "Overpass Query: [timeout:600];{{geocodeArea:\"Belgium\"}}->.searchArea;(node[\"moped\"](area.searchArea);way[\"moped\"](area.searchArea);relation[\"moped\"](area.searchArea););out;>;out skel qt;",
+    "pred_query": "[timeout:600];{{geocodeArea:\"Belgium\"}}->.searchArea;(node[\"moped\"](area.searchArea);way[\"moped\"](area.searchArea);relation[\"moped\"](area.searchArea););out;>;out skel qt;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
     "model": "llama3.1:8b",
     "gpu": "main",
     "inference_seconds": 2.2475,
     "pred_query_raw": "Overpass Query: [timeout:600];{{geocodeArea:\"Belgium\"}}->.searchArea;(node[\"moped\"](area.searchArea);way[\"moped\"](area.searchArea);relation[\"moped\"](area.searchArea););out;>;out skel qt;",
     "formalize_ops": [
-      "noop"
+      "extract_query"
     ],
-    "formalize_changed": false
+    "formalize_changed": true
   },
   {
     "index": 754,
@@ -12284,7 +12288,7 @@
     "inference_seconds": 3.255,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -12316,7 +12320,7 @@
     "inference_seconds": 1.8765,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -12444,7 +12448,7 @@
     "inference_seconds": 3.4133,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -12604,7 +12608,7 @@
     "inference_seconds": 2.1182,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -12655,7 +12659,7 @@
     "inference_seconds": 3.2114,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -12703,7 +12707,7 @@
     "inference_seconds": 3.3723,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -13344,7 +13348,7 @@
     "inference_seconds": 3.2529,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -13456,7 +13460,7 @@
     "inference_seconds": 1.3248,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -13776,7 +13780,7 @@
     "inference_seconds": 2.3513,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -14001,7 +14005,7 @@
     "inference_seconds": 1.9459,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -14145,7 +14149,7 @@
     "inference_seconds": 2.1993,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -14385,7 +14389,7 @@
     "inference_seconds": 1.2836,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -14433,7 +14437,7 @@
     "inference_seconds": 5.3846,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -14788,7 +14792,7 @@
     "inference_seconds": 1.6353,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -15109,7 +15113,7 @@
     "inference_seconds": 2.5953,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -15173,7 +15177,7 @@
     "inference_seconds": 3.5608,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -15317,7 +15321,7 @@
     "inference_seconds": 2.4854,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -15397,7 +15401,7 @@
     "inference_seconds": 1.7197,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -15470,16 +15474,16 @@
     "nl": "landfill in current view",
     "gold_query": "[out:json];(node[\"landuse\"=\"landfill\"]({{bbox}});way[\"landuse\"=\"landfill\"]({{bbox}});relation[\"landuse\"=\"landfill\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "Overpass Query: [timeout:25];(node[\"landuse\"=\"landfill\"]({{bbox}});way[\"landuse\"=\"landfill\"]({{bbox}});relation[\"landuse\"=\"landfill\"]({{bbox}}););out;>;out skel qt;",
-    "pred_query": "Overpass Query: [timeout:25];(node[\"landuse\"=\"landfill\"]({{bbox}});way[\"landuse\"=\"landfill\"]({{bbox}});relation[\"landuse\"=\"landfill\"]({{bbox}}););out;>;out skel qt;",
+    "pred_query": "[timeout:25];(node[\"landuse\"=\"landfill\"]({{bbox}});way[\"landuse\"=\"landfill\"]({{bbox}});relation[\"landuse\"=\"landfill\"]({{bbox}}););out;>;out skel qt;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
     "model": "llama3.1:8b",
     "gpu": "main",
     "inference_seconds": 2.0478,
     "pred_query_raw": "Overpass Query: [timeout:25];(node[\"landuse\"=\"landfill\"]({{bbox}});way[\"landuse\"=\"landfill\"]({{bbox}});relation[\"landuse\"=\"landfill\"]({{bbox}}););out;>;out skel qt;",
     "formalize_ops": [
-      "noop"
+      "extract_query"
     ],
-    "formalize_changed": false
+    "formalize_changed": true
   },
   {
     "index": 964,
@@ -16024,7 +16028,7 @@
     "inference_seconds": 2.3402,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },

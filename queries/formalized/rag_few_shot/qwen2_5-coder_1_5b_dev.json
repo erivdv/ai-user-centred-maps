@@ -269,7 +269,7 @@
     "inference_seconds": 1.3127,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -1364,7 +1364,7 @@
     "inference_seconds": 1.6328,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -2137,7 +2137,7 @@
     "inference_seconds": 1.7745,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -2314,7 +2314,7 @@
     "inference_seconds": 1.3983,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -3498,7 +3498,7 @@
     "inference_seconds": 2.7872,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -3514,7 +3514,7 @@
     "inference_seconds": 45.5257,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -3873,7 +3873,7 @@
     "inference_seconds": 1.3534,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -4499,7 +4499,7 @@
     "inference_seconds": 0.8682,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -4935,7 +4935,7 @@
     "inference_seconds": 2.8972,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -4999,7 +4999,7 @@
     "inference_seconds": 1.1011,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -5161,7 +5161,7 @@
     "inference_seconds": 1.3171,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -5323,7 +5323,7 @@
     "inference_seconds": 3.6425,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -5581,7 +5581,7 @@
     "inference_seconds": 1.3998,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -5774,7 +5774,7 @@
     "inference_seconds": 44.7232,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -6210,7 +6210,7 @@
     "inference_seconds": 2.203,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -6615,7 +6615,7 @@
     "inference_seconds": 1.7806,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -6937,7 +6937,7 @@
     "inference_seconds": 1.2408,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -7033,7 +7033,7 @@
     "inference_seconds": 1.8096,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -8321,7 +8321,7 @@
     "inference_seconds": 0.9713,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -8353,7 +8353,7 @@
     "inference_seconds": 2.2833,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -8449,7 +8449,7 @@
     "inference_seconds": 2.0521,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -8547,7 +8547,7 @@
     "inference_seconds": 0.8478,
     "pred_query_raw": "overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -8741,7 +8741,7 @@
     "inference_seconds": 2.0573,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -9339,7 +9339,7 @@
     "inference_seconds": 3.3236,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -9886,7 +9886,7 @@
     "inference_seconds": 1.1336,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -10222,7 +10222,7 @@
     "inference_seconds": 1.3701,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -10270,7 +10270,7 @@
     "inference_seconds": 1.1477,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -11090,7 +11090,7 @@
     "inference_seconds": 1.9378,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -11640,7 +11640,7 @@
     "inference_seconds": 0.7218,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -11738,7 +11738,7 @@
     "inference_seconds": 43.7678,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -12358,7 +12358,7 @@
     "inference_seconds": 1.6063,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -12390,7 +12390,7 @@
     "inference_seconds": 1.3225,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -12438,7 +12438,7 @@
     "inference_seconds": 2.2638,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -12887,7 +12887,7 @@
     "inference_seconds": 0.8096,
     "pred_query_raw": "overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -13453,7 +13453,7 @@
     "inference_seconds": 2.0571,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -13694,7 +13694,7 @@
     "inference_seconds": 1.309,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -13970,7 +13970,7 @@
     "inference_seconds": 1.3704,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -14082,7 +14082,7 @@
     "inference_seconds": 2.0264,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -14454,7 +14454,7 @@
     "inference_seconds": 1.3059,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -14874,7 +14874,7 @@
     "inference_seconds": 1.5456,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -15099,7 +15099,7 @@
     "inference_seconds": 2.2198,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -15406,7 +15406,7 @@
     "inference_seconds": 1.514,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -15696,7 +15696,7 @@
     "inference_seconds": 1.935,
     "pred_query_raw": "overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -15760,7 +15760,7 @@
     "inference_seconds": 0.7451,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },

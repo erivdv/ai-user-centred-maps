@@ -5,13 +5,13 @@
   "mean_inference_seconds": 19.35,
   "errors": 664,
   "scores": {
-    "chrF": 40.39720087529098,
+    "chrF": 40.39626674657343,
     "KVS": 22.111329785886927,
     "TreeS": 35.171344972520195,
-    "OQS": 32.55995854456603,
+    "OQS": 32.559647168326855,
     "EM": 0.1,
-    "EX": 2.0,
-    "EXSOFT": 2.7211864653231044
+    "EX": 1.9,
+    "EXSOFT": 2.6211864653231043
   },
   "rows": [
     {
@@ -11741,8 +11741,8 @@
       "TreeS": 0.625,
       "OQS": 0.6783066300145135,
       "EM": 0.0,
-      "EX": 1,
-      "EXSOFT": 1.0
+      "EX": 0,
+      "EXSOFT": 0.0
     },
     {
       "index": 690,
@@ -12735,14 +12735,14 @@
       "nl": "Relation with id 8838471 and relations with an administrative level of 9 in Радивонівська сільська рада",
       "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Радивонівська сільська рада\"}}->.searchArea;(relation(8838471);relation[\"admin_level\"=\"9\"](area.searchArea););out;>;out skel qt;",
       "raw_output": "[out:json][timeout:1200];(relation(id:8838471);relation[admin_level=9][name=\"Радивонівська сільська рада\"];);out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:1200];(relation(id:8838471);relation[admin_level=9][name=\"Радивонівська сільська рада\"]({{bbox}}););out;>;out skel qt;",
+      "pred_query": "[out:json][timeout:1200];(relation(id:8838471);relation[admin_level=9][name=\"Радивонівська сільська рада\"];);out;>;out skel qt;",
       "bbox": "-2.021408,30.103569,-1.931511,30.212746",
       "inference_seconds": 8.8468,
       "error": false,
-      "chrF": 0.6149243927054653,
+      "chrF": 0.6055831055299777,
       "KVS": 0.5,
       "TreeS": 0.45454545454545453,
-      "OQS": 0.5231566157503066,
+      "OQS": 0.5200428533584774,
       "EM": 0.0,
       "EX": 1,
       "EXSOFT": 1.0

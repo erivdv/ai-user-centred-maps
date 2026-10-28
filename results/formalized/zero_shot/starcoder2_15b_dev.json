@@ -3,15 +3,15 @@
   "split": "dev",
   "gpu": "tesla",
   "mean_inference_seconds": 110.21,
-  "errors": 328,
+  "errors": 327,
   "scores": {
     "chrF": 38.89558537194412,
     "KVS": 35.97423623878059,
     "TreeS": 36.89473779648386,
     "OQS": 37.25485313573619,
     "EM": 0.0,
-    "EX": 1.9,
-    "EXSOFT": 4.338972242619414
+    "EX": 2.1999999999999997,
+    "EXSOFT": 4.613778986757891
   },
   "rows": [
     {
@@ -369,7 +369,7 @@
       "OQS": 0.7041302432273535,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0
+      "EXSOFT": 0.2
     },
     {
       "index": 21,
@@ -981,7 +981,7 @@
       "OQS": 0.6175988785156116,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.3418759610456176
+      "EXSOFT": 0.24612546125461254
     },
     {
       "index": 57,
@@ -1127,7 +1127,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n // gather results\n (\n // query part for: “Nodes and ways edited between 2019-03-19T06:00:00Z and 2019-03-26T23:00:00Z by the user with the ID 9124230”\n node(changed:\"2019-03-19T06:00:00Z\",\"2019-03-26T23:00:00Z\")[user_id=9124230];\n way(changed:\"2019-03-19T06:00:00Z\",\"2019-03-26T23:00:00Z\")[user_id=9124230];\n );\n // print results\n (._;>;);\n out body;\n);\nout skel qt;",
       "bbox": "52.472273,13.404350,52.505199,13.475761",
       "inference_seconds": 56.3353,
-      "error": false,
+      "error": true,
       "chrF": 0.6469161252779384,
       "KVS": 0.0,
       "TreeS": 0.2727272727272727,
@@ -2351,7 +2351,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n way[\"highway\"=\"motorway\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"trunk\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"primary\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"secondary\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"tertiary\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"unclassified\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"residential\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"service\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"living_street\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"pedestrian\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"track\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"footway\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"steps\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"path\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"cycleway\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"bridleway\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"proposed\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"construction\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"bus_guideway\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"raceway\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"road\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"escape\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"rest_area\"][\"is_in\"=\"Piedmont\"]();\n way[\"highway\"=\"services\"][\"is_in\"=\"Piedmont\"]();\n);\nout body;\n>;\nout skel qt;",
       "bbox": "52.472273,13.404350,52.505199,13.475761",
       "inference_seconds": 117.9496,
-      "error": false,
+      "error": true,
       "chrF": 0.27563413780526674,
       "KVS": 0.019230769230769232,
       "TreeS": 0.3333333333333333,
@@ -2623,7 +2623,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n node[\"amenity\"=\"restaurant\"](around:1000,52.516272,13.377704);\n way[\"amenity\"=\"restaurant\"](around:1000,52.516272,13.377704);\n relation[\"amenity\"=\"restaurant\"](around:1000,52.516272,13.377704);\n);\nout body;\n>;\nout skel qt;",
       "bbox": "46.232103,7.461090,46.621147,8.052979",
       "inference_seconds": 35.9672,
-      "error": true,
+      "error": false,
       "chrF": 0.2623391654755299,
       "KVS": 0.0,
       "TreeS": 0.5,
@@ -2997,14 +2997,14 @@
       "pred_query": "[out:json][timeout:25];\n(\n way[\"highway\"=\"path\"][\"access\"!=\"private\"][\"access\"!=\"no\"](58.45222,6.40222,59.50833,7.50833);\n way[\"highway\"=\"cycleway\"][\"access\"!=\"private\"][\"access\"!=\"no\"](58.45222,6.40222,59.50833,7.50833);\n);\nout body;\n>;\nout skel qt;",
       "bbox": "52.472273,13.404350,52.505199,13.475761",
       "inference_seconds": 35.8174,
-      "error": true,
+      "error": false,
       "chrF": 0.4717465515189139,
       "KVS": 0.6,
       "TreeS": 0.5454545454545454,
       "OQS": 0.5390670323244865,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0
+      "EXSOFT": 0.00031689443454149336
     },
     {
       "index": 176,
@@ -3201,7 +3201,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n node[\"opening_hours:covid19\"]({{bbox}});\n way[\"opening_hours:covid19\"]({{bbox}});\n relation[\"opening_hours:covid19\"]({{bbox}});\n);\nout body;\n>;\nout skel qt;",
       "bbox": "31.271508,121.455917,31.552208,121.825333",
       "inference_seconds": 19.1597,
-      "error": true,
+      "error": false,
       "chrF": 0.2986823878660836,
       "KVS": 0.1111111111111111,
       "TreeS": 0.26666666666666666,
@@ -3830,7 +3830,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n node[\"name:etymology:pt\"=\"velho\"](around:10000,{{lat}},{{lon}});\n);\nout body;\n>;\nout skel qt;",
       "bbox": "31.271508,121.455917,31.552208,121.825333",
       "inference_seconds": 21.9956,
-      "error": true,
+      "error": false,
       "chrF": 0.24659213475804095,
       "KVS": 0.0,
       "TreeS": 0.21428571428571427,
@@ -4085,14 +4085,14 @@
       "pred_query": "[out:json][timeout:25];\n(\n way[\"highway\"=\"motorway\"](50.7,7.1,51.5,10.5);\n way[\"highway\"=\"motorway_link\"](50.7,7.1,51.5,10.5);\n node[\"highway\"=\"motorway_junction\"](50.7,7.1,51.5,10.5);\n);\nout body;\n>;\nout skel qt;",
       "bbox": "31.271508,121.455917,31.552208,121.825333",
       "inference_seconds": 32.3571,
-      "error": true,
+      "error": false,
       "chrF": 0.5797099911148375,
       "KVS": 1.0,
       "TreeS": 0.23529411764705882,
       "OQS": 0.6050013695872988,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0
+      "EXSOFT": 0.08199734333620164
     },
     {
       "index": 240,
@@ -4493,7 +4493,7 @@
       "pred_query": "[out:json][timeout:25];\n// gather results\n(\n // query part for: “places called borough in Germany”\n node[\"name\"=\"Borough\"]({{bbox}});\n way[\"name\"=\"Borough\"]({{bbox}});\n relation[\"name\"=\"Borough\"]({{bbox}});\n);\n// print results\nout body;\n>;\nout skel qt;",
       "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
       "inference_seconds": 25.4176,
-      "error": true,
+      "error": false,
       "chrF": 0.33150589119673024,
       "KVS": 0.0,
       "TreeS": 0.23529411764705882,
@@ -5241,7 +5241,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n node[\"rcn_ref\"~\"^0[0-9]{2}$\"]({{bbox}});\n node[\"rcn_ref\"~\"^1[0-9]{2}$\"]({{bbox}});\n node[\"rcn_ref\"~\"^2[0-9]{2}$\"]({{bbox}});\n node[\"rcn_ref\"~\"^3[0-9]{2}$\"]({{bbox}});\n node[\"rcn_ref\"~\"^4[0-9]{2}$\"]({{bbox}});\n node[\"rcn_ref\"~\"^5[0-9]{2}$\"]({{bbox}});\n node[\"rcn_ref\"~\"^6[0-9]{2}$\"]({{bbox}});\n node[\"rcn_ref\"~\"^7[0-9]{2}$\"]({{bbox}});\n node[\"rcn_ref\"~\"^8[0-9]{2}$\"]({{bbox}});\n node[\"rcn_ref\"~\"^9[0-9]{2}$\"]({{bbox}});\n way[\"rcn_ref\"~\"^0[0-9]{2}$\"]({{bbox}});\n way[\"rcn_ref\"~\"^1[0-9]{2}$\"]({{bbox}});\n way[\"rcn_ref\"~\"^2[0-9]{2}$\"]({{bbox}});\n way[\"rcn_ref\"~\"^3[0-9]{2}$\"]({{bbox}});\n way[\"rcn_ref\"~\"^4[0-9]{2}$\"]({{bbox}});\n way[\"rcn_ref\"~\"^5[0-9]{2}$\"]({{bbox}});\n way[\"rcn_ref\"~\"^6[0-9]{2}$\"]({{bbox}});\n way[\"rcn_ref\"~\"^7[0-9]{2}$\"]({{bbox}});\n way[\"rcn_ref\"~\"^8[0-9]{2}$\"]({{bbox}});\n way[\"rcn_ref\"~\"^9[0-9]{2}$\"]({{bbox}});\n relation[\"rcn_ref\"~\"^0[0-9]{2}$\"]({{bbox}});\n relation[\"rcn_ref\"~\"^1[0-9]{2}$\"]({{bbox}});\n relation[\"rcn_ref\"~\"^2[0-9]{2}$\"]({{bbox}});\n relation[\"rcn_ref\"~\"^3[0-9]{2}$\"]({{bbox}});\n relation[\"rcn_ref\"~\"^4[0-9]{2}$\"]({{bbox}});\n relation[\"rcn_ref\"~\"^5[0-9]{2}$\"]({{bbox}});\n relation[\"rcn_ref\"~\"^6[0-9]{2}$\"]({{bbox}});\n relation[\"rcn_ref\"~\"^7[0-9]{2}$\"]({{bbox}});\n relation[\"rcn_ref\"~\"^8[0-9]{2}$\"]({{bbox}});\n relation[\"rcn_ref\"~\"^9[0-9]{2}$\"]({{bbox}});\n);\nout body;\n>;\nout skel qt;",
       "bbox": "-2.021408,30.103569,-1.931511,30.212746",
       "inference_seconds": 169.8343,
-      "error": true,
+      "error": false,
       "chrF": 0.1828587053901904,
       "KVS": 0.047619047619047616,
       "TreeS": 0.4666666666666667,
@@ -5809,7 +5809,7 @@
       "OQS": 0.22991844247331739,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.023271034833830268
+      "EXSOFT": 0.025598138317213293
     },
     {
       "index": 341,
@@ -5887,7 +5887,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n relation[\"admin_level\"=\"8\"][\"boundary\"=\"administrative\"][\"type\"=\"boundary\"][\"population\"=\"yes\"][\"name\"=\"Brandenburg\"]();\n);\nout body;\n>;\nout skel qt;",
       "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
       "inference_seconds": 18.0405,
-      "error": false,
+      "error": true,
       "chrF": 0.6393469231072877,
       "KVS": 0.5,
       "TreeS": 0.4166666666666667,
@@ -6754,7 +6754,7 @@
       "pred_query": "[out:json][timeout:25];\n\n(\n node[\"historic\"=\"tower\"]({{bbox}});\n way[\"historic\"=\"tower\"]({{bbox}});\n relation[\"historic\"=\"tower\"]({{bbox}});\n);\nout; >;\nout skel qt;",
       "bbox": "35.604556,139.727898,35.651159,139.796047",
       "inference_seconds": 23.6872,
-      "error": true,
+      "error": false,
       "chrF": 0.2927363628906201,
       "KVS": 0.07142857142857142,
       "TreeS": 0.3888888888888889,
@@ -7757,7 +7757,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n way[\"highway\"=\"cycleway\"][\"cycleway\"!=\"no\"]({viewbox});\n way[\"highway\"=\"cycleway\"][\"cycleway:left\"!=\"no\"]({viewbox});\n way[\"highway\"=\"cycleway\"][\"cycleway:right\"!=\"no\"]({viewbox});\n way[\"highway\"=\"cycleway\"][\"cycleway:both\"!=\"no\"]({viewbox});\n way[\"highway\"=\"cycleway\"][\"cycleway:left:oneway\"!=\"no\"]({viewbox});\n way[\"highway\"=\"cycleway\"][\"cycleway:right:oneway\"!=\"no\"]({viewbox});\n way[\"highway\"=\"cycleway\"][\"cycleway:both:oneway\"!=\"no\"]({viewbox});\n);\nout geom;",
       "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
       "inference_seconds": 50.3793,
-      "error": false,
+      "error": true,
       "chrF": 0.45239189523597045,
       "KVS": 0.17647058823529413,
       "TreeS": 0.3125,
@@ -7859,7 +7859,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n way[\"building\"](if:not(any(\n \"garage\",\n \"shed\",\n \"carport\",\n \"roof\"\n )));\n node(w);\n way(bn);\n node(w);\n);\nout body;\n>;\nout skel qt;",
       "bbox": "46.232103,7.461090,46.621147,8.052979",
       "inference_seconds": 20.8813,
-      "error": false,
+      "error": true,
       "chrF": 0.42908100051860987,
       "KVS": 0.08333333333333333,
       "TreeS": 0.23076923076923078,
@@ -7893,7 +7893,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n node[\"public_transport\"=\"platform\"](50.63606,3.06592,50.63706,3.06692);\n way[\"public_transport\"=\"platform\"](50.63606,3.06592,50.63706,3.06692);\n relation[\"public_transport\"=\"platform\"](50.63606,3.06592,50.63706,3.06692);\n);\nout body;\n>;\nout skel qt;",
       "bbox": "31.271508,121.455917,31.552208,121.825333",
       "inference_seconds": 39.1945,
-      "error": true,
+      "error": false,
       "chrF": 0.36881410450873436,
       "KVS": 0.6,
       "TreeS": 0.1875,
@@ -9763,14 +9763,14 @@
       "pred_query": "[out:json][timeout:25];\n(\n node[\"amenity\"=\"police\"](50.63638897705078,3.0153656005859375,51.057037353515625,3.4360198974609375);\n way[\"amenity\"=\"police\"](50.63638897705078,3.0153656005859375,51.057037353515625,3.4360198974609375);\n relation[\"amenity\"=\"police\"](50.63638897705078,3.0153656005859375,51.057037353515625,3.4360198974609375);\n);\nout body;\n>;\nout skel qt;",
       "bbox": "31.271508,121.455917,31.552208,121.825333",
       "inference_seconds": 68.1003,
-      "error": true,
+      "error": false,
       "chrF": 0.443152861952823,
       "KVS": 1.0,
       "TreeS": 0.21428571428571427,
       "OQS": 0.5524795254128457,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0
+      "EXSOFT": 0.004131520055086934
     },
     {
       "index": 574,
@@ -9797,7 +9797,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n node[\"place\"=\"city\"](changed:2016-03-01T07:00:00Z,2016-03-01T07:05:00Z);\n way[\"place\"=\"city\"](changed:2016-03-01T07:00:00Z,2016-03-01T07:05:00Z);\n relation[\"place\"=\"city\"](changed:2016-03-01T07:00:00Z,2016-03-01T07:05:00Z);\n);\nout body;\n>;\nout skel qt;",
       "bbox": "35.604556,139.727898,35.651159,139.796047",
       "inference_seconds": 60.4864,
-      "error": false,
+      "error": true,
       "chrF": 0.7312616715339526,
       "KVS": 0.0,
       "TreeS": 0.0,
@@ -10698,7 +10698,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n node[\"addr:postcode\"](if:not(has_key(\"addr:housenumber\")));\n way[\"addr:postcode\"](if:not(has_key(\"addr:housenumber\")));\n relation[\"addr:postcode\"](if:not(has_key(\"addr:housenumber\")));\n);\n(._;>;);\nout body;\n>;\nout skel qt;",
       "bbox": "35.604556,139.727898,35.651159,139.796047",
       "inference_seconds": 42.1424,
-      "error": false,
+      "error": true,
       "chrF": 0.29796477712495206,
       "KVS": 0.05555555555555555,
       "TreeS": 0.09090909090909091,
@@ -10970,7 +10970,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n node[\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_updated\"=\"2018-06-01T00:00:00Z\"~\"2018-06-01T00:00:00Z+1year\"][\"power\"=\"substation\"][\"operator\"=\"yes\"][\"last_]);",
       "bbox": "46.232103,7.461090,46.621147,8.052979",
       "inference_seconds": 471.2311,
-      "error": false,
+      "error": true,
       "chrF": 0.16473512855743505,
       "KVS": 0.4,
       "TreeS": 0.35294117647058826,
@@ -11650,7 +11650,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n node[\"amenity\"=\"school\"](50.88670000000000000000000000000000000));",
       "bbox": "52.472273,13.404350,52.505199,13.475761",
       "inference_seconds": 15.2186,
-      "error": false,
+      "error": true,
       "chrF": 0.23928908485380768,
       "KVS": 1.0,
       "TreeS": 0.1875,
@@ -12524,7 +12524,7 @@
       "OQS": 0.6459364137617966,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.8986703347088492
+      "EXSOFT": 0.4537133347201997
     },
     {
       "index": 736,
@@ -13611,8 +13611,8 @@
       "TreeS": 0.3684210526315789,
       "OQS": 0.35281997700254036,
       "EM": 0.0,
-      "EX": 0,
-      "EXSOFT": 0.0
+      "EX": 1,
+      "EXSOFT": 1.0
     },
     {
       "index": 800,
@@ -13775,7 +13775,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n way[\"highway\"~\"cycleway|footway\"]({bbox});\n way[\"highway\"~\"cycleway|footway\"][\"surface\"~\"asphalt|paved\"]({bbox});\n);\nout geom;",
       "bbox": "46.232103,7.461090,46.621147,8.052979",
       "inference_seconds": 20.8414,
-      "error": false,
+      "error": true,
       "chrF": 0.38343538999095805,
       "KVS": 0.13333333333333333,
       "TreeS": 0.7619047619047619,
@@ -14257,8 +14257,8 @@
       "TreeS": 0.2727272727272727,
       "OQS": 0.5970820810788059,
       "EM": 0.0,
-      "EX": 0,
-      "EXSOFT": 0.0
+      "EX": 1,
+      "EXSOFT": 1.0
     },
     {
       "index": 838,
@@ -15577,14 +15577,14 @@
       "pred_query": "[out:json][timeout:25];\n(\n way[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link\"](45.8,5.9,47.8,10.5);\n relation[\"type\"=\"route\"][\"route\"=\"road\"](45.8,5.9,47.8,10.5);\n);\nout body;\n>;\nout skel qt;",
       "bbox": "52.472273,13.404350,52.505199,13.475761",
       "inference_seconds": 36.0056,
-      "error": true,
+      "error": false,
       "chrF": 0.37471913706046833,
       "KVS": 0.25,
       "TreeS": 0.375,
       "OQS": 0.3332397123534894,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0
+      "EXSOFT": 2.079855208799784e-06
     },
     {
       "index": 916,
@@ -15679,7 +15679,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n node[\"place\"]({{bbox}});\n way[\"place\"]({{bbox}});\n relation[\"place\"]({{bbox}});\n);\nout body;\n>;\nout skel qt;",
       "bbox": "52.472273,13.404350,52.505199,13.475761",
       "inference_seconds": 29.3464,
-      "error": true,
+      "error": false,
       "chrF": 0.23387814953983593,
       "KVS": 0.0,
       "TreeS": 0.18181818181818182,
@@ -16019,7 +16019,7 @@
       "pred_query": "[out:json][timeout:25];\n// gather results\n(\n // query part for: “Santa”\n node[\"name\"=\"Santa\"]({{bbox}});\n way[\"name\"=\"Santa\"]({{bbox}});\n relation[\"name\"=\"Santa\"]({{bbox}});\n);\n// print results\nout body;\n>;\nout skel qt;",
       "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
       "inference_seconds": 30.0454,
-      "error": true,
+      "error": false,
       "chrF": 0.39269988477217876,
       "KVS": 0.3333333333333333,
       "TreeS": 0.1875,
@@ -16036,7 +16036,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n node[\"amenity\"=\"school\"](49.84390000000000000000000000000000000));",
       "bbox": "31.271508,121.455917,31.552208,121.825333",
       "inference_seconds": 16.8494,
-      "error": false,
+      "error": true,
       "chrF": 0.1974175949792294,
       "KVS": 0.42857142857142855,
       "TreeS": 0.1875,
@@ -16376,7 +16376,7 @@
       "pred_query": "[out:json][timeout:25];\n// gather results\n(\n // query part for: “Hotels in Germany with an email address”\n node[\"tourism\"=\"hotel\"][\"addr:country\"=\"DE\"][\"email\"]({{bbox}});\n);\n// print results\nout body;\n>;\nout skel qt;",
       "bbox": "35.604556,139.727898,35.651159,139.796047",
       "inference_seconds": 22.3702,
-      "error": true,
+      "error": false,
       "chrF": 0.25214574039908616,
       "KVS": 0.5714285714285714,
       "TreeS": 0.47058823529411764,
@@ -16433,8 +16433,8 @@
       "TreeS": 0.0,
       "OQS": 0.0,
       "EM": 0.0,
-      "EX": 0,
-      "EXSOFT": 0.0
+      "EX": 1,
+      "EXSOFT": 1.0
     },
     {
       "index": 966,
@@ -16529,7 +16529,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n // gather results\n node[\"created_by\"=\"JOSM\"][\"created_by:version\"=\"1.0.0-beta1\"][\"created_by:version:date\"=\"2018-02-28\"][\"created_by:version:display_name\"=\"JOSM 1.0.0-beta1\"][\"created_by:version:download\"=\"https://josm.openstreetmap.de/wiki/Downloads\"][\"created_by:version:source\"=\"https://josm.openstreetmap.de/wiki/Download\"][\"created_by:version:source:date\"=\"2018-02-28\"][\"created_by:version:source:md5\"=\"54949999999999999999999999999999\"][\"created_by:version:source:sha1\"=\"54949999999999999999999999999999999]);",
       "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
       "inference_seconds": 56.7888,
-      "error": false,
+      "error": true,
       "chrF": 0.15336146910766166,
       "KVS": 0.0,
       "TreeS": 0.07692307692307693,
@@ -16580,7 +16580,7 @@
       "pred_query": "[out:json][timeout:25];\n(\n node[\"name\"=\"Bergen\"]();\n way[\"name\"=\"Bergen\"]();\n relation[\"name\"=\"Bergen\"]();\n);\n(._;>;);\nout body;\n>;\nout skel qt;",
       "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
       "inference_seconds": 28.7102,
-      "error": false,
+      "error": true,
       "chrF": 0.22096037973853222,
       "KVS": 0.09090909090909091,
       "TreeS": 0.21428571428571427,

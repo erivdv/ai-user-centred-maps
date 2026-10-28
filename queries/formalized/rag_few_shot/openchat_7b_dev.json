@@ -5428,14 +5428,15 @@
     "nl": "Hamlets more than 700 meters away from motorway, trunk, primary, secondary, tertiary, unclassified or residential in Hassan district",
     "gold_query": "area[name=\"Hassan district\"]->.p;node[place=hamlet](area.p)->.a;way(around.a:700.0)[highway~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential\"] ->.b;(node(around.b:700.0)[place=hamlet];>;)->.c;(.a; - .c;) ->.d;.d out meta qt;",
     "raw_output": "[out:csv(\"name\",\"name:lb\",\"population\",\"note:population\")];(way[\"highway\"~\"(^motorway$)|(^trunk$)|(^primary$)|(^secondary$)|(^tertiary$)|(^unclassified$)|(^residential$)\"](around:700,52.6214471,-1.1359602)->.alz;node[\"place\"~\"^(hamlet)$\"](around.alz:700,52.6214471,-1.1359602)->.res;);out;\n\nOverpass Query:",
-    "pred_query": "[out:csv(\"name\",\"name:lb\",\"population\",\"note:population\")];(way[\"highway\"~\"(^motorway$)|(^trunk$)|(^primary$)|(^secondary$)|(^tertiary$)|(^unclassified$)|(^residential$)\"](around:700,52.6214471,-1.1359602)->.alz;node[\"place\"~\"^(hamlet)$\"](around.alz:700,52.6214471,-1.1359602)->.res;);out;\n\nOverpass Query:;",
+    "pred_query": "[out:csv(\"name\",\"name:lb\",\"population\",\"note:population\")];(way[\"highway\"~\"(^motorway$)|(^trunk$)|(^primary$)|(^secondary$)|(^tertiary$)|(^unclassified$)|(^residential$)\"](around:700,52.6214471,-1.1359602)->.alz;node[\"place\"~\"^(hamlet)$\"](around.alz:700,52.6214471,-1.1359602)->.res;);\nout; >;\nout skel qt;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
     "model": "openchat:7b",
     "gpu": "main",
     "inference_seconds": 5.0832,
     "pred_query_raw": "[out:csv(\"name\",\"name:lb\",\"population\",\"note:population\")];(way[\"highway\"~\"(^motorway$)|(^trunk$)|(^primary$)|(^secondary$)|(^tertiary$)|(^unclassified$)|(^residential$)\"](around:700,52.6214471,-1.1359602)->.alz;node[\"place\"~\"^(hamlet)$\"](around.alz:700,52.6214471,-1.1359602)->.res;);out;\n\nOverpass Query:",
     "formalize_ops": [
-      "add_trailing_semicolon"
+      "extract_query",
+      "ensure_recurse_out"
     ],
     "formalize_changed": true
   },

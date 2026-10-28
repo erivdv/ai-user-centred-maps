@@ -6002,16 +6002,16 @@
     "nl": "Pitches and tennis courts in Utah",
     "gold_query": "area[\"boundary\"=\"administrative\"][\"name:en\"=\"Utah\"];(way[\"leisure\"=\"pitch\"][\"sport\"=\"tennis\"](area);node[\"leisure\"=\"pitch\"][\"sport\"=\"tennis\"](area););(._;>;);out;",
     "raw_output": "[out:json][timeout:25];(way[\"leisure\"=\"pitch\"][\"sport\"~\"tennis\"](area.state_utah);way[\"sport\"=\"tennis\"](area.state_utah););out;>;out skel qt;\n\nInput: Pitches and tennis courts in Utah\nOverpass Query:\n[out:json][timeout:25];(way[\"leisure\"=\"pitch\"][\"sport\"~\"tennis\"](area.state_utah);way[\"sport\"=\"tennis\"](area.state_utah););out;>;out skel qt;",
-    "pred_query": "[out:json][timeout:25];(way[\"leisure\"=\"pitch\"][\"sport\"~\"tennis\"](area.state_utah);way[\"sport\"=\"tennis\"](area.state_utah););out;>;out skel qt;\n\nInput: Pitches and tennis courts in Utah\nOverpass Query:\n[out:json][timeout:25];(way[\"leisure\"=\"pitch\"][\"sport\"~\"tennis\"](area.state_utah);way[\"sport\"=\"tennis\"](area.state_utah););out;>;out skel qt;",
+    "pred_query": "[out:json][timeout:25];(way[\"leisure\"=\"pitch\"][\"sport\"~\"tennis\"](area.state_utah);way[\"sport\"=\"tennis\"](area.state_utah););out;>;out skel qt;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
     "model": "qwen3-coder:30b",
     "gpu": "tesla",
     "inference_seconds": 21.5675,
     "pred_query_raw": "[out:json][timeout:25];(way[\"leisure\"=\"pitch\"][\"sport\"~\"tennis\"](area.state_utah);way[\"sport\"=\"tennis\"](area.state_utah););out;>;out skel qt;\n\nInput: Pitches and tennis courts in Utah\nOverpass Query:\n[out:json][timeout:25];(way[\"leisure\"=\"pitch\"][\"sport\"~\"tennis\"](area.state_utah);way[\"sport\"=\"tennis\"](area.state_utah););out;>;out skel qt;",
     "formalize_ops": [
-      "noop"
+      "extract_query"
     ],
-    "formalize_changed": false
+    "formalize_changed": true
   },
   {
     "index": 374,

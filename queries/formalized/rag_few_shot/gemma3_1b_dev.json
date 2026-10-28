@@ -3799,7 +3799,7 @@
     "inference_seconds": 1.2095,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -5199,7 +5199,7 @@
     "inference_seconds": 0.9063,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },
@@ -15825,7 +15825,7 @@
     "inference_seconds": 0.991,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },

@@ -4983,7 +4983,7 @@
     "inference_seconds": 1.5145,
     "pred_query_raw": "Overpass Query:",
     "formalize_ops": [
-      "reject_garbage:no_ql_skeleton"
+      "extract_query"
     ],
     "formalize_changed": true
   },

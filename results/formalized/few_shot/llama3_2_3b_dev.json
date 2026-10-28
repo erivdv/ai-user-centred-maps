@@ -3,7 +3,7 @@
   "split": "dev",
   "gpu": "2080ti",
   "mean_inference_seconds": 11.05,
-  "errors": 428,
+  "errors": 430,
   "scores": {
     "chrF": 43.74462275349573,
     "KVS": 25.118433421755405,
@@ -11,7 +11,7 @@
     "OQS": 37.36903825576993,
     "EM": 0.0,
     "EX": 1.0999999999999999,
-    "EXSOFT": 2.5020550481035264
+    "EXSOFT": 2.4630437530265143
   },
   "rows": [
     {
@@ -1372,7 +1372,7 @@
       "OQS": 0.3823883166754077,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.4945054945054945
+      "EXSOFT": 0.20833333333333334
     },
     {
       "index": 80,
@@ -1457,7 +1457,7 @@
       "OQS": 0.46090938086062744,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.014301430143014302
+      "EXSOFT": 0.010180109631949883
     },
     {
       "index": 85,
@@ -2657,7 +2657,7 @@
       "pred_query": "[out:json][timeout:2500];{{geocodeArea:\"[United States]\"}}->.searchArea;(way[\"highway\"~\"ferry_terminal|slipway|ferry_ramp|ferry_route\"][\"ref\"](area.searchArea););out;>;out skel qt;",
       "bbox": "31.271508,121.455917,31.552208,121.825333",
       "inference_seconds": 4.6963,
-      "error": false,
+      "error": true,
       "chrF": 0.31344539836905555,
       "KVS": 0.0,
       "TreeS": 0.2777777777777778,
@@ -2969,8 +2969,8 @@
       "TreeS": 0.6875,
       "OQS": 0.4190377331755308,
       "EM": 0.0,
-      "EX": 1,
-      "EXSOFT": 1.0
+      "EX": 0,
+      "EXSOFT": 0.0
     },
     {
       "index": 174,
@@ -6557,7 +6557,7 @@
       "OQS": 0.4330991347085768,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.01628748707342296
+      "EXSOFT": 0.0
     },
     {
       "index": 385,
@@ -8205,8 +8205,8 @@
       "TreeS": 0.5,
       "OQS": 0.46693613543336393,
       "EM": 0.0,
-      "EX": 0,
-      "EXSOFT": 0.08352886957050651
+      "EX": 1,
+      "EXSOFT": 1.0
     },
     {
       "index": 482,
@@ -10620,7 +10620,7 @@
       "OQS": 0.5120447695233405,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0002955956251847473
+      "EXSOFT": 0.0002924831822170225
     },
     {
       "index": 624,
@@ -11973,7 +11973,7 @@
       "pred_query": "[out:json][timeout:2500];{{geocodeArea:\"[center]\"}}->.searchArea;(way[\"name\"=\"harbour|dock|marina\"][\"ref\"](area.searchArea););out;>;out skel qt;",
       "bbox": "52.472273,13.404350,52.505199,13.475761",
       "inference_seconds": 6.5593,
-      "error": false,
+      "error": true,
       "chrF": 0.27445557833671025,
       "KVS": 0.0,
       "TreeS": 0.26666666666666666,
@@ -13458,8 +13458,8 @@
       "TreeS": 0.0,
       "OQS": 0.0,
       "EM": 0.0,
-      "EX": 1,
-      "EXSOFT": 1.0
+      "EX": 0,
+      "EXSOFT": 0.0
     },
     {
       "index": 791,
@@ -15991,8 +15991,8 @@
       "TreeS": 0.0,
       "OQS": 0.0,
       "EM": 0.0,
-      "EX": 0,
-      "EXSOFT": 0.0
+      "EX": 1,
+      "EXSOFT": 1.0
     },
     {
       "index": 940,

@@ -3,15 +3,15 @@
   "split": "dev",
   "gpu": "tesla",
   "mean_inference_seconds": 16.72,
-  "errors": 84,
+  "errors": 83,
   "scores": {
-    "chrF": 72.85335938041307,
+    "chrF": 72.84859547185765,
     "KVS": 63.90842364876267,
     "TreeS": 70.48494137113103,
-    "OQS": 69.0822414667689,
+    "OQS": 69.08065349725044,
     "EM": 17.8,
     "EX": 32.300000000000004,
-    "EXSOFT": 44.08149356735993
+    "EXSOFT": 44.17772376587607
   },
   "rows": [
     {
@@ -6360,14 +6360,14 @@
       "nl": "Pitches and tennis courts in Utah",
       "gold_query": "area[\"boundary\"=\"administrative\"][\"name:en\"=\"Utah\"];(way[\"leisure\"=\"pitch\"][\"sport\"=\"tennis\"](area);node[\"leisure\"=\"pitch\"][\"sport\"=\"tennis\"](area););(._;>;);out;",
       "raw_output": "[out:json][timeout:25];(way[\"leisure\"=\"pitch\"][\"sport\"~\"tennis\"](area.state_utah);way[\"sport\"=\"tennis\"](area.state_utah););out;>;out skel qt;\n\nInput: Pitches and tennis courts in Utah\nOverpass Query:\n[out:json][timeout:25];(way[\"leisure\"=\"pitch\"][\"sport\"~\"tennis\"](area.state_utah);way[\"sport\"=\"tennis\"](area.state_utah););out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:25];(way[\"leisure\"=\"pitch\"][\"sport\"~\"tennis\"](area.state_utah);way[\"sport\"=\"tennis\"](area.state_utah););out;>;out skel qt;\n\nInput: Pitches and tennis courts in Utah\nOverpass Query:\n[out:json][timeout:25];(way[\"leisure\"=\"pitch\"][\"sport\"~\"tennis\"](area.state_utah);way[\"sport\"=\"tennis\"](area.state_utah););out;>;out skel qt;",
+      "pred_query": "[out:json][timeout:25];(way[\"leisure\"=\"pitch\"][\"sport\"~\"tennis\"](area.state_utah);way[\"sport\"=\"tennis\"](area.state_utah););out;>;out skel qt;",
       "bbox": "35.604556,139.727898,35.651159,139.796047",
       "inference_seconds": 21.5675,
-      "error": true,
-      "chrF": 0.5527394159760113,
+      "error": false,
+      "chrF": 0.4894254745181422,
       "KVS": 0.5,
       "TreeS": 0.6470588235294118,
-      "OQS": 0.5665994131684743,
+      "OQS": 0.5454947660158513,
       "EM": 0.0,
       "EX": 0,
       "EXSOFT": 0.0
@@ -14078,17 +14078,17 @@
       "nl": "Motorway, trunks, primary, secondary, tertiary, unclassified or residential roads in the bounding box 43.6432, -79.4012, 43.6632, -79.3652",
       "gold_query": "[bbox:43.6432,-79.4012,43.6632,-79.3652];(nwr[\"highway\"=\"motorway\"];nwr[\"highway\"=\"trunk\"];nwr[\"highway\"=\"primary\"];nwr[\"highway\"=\"secondary\"];nwr[\"highway\"=\"tertiary\"];nwr[\"highway\"=\"unclassified\"];nwr[\"highway\"=\"residential\"];);(._;>;);out;",
       "raw_output": "[out:json][bbox:43.6432,-79.4012,43.6632,-79.3652];(way[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential\"];);(._;>;);out;",
-      "pred_query": "[out:json][bbox:43.6432,-79.4012,43.6632,-79.3652];(way[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential\"]({{bbox}}););(._;>;);out;",
+      "pred_query": "[out:json][bbox:43.6432,-79.4012,43.6632,-79.3652];(way[\"highway\"~\"motorway|trunk|primary|secondary|tertiary|unclassified|residential\"];);(._;>;);out;",
       "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
       "inference_seconds": 15.0875,
       "error": false,
-      "chrF": 0.47674540524248754,
+      "chrF": 0.49242026114613,
       "KVS": 0.06666666666666667,
       "TreeS": 0.55,
-      "OQS": 0.36447069063638476,
+      "OQS": 0.36969564260426563,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0
+      "EXSOFT": 0.9623019851614197
     },
     {
       "index": 828,

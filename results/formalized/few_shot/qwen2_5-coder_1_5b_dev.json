@@ -3,15 +3,15 @@
   "split": "dev",
   "gpu": "2080ti",
   "mean_inference_seconds": 10.52,
-  "errors": 271,
+  "errors": 270,
   "scores": {
-    "chrF": 46.33335812273124,
+    "chrF": 46.33273087148634,
     "KVS": 35.29729211002276,
     "TreeS": 43.607973853060734,
-    "OQS": 41.746208028604904,
+    "OQS": 41.745998944856616,
     "EM": 0.0,
-    "EX": 6.9,
-    "EXSOFT": 10.166955119812117
+    "EX": 6.800000000000001,
+    "EXSOFT": 10.220943589146884
   },
   "rows": [
     {
@@ -776,8 +776,8 @@
       "TreeS": 0.625,
       "OQS": 0.553295913157125,
       "EM": 0.0,
-      "EX": 1,
-      "EXSOFT": 1.0
+      "EX": 0,
+      "EXSOFT": 0.9375
     },
     {
       "index": 45,
@@ -981,7 +981,7 @@
       "OQS": 0.7589367253719321,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.7271105826397146
+      "EXSOFT": 0.4845018450184502
     },
     {
       "index": 57,
@@ -1280,7 +1280,7 @@
       "pred_query": "[out:json][timeout:125];{{geocodeArea:\"c(â|a)mara\"}}->.searchArea;(node[\"amenity\"=\"townhall\"](area.searchArea);)->.townhalls;(.townhalls;);out geom;>;out skel qt;",
       "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
       "inference_seconds": 4.7966,
-      "error": false,
+      "error": true,
       "chrF": 0.4789927108978762,
       "KVS": 0.5,
       "TreeS": 0.5263157894736842,
@@ -1372,7 +1372,7 @@
       "OQS": 0.384875398687014,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.4945054945054945
+      "EXSOFT": 0.20833333333333334
     },
     {
       "index": 80,
@@ -2969,8 +2969,8 @@
       "TreeS": 0.375,
       "OQS": 0.25744329183218007,
       "EM": 0.0,
-      "EX": 1,
-      "EXSOFT": 1.0
+      "EX": 0,
+      "EXSOFT": 0.0
     },
     {
       "index": 174,
@@ -3541,7 +3541,7 @@
       "pred_query": "[out:json][timeout:125];{{geocodeArea:\"-90,-180,-48,180\"}}->.searchArea;(node[\"amenity\"=\"place_of_worship\"](area.searchArea);)->.worship;(.worship;);out geom;>;out skel qt;",
       "bbox": "-2.021408,30.103569,-1.931511,30.212746",
       "inference_seconds": 4.1345,
-      "error": true,
+      "error": false,
       "chrF": 0.5909268721517019,
       "KVS": 1.0,
       "TreeS": 0.36363636363636365,
@@ -4652,8 +4652,8 @@
       "TreeS": 0.625,
       "OQS": 0.5452045188376623,
       "EM": 0.0,
-      "EX": 1,
-      "EXSOFT": 1.0
+      "EX": 0,
+      "EXSOFT": 0.8421052631578947
     },
     {
       "index": 273,
@@ -6540,7 +6540,7 @@
       "OQS": 0.5986066343056909,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.009638749392515794
+      "EXSOFT": 0.0011339046953103592
     },
     {
       "index": 384,
@@ -6641,8 +6641,8 @@
       "TreeS": 0.7058823529411765,
       "OQS": 0.5174140808083686,
       "EM": 0.0,
-      "EX": 0,
-      "EXSOFT": 0.0
+      "EX": 1,
+      "EXSOFT": 1.0
     },
     {
       "index": 390,
@@ -8995,14 +8995,14 @@
       "nl": "Hiking routes in Burggrafenamt.",
       "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Burggrafenamt\"}}->.searchArea;(relation[\"route\"=\"hiking\"](area.searchArea););out;>;out skel qt;",
       "raw_output": "[out:json][timeout:2500];(way[\"highway\"=\"track\"][\"name\"~\"hiking|trekking|cycling|mountainbike|hiking_route|trekking_route|cycling_route|mountainbike_route\"])[bbox:47.75000000000000,8.500000000000000,47.80000000000000,8.550000000000000];out;>;out skel qt;",
-      "pred_query": "[out:json][timeout:2500];(way[\"highway\"=\"track\"][\"name\"~\"hiking|trekking|cycling|mountainbike|hiking_route|trekking_route|cycling_route|mountainbike_route\"]({{bbox}}))[bbox:47.75000000000000,8.500000000000000,47.80000000000000,8.550000000000000];out;>;out skel qt;",
+      "pred_query": "[out:json][timeout:2500];(way[\"highway\"=\"track\"][\"name\"~\"hiking|trekking|cycling|mountainbike|hiking_route|trekking_route|cycling_route|mountainbike_route\"])[bbox:47.75000000000000,8.500000000000000,47.80000000000000,8.550000000000000];out;>;out skel qt;",
       "bbox": "40.755125,-73.986053,40.769687,-73.966141",
       "inference_seconds": 8.4292,
       "error": true,
-      "chrF": 0.34529004193536184,
+      "chrF": 0.33901752948638025,
       "KVS": 0.0,
       "TreeS": 0.4,
-      "OQS": 0.24843001397845396,
+      "OQS": 0.2463391764954601,
       "EM": 0.0,
       "EX": 0,
       "EXSOFT": 0.0
@@ -9022,7 +9022,7 @@
       "OQS": 0.453459502484655,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.024564125402748882
+      "EXSOFT": 0.0
     },
     {
       "index": 530,
@@ -10341,14 +10341,14 @@
       "pred_query": "[out:json][timeout:125];{{geocodeArea:\"42781\"}}->.searchArea;(node[\"addr:housenumber\"=\"4\"](area.searchArea);)->.addresses;(.addresses;);out geom;>;out skel qt;",
       "bbox": "31.271508,121.455917,31.552208,121.825333",
       "inference_seconds": 4.2624,
-      "error": true,
+      "error": false,
       "chrF": 0.2731656944272496,
       "KVS": 0.375,
       "TreeS": 0.6190476190476191,
       "OQS": 0.42240443782495624,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0
+      "EXSOFT": 0.0055147058823529415
     },
     {
       "index": 608,
@@ -10620,7 +10620,7 @@
       "OQS": 0.519101176839618,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0002955956251847473
+      "EXSOFT": 0.0002924831822170225
     },
     {
       "index": 624,
@@ -13527,7 +13527,7 @@
       "OQS": 0.5224722069919451,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.1726676636374094
+      "EXSOFT": 0.4875825533891167
     },
     {
       "index": 795,
@@ -16036,14 +16036,14 @@
       "pred_query": "[out:json][timeout:125];{{geocodeArea:\"Formosa\"}}->.searchArea;(node[\"amenity\"=\"school\"];node[\"amenity\"=\"kindergarten\"];node[\"amenity\"=\"university\"](area.searchArea);)->.schools;(.schools;);out geom;>;out skel qt;",
       "bbox": "31.271508,121.455917,31.552208,121.825333",
       "inference_seconds": 4.9545,
-      "error": true,
+      "error": false,
       "chrF": 0.7073480209493295,
       "KVS": 1.0,
       "TreeS": 0.625,
       "OQS": 0.7774493403164432,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0
+      "EXSOFT": 0.0017028158920717154
     },
     {
       "index": 943,
@@ -16705,8 +16705,8 @@
       "TreeS": 0.7272727272727273,
       "OQS": 0.5458573222456188,
       "EM": 0.0,
-      "EX": 0,
-      "EXSOFT": 0.0
+      "EX": 1,
+      "EXSOFT": 1.0
     },
     {
       "index": 982,
@@ -16937,7 +16937,7 @@
       "pred_query": "[out:json][timeout:125];{{geocodeArea:\"AT or CH\"}}->.searchArea;(node[\"admin_level\"=\"2\"][\"amenity\"=\"charging_station\"](area.searchArea);)->.charging_station;(.charging_station;);out geom;>;out skel qt;",
       "bbox": "31.271508,121.455917,31.552208,121.825333",
       "inference_seconds": 4.3915,
-      "error": false,
+      "error": true,
       "chrF": 0.3972152190928503,
       "KVS": 0.42857142857142855,
       "TreeS": 0.5714285714285714,

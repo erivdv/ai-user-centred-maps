@@ -5,13 +5,13 @@
   "mean_inference_seconds": 13.86,
   "errors": 132,
   "scores": {
-    "chrF": 69.62289979626081,
+    "chrF": 69.62220088145183,
     "KVS": 62.57755951977158,
     "TreeS": 67.80683547365362,
-    "OQS": 66.66909826322866,
+    "OQS": 66.66886529162566,
     "EM": 16.6,
     "EX": 29.299999999999997,
-    "EXSOFT": 38.37210189724913
+    "EXSOFT": 38.38150709501637
   },
   "rows": [
     {
@@ -6360,17 +6360,17 @@
       "nl": "Pitches and tennis courts in Utah",
       "gold_query": "area[\"boundary\"=\"administrative\"][\"name:en\"=\"Utah\"];(way[\"leisure\"=\"pitch\"][\"sport\"=\"tennis\"](area);node[\"leisure\"=\"pitch\"][\"sport\"=\"tennis\"](area););(._;>;);out;",
       "raw_output": "[bbox:38.5818,-112.0921,40.5818,-110.0921];(way[\"leisure\"=\"pitch\"];way[\"sport\"=\"tennis\"];);out;>;out skel qt;",
-      "pred_query": "[bbox:38.5818,-112.0921,40.5818,-110.0921];(way[\"leisure\"=\"pitch\"]({{bbox}});way[\"sport\"=\"tennis\"]({{bbox}}););out;>;out skel qt;",
+      "pred_query": "[bbox:38.5818,-112.0921,40.5818,-110.0921];(way[\"leisure\"=\"pitch\"];way[\"sport\"=\"tennis\"];);out;>;out skel qt;",
       "bbox": "35.604556,139.727898,35.651159,139.796047",
       "inference_seconds": 11.2175,
       "error": false,
-      "chrF": 0.3205018966785398,
+      "chrF": 0.3135127485886647,
       "KVS": 0.5,
       "TreeS": 0.47058823529411764,
-      "OQS": 0.4303633773242191,
+      "OQS": 0.4280336612942608,
       "EM": 0.0,
       "EX": 0,
-      "EXSOFT": 0.0
+      "EXSOFT": 0.09405197767240862
     },
     {
       "index": 374,
