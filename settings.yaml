@@ -17,6 +17,8 @@ methods:
     # Staniek et al.: sBERT cosine on train NL
     k: 5
     sbert_model: sentence-transformers/all-MiniLM-L6-v2
+  finetuned_lora: {}
+  finetuned_lora_rag: {}
 
 overpass:
   backend: paper

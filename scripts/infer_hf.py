@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Run HF causal LM (+ optional LoRA adapter) → queries/generations/finetuned_lora/.
+"""Run HF causal LM (+ optional LoRA adapter) → queries/generations/{method}/.
 
-Prefer ALAN sbatch (same idea as submit.sh for Ollama):
+Prefer ALAN sbatch:
 
   ./submit_infer_hf.sh qwen2_5_coder_7b
-  ./submit_infer_hf.sh qwen2_5_coder_7b test
+  METHOD=finetuned_lora_rag ./submit_infer_hf.sh   # all 5 adapters + RAG
 
-Direct (must be on a GPU node):
+Direct (GPU node):
 
   python scripts/infer_hf.py \\
     --base Qwen/Qwen2.5-Coder-7B-Instruct \\
     --adapter checkpoints/lora/qwen2_5-coder_7b \\
     --model-name qwen2.5-coder:7b-lora \\
-    --split dev --resume --load-in-4bit
+    --method finetuned_lora --split dev --resume --load-in-4bit
 """
 
 from __future__ import annotations
@@ -35,20 +35,14 @@ from src.infer import (
     extract_query,
     finalize_generations,
 )
-
-ZERO_SHOT_USER = (
-    "The OverpassQL language allows one to formulate questions to the OpenStreetMap database.\n\n"
-    "Input: {nl}\n"
-    "Overpass Query:"
-)
+from src.methods import FT_METHODS, build_prompt_for_example
 
 
-def _build_prompt(tokenizer, nl: str) -> str:
-    user = ZERO_SHOT_USER.format(nl=nl)
+def _build_chat_prompt(tokenizer, user_text: str) -> str:
     if getattr(tokenizer, "chat_template", None):
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user},
+            {"role": "user", "content": user_text},
         ]
         try:
             return tokenizer.apply_chat_template(
@@ -56,7 +50,7 @@ def _build_prompt(tokenizer, nl: str) -> str:
             )
         except Exception:
             pass
-    return f"{SYSTEM_PROMPT}\n\n{user}\n"
+    return f"{SYSTEM_PROMPT}\n\n{user_text}\n"
 
 
 def main() -> None:
@@ -65,7 +59,12 @@ def main() -> None:
     p.add_argument("--adapter", type=Path, default=None, help="LoRA adapter dir (optional)")
     p.add_argument("--model-name", required=True, help="Label in generations JSON")
     p.add_argument("--split", default="dev", choices=["dev", "test"])
-    p.add_argument("--method", default="finetuned_lora")
+    p.add_argument(
+        "--method",
+        default="finetuned_lora",
+        choices=list(FT_METHODS),
+        help="finetuned_lora (zero-shot prompt) or finetuned_lora_rag (sBERT ICL)",
+    )
     p.add_argument("--max-new-tokens", type=int, default=1024)
     p.add_argument("--resume", action="store_true")
     p.add_argument("--load-in-4bit", action="store_true", help="bitsandbytes 4-bit load")
@@ -90,13 +89,23 @@ def main() -> None:
     if args.resume:
         done |= done_indices(jsonl)
         done |= done_indices(json_out)
-        print(f"Resume: {len(done)} already done")
+        print(f"Resume: {len(done)} already done", flush=True)
 
     todo = [ex for ex in examples if ex.index not in done]
     if not todo:
         print("Nothing to do.")
         finalize_generations(jsonl, json_out, expected_count=len(examples), split=args.split)
         return
+
+    if args.method == "finetuned_lora_rag":
+        print("Preloading sBERT for finetuned_lora_rag…", flush=True)
+        from src.methods import DEFAULT_SBERT_MODEL, method_cfg, _sbert_model, _train_nl_embeddings
+
+        mc = method_cfg(cfg, "rag_few_shot")
+        sbert = str(mc.get("sbert_model") or DEFAULT_SBERT_MODEL)
+        _sbert_model(sbert)
+        _train_nl_embeddings(str(cfg["dataset_path"]), sbert)
+        print("sBERT ready", flush=True)
 
     tokenizer = AutoTokenizer.from_pretrained(args.base, trust_remote_code=True)
     if tokenizer.pad_token is None:
@@ -129,7 +138,8 @@ def main() -> None:
     model.eval()
 
     for i, ex in enumerate(todo, start=1):
-        prompt = _build_prompt(tokenizer, ex.nl)
+        user_text = build_prompt_for_example(ex, cfg, method=args.method)
+        prompt = _build_chat_prompt(tokenizer, user_text)
         t0 = time.perf_counter()
         inputs = tokenizer(prompt, return_tensors="pt")
         if torch.cuda.is_available():
@@ -141,7 +151,6 @@ def main() -> None:
                 do_sample=False,
                 pad_token_id=tokenizer.pad_token_id,
             )
-        # decode only new tokens
         gen_ids = out[0][inputs["input_ids"].shape[-1] :]
         raw = tokenizer.decode(gen_ids, skip_special_tokens=True).strip()
         elapsed = time.perf_counter() - t0
@@ -157,10 +166,7 @@ def main() -> None:
             gpu="cuda" if torch.cuda.is_available() else "cpu",
         )
         append_prediction(jsonl, pred)
-        print(
-            f"{i}/{len(todo)} idx={ex.index} {elapsed:.1f}s",
-            flush=True,
-        )
+        print(f"{i}/{len(todo)} idx={ex.index} {elapsed:.1f}s", flush=True)
 
     final = finalize_generations(
         jsonl, json_out, expected_count=len(examples), split=args.split

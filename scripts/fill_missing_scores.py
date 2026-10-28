@@ -118,7 +118,7 @@ def main() -> None:
     p.add_argument(
         "--method",
         default="zero_shot",
-        help="one method name, 'all' (ICL+FT), or 'ft' (finetuned_lora)",
+        help="one method name, 'all' (ICL+FT), or 'ft' (finetuned_lora*)",
     )
     p.add_argument("--split", default=None, choices=["dev", "test"])
     p.add_argument("--dry-run", action="store_true", help="only list what would run")

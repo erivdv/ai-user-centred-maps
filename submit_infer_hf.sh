@@ -1,19 +1,33 @@
 #!/bin/bash
 # Submit ALAN HF + LoRA inference (scripts/infer_hf.py) via sbatch.
-# Mirrors submit.sh (GPU job) but does not start Ollama.
 #
 # Usage:
-#   ./submit_infer_hf.sh qwen2_5_coder_7b       # split=dev
-#   ./submit_infer_hf.sh qwen2_5_coder_7b test
-#   DRY_RUN=1 ./submit_infer_hf.sh qwen2_5_coder_7b
-#   ./submit_infer_hf.sh --run CONFIG SPLIT     # sbatch job body
+#   ./submit_infer_hf.sh
+#   ./submit_infer_hf.sh qwen2_5_coder_14b
+#   METHOD=finetuned_lora_rag ./submit_infer_hf.sh   # RAG + LoRA for all adapters present
+#   METHOD=finetuned_lora_rag ./submit_infer_hf.sh qwen2_5_coder_7b test
 
 set -euo pipefail
 
 EXPECTED="${EXPECTED:-1000}"
-METHOD="finetuned_lora"
+METHOD="${METHOD:-finetuned_lora}"
 
-# generation label stored in JSON (matches informal Ollama-style names)
+case "$METHOD" in
+  finetuned_lora|finetuned_lora_rag) ;;
+  *)
+    echo "ERROR: METHOD must be finetuned_lora|finetuned_lora_rag (got: $METHOD)" >&2
+    exit 1
+    ;;
+esac
+
+declare -a DEFAULT_STEMS=(
+  qwen3_8_27b
+  qwen2_5_coder_32b
+  qwen2_5_coder_14b
+  qwen3_coder_30b
+  qwen2_5_coder_7b
+)
+
 label_for_stem() {
   case "$1" in
     qwen2_5_coder_7b)  echo "qwen2.5-coder:7b-lora" ;;
@@ -25,7 +39,6 @@ label_for_stem() {
   esac
 }
 
-# ── Job body (invoked via sbatch) ──────────────────────────────────────────
 if [[ "${1:-}" == "--run" ]]; then
   CONFIG=${2:?Usage: ./submit_infer_hf.sh --run <config_stem> [split]}
   SPLIT=${3:-dev}
@@ -45,8 +58,9 @@ if [[ "${1:-}" == "--run" ]]; then
 
   export HF_HOME="${HF_HOME:-/scratch/users/$USER/hf}"
   export TRANSFORMERS_CACHE="${TRANSFORMERS_CACHE:-$HF_HOME/transformers}"
+  export SENTENCE_TRANSFORMERS_HOME="${SENTENCE_TRANSFORMERS_HOME:-/scratch/users/$USER/sentence-transformers}"
   export HF_HUB_DISABLE_TELEMETRY=1
-  mkdir -p "$HF_HOME" "$TRANSFORMERS_CACHE" logs
+  mkdir -p "$HF_HOME" "$TRANSFORMERS_CACHE" "$SENTENCE_TRANSFORMERS_HOME" logs
 
   unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy || true
   export NO_PROXY="127.0.0.1,localhost,::1"
@@ -71,7 +85,7 @@ PY
     exit 1
   fi
 
-  echo "Starting HF infer: config=$CONFIG base=$BASE adapter=$ADAPTER label=$LABEL split=$SPLIT job=${SLURM_JOB_ID:-local}"
+  echo "Starting HF infer: method=$METHOD config=$CONFIG base=$BASE adapter=$ADAPTER label=$LABEL split=$SPLIT job=${SLURM_JOB_ID:-local}"
   command -v nvidia-smi >/dev/null && nvidia-smi -L || echo "WARN: nvidia-smi missing"
 
   python scripts/infer_hf.py \
@@ -87,7 +101,6 @@ PY
   exit 0
 fi
 
-# ── Submitter (login node) ─────────────────────────────────────────────────
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
 mkdir -p logs
@@ -103,7 +116,7 @@ for arg in "$@"; do
 done
 
 if [[ ${#STEMS[@]} -eq 0 ]]; then
-  STEMS=(qwen2_5_coder_7b)
+  STEMS=("${DEFAULT_STEMS[@]}")
 fi
 
 for CONFIG in "${STEMS[@]}"; do
@@ -138,7 +151,7 @@ PY
   fi
 
   if [[ "$N" -ge "$EXPECTED" ]]; then
-    echo "SKIP (complete $N): $LABEL"
+    echo "SKIP (complete $N): $LABEL method=$METHOD"
     continue
   fi
 
@@ -157,15 +170,23 @@ PY
       ;;
   esac
 
-  JOB_NAME="overpass-hf-${CONFIG}-${SPLIT}"
+  # RAG prompts are longer
+  if [[ "$METHOD" == "finetuned_lora_rag" ]]; then
+    case "$TIME" in
+      24:00:00) TIME=36:00:00 ;;
+      36:00:00) TIME=48:00:00 ;;
+    esac
+  fi
+
+  JOB_NAME="overpass-hf-${METHOD}-${CONFIG}-${SPLIT}"
   JOB_NAME="${JOB_NAME:0:64}"
 
   if squeue -u "$USER" -n "$JOB_NAME" -h -t PENDING,RUNNING,SUSPENDED,CONFIGURING 2>/dev/null | grep -q .; then
-    echo "SKIP (already in queue): $CONFIG (have $N/$EXPECTED)"
+    echo "SKIP (already in queue): $CONFIG method=$METHOD (have $N/$EXPECTED)"
     continue
   fi
 
-  echo "SUBMIT HF infer: $CONFIG label=$LABEL split=$SPLIT constraint=$CONSTRAINT mem=$MEM time=$TIME (have $N/$EXPECTED)"
+  echo "SUBMIT HF infer: method=$METHOD $CONFIG label=$LABEL split=$SPLIT constraint=$CONSTRAINT mem=$MEM time=$TIME (have $N/$EXPECTED)"
   if [[ "${DRY_RUN:-0}" == "1" ]]; then
     continue
   fi
@@ -178,6 +199,7 @@ PY
     --time="$TIME" \
     --job-name="$JOB_NAME" \
     --chdir="$ROOT" \
+    --export=ALL,METHOD="$METHOD" \
     --output="$ROOT/logs/%x_%j.out" \
     "$ROOT/submit_infer_hf.sh" --run "$CONFIG" "$SPLIT"
   sleep 1

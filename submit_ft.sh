@@ -60,11 +60,11 @@ cd "$ROOT"
 mkdir -p logs checkpoints/lora
 
 declare -a ORDER=(
-  qwen2_5_coder_7b
-  qwen2_5_coder_14b
-  qwen2_5_coder_32b
   qwen3_8_27b
+  qwen2_5_coder_32b
+  qwen2_5_coder_14b
   qwen3_coder_30b
+  qwen2_5_coder_7b
 )
 
 cp -f "$ROOT/ft/llama_factory/dataset_info.json" "$ROOT/data/sft/dataset_info.json" 2>/dev/null || true
@@ -102,6 +102,18 @@ for CONFIG in "${STEMS[@]}"; do
 
   JOB_NAME="overpass-ft-${CONFIG}"
   JOB_NAME="${JOB_NAME:0:64}"
+
+  ADAPTER=$(python3 - <<PY
+import yaml
+from pathlib import Path
+cfg = yaml.safe_load(Path("$YAML").read_text(encoding="utf-8"))
+print(cfg["output_dir"])
+PY
+  )
+  if [[ "${FORCE:-0}" != "1" ]] && [[ -f "$ADAPTER/adapter_config.json" || -f "$ADAPTER/adapter_model.safetensors" ]]; then
+    echo "SKIP (adapter exists): $CONFIG → $ADAPTER  (FORCE=1 to retrain)"
+    continue
+  fi
 
   if squeue -u "$USER" -n "$JOB_NAME" -h -t PENDING,RUNNING,SUSPENDED,CONFIGURING 2>/dev/null | grep -q .; then
     echo "SKIP (already in queue): $CONFIG"

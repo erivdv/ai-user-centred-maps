@@ -27,7 +27,7 @@ ALAN_METHODS = ("zero_shot", "few_shot", "rag_few_shot")
 CYTO_METHODS = ("feedback",)
 
 # QLoRA fine-tunes — see FINETUNE.md
-FT_METHODS = ("finetuned_lora",)
+FT_METHODS = ("finetuned_lora", "finetuned_lora_rag")
 
 ALL_METHODS = ALAN_METHODS + CYTO_METHODS + FT_METHODS
 
@@ -171,8 +171,9 @@ def build_prompt_for_example(
             nl_input=example.nl,
         )
 
-    if method == "rag_few_shot":
-        exemplars = retrieve_exemplars(cfg, example.nl, method)
+    if method in ("rag_few_shot", "finetuned_lora_rag"):
+        retrieve_as = "rag_few_shot" if method == "finetuned_lora_rag" else method
+        exemplars = retrieve_exemplars(cfg, example.nl, retrieve_as)
         return _safe_fill(
             template,
             examples=format_exemplars(exemplars),
