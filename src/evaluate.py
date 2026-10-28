@@ -239,6 +239,60 @@ def load_summary_payload(path: Path) -> dict[str, Any] | None:
         return None
 
 
+def merge_oqs_into_existing(
+    *,
+    model: str,
+    split: str,
+    gpu: str | None,
+    mean_inference_seconds: float | None,
+    errors: int,
+    oqs_rows: list[dict[str, Any]],
+    oqs_means: dict[str, Any],
+    existing: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Write new OQS metrics while keeping any existing EX/EXSOFT (per-row + means)."""
+    old_rows = {int(r["index"]): r for r in (existing or {}).get("rows") or [] if "index" in r}
+    old_scores = dict((existing or {}).get("scores") or {})
+
+    rows: list[dict] = []
+    for row in oqs_rows:
+        idx = int(row["index"])
+        prev = old_rows.get(idx) or {}
+        merged = dict(row)
+        if prev.get("EX") is not None:
+            merged["EX"] = prev["EX"]
+        if prev.get("EXSOFT") is not None:
+            merged["EXSOFT"] = prev["EXSOFT"]
+        rows.append(merged)
+
+    scores = ordered_score_dict(
+        {
+            **{k: oqs_means.get(k) for k in OQS_KEYS},
+            "EX": old_scores.get("EX"),
+            "EXSOFT": old_scores.get("EXSOFT"),
+        }
+    )
+    # If every row still has EX, recompute means (handles partial old summaries)
+    ex_vals = [r["EX"] for r in rows if r.get("EX") is not None]
+    exsoft_vals = [r["EXSOFT"] for r in rows if r.get("EXSOFT") is not None]
+    if len(ex_vals) == len(rows) and rows:
+        scores["EX"] = float(np.mean(ex_vals) * 100)
+    if len(exsoft_vals) == len(rows) and rows:
+        scores["EXSOFT"] = float(np.mean([float(v) for v in exsoft_vals]) * 100)
+
+    return build_summary_payload(
+        model=model or (existing or {}).get("model") or "",
+        split=split or (existing or {}).get("split") or "dev",
+        gpu=gpu if gpu is not None else (existing or {}).get("gpu"),
+        mean_inference_seconds=mean_inference_seconds
+        if mean_inference_seconds is not None
+        else (existing or {}).get("mean_inference_seconds"),
+        errors=errors,
+        scores=scores,
+        rows=rows,
+    )
+
+
 def merge_execution_scores(
     preds: list[Prediction],
     exec_by_index: dict[int, dict[str, Any]],

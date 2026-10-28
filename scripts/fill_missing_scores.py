@@ -161,7 +161,10 @@ def main() -> None:
 
             status = f"oqs={oqs} ex={ex}"
             if not need_oqs and not need_ex:
-                print(f"OK  [{method}] {model}  ({status})", flush=True)
+                note = ""
+                if ex == "partial" and not args.refill_partial:
+                    note = "  (EX partial; pass --refill-partial to resume)"
+                print(f"OK  [{method}] {model}  ({status}){note}", flush=True)
                 continue
             print(f"NEED [{method}] {model}  ({status})  <- {qpath.name}", flush=True)
             if need_oqs:

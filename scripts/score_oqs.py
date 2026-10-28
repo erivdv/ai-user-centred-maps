@@ -23,8 +23,9 @@ from src.config import (
 )
 from src.evaluate import (
     Scores,
-    build_summary_payload,
+    load_summary_payload,
     mean_scores,
+    merge_oqs_into_existing,
     save_summary,
     score_query_pair,
 )
@@ -162,14 +163,16 @@ def main() -> None:
         times = [p.inference_seconds for p in preds if p.inference_seconds is not None]
         score_means = mean_scores(scores_list, include_execution=False)
         errors = int(sum(1 for r in scores_list if r.error))
-        payload = build_summary_payload(
+        existing = load_summary_payload(out)
+        payload = merge_oqs_into_existing(
             model=model,
             split=split,
             gpu=majority_gpu(preds),
             mean_inference_seconds=float(np.mean(times)) if times else None,
             errors=errors,
-            scores=score_means,
-            rows=rows,
+            oqs_rows=rows,
+            oqs_means=score_means,
+            existing=existing,
         )
         save_summary(out, payload)
         print(f"Saved: {out}")
