@@ -1,5 +1,6 @@
 #!/bin/bash
-# Submit ALAN QLoRA fine-tunes
+# Submit ALAN QLoRA fine-tunes.
+# Default: 14B only (ALAN max ≈ V100 32GB / Quadro|A5000 24GB; 27/32/30 not realistic).
 #
 # Usage:
 #   ./submit_ft.sh
@@ -59,12 +60,9 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
 mkdir -p logs checkpoints/lora
 
-# Remaining FT targets (skip 7B — adapter already at checkpoints/lora/qwen2_5-coder_7b).
+# Realistic on ALAN with requirements-ft (bnb QLoRA, no auto-gptq): 14B on V100 32GB.
 declare -a ORDER=(
   qwen2_5_coder_14b
-  qwen2_5_coder_32b
-  qwen3_8_27b
-  qwen3_coder_30b
 )
 
 cp -f "$ROOT/ft/llama_factory/dataset_info.json" "$ROOT/data/sft/dataset_info.json" 2>/dev/null || true
@@ -90,12 +88,11 @@ for CONFIG in "${STEMS[@]}"; do
       CONSTRAINT="rtx2080ti|quadrortx6000|a5000|v100"; MEM=24G; TIME=24:00:00
       ;;
     *14b*)
-      # QLoRA 14B needs headroom; avoid smallest cards when possible
-      CONSTRAINT="v100|quadrortx6000|a5000"; MEM=48G; TIME=36:00:00
+      # Prefer V100 32GB; 24GB Quadro/A5000 often OOM on 14B load
+      CONSTRAINT="v100"; MEM=48G; TIME=36:00:00
       ;;
     *32b*|*30b*|*27b*)
-      # 32B OOM'd on ~32GB during load — prefer largest V100/A5000 class; still may need ≥40GB
-      CONSTRAINT="v100|a5000"; MEM=64G; TIME=48:00:00
+      CONSTRAINT="v100"; MEM=64G; TIME=48:00:00
       ;;
     *)
       CONSTRAINT="v100|quadrortx6000|a5000"; MEM=32G; TIME=36:00:00

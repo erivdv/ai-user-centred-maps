@@ -1,8 +1,8 @@
-### LoRA on official GPTQ-Int4 14B (fits ~24GB; bitsandbytes QLoRA OOMs on ALAN load)
+### QLoRA: Qwen2.5-Coder-14B-Instruct (bitsandbytes; no auto-gptq)
+### Target ALAN V100 32GB (constraint=v100). 24GB Quadro/A5000 may OOM on load.
 ### ./submit_ft.sh qwen2_5_coder_14b
-### Needs: pip install -U "optimum>=1.20.0" auto-gptq
 
-model_name_or_path: Qwen/Qwen2.5-Coder-14B-Instruct-GPTQ-Int4
+model_name_or_path: Qwen/Qwen2.5-Coder-14B-Instruct
 trust_remote_code: true
 
 stage: sft
@@ -12,6 +12,8 @@ lora_rank: 16
 lora_alpha: 32
 lora_dropout: 0.05
 lora_target: q_proj,v_proj
+quantization_bit: 4
+quantization_method: bitsandbytes
 
 dataset_dir: data/sft
 dataset: overpassnl_train

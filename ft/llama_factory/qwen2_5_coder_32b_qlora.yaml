@@ -1,8 +1,8 @@
-### LoRA on official GPTQ-Int4 32B (try only if 14B succeeds; may still need ≥40GB)
-### ./submit_ft.sh qwen2_5_coder_32b
-### Needs: pip install -U "optimum>=1.20.0" auto-gptq
+### QLoRA: Qwen2.5-Coder-32B-Instruct (bitsandbytes)
+### Cyto only (~48GB RTX 6000 Ada). Not realistic on ALAN (≤32GB).
+### CUDA_VISIBLE_DEVICES=0 llamafactory-cli train ft/llama_factory/qwen2_5_coder_32b_qlora.yaml
 
-model_name_or_path: Qwen/Qwen2.5-Coder-32B-Instruct-GPTQ-Int4
+model_name_or_path: Qwen/Qwen2.5-Coder-32B-Instruct
 trust_remote_code: true
 
 stage: sft
@@ -12,6 +12,8 @@ lora_rank: 8
 lora_alpha: 16
 lora_dropout: 0.05
 lora_target: q_proj,v_proj
+quantization_bit: 4
+quantization_method: bitsandbytes
 
 dataset_dir: data/sft
 dataset: overpassnl_train

@@ -1,5 +1,6 @@
-### QLoRA: Qwen3.8-27B (memory-tuned; VL/hybrid may still fail on older transformers)
-### ./submit_ft.sh qwen3_8_27b
+### QLoRA: Qwen3.8-27B (bitsandbytes; VL/hybrid — needs recent transformers)
+### Cyto only (~48GB). Not realistic on ALAN (≤32GB).
+### CUDA_VISIBLE_DEVICES=0 llamafactory-cli train ft/llama_factory/qwen3_8_27b_qlora.yaml
 
 model_name_or_path: Qwen/Qwen3.8-27B
 trust_remote_code: true

@@ -1,8 +1,8 @@
-### LoRA on GPTQ-Int4 Qwen3-Coder-30B-A3B (MoE; bf16 OOM on ALAN ~24GB)
-### Community GPTQ (no official Coder-30B-GPTQ from Qwen at time of writing)
-### ./submit_ft.sh qwen3_coder_30b
+### QLoRA: Qwen3-Coder-30B-A3B-Instruct (bitsandbytes, MoE)
+### Cyto only (~48GB RTX 6000 Ada). Not realistic on ALAN (≤32GB).
+### CUDA_VISIBLE_DEVICES=0 llamafactory-cli train ft/llama_factory/qwen3_coder_30b_qlora.yaml
 
-model_name_or_path: btbtyler09/Qwen3-Coder-30B-A3B-Instruct-gptq-4bit
+model_name_or_path: Qwen/Qwen3-Coder-30B-A3B-Instruct
 trust_remote_code: true
 
 stage: sft
@@ -12,6 +12,8 @@ lora_rank: 8
 lora_alpha: 16
 lora_dropout: 0.05
 lora_target: q_proj,v_proj
+quantization_bit: 4
+quantization_method: bitsandbytes
 
 dataset_dir: data/sft
 dataset: overpassnl_train
