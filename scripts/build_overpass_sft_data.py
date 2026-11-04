@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Build OverpassNL SFT JSONL for LLaMA-Factory QLoRA.
 
 Writes:

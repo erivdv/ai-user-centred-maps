@@ -59,10 +59,11 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
 mkdir -p logs checkpoints/lora
 
+# Top RAG models + 7B. Prefer smaller/GPTQ first so something finishes on ALAN VRAM.
 declare -a ORDER=(
-  qwen3_8_27b
-  qwen2_5_coder_32b
   qwen2_5_coder_14b
+  qwen2_5_coder_32b
+  qwen3_8_27b
   qwen3_coder_30b
   qwen2_5_coder_7b
 )
@@ -90,10 +91,12 @@ for CONFIG in "${STEMS[@]}"; do
       CONSTRAINT="rtx2080ti|quadrortx6000|a5000|v100"; MEM=24G; TIME=24:00:00
       ;;
     *14b*)
-      CONSTRAINT="v100|quadrortx6000|a5000"; MEM=32G; TIME=36:00:00
+      # QLoRA 14B needs headroom; avoid smallest cards when possible
+      CONSTRAINT="v100|quadrortx6000|a5000"; MEM=48G; TIME=36:00:00
       ;;
     *32b*|*30b*|*27b*)
-      CONSTRAINT="v100|quadrortx6000|a5000"; MEM=48G; TIME=48:00:00
+      # 32B OOM'd on ~32GB during load — prefer largest V100/A5000 class; still may need ≥40GB
+      CONSTRAINT="v100|a5000"; MEM=64G; TIME=48:00:00
       ;;
     *)
       CONSTRAINT="v100|quadrortx6000|a5000"; MEM=32G; TIME=36:00:00

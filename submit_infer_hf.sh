@@ -21,9 +21,9 @@ case "$METHOD" in
 esac
 
 declare -a DEFAULT_STEMS=(
-  qwen3_8_27b
-  qwen2_5_coder_32b
   qwen2_5_coder_14b
+  qwen2_5_coder_32b
+  qwen3_8_27b
   qwen3_coder_30b
   qwen2_5_coder_7b
 )
@@ -88,6 +88,12 @@ PY
   echo "Starting HF infer: method=$METHOD config=$CONFIG base=$BASE adapter=$ADAPTER label=$LABEL split=$SPLIT job=${SLURM_JOB_ID:-local}"
   command -v nvidia-smi >/dev/null && nvidia-smi -L || echo "WARN: nvidia-smi missing"
 
+  # GPTQ bases are already 4-bit — do not also apply bitsandbytes
+  LOAD4BIT=(--load-in-4bit)
+  if [[ "$BASE" == *GPTQ* || "$BASE" == *AWQ* ]]; then
+    LOAD4BIT=()
+  fi
+
   python scripts/infer_hf.py \
     --base "$BASE" \
     --adapter "$ADAPTER" \
@@ -95,7 +101,7 @@ PY
     --method "$METHOD" \
     --split "$SPLIT" \
     --resume \
-    --load-in-4bit
+    "${LOAD4BIT[@]}"
 
   echo "Done: config=$CONFIG split=$SPLIT method=$METHOD label=$LABEL"
   exit 0
