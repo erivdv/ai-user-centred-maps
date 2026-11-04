@@ -1,10 +1,10 @@
 #!/bin/bash
-# Submit ALAN QLoRA fine-tunes (priority: 7B first).
+# Submit ALAN QLoRA fine-tunes
 #
 # Usage:
-#   ./submit_ft.sh qwen2_5_coder_7b
+#   ./submit_ft.sh
+#   ./submit_ft.sh qwen2_5_coder_14b
 #   DRY_RUN=1 ./submit_ft.sh
-#   ./submit_ft.sh --run CONFIG   # sbatch job body
 
 set -euo pipefail
 
@@ -59,13 +59,12 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
 mkdir -p logs checkpoints/lora
 
-# Top RAG models + 7B. Prefer smaller/GPTQ first so something finishes on ALAN VRAM.
+# Remaining FT targets (skip 7B — adapter already at checkpoints/lora/qwen2_5-coder_7b).
 declare -a ORDER=(
   qwen2_5_coder_14b
   qwen2_5_coder_32b
   qwen3_8_27b
   qwen3_coder_30b
-  qwen2_5_coder_7b
 )
 
 cp -f "$ROOT/ft/llama_factory/dataset_info.json" "$ROOT/data/sft/dataset_info.json" 2>/dev/null || true
