@@ -1,8 +1,8 @@
-### QLoRA: Qwen2.5-Coder-32B-Instruct (bitsandbytes)
-### Cyto only (~48GB RTX 6000 Ada). Not realistic on ALAN (≤32GB).
-### CUDA_VISIBLE_DEVICES=0 llamafactory-cli train ft/llama_factory/qwen2_5_coder_32b_qlora.yaml
+### LoRA on official AWQ-Int4 32B (pre-quantized — fits ~48GB Cyto; bnb QLoRA OOMs on load)
+### Cyto only: CUDA_VISIBLE_DEVICES=0 llamafactory-cli train ft/llama_factory/qwen2_5_coder_32b_qlora.yaml
+### Needs: uv pip install autoawq
 
-model_name_or_path: Qwen/Qwen2.5-Coder-32B-Instruct
+model_name_or_path: Qwen/Qwen2.5-Coder-32B-Instruct-AWQ
 trust_remote_code: true
 
 stage: sft
@@ -12,10 +12,6 @@ lora_rank: 8
 lora_alpha: 16
 lora_dropout: 0.05
 lora_target: q_proj,v_proj
-quantization_bit: 4
-quantization_method: bitsandbytes
-quantization_type: nf4
-double_quantization: true
 
 dataset_dir: data/sft
 dataset: overpassnl_train

@@ -1,8 +1,9 @@
-### QLoRA: Qwen2.5-Coder-14B-Instruct (bitsandbytes; no auto-gptq)
-### Target ALAN V100 32GB (constraint=v100). 24GB Quadro/A5000 may OOM on load.
-### ./submit_ft.sh qwen2_5_coder_14b
+### LoRA on official AWQ-Int4 14B (pre-quantized — avoids bitsandbytes full-BF16 OOM)
+### Cyto: CUDA_VISIBLE_DEVICES=0 llamafactory-cli train ft/llama_factory/qwen2_5_coder_14b_qlora.yaml
+### Needs: uv pip install autoawq
+### ALAN V100: same YAML if autoawq installs; else bitsandbytes path may OOM on 24GB
 
-model_name_or_path: Qwen/Qwen2.5-Coder-14B-Instruct
+model_name_or_path: Qwen/Qwen2.5-Coder-14B-Instruct-AWQ
 trust_remote_code: true
 
 stage: sft
@@ -12,10 +13,6 @@ lora_rank: 16
 lora_alpha: 32
 lora_dropout: 0.05
 lora_target: q_proj,v_proj
-quantization_bit: 4
-quantization_method: bitsandbytes
-quantization_type: nf4
-double_quantization: true
 
 dataset_dir: data/sft
 dataset: overpassnl_train
