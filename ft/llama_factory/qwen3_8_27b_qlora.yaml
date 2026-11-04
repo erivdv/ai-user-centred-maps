@@ -14,6 +14,8 @@ lora_dropout: 0.05
 lora_target: q_proj,v_proj
 quantization_bit: 4
 quantization_method: bitsandbytes
+quantization_type: nf4
+double_quantization: true
 
 dataset_dir: data/sft
 dataset: overpassnl_train
