@@ -111,9 +111,14 @@ def main() -> None:
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    quant = None
+    # Do not pass quantization_config=None — that overwrites AWQ/GPTQ config in
+    # transformers and crashes with: 'NoneType' has no attribute 'to_dict'.
+    load_kwargs: dict = {
+        "trust_remote_code": True,
+        "device_map": "auto" if torch.cuda.is_available() else None,
+    }
     if args.load_in_4bit:
-        quant = BitsAndBytesConfig(
+        load_kwargs["quantization_config"] = BitsAndBytesConfig(
             load_in_4bit=True,
             bnb_4bit_compute_dtype=torch.bfloat16
             if torch.cuda.is_available()
@@ -121,14 +126,11 @@ def main() -> None:
             bnb_4bit_use_double_quant=True,
             bnb_4bit_quant_type="nf4",
         )
+    elif torch.cuda.is_available():
+        # dtype only for non-bnb loads; AWQ keeps its own quant from the checkpoint
+        load_kwargs["torch_dtype"] = torch.float16
 
-    model = AutoModelForCausalLM.from_pretrained(
-        args.base,
-        trust_remote_code=True,
-        device_map="auto" if torch.cuda.is_available() else None,
-        quantization_config=quant,
-        torch_dtype=torch.bfloat16 if torch.cuda.is_available() and not quant else None,
-    )
+    model = AutoModelForCausalLM.from_pretrained(args.base, **load_kwargs)
     if args.adapter is not None:
         from peft import PeftModel
 
