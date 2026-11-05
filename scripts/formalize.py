@@ -39,10 +39,11 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Formalize predicted OverpassQL queries")
     p.add_argument("--model", default=None)
     p.add_argument("--method", default="zero_shot")
+    p.add_argument("--split", default=None, choices=["dev", "test"], help="default: settings default_split")
     args = p.parse_args()
 
     cfg = load_settings()
-    split = str(cfg.get("default_split", "dev"))
+    split = str(args.split or cfg.get("default_split", "dev"))
     files = _resolve_inputs(cfg, args, split)
     if not files:
         sys.exit(f"No generation files found for method={args.method} split={split}")
