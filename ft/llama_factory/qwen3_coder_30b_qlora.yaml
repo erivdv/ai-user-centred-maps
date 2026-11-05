@@ -1,9 +1,9 @@
-### LoRA on community AWQ Qwen3-Coder-30B-A3B (MoE; ~16GB weights)
-### Test on ALAN V100 32GB or Cyto 48GB. Skip 24GB Quadro/A5000.
-### Needs: autoawq + transformers~4.56 (same stack as 14B/32B AWQ)
-### Override if needed: quantization_bit=None
+### QLoRA on full Qwen3-Coder-30B-A3B-Instruct (MoE, bitsandbytes)
+### Do NOT use stelterlab/...-AWQ here — compressed-tensors Linear has no .weight → PEFT LoRA crashes.
+### Run on Cyto (~48GB). ALAN V100 may still OOM at load.
+### CUDA_VISIBLE_DEVICES=0 llamafactory-cli train ft/llama_factory/qwen3_coder_30b_qlora.yaml
 
-model_name_or_path: stelterlab/Qwen3-Coder-30B-A3B-Instruct-AWQ
+model_name_or_path: Qwen/Qwen3-Coder-30B-A3B-Instruct
 trust_remote_code: true
 
 stage: sft
@@ -13,6 +13,10 @@ lora_rank: 8
 lora_alpha: 16
 lora_dropout: 0.05
 lora_target: q_proj,v_proj
+quantization_bit: 4
+quantization_method: bitsandbytes
+quantization_type: nf4
+double_quantization: true
 
 dataset_dir: data/sft
 dataset: overpassnl_train
