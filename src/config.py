@@ -49,6 +49,13 @@ def load_settings() -> dict[str, Any]:
     if convert:
         cfg["overpass"]["convert_url"] = convert.rstrip("/")
 
+    # Prefer settings overpass.cache_max_mb unless the env already sets a limit
+    cache_mb = (cfg.get("overpass") or {}).get("cache_max_mb")
+    if cache_mb is not None and not (
+        os.environ.get("OVERPASS_CACHE_MAX_MB") or os.environ.get("OVERPASS_CACHE_MAX_BYTES")
+    ):
+        os.environ["OVERPASS_CACHE_MAX_MB"] = str(int(cache_mb))
+
     return cfg
 
 

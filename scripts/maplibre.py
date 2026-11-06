@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Launch MapLibre UI: NL → OverpassQL (Ollama) → map."""
+"""Launch MapLibre UI: NL → OverpassQL (Ollama / HF+LoRA) → map."""
 
 from __future__ import annotations
 

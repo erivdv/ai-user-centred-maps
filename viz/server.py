@@ -2,6 +2,7 @@
 
 MapLibre JS/CSS and optional pmtiles.js are vendored. Query geometry uses
 local Overpass/Nominatim. Basemap uses local planet.pmtiles when present.
+AI: Ollama for ICL methods; HF+LoRA worker for Fine-tuning (+ RAG).
 """
 
 from __future__ import annotations
@@ -25,30 +26,30 @@ from src.geojson_overpass import query_to_geojson
 from src.infer import Ollama, extract_query
 from src.methods import build_prompt_for_example
 from src.overpass import Nominatim
+from viz.runtime import (
+    RuntimeManager,
+    get_manager,
+    load_scores,
+    ollama_host_from_cfg,
+    viz_section,
+)
+
+
+def viz_ai_config(cfg: dict) -> dict[str, str]:
+    viz = viz_section(cfg)
+    host = ollama_host_from_cfg(cfg)
+    return {
+        "ai_model": str(viz.get("ai_model") or "") or "",
+        "ai_method": str(viz.get("ai_method") or "rag_few_shot"),
+        "ollama_host": host,
+    }
+
 
 VIZ_DIR = Path(__file__).resolve().parent
 VENDOR_DIR = VIZ_DIR / "vendor"
 STYLES_DIR = VIZ_DIR / "styles"
 
 _DEFAULT_PMTILES = Path("/data/evandevyver/tiles/planet.pmtiles")
-
-
-def viz_ai_config(cfg: dict) -> dict[str, str]:
-    """Resolve MapLibre AI defaults from settings + OLLAMA_HOST."""
-    viz = dict(cfg.get("viz") or {})
-    host = (
-        os.environ.get("OLLAMA_HOST")
-        or os.environ.get("OVERPASS_OLLAMA_HOST")
-        or viz.get("ollama_host")
-        or "http://127.0.0.1:11434"
-    )
-    if not str(host).startswith("http"):
-        host = "http://" + str(host)
-    return {
-        "ai_model": str(viz.get("ai_model") or "qwen2.5-coder:14b"),
-        "ai_method": str(viz.get("ai_method") or "rag_few_shot"),
-        "ollama_host": str(host).rstrip("/"),
-    }
 
 
 def resolve_pmtiles_path() -> Path | None:
@@ -90,7 +91,6 @@ class VizHandler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
-        # Styles/HTML change often during thesis work — avoid sticky browser cache.
         if path.suffix in {".html", ".json", ".js", ".css"}:
             self.send_header("Cache-Control", "no-store")
         self.end_headers()
@@ -112,7 +112,6 @@ class VizHandler(BaseHTTPRequestHandler):
             start_s, _, end_s = spec.partition("-")
             try:
                 if start_s == "":
-                    # suffix: bytes=-N
                     length = int(end_s)
                     start = max(0, size - length)
                     end = size - 1
@@ -165,7 +164,6 @@ class VizHandler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_HEAD(self) -> None:  # noqa: N802
-        # Same routes as GET; _file / _json / _send_pmtiles skip bodies when command is HEAD.
         self.do_GET()
 
     def do_GET(self) -> None:  # noqa: N802
@@ -206,7 +204,6 @@ class VizHandler(BaseHTTPRequestHandler):
                 self.send_error(400)
                 return
             sprite_path = VIZ_DIR / "sprites" / rel
-            # MapLibre requests /sprites/.../ofm.json and ofm.png (and @2x)
             ctype = None
             if sprite_path.suffix == ".json":
                 ctype = "application/json; charset=utf-8"
@@ -214,10 +211,14 @@ class VizHandler(BaseHTTPRequestHandler):
                 ctype = "image/png"
             return self._file(sprite_path, ctype)
 
+        if path == "/api/catalog":
+            return self._json(200, get_manager().catalog())
+
         if path == "/api/health":
             ai = viz_ai_config(self.cfg)
             ollama = Ollama.from_cfg(ai["ollama_host"], self.cfg)
             ollama_ok = ollama.up()
+            rt = get_manager().state()
             return self._json(
                 200,
                 {
@@ -242,8 +243,9 @@ class VizHandler(BaseHTTPRequestHandler):
                     else "incomplete-local",
                     "ollama_ok": ollama_ok,
                     "ollama_host": ai["ollama_host"],
-                    "ai_model": ai["ai_model"],
-                    "ai_method": ai["ai_method"],
+                    "ai_model": rt.get("model"),
+                    "ai_method": rt.get("method") or ai["ai_method"],
+                    "runtime": rt,
                 },
             )
 
@@ -278,6 +280,9 @@ class VizHandler(BaseHTTPRequestHandler):
         except json.JSONDecodeError:
             return self._json(400, {"error": "invalid JSON"})
 
+        if u.path == "/api/runtime":
+            return self._handle_runtime(body)
+
         if u.path == "/api/generate":
             return self._handle_generate(body)
 
@@ -304,6 +309,17 @@ class VizHandler(BaseHTTPRequestHandler):
         except Exception as exc:
             return self._json(400, {"error": str(exc)})
 
+    def _handle_runtime(self, body: dict) -> None:
+        model = body.get("model", None)
+        if model is not None and str(model).strip().lower() in {"", "none", "null"}:
+            model = None
+        method = body.get("method")
+        try:
+            catalog = get_manager().set_runtime(model, method)
+            return self._json(200, catalog)
+        except Exception as exc:
+            return self._json(400, {"error": str(exc), "catalog": get_manager().catalog()})
+
     def _handle_generate(self, body: dict) -> None:
         nl = (body.get("nl") or "").strip()
         if not nl:
@@ -315,31 +331,31 @@ class VizHandler(BaseHTTPRequestHandler):
         else:
             bbox = None
 
-        ai = viz_ai_config(self.cfg)
-        model = ai["ai_model"]
-        method = ai["ai_method"]
-        ollama = Ollama.from_cfg(ai["ollama_host"], self.cfg)
+        mgr = get_manager()
+        # Optional client override — switch runtime if needed
+        req_model = body.get("model", mgr.model)
+        req_method = body.get("method", mgr.method)
+        if req_model is not None and str(req_model).strip().lower() in {"", "none", "null"}:
+            req_model = None
 
-        if not ollama.up():
+        if req_model is None:
             return self._json(
-                503,
-                {
-                    "error": (
-                        f"Ollama is not reachable at {ai['ollama_host']}. "
-                        "Start it with: ollama serve"
-                    ),
-                    "ollama_ok": False,
-                    "ollama_host": ai["ollama_host"],
-                    "model": model,
-                    "method": method,
-                },
+                400,
+                {"error": "Select a model first (None keeps the GPU free)."},
             )
 
+        try:
+            if req_model != mgr.model or req_method != mgr.method or mgr.status != "ready":
+                mgr.set_runtime(req_model, req_method)
+        except Exception as exc:
+            return self._json(503, {"error": str(exc), "model": req_model, "method": req_method})
+
+        model = mgr.model
+        method = mgr.method or "rag_few_shot"
         example = Example(index=-1, nl=nl, gold_query="", bbox=bbox or "")
         try:
             prompt = build_prompt_for_example(example, self.cfg, method=method)
-            gen = ollama.generate(model, prompt, self.cfg)
-            raw_out = gen.content or ""
+            raw_out = mgr.generate(prompt)
             extracted = extract_query(raw_out)
             formalized = formalize_query(extracted)
             query = (formalized.query or extracted or "").strip()
@@ -350,6 +366,7 @@ class VizHandler(BaseHTTPRequestHandler):
                     "model": model,
                     "method": method,
                     "raw": raw_out,
+                    "scores": load_scores(self.cfg, model, method),
                 },
             )
         except ImportError as exc:
@@ -367,6 +384,8 @@ def run_viz_server(
     open_browser: bool = True,
     initial_query: str | None = None,
 ) -> None:
+    import viz.runtime as runtime_mod
+
     cfg = load_settings()
     if not (VENDOR_DIR / "maplibre-gl.js").is_file():
         print(
@@ -382,11 +401,13 @@ def run_viz_server(
         print(
             "WARN: planet.pmtiles found but viz/vendor/pmtiles.js is missing.\n"
             "  bash scripts/fetch_maplibre.sh\n"
-            "Falling back to OpenFreeMap until pmtiles.js is vendored.",
+            "Falling back until pmtiles.js is vendored.",
             file=sys.stderr,
         )
 
     nominatim = Nominatim(cfg["overpass"]["nominatim_url"], Path(cfg["cache_path"]))
+    runtime_mod.MANAGER = RuntimeManager(cfg)
+
     VizHandler.cfg = cfg
     VizHandler.nominatim = nominatim
     VizHandler.initial_query = initial_query or ""
@@ -401,13 +422,13 @@ def run_viz_server(
     print(f"Overpass:  {cfg['overpass'].get('interpreter_url')}")
     print(f"Nominatim: {cfg['overpass'].get('nominatim_url')}")
     print(f"Convert:   {cfg['overpass'].get('convert_url')}")
-    print(f"AI:        {ai['ai_model']} · {ai['ai_method']} @ {ai['ollama_host']}")
+    print(f"AI:        select in UI (Ollama @ {ai['ollama_host']}; FT via HF worker)")
     if pmtiles_path and pmtiles_js.is_file():
         print(f"Basemap:   local PMTiles -> {pmtiles_path}")
     elif pmtiles_path:
-        print(f"Basemap:   OpenFreeMap (PMTiles present, need pmtiles.js): {pmtiles_path}")
+        print(f"Basemap:   incomplete (PMTiles present, need pmtiles.js): {pmtiles_path}")
     else:
-        print("Basemap:   OpenFreeMap liberty (no local planet.pmtiles)")
+        print("Basemap:   incomplete (no local planet.pmtiles)")
     print("Waiting for requests (Ctrl+C to stop)…")
     if open_browser:
         webbrowser.open(url)
@@ -416,4 +437,8 @@ def run_viz_server(
     except KeyboardInterrupt:
         pass
     finally:
+        try:
+            get_manager().free_gpu()
+        except Exception:
+            pass
         nominatim.save_cache()

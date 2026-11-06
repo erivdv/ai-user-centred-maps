@@ -313,7 +313,8 @@ def _validate_cache_dict(cache: Any) -> None:
             raise TypeError(f"cache count must be int, got {type(value[1]).__name__}")
 
 
-_DEFAULT_OVERPASS_CACHE_MAX_BYTES = 256 * 1024 * 1024  # 256 MiB
+_DEFAULT_OVERPASS_CACHE_MAX_BYTES = 8192 * 1024 * 1024
+
 
 def overpass_cache_max_bytes() -> int:
     raw_mb = os.environ.get("OVERPASS_CACHE_MAX_MB")

@@ -13,7 +13,7 @@ scripts/                          # CLIs (infer, formalize, score_*, deploy, map
 src/                              # library
 viz/                              # MapLibre UI
 overpass/paper/                   # Docker image for paper dump
-docker-compose.yml                # Desktop: paper Overpass only (public Nominatim/convert)
+docker-compose.yml                # Local paper Overpass (+ local Nominatim/convert via settings)
 docker-compose.local-eval.yml     # Cyto: Overpass + Nominatim fully local
 submit.sh                         # ALAN: METHOD=zero_shot|few_shot|rag_few_shot
 ```
@@ -68,18 +68,19 @@ QLoRA top RAG models on ALAN: `./submit_ft.sh` then `./submit_infer_hf.sh` (zero
 
 ### MapLibre NL → Overpass
 
-Defaults: `settings.yaml` → `viz.ai_model` / `viz.ai_method` (`qwen2.5-coder:14b` · `rag_few_shot`).
+Locked top-5 EX models + methods in the UI (`settings.yaml` → `viz.models` / `viz.methods`):
+Zero shot, Few shot, RAG few shot, Fine-tuning, Fine-tuning + RAG.
+OQS / EX / EXSOFT are shown from `results/formalized/…_dev.json`.
+Fine-tuning options are disabled unless `checkpoints/lora/<adapter>/` exists (7B/14B/32B).
 
 ```bash
-ollama serve   # if not already running
-ollama pull qwen2.5-coder:14b
-
+# No manual ollama serve — the viz starts/stops Ollama (ICL) or an HF+LoRA worker (FT).
 python scripts/maplibre.py --host 127.0.0.1 --port 8765 --no-open-browser
 # From your laptop: ssh -L 8765:127.0.0.1:8765 …
 
-# In the UI: enter NL, leave bbox empty → Generate (uses map view bounds),
-# edit OverpassQL if needed, Run on map. Or use Generate & run.
-# Health should show Ollama: ok; Generate fails clearly if Ollama is down.
+# In the UI: pick Model (or None to free the GPU immediately) + Method,
+# enter NL → Generate (uses map view bounds if bbox empty) → Run on map.
+# Click features for OSM tags; if a `panoramax` (or image URL) tag exists, the popup shows it.
 ```
 
 ALAN — submit inference for models in `settings.yaml` still missing a complete generations file:

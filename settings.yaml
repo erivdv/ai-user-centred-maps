@@ -22,13 +22,11 @@ methods:
 
 overpass:
   backend: paper
-  # Desktop default: local paper interpreter; public Nominatim + convert.
-  # Cyto fully local — override with:
-  #   OVERPASS_CONVERT_URL=http://127.0.0.1:18081/api/convert
-  #   OVERPASS_NOMINATIM_URL=http://127.0.0.1:18080/search
-  #   OVERPASS_INTERPRETER_URL=http://127.0.0.1:18081/api/interpreter
-  convert_url: https://overpass-api.de/api/convert
-  nominatim_url: https://nominatim.openstreetmap.org/search
+  # Fully local defaults (paper Overpass + local Nominatim/convert).
+  # Override with OVERPASS_*_URL env vars if needed; Panoramax images stay remote.
+  convert_url: http://127.0.0.1:18081/api/convert
+  nominatim_url: http://127.0.0.1:18080/search
+  cache_max_mb: 8192
   timeout_seconds: 600
   pred_timeout_seconds: 600
   http_timeout_seconds: 720
@@ -45,11 +43,52 @@ osm_disk:
   root: "D:/osm"
   paper_db: "D:/osm/overpass-paper"
 
-# MapLibre NL → Overpass (best Cyto EX: qwen2.5-coder:14b + rag_few_shot)
+# MapLibre NL → Overpass (locked top-5 EX on formalized/dev rag_few_shot)
 viz:
-  ai_model: qwen2.5-coder:14b
+  ai_model: null          # UI starts on None (GPU free); user selects a model
   ai_method: rag_few_shot
   ollama_host: http://127.0.0.1:11434
+  hf_worker_port: 8766
+  score_split: dev
+  score_source: formalized
+  methods:
+    - id: zero_shot
+      label: Zero shot
+    - id: few_shot
+      label: Few shot
+    - id: rag_few_shot
+      label: RAG few shot
+    - id: finetuned_lora
+      label: Fine-tuning
+    - id: finetuned_lora_rag
+      label: Fine-tuning + RAG
+  # Order = EX rank; FT choosable only when ft_adapter exists on disk
+  models:
+    - id: qwen3.8:27b
+      ollama_tag: qwen3.8:27b
+      ft_adapter: null
+      hf_base: null
+      ft_load_in_4bit: true
+    - id: qwen2.5-coder:14b
+      ollama_tag: qwen2.5-coder:14b
+      ft_adapter: checkpoints/lora/qwen2_5-coder_14b
+      hf_base: Qwen/Qwen2.5-Coder-14B-Instruct-AWQ
+      ft_load_in_4bit: false
+    - id: qwen2.5-coder:32b
+      ollama_tag: qwen2.5-coder:32b
+      ft_adapter: checkpoints/lora/qwen2_5-coder_32b
+      hf_base: Qwen/Qwen2.5-Coder-32B-Instruct-AWQ
+      ft_load_in_4bit: false
+    - id: qwen3-coder:30b
+      ollama_tag: qwen3-coder:30b
+      ft_adapter: null
+      hf_base: null
+      ft_load_in_4bit: true
+    - id: qwen2.5-coder:7b
+      ollama_tag: qwen2.5-coder:7b
+      ft_adapter: checkpoints/lora/qwen2_5-coder_7b
+      hf_base: Qwen/Qwen2.5-Coder-7B-Instruct
+      ft_load_in_4bit: true
 
 environments:
   local:

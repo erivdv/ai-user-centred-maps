@@ -25,14 +25,15 @@
     }
     h1 { font-size: 1.05rem; margin: 0; font-weight: 650; letter-spacing: 0.02em; }
     label { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.35rem; }
-    input, textarea, button {
+    input, textarea, button, select {
       width: 100%; padding: 0.45rem 0.55rem; border-radius: 6px;
       border: 1px solid #3d5246; background: #1c2420; color: var(--text);
       font: inherit;
     }
+    select:disabled, option:disabled { color: #6a7a6e; }
     textarea { resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; }
     #nl { min-height: 72px; font-family: inherit; font-size: 0.9rem; }
-    #query { min-height: 180px; }
+    #query { min-height: 160px; }
     button {
       margin-top: 0.25rem; cursor: pointer; background: #2f5a42; border-color: #3f7a58;
       font-weight: 600;
@@ -48,13 +49,39 @@
     .btn-row button { flex: 1; }
     .meta { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
     .hint { font-size: 0.72rem; color: var(--muted); margin: 0; opacity: 0.9; }
-    .ai-badge {
+    .ai-panel {
       font-size: 0.78rem; color: var(--accent); background: #1c2420;
-      border: 1px solid #3d5246; border-radius: 6px; padding: 0.35rem 0.55rem;
+      border: 1px solid #3d5246; border-radius: 6px; padding: 0.45rem 0.55rem;
+      display: flex; flex-direction: column; gap: 0.35rem;
     }
+    .ai-panel .scores {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem;
+      color: var(--text); font-variant-numeric: tabular-nums;
+    }
+    .ai-panel .scores span { background: #243028; border-radius: 4px; padding: 0.25rem 0.35rem; text-align: center; }
+    .ai-panel .scores b { color: var(--muted); font-weight: 500; display: block; font-size: 0.68rem; }
+    .runtime { font-size: 0.72rem; color: var(--muted); min-height: 1em; }
+    .runtime.err { color: #f0a0a0; }
     .status { font-size: 0.8rem; color: var(--accent); min-height: 1.2em; }
     .err { color: #f0a0a0; }
     #map { width: 100%; height: 100%; }
+    .maplibregl-popup-content {
+      background: #1c2420; color: var(--text); border: 1px solid #3d5246;
+      border-radius: 8px; padding: 0.65rem 0.75rem; max-width: 280px;
+      font-size: 0.8rem;
+    }
+    .maplibregl-popup-close-button { color: var(--muted); font-size: 1.1rem; }
+    .popup-title { font-weight: 650; margin-bottom: 0.35rem; }
+    .popup-props { margin: 0; padding: 0; list-style: none; max-height: 160px; overflow: auto; }
+    .popup-props li { display: flex; gap: 0.35rem; border-top: 1px solid #2a3830; padding: 0.2rem 0; }
+    .popup-props .k { color: var(--muted); flex: 0 0 38%; word-break: break-all; }
+    .popup-props .v { flex: 1; word-break: break-word; }
+    .popup-pano { margin-top: 0.45rem; }
+    .popup-pano img {
+      display: block; width: 100%; border-radius: 6px; border: 1px solid #3d5246;
+      cursor: pointer; background: #111;
+    }
+    .popup-pano a { color: var(--accent); font-size: 0.72rem; }
     @media (max-width: 860px) {
       #app { grid-template-columns: 1fr; grid-template-rows: auto 55vh; }
     }
@@ -65,7 +92,19 @@
     <aside>
       <h1>Ask → Edit → Run</h1>
       <p class="meta" id="basemapNote">MapLibre; basemap from health check. Geometry from local Overpass / Nominatim.</p>
-      <div class="ai-badge" id="aiBadge">AI: …</div>
+
+      <div class="ai-panel" id="aiPanel">
+        <label for="modelSelect" style="margin-top:0">Model</label>
+        <select id="modelSelect"><option value="">None</option></select>
+        <label for="methodSelect">Method</label>
+        <select id="methodSelect"></select>
+        <div class="scores" id="scoreStrip">
+          <span><b>OQS</b><span id="scoreOqs">—</span></span>
+          <span><b>EX</b><span id="scoreEx">—</span></span>
+          <span><b>EXSOFT</b><span id="scoreExsoft">—</span></span>
+        </div>
+        <div class="runtime" id="runtimeNote">GPU free · select a model to load</div>
+      </div>
 
       <label for="nl">Natural language</label>
       <textarea id="nl" spellcheck="true" placeholder="Describe what to show on the map…"></textarea>
@@ -96,29 +135,181 @@ out;'></textarea>
   <script>
     let map = null;
     let busy = false;
+    let switching = false;
+    let catalog = null;
+    let popup = null;
 
     const statusEl = document.getElementById("status");
     const queryEl = document.getElementById("query");
     const bboxEl = document.getElementById("bbox");
     const nlEl = document.getElementById("nl");
-    const aiBadge = document.getElementById("aiBadge");
     const mapBboxHint = document.getElementById("mapBboxHint");
     const generateBtn = document.getElementById("generate");
     const runBtn = document.getElementById("run");
     const generateRunBtn = document.getElementById("generateRun");
     const useMapViewBtn = document.getElementById("useMapView");
+    const modelSelect = document.getElementById("modelSelect");
+    const methodSelect = document.getElementById("methodSelect");
+    const runtimeNote = document.getElementById("runtimeNote");
+
+    function fmtScore(v) {
+      if (v === null || v === undefined || Number.isNaN(v)) return "—";
+      return (Math.round(Number(v) * 10) / 10).toFixed(1);
+    }
 
     function setStatus(msg, isErr) {
       statusEl.textContent = msg || "";
       statusEl.className = "status" + (isErr ? " err" : "");
     }
 
+    function setRuntimeNote(msg, isErr) {
+      runtimeNote.textContent = msg || "";
+      runtimeNote.className = "runtime" + (isErr ? " err" : "");
+    }
+
+    function selectedModel() {
+      const v = modelSelect.value;
+      return v ? v : null;
+    }
+
+    function selectedMethod() {
+      return methodSelect.value || "rag_few_shot";
+    }
+
+    function syncGenerateEnabled() {
+      const ready = !!(catalog && catalog.runtime && catalog.runtime.ready && selectedModel());
+      const block = busy || switching || !ready;
+      generateBtn.disabled = block;
+      generateRunBtn.disabled = block;
+      runBtn.disabled = busy;
+      useMapViewBtn.disabled = busy;
+      modelSelect.disabled = busy || switching;
+      methodSelect.disabled = busy || switching || !selectedModel();
+    }
+
     function setBusy(on) {
       busy = on;
-      generateBtn.disabled = on;
-      runBtn.disabled = on;
-      generateRunBtn.disabled = on;
-      useMapViewBtn.disabled = on;
+      syncGenerateEnabled();
+    }
+
+    function currentModelEntry() {
+      if (!catalog || !selectedModel()) return null;
+      return (catalog.models || []).find((m) => m.id === selectedModel()) || null;
+    }
+
+    function updateMethodOptions() {
+      const entry = currentModelEntry();
+      const methods = (catalog && catalog.methods) || [];
+      const prev = methodSelect.value;
+      methodSelect.innerHTML = "";
+      for (const m of methods) {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        opt.textContent = m.label || m.id;
+        const isFt = m.id === "finetuned_lora" || m.id === "finetuned_lora_rag";
+        if (isFt && (!entry || !entry.ft_available)) {
+          opt.disabled = true;
+          opt.textContent += " (unavailable)";
+        }
+        methodSelect.appendChild(opt);
+      }
+      if (prev && [...methodSelect.options].some((o) => o.value === prev && !o.disabled)) {
+        methodSelect.value = prev;
+      } else {
+        const rag = [...methodSelect.options].find((o) => o.value === "rag_few_shot" && !o.disabled);
+        methodSelect.value = rag ? rag.value : (methodSelect.options[0] && methodSelect.options[0].value) || "";
+      }
+    }
+
+    function updateScores() {
+      const mid = selectedModel();
+      const method = selectedMethod();
+      let scores = { OQS: null, EX: null, EXSOFT: null };
+      if (mid && catalog) {
+        const entry = (catalog.models || []).find((m) => m.id === mid);
+        if (entry && entry.scores && entry.scores[method]) {
+          scores = entry.scores[method];
+        } else if (catalog.scores) {
+          scores = catalog.scores;
+        }
+      }
+      document.getElementById("scoreOqs").textContent = fmtScore(scores.OQS);
+      document.getElementById("scoreEx").textContent = fmtScore(scores.EX);
+      document.getElementById("scoreExsoft").textContent = fmtScore(scores.EXSOFT);
+    }
+
+    function applyCatalog(c) {
+      catalog = c;
+      const prevModel = modelSelect.value;
+      const models = c.models || [];
+      modelSelect.innerHTML = "";
+      const none = document.createElement("option");
+      none.value = "";
+      none.textContent = "None";
+      modelSelect.appendChild(none);
+      for (const m of models) {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        opt.textContent = m.id + (m.ft_available ? "" : "");
+        modelSelect.appendChild(opt);
+      }
+      const rtModel = (c.runtime && c.runtime.model) || "";
+      if (rtModel && [...modelSelect.options].some((o) => o.value === rtModel)) {
+        modelSelect.value = rtModel;
+      } else if (prevModel && [...modelSelect.options].some((o) => o.value === prevModel)) {
+        modelSelect.value = prevModel;
+      } else {
+        modelSelect.value = "";
+      }
+      updateMethodOptions();
+      if (c.runtime && c.runtime.method) {
+        const want = c.runtime.method;
+        if ([...methodSelect.options].some((o) => o.value === want && !o.disabled)) {
+          methodSelect.value = want;
+        }
+      }
+      updateScores();
+      const rt = c.runtime || {};
+      if (!rt.model) {
+        setRuntimeNote("GPU free · select a model to load");
+      } else if (rt.status === "loading") {
+        setRuntimeNote("Loading " + rt.model + " (" + (rt.backend || "…") + ")…");
+      } else if (rt.status === "ready") {
+        setRuntimeNote("Ready · " + rt.model + " · " + (rt.method || "") + " · " + (rt.backend || ""));
+      } else if (rt.status === "error") {
+        setRuntimeNote(rt.error || "Runtime error", true);
+      } else {
+        setRuntimeNote(rt.status || "");
+      }
+      syncGenerateEnabled();
+    }
+
+    async function switchRuntime() {
+      if (switching) return;
+      switching = true;
+      syncGenerateEnabled();
+      const model = selectedModel();
+      const method = selectedMethod();
+      setRuntimeNote(model ? ("Loading " + model + "…") : "Freeing GPU…");
+      try {
+        const res = await fetch("/api/runtime", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ model, method }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setRuntimeNote(data.error || "Failed to switch runtime", true);
+          if (data.catalog) applyCatalog(data.catalog);
+          return;
+        }
+        applyCatalog(data);
+      } catch (e) {
+        setRuntimeNote(String(e), true);
+      } finally {
+        switching = false;
+        syncGenerateEnabled();
+      }
     }
 
     function currentBboxString() {
@@ -139,6 +330,79 @@ out;'></textarea>
     function updateMapBboxHint() {
       const s = currentBboxString();
       mapBboxHint.textContent = s ? `map bbox: ${s}` : "map bbox: —";
+    }
+
+    function panoramaxUrl(props) {
+      if (!props) return null;
+      const keys = ["panoramax", "panoramax:id", "image", "wikimedia_commons"];
+      let raw = null;
+      for (const k of keys) {
+        if (props[k]) { raw = String(props[k]).trim(); break; }
+      }
+      if (!raw) {
+        for (const [k, v] of Object.entries(props)) {
+          if (/panoramax/i.test(k) && v) { raw = String(v).trim(); break; }
+        }
+      }
+      if (!raw) return null;
+      if (/^https?:\/\//i.test(raw)) return raw;
+      // UUID-looking id → Panoramax API thumbnail
+      if (/^[0-9a-f-]{16,}$/i.test(raw)) {
+        return "https://api.panoramax.xyz/api/pictures/" + encodeURIComponent(raw) + "/sd.jpg";
+      }
+      return "https://api.panoramax.xyz/api/pictures/" + encodeURIComponent(raw) + "/sd.jpg";
+    }
+
+    function popupHtml(props) {
+      const name = props.name || props.amenity || props.shop || props.tourism || props.highway || "Feature";
+      const osm = (props.osm_type || "?") + "/" + (props.osm_id || "?");
+      const skip = new Set(["osm_type", "osm_id"]);
+      const rows = [];
+      rows.push(`<div class="popup-title">${escapeHtml(String(name))}</div>`);
+      rows.push(`<div class="hint">OSM ${escapeHtml(osm)}</div>`);
+      rows.push('<ul class="popup-props">');
+      const keys = Object.keys(props).filter((k) => !skip.has(k)).sort();
+      for (const k of keys.slice(0, 24)) {
+        rows.push(`<li><span class="k">${escapeHtml(k)}</span><span class="v">${escapeHtml(String(props[k]))}</span></li>`);
+      }
+      rows.push("</ul>");
+      const pano = panoramaxUrl(props);
+      if (pano) {
+        rows.push(
+          `<div class="popup-pano">` +
+          `<a href="${escapeAttr(pano)}" target="_blank" rel="noopener">` +
+          `<img src="${escapeAttr(pano)}" alt="Panoramax" loading="lazy" ` +
+          `onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />` +
+          `<span style="display:none">Open Panoramax / image</span></a></div>`
+        );
+      }
+      return rows.join("");
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+    }
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/`/g, "&#96;");
+    }
+
+    function bindFeatureClicks() {
+      const layerIds = ["custom-fill", "custom-line", "custom-point"];
+      for (const id of layerIds) {
+        map.on("mouseenter", id, () => { map.getCanvas().style.cursor = "pointer"; });
+        map.on("mouseleave", id, () => { map.getCanvas().style.cursor = ""; });
+      }
+      map.on("click", (e) => {
+        const feats = map.queryRenderedFeatures(e.point, { layers: layerIds.filter((id) => map.getLayer(id)) });
+        if (!feats.length) {
+          if (popup) popup.remove();
+          return;
+        }
+        const f = feats[0];
+        const props = f.properties || {};
+        if (!popup) popup = new maplibregl.Popup({ maxWidth: "300px", closeButton: true });
+        popup.setLngLat(e.lngLat).setHTML(popupHtml(props)).addTo(map);
+      });
     }
 
     function ensureLayers(fc) {
@@ -167,6 +431,7 @@ out;'></textarea>
           filter: ["==", "$type", "Point"],
           paint: { "circle-radius": 5, "circle-color": "#3d9a5f" },
         });
+        bindFeatureClicks();
       }
       const coords = [];
       for (const f of fc.features || []) {
@@ -194,11 +459,20 @@ out;'></textarea>
         setStatus("Enter natural language first.", true);
         return null;
       }
+      if (!selectedModel()) {
+        setStatus("Select a model first (None keeps the GPU free).", true);
+        return null;
+      }
       setStatus("Generating…");
       const res = await fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nl, bbox: resolveBbox() }),
+        body: JSON.stringify({
+          nl,
+          bbox: resolveBbox(),
+          model: selectedModel(),
+          method: selectedMethod(),
+        }),
       });
       const data = await res.json();
       if (!res.ok || data.error) {
@@ -237,14 +511,14 @@ out;'></textarea>
           return;
         }
         ensureLayers(fc);
-        setStatus(`${(fc.features || []).length} features`);
+        setStatus(`${(fc.features || []).length} features — click a feature for tags / Panoramax`);
       } catch (e) {
         setStatus(String(e), true);
       }
     }
 
     async function onGenerate() {
-      if (busy) return;
+      if (busy || switching) return;
       setBusy(true);
       try {
         await generateQuery();
@@ -266,7 +540,7 @@ out;'></textarea>
     }
 
     async function onGenerateRun() {
-      if (busy) return;
+      if (busy || switching) return;
       setBusy(true);
       try {
         const q = await generateQuery();
@@ -286,6 +560,16 @@ out;'></textarea>
       if (s) bboxEl.value = s;
       updateMapBboxHint();
     });
+    modelSelect.addEventListener("change", async () => {
+      updateMethodOptions();
+      updateScores();
+      await switchRuntime();
+    });
+    methodSelect.addEventListener("change", async () => {
+      updateScores();
+      if (!selectedModel()) return;
+      await switchRuntime();
+    });
 
     function loadScript(src) {
       return new Promise((resolve, reject) => {
@@ -303,23 +587,25 @@ out;'></textarea>
         health = await (await fetch("/api/health")).json();
       } catch (_) {}
 
-      const model = health.ai_model || "qwen2.5-coder:14b";
-      const method = health.ai_method || "rag_few_shot";
-      aiBadge.textContent = `AI: ${model} · ${method}`;
+      try {
+        const cat = await (await fetch("/api/catalog")).json();
+        applyCatalog(cat);
+      } catch (e) {
+        setRuntimeNote("Failed to load catalog: " + e, true);
+      }
 
       let healthBits = [
         "Overpass: " + (health.interpreter_url || "?"),
         "Nominatim: " + (health.nominatim_url || "?"),
       ];
       if (health.ollama_ok === false) {
-        healthBits.push("Ollama: down (" + (health.ollama_host || "?") + ")");
+        healthBits.push("Ollama: down (will auto-start on model select)");
       } else if (health.ollama_ok === true) {
         healthBits.push("Ollama: ok");
       }
       document.getElementById("health").textContent = healthBits.join(" · ");
       if (health.initial_query) queryEl.value = health.initial_query;
 
-      // Fully local basemap: planet.pmtiles + local glyphs/sprites (no remote CDN).
       let useLocal = false;
       if (health.pmtiles_ok && health.pmtiles_js_ok) {
         try {
@@ -335,7 +621,6 @@ out;'></textarea>
         const protocol = new pmtiles.Protocol();
         maplibregl.addProtocol("pmtiles", protocol.tile);
         const styleJson = await (await fetch("/styles/offline.json")).json();
-        // Protomaps tiles use source "protomaps"; older OMT attempts used "openmaptiles".
         const src =
           (styleJson.sources && (styleJson.sources.protomaps || styleJson.sources.openmaptiles)) ||
           null;
@@ -362,6 +647,7 @@ out;'></textarea>
       map.addControl(new maplibregl.NavigationControl(), "top-right");
       map.on("load", updateMapBboxHint);
       map.on("moveend", updateMapBboxHint);
+      syncGenerateEnabled();
     }
 
     boot();
