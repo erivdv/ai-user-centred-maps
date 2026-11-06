@@ -489,10 +489,10 @@ def main(argv: list[str] | None = None) -> None:
 
         st = mcp_status(cfg)
         if not (st["tagging_schema_ok"] or st["osm_mcp_ok"]):
-            sys.exit(
-                "MCP methods need at least one MCP server up.\n"
-                "  bash scripts/start_mcp_servers.sh\n"
-                f"status={st}"
+            print(
+                "WARN: MCP servers offline — falling back to RAG draft only "
+                f"(no refine). status={st}",
+                flush=True,
             )
 
     jsonl = generation_jsonl_path(cfg, model, args.split, method=args.method)

@@ -34,12 +34,7 @@ def predict_with_mcp(
     mc = method_cfg(cfg, method)
     max_rounds = int(mc.get("max_rounds", 1))  # 1 = one refine after draft
     status = mcp_status(cfg)
-    if not (status["tagging_schema_ok"] or status["osm_mcp_ok"]):
-        raise RuntimeError(
-            "Neither MCP server is reachable. Start them with:\n"
-            "  bash scripts/start_mcp_servers.sh\n"
-            f"status={status}"
-        )
+    mcp_ok = bool(status["tagging_schema_ok"] or status["osm_mcp_ok"])
 
     t0 = time.perf_counter()
     draft_prompt = build_prompt_for_example(example, cfg, method=method)
@@ -47,21 +42,25 @@ def predict_with_mcp(
     raw_parts = [draft.content or ""]
     query = extract_query(draft.content) or (draft.content or "").strip()
 
-    for _ in range(max(0, max_rounds)):
-        feedback = collect_mcp_feedback(query, cfg)
-        # Skip refine if both MCP stacks reported only status / no actionable pairs
-        if "DOWN" in feedback and "up" not in feedback.split("MCP status:")[-1]:
-            break
-        refine = ollama.generate(
-            model,
-            _refine_prompt(cfg, example.nl, query, feedback),
-            cfg,
+    # If MCP is off: keep RAG draft only (same quality as rag_few_shot / k10).
+    if not mcp_ok:
+        raw_parts.append(
+            "---MCP_SKIP---\n"
+            f"MCP offline; used RAG draft only. status={status}"
         )
-        raw_parts.append("---MCP_REFINE---\n" + (refine.content or ""))
-        raw_parts.append("---MCP_FEEDBACK---\n" + feedback)
-        new_q = extract_query(refine.content) or (refine.content or "").strip()
-        if new_q:
-            query = new_q
+    else:
+        for _ in range(max(0, max_rounds)):
+            feedback = collect_mcp_feedback(query, cfg)
+            refine = ollama.generate(
+                model,
+                _refine_prompt(cfg, example.nl, query, feedback),
+                cfg,
+            )
+            raw_parts.append("---MCP_REFINE---\n" + (refine.content or ""))
+            raw_parts.append("---MCP_FEEDBACK---\n" + feedback)
+            new_q = extract_query(refine.content) or (refine.content or "").strip()
+            if new_q:
+                query = new_q
 
     elapsed = time.perf_counter() - t0
     return Prediction(

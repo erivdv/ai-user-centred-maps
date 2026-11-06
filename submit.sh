@@ -132,16 +132,16 @@ PY
       ;;
   esac
 
-  # MCP sidecars (tagging-schema :3000 + Grab osm-mcp :8888)
+  # MCP sidecars (optional — if start fails, infer still runs as RAG-only)
   case "$METHOD" in
     rag_mcp|rag_mcp_k10)
-      echo "Starting MCP servers for $METHOD…"
-      bash "$ROOT/scripts/start_mcp_servers.sh" || {
-        echo "ERROR: MCP servers failed to start (see logs/mcp-*.out)" >&2
-        exit 1
-      }
-      export MCP_TAGGING_URL="http://127.0.0.1:${MCP_TAGGING_PORT:-3000}"
-      export MCP_OSM_URL="http://127.0.0.1:${MCP_OSM_PORT:-8888}"
+      echo "Starting MCP servers for $METHOD (optional)…"
+      if bash "$ROOT/scripts/start_mcp_servers.sh"; then
+        export MCP_TAGGING_URL="http://127.0.0.1:${MCP_TAGGING_PORT:-3000}"
+        export MCP_OSM_URL="http://127.0.0.1:${MCP_OSM_PORT:-8888}"
+      else
+        echo "WARN: MCP start failed — continuing with RAG draft only (no refine)." >&2
+      fi
       ;;
   esac
 
