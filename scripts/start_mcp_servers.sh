@@ -84,15 +84,29 @@ if curl -sf -m 2 "http://127.0.0.1:${TAGGING_PORT}/ready" >/dev/null 2>&1; then
   echo "tagging-schema already up on :${TAGGING_PORT}"
 else
   echo "Starting osm-tagging-schema-mcp on :${TAGGING_PORT}…"
-  (
-    export TRANSPORT=http
-    export PORT="$TAGGING_PORT"
-    export HOST=127.0.0.1
-    export LOG_LEVEL="${LOG_LEVEL:-WARN}"
-    nohup npx -y @gander-tools/osm-tagging-schema-mcp \
-      >"$ROOT/logs/mcp-tagging.out" 2>&1 &
-    echo $! >"$TAGGING_PID_FILE"
-  )
+  if command -v docker >/dev/null 2>&1; then
+    docker rm -f osm-tagging-schema-mcp >/dev/null 2>&1 || true
+    docker run -d --name osm-tagging-schema-mcp \
+      -p "127.0.0.1:${TAGGING_PORT}:3000" \
+      -e TRANSPORT=http \
+      ghcr.io/gander-tools/osm-tagging-schema-mcp:latest \
+      >"$ROOT/logs/mcp-tagging.out" 2>&1 \
+      && echo docker >"$TAGGING_PID_FILE" \
+      || echo "WARN: docker tagging-schema start failed; trying npx…" >&2
+  fi
+  if ! curl -sf -m 2 "http://127.0.0.1:${TAGGING_PORT}/ready" >/dev/null 2>&1 \
+    && ! curl -sf -m 2 "http://127.0.0.1:${TAGGING_PORT}/health" >/dev/null 2>&1; then
+    (
+      export TRANSPORT=http
+      export PORT="$TAGGING_PORT"
+      export HOST=127.0.0.1
+      export LOG_LEVEL="${LOG_LEVEL:-INFO}"
+      # Prefer global/local binary after npm i -g if npx hangs
+      nohup npx --yes @gander-tools/osm-tagging-schema-mcp@latest \
+        >"$ROOT/logs/mcp-tagging.out" 2>&1 &
+      echo $! >"$TAGGING_PID_FILE"
+    )
+  fi
 fi
 
 # ── 2) Grab osm-mcp (HTTP REST) ────────────────────────────────────────────
@@ -123,13 +137,19 @@ else
 fi
 
 echo "Waiting for readiness…"
-for i in $(seq 1 60); do
+tag_ok=0
+osm_ok=0
+for i in $(seq 1 90); do
   tag_ok=0
   osm_ok=0
-  curl -sf -m 2 "http://127.0.0.1:${TAGGING_PORT}/ready" >/dev/null 2>&1 && tag_ok=1 || \
-    curl -sf -m 2 "http://127.0.0.1:${TAGGING_PORT}/health" >/dev/null 2>&1 && tag_ok=1 || true
-  curl -sf -m 2 "http://127.0.0.1:${OSM_PORT}/api/info" >/dev/null 2>&1 && osm_ok=1 || \
-    curl -sf -m 2 "http://127.0.0.1:${OSM_PORT}/health" >/dev/null 2>&1 && osm_ok=1 || true
+  if curl -sf -m 2 "http://127.0.0.1:${TAGGING_PORT}/ready" >/dev/null 2>&1 \
+    || curl -sf -m 2 "http://127.0.0.1:${TAGGING_PORT}/health" >/dev/null 2>&1; then
+    tag_ok=1
+  fi
+  if curl -sf -m 2 "http://127.0.0.1:${OSM_PORT}/api/info" >/dev/null 2>&1 \
+    || curl -sf -m 2 "http://127.0.0.1:${OSM_PORT}/health" >/dev/null 2>&1; then
+    osm_ok=1
+  fi
   if [[ "$tag_ok" == 1 && "$osm_ok" == 1 ]]; then
     echo "Both MCP servers ready."
     status
@@ -138,7 +158,12 @@ for i in $(seq 1 60); do
   sleep 1
 done
 
-echo "WARN: timed out waiting; current status:" >&2
 status
 echo "Check logs/mcp-tagging.out and logs/mcp-osm.out" >&2
+# One server is enough for rag_mcp* refine; both preferred.
+if [[ "$tag_ok" == 1 || "$osm_ok" == 1 ]]; then
+  echo "OK: at least one MCP server is up (refine will use whatever is available)."
+  exit 0
+fi
+echo "ERROR: no MCP server became ready." >&2
 exit 1
