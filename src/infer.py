@@ -258,7 +258,14 @@ def predict(
     gpu: str | None = None,
     method: str = "zero_shot",
 ) -> Prediction:
-    from .methods import build_prompt_for_example
+    from .methods import MCP_METHODS, build_prompt_for_example
+
+    if method in MCP_METHODS:
+        from .mcp_agent import predict_with_mcp
+
+        return predict_with_mcp(
+            example, model, ollama, cfg, method=method, gpu=gpu
+        )
 
     t0 = time.perf_counter()
     gen = ollama.generate(model, build_prompt_for_example(example, cfg, method=method), cfg)
@@ -468,14 +475,24 @@ def main(argv: list[str] | None = None) -> None:
     model = args.model or cfg["default_model"]
     examples = load_split(cfg["dataset_path"], args.split)
 
-    if args.method == "rag_few_shot":
+    if args.method.startswith("rag_"):
         try:
             import sentence_transformers  # noqa: F401
         except ImportError as exc:
             sys.exit(
-                "rag_few_shot needs sentence-transformers in this venv.\n"
+                f"{args.method} needs sentence-transformers in this venv.\n"
                 "  pip install 'sentence-transformers>=2.2.0'\n"
                 f"({exc})"
+            )
+    if args.method in ("rag_mcp", "rag_mcp_k10"):
+        from .mcp_bridge import mcp_status
+
+        st = mcp_status(cfg)
+        if not (st["tagging_schema_ok"] or st["osm_mcp_ok"]):
+            sys.exit(
+                "MCP methods need at least one MCP server up.\n"
+                "  bash scripts/start_mcp_servers.sh\n"
+                f"status={st}"
             )
 
     jsonl = generation_jsonl_path(cfg, model, args.split, method=args.method)

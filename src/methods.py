@@ -21,13 +21,26 @@ from .data import Example, load_split
 
 # Runnable on ALAN via:  METHOD=<name> ./submit.sh
 #                        python -m src.infer --method <name> ...
-ALAN_METHODS = ("zero_shot", "few_shot", "rag_few_shot")
+ALAN_METHODS = (
+    "zero_shot",
+    "few_shot",
+    "rag_few_shot",
+    "rag_few_shot_k10",
+    "rag_mcp",
+    "rag_mcp_k10",
+)
 
 # Post-ALAN / needs paper Overpass (cyto) — documented, not default submit
 CYTO_METHODS = ("feedback",)
 
 # QLoRA fine-tunes — see FINETUNE.md
 FT_METHODS = ("finetuned_lora", "finetuned_lora_rag")
+
+# RAG methods that retrieve train NL exemplars (k from settings.methods.<name>.k)
+RAG_METHODS = ("rag_few_shot", "rag_few_shot_k10", "rag_mcp", "rag_mcp_k10", "finetuned_lora_rag")
+
+# MCP refine after RAG draft (needs scripts/start_mcp_servers.sh)
+MCP_METHODS = ("rag_mcp", "rag_mcp_k10")
 
 ALL_METHODS = ALAN_METHODS + CYTO_METHODS + FT_METHODS
 
@@ -171,8 +184,11 @@ def build_prompt_for_example(
             nl_input=example.nl,
         )
 
-    if method in ("rag_few_shot", "finetuned_lora_rag"):
-        retrieve_as = "rag_few_shot" if method == "finetuned_lora_rag" else method
+    if method in RAG_METHODS:
+        # Each RAG* method has its own k in settings; FT+RAG reuses rag_few_shot k unless set
+        retrieve_as = method
+        if method == "finetuned_lora_rag" and not method_cfg(cfg, method).get("k"):
+            retrieve_as = "rag_few_shot"
         exemplars = retrieve_exemplars(cfg, example.nl, retrieve_as)
         return _safe_fill(
             template,

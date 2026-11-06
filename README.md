@@ -15,7 +15,7 @@ viz/                              # MapLibre UI
 overpass/paper/                   # Docker image for paper dump
 docker-compose.yml                # Local paper Overpass (+ local Nominatim/convert via settings)
 docker-compose.local-eval.yml     # Cyto: Overpass + Nominatim fully local
-submit.sh                         # ALAN: METHOD=zero_shot|few_shot|rag_few_shot
+submit.sh                         # ALAN: METHOD=zero_shot|few_shot|rag_few_shot|rag_few_shot_k10|rag_mcp|rag_mcp_k10
 ```
 
 ## Two Docker stacks
@@ -65,6 +65,20 @@ python scripts/maplibre.py --no-open-browser
 ## Fine-tuning (QLoRA top-5 OQS)
 
 QLoRA top RAG models on ALAN: `./submit_ft.sh` then `./submit_infer_hf.sh` (zero-shot LoRA) and `METHOD=finetuned_lora_rag ./submit_infer_hf.sh` (RAG+LoRA). Score on Cyto with `fill_missing_scores --method ft`.
+
+## RAG k=10 + MCP
+
+See [MCP_RAG.md](MCP_RAG.md). Short version:
+
+```bash
+# Cyto: start both MCP servers
+bash scripts/start_mcp_servers.sh
+
+# ALAN: top-5 EX models
+TOP5=1 METHOD=rag_few_shot_k10 ./submit.sh dev
+TOP5=1 METHOD=rag_mcp ./submit.sh dev
+TOP5=1 METHOD=rag_mcp_k10 ./submit.sh dev
+```
 
 ### MapLibre NL → Overpass
 

@@ -4,13 +4,18 @@
 # Usage:
 #   ./submit.sh                         # METHOD=zero_shot (default), split=dev
 #   METHOD=few_shot ./submit.sh         # Staniek-style fixed ICL
-#   METHOD=rag_few_shot ./submit.sh     # retrieve train exemplars
+#   METHOD=rag_few_shot ./submit.sh     # retrieve train exemplars (k=5)
+#   METHOD=rag_few_shot_k10 ./submit.sh # RAG k=10
+#   METHOD=rag_mcp ./submit.sh          # RAG k=5 + MCP (needs MCP on node)
+#   METHOD=rag_mcp_k10 ./submit.sh      # RAG k=10 + MCP
 #   ./submit.sh test
 #   ./submit.sh --run MODEL SPLIT       # job body (sbatch)
 #
 # Optional:
 #   DRY_RUN=1 ./submit.sh
 #   EXPECTED=1000 METHOD=few_shot ./submit.sh
+#   TOP5=1 METHOD=rag_mcp ./submit.sh   # only settings.mcp.models (top EX)
+#   MODELS='qwen3.8:27b,qwen2.5-coder:14b' METHOD=rag_few_shot_k10 ./submit.sh
 
 set -euo pipefail
 
@@ -18,9 +23,9 @@ EXPECTED="${EXPECTED:-1000}"
 METHOD="${METHOD:-zero_shot}"
 
 case "$METHOD" in
-  zero_shot|few_shot|rag_few_shot) ;;
+  zero_shot|few_shot|rag_few_shot|rag_few_shot_k10|rag_mcp|rag_mcp_k10) ;;
   *)
-    echo "ERROR: METHOD must be zero_shot|few_shot|rag_few_shot (got: $METHOD)" >&2
+    echo "ERROR: METHOD must be zero_shot|few_shot|rag_few_shot|rag_few_shot_k10|rag_mcp|rag_mcp_k10 (got: $METHOD)" >&2
     exit 1
     ;;
 esac
@@ -81,6 +86,11 @@ if [[ "${1:-}" == "--run" ]]; then
       kill "$OLLAMA_PID" 2>/dev/null || true
       wait "$OLLAMA_PID" 2>/dev/null || true
     fi
+    case "$METHOD" in
+      rag_mcp|rag_mcp_k10)
+        bash "$ROOT/scripts/start_mcp_servers.sh" --stop >/dev/null 2>&1 || true
+        ;;
+    esac
   }
   trap cleanup EXIT
 
@@ -107,18 +117,33 @@ if [[ "${1:-}" == "--run" ]]; then
     --max-time 300 \
     || echo "WARN: warmup failed (continuing)"
 
-  # Preload MiniLM once so rag_few_shot does not hit the Hub per item
-  if [[ "$METHOD" == "rag_few_shot" ]]; then
-    echo "Preloading sentence-transformers for rag_few_shot…"
-    python - <<'PY' || { echo "ERROR: sBERT preload failed"; exit 1; }
+  # Preload MiniLM once so RAG* methods do not hit the Hub per item
+  case "$METHOD" in
+    rag_few_shot|rag_few_shot_k10|rag_mcp|rag_mcp_k10)
+      echo "Preloading sentence-transformers for $METHOD…"
+      python - <<'PY' || { echo "ERROR: sBERT preload failed"; exit 1; }
 from sentence_transformers import SentenceTransformer
 m = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 m.encode(["warmup"], convert_to_numpy=True)
 print("sBERT ready", flush=True)
 PY
-    export HF_HUB_OFFLINE=1
-    export TRANSFORMERS_OFFLINE=1
-  fi
+      export HF_HUB_OFFLINE=1
+      export TRANSFORMERS_OFFLINE=1
+      ;;
+  esac
+
+  # MCP sidecars (tagging-schema :3000 + Grab osm-mcp :8888)
+  case "$METHOD" in
+    rag_mcp|rag_mcp_k10)
+      echo "Starting MCP servers for $METHOD…"
+      bash "$ROOT/scripts/start_mcp_servers.sh" || {
+        echo "ERROR: MCP servers failed to start (see logs/mcp-*.out)" >&2
+        exit 1
+      }
+      export MCP_TAGGING_URL="http://127.0.0.1:${MCP_TAGGING_PORT:-3000}"
+      export MCP_OSM_URL="http://127.0.0.1:${MCP_OSM_PORT:-8888}"
+      ;;
+  esac
 
   python -m src.infer --env alan --split "$SPLIT" --model "$MODEL" --method "$METHOD" --resume \
     --host "http://127.0.0.1:${PORT}"
@@ -141,19 +166,33 @@ SPLIT=${1:-dev}
 case "$SPLIT" in
   dev|test) ;;
   *)
-    echo "Usage: METHOD=zero_shot|few_shot|rag_few_shot ./submit.sh [dev|test]"
+    echo "Usage: METHOD=… ./submit.sh [dev|test]"
     exit 1
     ;;
 esac
 
-mapfile -t MODELS < <(python3 - <<'PY'
+if [[ -n "${MODELS:-}" ]]; then
+  # comma-separated override (optional spaces)
+  mapfile -t MODELS < <(echo "$MODELS" | tr ',' '\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -v '^$')
+elif [[ "${TOP5:-0}" == "1" ]]; then
+  mapfile -t MODELS < <(python3 - <<'PY'
+from pathlib import Path
+import yaml
+cfg = yaml.safe_load(Path("settings.yaml").read_text(encoding="utf-8"))
+for m in (cfg.get("mcp") or {}).get("models") or []:
+    print(m)
+PY
+  )
+else
+  mapfile -t MODELS < <(python3 - <<'PY'
 from pathlib import Path
 import yaml
 cfg = yaml.safe_load(Path("settings.yaml").read_text(encoding="utf-8"))
 for m in cfg["environments"]["alan"]["models"]:
     print(m)
 PY
-)
+  )
+fi
 
 if [[ ${#MODELS[@]} -eq 0 ]]; then
   echo "No models in settings.yaml environments.alan.models"
@@ -203,13 +242,20 @@ for MODEL in "${MODELS[@]}"; do
       ;;
   esac
 
-  # RAG adds sBERT + longer prompts; 16h is too short if anything stalls (~60s/item).
-  if [[ "$METHOD" == "rag_few_shot" ]]; then
-    case "$TIME" in
-      16:00:00) TIME=48:00:00; MEM=24G ;;
-      24:00:00) TIME=48:00:00 ;;
-    esac
-  fi
+  # RAG / MCP: sBERT + longer prompts (+ MCP refine ≈ 2× LLM calls).
+  case "$METHOD" in
+    rag_few_shot|rag_few_shot_k10|rag_mcp|rag_mcp_k10)
+      case "$TIME" in
+        16:00:00) TIME=48:00:00; MEM=24G ;;
+        24:00:00) TIME=48:00:00 ;;
+      esac
+      ;;
+  esac
+  case "$METHOD" in
+    rag_mcp|rag_mcp_k10)
+      TIME=72:00:00
+      ;;
+  esac
 
   JOB_NAME="overpass-${METHOD}-${MODEL//[:\/]/-}"
   JOB_NAME="${JOB_NAME:0:64}"

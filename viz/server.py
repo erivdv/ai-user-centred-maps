@@ -24,7 +24,6 @@ from src.data import Example
 from src.formalize import formalize_query
 from src.geojson_overpass import query_to_geojson
 from src.infer import Ollama, extract_query
-from src.methods import build_prompt_for_example
 from src.overpass import Nominatim
 from viz.runtime import (
     RuntimeManager,
@@ -354,9 +353,9 @@ class VizHandler(BaseHTTPRequestHandler):
         method = mgr.method or "rag_few_shot"
         example = Example(index=-1, nl=nl, gold_query="", bbox=bbox or "")
         try:
-            prompt = build_prompt_for_example(example, self.cfg, method=method)
-            raw_out = mgr.generate(prompt)
-            extracted = extract_query(raw_out)
+            # Uses RAG (+ MCP refine when method is rag_mcp*) via RuntimeManager
+            pred = mgr.generate_example(example, method=method)
+            extracted = pred.pred_query or extract_query(pred.raw_output) or ""
             formalized = formalize_query(extracted)
             query = (formalized.query or extracted or "").strip()
             return self._json(
@@ -365,7 +364,7 @@ class VizHandler(BaseHTTPRequestHandler):
                     "query": query,
                     "model": model,
                     "method": method,
-                    "raw": raw_out,
+                    "raw": pred.raw_output,
                     "scores": load_scores(self.cfg, model, method),
                 },
             )

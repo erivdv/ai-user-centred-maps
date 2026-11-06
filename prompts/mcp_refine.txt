@@ -1,0 +1,12 @@
+You previously wrote an OverpassQL query for this request.
+
+Input: {nl_input}
+
+Your previous Overpass Query:
+{prev_query}
+
+Feedback from OSM tagging schema + OSM MCP tools (fix tags / suggestions / checks):
+{mcp_feedback}
+
+Rewrite a corrected OverpassQL query. Output ONLY the OverpassQL query.
+Overpass Query:

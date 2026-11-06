@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.config import summary_json_path  # noqa: E402
 from src.infer import Ollama  # noqa: E402
-from src.methods import FT_METHODS  # noqa: E402
+from src.methods import FT_METHODS, MCP_METHODS  # noqa: E402
 
 
 def viz_section(cfg: dict) -> dict:
@@ -38,6 +38,9 @@ def method_entries(cfg: dict) -> list[dict]:
         {"id": "zero_shot", "label": "Zero shot"},
         {"id": "few_shot", "label": "Few shot"},
         {"id": "rag_few_shot", "label": "RAG few shot"},
+        {"id": "rag_few_shot_k10", "label": "RAG few shot (k=10)"},
+        {"id": "rag_mcp", "label": "RAG + MCP"},
+        {"id": "rag_mcp_k10", "label": "RAG + MCP (k=10)"},
         {"id": "finetuned_lora", "label": "Fine-tuning"},
         {"id": "finetuned_lora_rag", "label": "Fine-tuning + RAG"},
     ]
@@ -218,6 +221,7 @@ class RuntimeManager:
             return self.catalog()
 
     def generate(self, prompt: str) -> str:
+        """Low-level generate from a fully built user prompt (ICL / FT)."""
         with self._lock:
             if self.status != "ready" or not self.model or not self.method:
                 raise RuntimeError("No model selected (choose a model, or wait until ready)")
@@ -229,6 +233,45 @@ class RuntimeManager:
             if self.backend == "hf":
                 return self._hf_generate_locked(prompt)
             raise RuntimeError("Runtime backend not ready")
+
+    def generate_example(self, example, method: str | None = None):
+        """Full predict path (RAG + optional MCP refine). Returns Prediction."""
+        from src.data import Example
+        from src.infer import Prediction, predict
+        from src.mcp_agent import predict_with_mcp
+
+        with self._lock:
+            if self.status != "ready" or not self.model:
+                raise RuntimeError("No model selected")
+            method = method or self.method or "rag_few_shot"
+            if not isinstance(example, Example):
+                raise TypeError("example must be src.data.Example")
+            if self.backend == "hf":
+                from src.methods import build_prompt_for_example
+
+                prompt = build_prompt_for_example(example, self.cfg, method=method)
+                text = self._hf_generate_locked(prompt)
+                from src.infer import extract_query
+
+                return Prediction(
+                    index=example.index,
+                    nl=example.nl,
+                    gold_query=example.gold_query,
+                    bbox=example.bbox,
+                    raw_output=text,
+                    pred_query=extract_query(text) or text,
+                    model=self.model or "",
+                    inference_seconds=None,
+                    gpu="cuda",
+                )
+            entry = find_model(self.cfg, self.model)
+            tag = str((entry or {}).get("ollama_tag") or self.model)
+            ollama = Ollama.from_cfg(ollama_host_from_cfg(self.cfg), self.cfg)
+            if method in MCP_METHODS:
+                return predict_with_mcp(
+                    example, tag, ollama, self.cfg, method=method, gpu="cuda"
+                )
+            return predict(example, tag, ollama, self.cfg, gpu="cuda", method=method)
 
     def free_gpu(self) -> None:
         with self._lock:
