@@ -1,6 +1,7 @@
 """Prompt methods for Text-to-OverpassQL (ALAN / Ollama).
 
-Methods map to ``prompts/{method}.txt`` and ``queries/generations/{method}/``.
+Outputs go to ``queries/generations/{method}/``. Prompt text is shared
+(see ``resolve_prompt_path``): k / MCP only change retrieval, not the template file.
 
 Citations (see docs/CITATIONS.md):
   - zero_shot / few_shot: Staniek et al., Text-to-OverpassQL (TACL 2024)
@@ -26,6 +27,9 @@ ALAN_METHODS = (
     "few_shot",
     "rag_few_shot",
     "rag_few_shot_k10",
+    "rag_few_shot_k15",
+    "rag_few_shot_k20",
+    "rag_few_shot_k25",
     "rag_mcp",
     "rag_mcp_k10",
 )
@@ -37,7 +41,16 @@ CYTO_METHODS = ("feedback",)
 FT_METHODS = ("finetuned_lora", "finetuned_lora_rag")
 
 # RAG methods that retrieve train NL exemplars (k from settings.methods.<name>.k)
-RAG_METHODS = ("rag_few_shot", "rag_few_shot_k10", "rag_mcp", "rag_mcp_k10", "finetuned_lora_rag")
+RAG_METHODS = (
+    "rag_few_shot",
+    "rag_few_shot_k10",
+    "rag_few_shot_k15",
+    "rag_few_shot_k20",
+    "rag_few_shot_k25",
+    "rag_mcp",
+    "rag_mcp_k10",
+    "finetuned_lora_rag",
+)
 
 # MCP refine after RAG draft (needs scripts/start_mcp_servers.sh)
 MCP_METHODS = ("rag_mcp", "rag_mcp_k10")
@@ -162,19 +175,47 @@ def format_exemplars(exemplars: list[Example]) -> str:
     return "\n".join(blocks).rstrip()
 
 
+def resolve_prompt_path(cfg: dict[str, Any], method: str) -> Path:
+    """Map methods to shared prompt files (k / MCP only change retrieval, not the template).
+
+    Canonical templates under ``prompts/``:
+      - ``rag_few_shot.txt`` — ICL/RAG with ``{examples}`` (few_shot, all rag_*, FT+RAG, MCP drafts)
+      - ``zero_shot.txt`` — no exemplars (zero_shot, finetuned_lora)
+      - ``mcp_refine.txt`` — MCP rewrite only (used by mcp_agent, not here)
+    """
+    root = Path(cfg["root"]) / "prompts"
+    if method in (
+        "few_shot",
+        "rag_few_shot",
+        "rag_few_shot_k10",
+        "rag_few_shot_k15",
+        "rag_few_shot_k20",
+        "rag_few_shot_k25",
+        "rag_mcp",
+        "rag_mcp_k10",
+        "finetuned_lora_rag",
+    ):
+        shared = root / "rag_few_shot.txt"
+        if shared.is_file():
+            return shared
+    if method in ("zero_shot", "finetuned_lora"):
+        shared = root / "zero_shot.txt"
+        if shared.is_file():
+            return shared
+
+    # Legacy / custom: prompts/<method>.txt, else settings default prompt_path
+    specific = root / f"{method}.txt"
+    if specific.is_file():
+        return specific
+    return Path(cfg["prompt_path"])
+
+
 def build_prompt_for_example(
     example: Example,
     cfg: dict[str, Any],
     method: str = "zero_shot",
 ) -> str:
-    if method not in ALAN_METHODS and method not in CYTO_METHODS:
-        # Allow custom prompt files still
-        pass
-
-    prompt_file = cfg["root"] / "prompts" / f"{method}.txt"
-    if not prompt_file.is_file():
-        prompt_file = cfg["prompt_path"]
-    template = prompt_file.read_text(encoding="utf-8")
+    template = resolve_prompt_path(cfg, method).read_text(encoding="utf-8")
 
     if method == "few_shot":
         exemplars = fixed_exemplars(cfg, method)
@@ -196,7 +237,7 @@ def build_prompt_for_example(
             nl_input=example.nl,
         )
 
-    # zero_shot and any single-placeholder prompts
+    # zero_shot / finetuned_lora and any single-placeholder prompts
     return _safe_fill(template, nl_input=example.nl)
 
 

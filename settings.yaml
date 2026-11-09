@@ -20,6 +20,15 @@ methods:
   rag_few_shot_k10:
     k: 10
     sbert_model: sentence-transformers/all-MiniLM-L6-v2
+  rag_few_shot_k15:
+    k: 15
+    sbert_model: sentence-transformers/all-MiniLM-L6-v2
+  rag_few_shot_k20:
+    k: 20
+    sbert_model: sentence-transformers/all-MiniLM-L6-v2
+  rag_few_shot_k25:
+    k: 25
+    sbert_model: sentence-transformers/all-MiniLM-L6-v2
   rag_mcp:
     # RAG k=5 + MCP refine (tagging-schema + Grab osm-mcp)
     k: 5
@@ -85,6 +94,12 @@ viz:
       label: RAG few shot
     - id: rag_few_shot_k10
       label: RAG few shot (k=10)
+    - id: rag_few_shot_k15
+      label: RAG few shot (k=15)
+    - id: rag_few_shot_k20
+      label: RAG few shot (k=20)
+    - id: rag_few_shot_k25
+      label: RAG few shot (k=25)
     - id: rag_mcp
       label: RAG + MCP
     - id: rag_mcp_k10

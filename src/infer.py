@@ -456,7 +456,7 @@ def main(argv: list[str] | None = None) -> None:
         "--method",
         default="zero_shot",
         choices=list(ALAN_METHODS),
-        help="Prompt method: prompts/{method}.txt -> queries/generations/{method}/",
+        help="Prompt method -> queries/generations/{method}/ (shared prompt templates; k from settings)",
     )
     p.add_argument("--resume", action="store_true", help="Skip indices already in the jsonl")
     p.add_argument(

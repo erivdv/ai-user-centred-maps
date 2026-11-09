@@ -1,110 +1,88 @@
 # AI for User-Centred Digital Maps
 
-Text-to-OverpassQL benchmark on [OverpassNL](https://github.com/raphael-sch/OverpassNL), using Ollama for generation and paper Overpass for EX/EXSOFT.
+Text-to-OverpassQL on [OverpassNL](https://github.com/raphael-sch/OverpassNL): open-weight LLMs (Ollama ICL + QLoRA), paper Overpass for **OQS / EX / EXSOFT**, MapLibre demo, optional **RAG k=10** and **MCP** refine.
+
+## Docs (start here)
+
+| Doc | Role |
+|-----|------|
+| [RESULTS_AND_DECISIONS.md](RESULTS_AND_DECISIONS.md) | All scored tables + NaN for pending + **why** decisions |
+| [PROJECT_HISTORY.md](PROJECT_HISTORY.md) | Full lab log (machines, FT, failures, MCP/k10) |
+| [MCP_RAG.md](MCP_RAG.md) | RAG k=10 + MCP ops (Cyto-first) |
+| [CITATIONS.md](CITATIONS.md) | Papers / artefacts to cite |
 
 ## Layout
 
 ```
-prompts/                          # zero_shot.txt, …
-queries/{generations,formalized}/ # model outputs (local artifacts)
-results/                          # scored summaries
-cache/                            # Overpass / Nominatim caches
-scripts/                          # CLIs (infer, formalize, score_*, deploy, maplibre)
-src/                              # library
-viz/                              # MapLibre UI
-overpass/paper/                   # Docker image for paper dump
-docker-compose.yml                # Local paper Overpass (+ local Nominatim/convert via settings)
-docker-compose.local-eval.yml     # Cyto: Overpass + Nominatim fully local
-submit.sh                         # ALAN: METHOD=zero_shot|few_shot|rag_few_shot|rag_few_shot_k10|rag_mcp|rag_mcp_k10
+prompts/           method templates
+queries/           generations + formalized
+results/           scored JSON
+scripts/           infer helpers, formalize, score_*, MCP, maplibre, deploy
+src/               library
+viz/               MapLibre UI
+ft/llama_factory/  QLoRA YAMLs
+checkpoints/       LoRA adapters (gitignored; 7B/14B/32B)
+submit.sh          ALAN Ollama ICL
+submit_ft.sh       QLoRA
+submit_infer_hf.sh HF + LoRA infer
 ```
 
-## Two Docker stacks
+## Machines
 
-| Machine | Compose | Local services | Public APIs |
-|---------|---------|----------------|-------------|
-| This PC | `docker-compose.yml` | Paper Overpass `:18081` | Nominatim + convert (defaults in `settings.yaml`) |
-| Cyto | `docker-compose.local-eval.yml` | Overpass `:18081` + Nominatim `:18080` | none (export local URLs) |
+| Host | Use |
+|------|-----|
+| **ALAN** | Bulk ICL (`submit.sh`), 7B/14B FT, `rag_few_shot_k10` gens |
+| **Cyto** | Paper Overpass+Nominatim, EX/OQS, 32B FT, MapLibre, **MCP infer** (GPU0). Do not kill GPU1 vLLM |
+| Laptop | Dev / docs |
 
-### Desktop (this PC)
+Ports (local): Overpass **18081**, Nominatim **18080**, MapLibre **8765**, Ollama **11434**, MCP tagging **3001** (if 3000 busy), Grab MCP **8888**.
 
-```powershell
-$env:OVERPASS_PAPER_DB="D:\osm\overpass-paper"   # folder that contains db/
-docker compose up -d --build
-# settings.yaml already points Nominatim/convert at public APIs
-python scripts/score_ex.py --source formalized
-```
-
-### Cyto (fully local EX/EXSOFT)
+## Quick start
 
 ```bash
+pip install -r requirements.txt
+bash scripts/fetch_maplibre.sh
+
+# Cyto geo stack
 bash scripts/deploy.sh
 export OVERPASS_INTERPRETER_URL=http://127.0.0.1:18081/api/interpreter
 export OVERPASS_NOMINATIM_URL=http://127.0.0.1:18080/search
 export OVERPASS_CONVERT_URL=http://127.0.0.1:18081/api/convert
-python scripts/score_oqs.py --source formalized
-python scripts/score_ex.py --source formalized
+export OVERPASS_CACHE_MAX_MB=8192
 ```
 
-## Setup
-```bash
-pip install -r requirements.txt
-ollama pull llama3.2:3b
-bash scripts/fetch_maplibre.sh
-```
-
-## Pipeline
+### Generate → formalize → score
 
 ```bash
-python -m src.infer --model llama3.2:3b --split dev --resume
-python scripts/formalize.py --model llama3.2:3b   # or all models: python scripts/formalize.py
-python scripts/score_oqs.py --source formalized
-python scripts/score_ex.py --source formalized
-python scripts/maplibre.py --no-open-browser
-```
-
-## Fine-tuning (QLoRA top-5 OQS)
-
-QLoRA top RAG models on ALAN: `./submit_ft.sh` then `./submit_infer_hf.sh` (zero-shot LoRA) and `METHOD=finetuned_lora_rag ./submit_infer_hf.sh` (RAG+LoRA). Score on Cyto with `fill_missing_scores --method ft`.
-
-## RAG k=10 + MCP
-
-See [MCP_RAG.md](MCP_RAG.md). Short version:
-
-```bash
-# Cyto: start both MCP servers
-bash scripts/start_mcp_servers.sh
-
-# ALAN: top-5 EX models
+# ALAN example
 TOP5=1 METHOD=rag_few_shot_k10 ./submit.sh dev
-TOP5=1 METHOD=rag_mcp ./submit.sh dev
-TOP5=1 METHOD=rag_mcp_k10 ./submit.sh dev
+
+# Cyto: fill any missing OQS/EX after gens exist
+python scripts/formalize.py --method rag_mcp --split dev
+python scripts/fill_missing_scores.py --source formalized --method all --split dev --oqs-only
+python scripts/fill_missing_scores.py --source formalized --method all --split dev --ex-only --refill-partial
 ```
 
-### MapLibre NL → Overpass
-
-Locked top-5 EX models + methods in the UI (`settings.yaml` → `viz.models` / `viz.methods`):
-Zero shot, Few shot, RAG few shot, Fine-tuning, Fine-tuning + RAG.
-OQS / EX / EXSOFT are shown from `results/formalized/…_dev.json`.
-Fine-tuning options are disabled unless `checkpoints/lora/<adapter>/` exists (7B/14B/32B).
+### MapLibre
 
 ```bash
-# No manual ollama serve — the viz starts/stops Ollama (ICL) or an HF+LoRA worker (FT).
 python scripts/maplibre.py --host 127.0.0.1 --port 8765 --no-open-browser
-# From your laptop: ssh -L 8765:127.0.0.1:8765 …
-
-# In the UI: pick Model (or None to free the GPU immediately) + Method,
-# enter NL → Generate (uses map view bounds if bbox empty) → Run on map.
-# Click features for OSM tags; if a `panoramax` (or image URL) tag exists, the popup shows it.
+# laptop: ssh -L 8765:127.0.0.1:8765 …
 ```
 
-ALAN — submit inference for models in `settings.yaml` still missing a complete generations file:
+### Fine-tuning
 
-```bash
-./submit.sh          # dev
-./submit.sh test
-DRY_RUN=1 ./submit.sh
-```
+Adapters: Qwen2.5-Coder **7B / 14B / 32B** only (27B/30B FT abandoned).  
+`./submit_ft.sh` → `./submit_infer_hf.sh` / `METHOD=finetuned_lora_rag ./submit_infer_hf.sh`.  
+FT env: `requirements-ft.txt`.
 
-## Summary schema
+## Methods
 
-Scores: chrF → KVS → TreeS → OQS → EM → EX → EXSOFT. Missing values are JSON `null`.
+`zero_shot` · `few_shot` · `rag_few_shot` · `rag_few_shot_k10` · `rag_mcp` · `rag_mcp_k10` · `finetuned_lora` · `finetuned_lora_rag`
+
+## Status (2026-11-09)
+
+- ICL zero/few/RAG + FT/FT+RAG: scored on formalized (see RESULTS doc).
+- Top-5 `rag_few_shot_k10` **dev** gens: done → formalize/score if still missing.
+- Cyto MCP scoped DEV gens (**27b, 14b, 7b** × `rag_mcp` + `rag_mcp_k10`): **done** → formalize + OQS/EX.
+- Best scored DEV EX so far: **rag_few_shot × qwen3.8:27b ≈ 34.6%**.

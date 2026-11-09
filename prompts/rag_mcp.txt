@@ -1,6 +1,0 @@
-The OverpassQL language allows one to formulate questions to the OpenStreetMap database. Here are a few examples:
-
-{examples}
-
-Input: {nl_input}
-Overpass Query:
