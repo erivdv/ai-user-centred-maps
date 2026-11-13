@@ -1,5 +1,5 @@
 #!/bin/bash
-# Start both OSM MCP servers for rag_mcp / rag_mcp_k10 (Cyto or ALAN login/compute).
+# Start both OSM MCP servers for mcp / rag_mcp* (Cyto or ALAN login/compute).
 #
 #   bash scripts/start_mcp_servers.sh
 #   bash scripts/start_mcp_servers.sh --status

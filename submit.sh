@@ -9,8 +9,10 @@
 #   METHOD=rag_few_shot_k15 ./submit.sh # RAG k=15
 #   METHOD=rag_few_shot_k20 ./submit.sh # RAG k=20
 #   METHOD=rag_few_shot_k25 ./submit.sh # RAG k=25 (thesis buffer)
+#   METHOD=mcp ./submit.sh              # zero-shot draft + MCP (no RAG)
 #   METHOD=rag_mcp ./submit.sh          # RAG k=5 + MCP (needs MCP on node)
 #   METHOD=rag_mcp_k10 ./submit.sh      # RAG k=10 + MCP
+#   METHOD=rag_mcp_k20 ./submit.sh      # RAG k=20 + MCP
 #   ./submit.sh test
 #   ./submit.sh --run MODEL SPLIT       # job body (sbatch)
 #
@@ -26,9 +28,9 @@ EXPECTED="${EXPECTED:-1000}"
 METHOD="${METHOD:-zero_shot}"
 
 case "$METHOD" in
-  zero_shot|few_shot|rag_few_shot|rag_few_shot_k10|rag_few_shot_k15|rag_few_shot_k20|rag_few_shot_k25|rag_mcp|rag_mcp_k10) ;;
+  zero_shot|few_shot|rag_few_shot|rag_few_shot_k10|rag_few_shot_k15|rag_few_shot_k20|rag_few_shot_k25|mcp|rag_mcp|rag_mcp_k10|rag_mcp_k20) ;;
   *)
-    echo "ERROR: METHOD must be zero_shot|few_shot|rag_few_shot|rag_few_shot_k{10,15,20,25}|rag_mcp|rag_mcp_k10 (got: $METHOD)" >&2
+    echo "ERROR: METHOD must be zero_shot|few_shot|rag_few_shot|rag_few_shot_k{10,15,20,25}|mcp|rag_mcp|rag_mcp_k{10,20} (got: $METHOD)" >&2
     exit 1
     ;;
 esac
@@ -90,7 +92,7 @@ if [[ "${1:-}" == "--run" ]]; then
       wait "$OLLAMA_PID" 2>/dev/null || true
     fi
     case "$METHOD" in
-      rag_mcp|rag_mcp_k10)
+      mcp|rag_mcp|rag_mcp_k10|rag_mcp_k20)
         bash "$ROOT/scripts/start_mcp_servers.sh" --stop >/dev/null 2>&1 || true
         ;;
     esac
@@ -122,7 +124,7 @@ if [[ "${1:-}" == "--run" ]]; then
 
   # Preload MiniLM once so RAG* methods do not hit the Hub per item
   case "$METHOD" in
-    rag_few_shot|rag_few_shot_k10|rag_few_shot_k15|rag_few_shot_k20|rag_few_shot_k25|rag_mcp|rag_mcp_k10)
+    rag_few_shot|rag_few_shot_k10|rag_few_shot_k15|rag_few_shot_k20|rag_few_shot_k25|rag_mcp|rag_mcp_k10|rag_mcp_k20)
       echo "Preloading sentence-transformers for $METHOD…"
       python - <<'PY' || { echo "ERROR: sBERT preload failed"; exit 1; }
 from sentence_transformers import SentenceTransformer
@@ -135,15 +137,15 @@ PY
       ;;
   esac
 
-  # MCP sidecars (optional — if start fails, infer still runs as RAG-only)
+  # MCP sidecars (optional — if start fails, infer still runs as draft-only)
   case "$METHOD" in
-    rag_mcp|rag_mcp_k10)
+    mcp|rag_mcp|rag_mcp_k10|rag_mcp_k20)
       echo "Starting MCP servers for $METHOD (optional)…"
       if bash "$ROOT/scripts/start_mcp_servers.sh"; then
         export MCP_TAGGING_URL="http://127.0.0.1:${MCP_TAGGING_PORT:-3000}"
         export MCP_OSM_URL="http://127.0.0.1:${MCP_OSM_PORT:-8888}"
       else
-        echo "WARN: MCP start failed — continuing with RAG draft only (no refine)." >&2
+        echo "WARN: MCP start failed — continuing with draft only (no refine)." >&2
       fi
       ;;
   esac
@@ -247,7 +249,7 @@ for MODEL in "${MODELS[@]}"; do
 
   # RAG / MCP: sBERT + longer prompts (+ MCP refine ≈ 2× LLM calls).
   case "$METHOD" in
-    rag_few_shot|rag_few_shot_k10|rag_few_shot_k15|rag_few_shot_k20|rag_few_shot_k25|rag_mcp|rag_mcp_k10)
+    rag_few_shot|rag_few_shot_k10|rag_few_shot_k15|rag_few_shot_k20|rag_few_shot_k25|rag_mcp|rag_mcp_k10|rag_mcp_k20)
       case "$TIME" in
         16:00:00) TIME=48:00:00; MEM=24G ;;
         24:00:00) TIME=48:00:00 ;;
@@ -255,7 +257,7 @@ for MODEL in "${MODELS[@]}"; do
       ;;
   esac
   case "$METHOD" in
-    rag_mcp|rag_mcp_k10)
+    mcp|rag_mcp|rag_mcp_k10|rag_mcp_k20)
       TIME=72:00:00
       ;;
   esac

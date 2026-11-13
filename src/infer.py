@@ -446,7 +446,7 @@ def main(argv: list[str] | None = None) -> None:
 
     from .config import env_config, generation_json_path, generation_jsonl_path, load_settings
     from .data import load_split
-    from .methods import ALAN_METHODS
+    from .methods import ALAN_METHODS, MCP_METHODS, RAG_METHODS
 
     p = argparse.ArgumentParser(description="Generate OverpassQL queries with Ollama")
     p.add_argument("--env", default="local", choices=["local", "alan"])
@@ -475,7 +475,7 @@ def main(argv: list[str] | None = None) -> None:
     model = args.model or cfg["default_model"]
     examples = load_split(cfg["dataset_path"], args.split)
 
-    if args.method.startswith("rag_"):
+    if args.method in RAG_METHODS:
         try:
             import sentence_transformers  # noqa: F401
         except ImportError as exc:
@@ -484,13 +484,13 @@ def main(argv: list[str] | None = None) -> None:
                 "  pip install 'sentence-transformers>=2.2.0'\n"
                 f"({exc})"
             )
-    if args.method in ("rag_mcp", "rag_mcp_k10"):
+    if args.method in MCP_METHODS:
         from .mcp_bridge import mcp_status
 
         st = mcp_status(cfg)
         if not (st["tagging_schema_ok"] or st["osm_mcp_ok"]):
             print(
-                "WARN: MCP servers offline — falling back to RAG draft only "
+                "WARN: MCP servers offline — falling back to draft only "
                 f"(no refine). status={st}",
                 flush=True,
             )

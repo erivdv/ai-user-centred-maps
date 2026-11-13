@@ -1,4 +1,4 @@
-"""RAG + MCP refine: draft OverpassQL, consult both MCP servers, optional rewrite."""
+"""MCP refine: draft OverpassQL (zero-shot or RAG), consult MCP servers, optional rewrite."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ def predict_with_mcp(
     method: str,
     gpu: str | None = None,
 ) -> Prediction:
-    """Generate with RAG (k from method cfg), then MCP feedback + optional rewrite."""
+    """Draft (zero-shot for ``mcp``, RAG for ``rag_mcp*``), then MCP refine."""
     mc = method_cfg(cfg, method)
     max_rounds = int(mc.get("max_rounds", 1))  # 1 = one refine after draft
     status = mcp_status(cfg)
@@ -42,11 +42,11 @@ def predict_with_mcp(
     raw_parts = [draft.content or ""]
     query = extract_query(draft.content) or (draft.content or "").strip()
 
-    # If MCP is off: keep RAG draft only (same quality as rag_few_shot / k10).
+    # If MCP is off: keep the draft only (zero-shot or RAG depending on method).
     if not mcp_ok:
         raw_parts.append(
             "---MCP_SKIP---\n"
-            f"MCP offline; used RAG draft only. status={status}"
+            f"MCP offline; used draft only. status={status}"
         )
     else:
         for _ in range(max(0, max_rounds)):

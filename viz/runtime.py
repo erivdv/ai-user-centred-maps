@@ -39,8 +39,10 @@ def method_entries(cfg: dict) -> list[dict]:
         {"id": "few_shot", "label": "Few shot"},
         {"id": "rag_few_shot", "label": "RAG few shot"},
         {"id": "rag_few_shot_k10", "label": "RAG few shot (k=10)"},
+        {"id": "mcp", "label": "MCP (no RAG)"},
         {"id": "rag_mcp", "label": "RAG + MCP"},
         {"id": "rag_mcp_k10", "label": "RAG + MCP (k=10)"},
+        {"id": "rag_mcp_k20", "label": "RAG + MCP (k=20)"},
         {"id": "finetuned_lora", "label": "Fine-tuning"},
         {"id": "finetuned_lora_rag", "label": "Fine-tuning + RAG"},
     ]

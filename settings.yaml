@@ -29,6 +29,9 @@ methods:
   rag_few_shot_k25:
     k: 25
     sbert_model: sentence-transformers/all-MiniLM-L6-v2
+  mcp:
+    # Zero-shot draft + MCP refine (no RAG exemplars)
+    max_rounds: 1
   rag_mcp:
     # RAG k=5 + MCP refine (tagging-schema + Grab osm-mcp)
     k: 5
@@ -38,10 +41,14 @@ methods:
     k: 10
     sbert_model: sentence-transformers/all-MiniLM-L6-v2
     max_rounds: 1
+  rag_mcp_k20:
+    k: 20
+    sbert_model: sentence-transformers/all-MiniLM-L6-v2
+    max_rounds: 1
   finetuned_lora: {}
   finetuned_lora_rag: {}
 
-# MCP sidecars for rag_mcp / rag_mcp_k10 (see scripts/start_mcp_servers.sh)
+# MCP sidecars for mcp / rag_mcp* (see scripts/start_mcp_servers.sh)
 mcp:
   tagging_schema_url: http://127.0.0.1:3000
   osm_mcp_url: http://127.0.0.1:8888
@@ -100,10 +107,14 @@ viz:
       label: RAG few shot (k=20)
     - id: rag_few_shot_k25
       label: RAG few shot (k=25)
+    - id: mcp
+      label: MCP (no RAG)
     - id: rag_mcp
       label: RAG + MCP
     - id: rag_mcp_k10
       label: RAG + MCP (k=10)
+    - id: rag_mcp_k20
+      label: RAG + MCP (k=20)
     - id: finetuned_lora
       label: Fine-tuning
     - id: finetuned_lora_rag
