@@ -63,7 +63,7 @@ def main() -> None:
         out_rows: list[dict] = []
 
         for pred in tqdm(preds, desc=f"formalize [{safe_model_name(model)}]"):
-            fr = formalize_query(pred.pred_query)
+            fr = formalize_query(pred.pred_query, cfg=cfg)
             if fr.changed:
                 n_changed += 1
 

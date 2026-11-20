@@ -182,6 +182,122 @@ class GrabOsmMcp:
             return {"error": str(exc)}
 
 
+def refine_cfg(cfg: dict[str, Any]) -> dict[str, Any]:
+    """``settings.yaml`` → ``mcp.refine`` (empty dict if absent)."""
+    return dict((cfg.get("mcp") or {}).get("refine") or {})
+
+
+def feedback_has_error_markers(feedback: str, cfg: dict[str, Any]) -> bool:
+    block = refine_cfg(cfg)
+    markers = list(block.get("feedback_error_markers") or [])
+    text = feedback or ""
+    return any(str(m) and str(m) in text for m in markers)
+
+
+def should_skip_mcp_refine(query: str, feedback: str, cfg: dict[str, Any]) -> str | None:
+    """Return a skip reason, or None if refine may proceed.
+
+    Policy comes entirely from ``mcp.refine`` in settings (no hardcoded places/models).
+    """
+    block = refine_cfg(cfg)
+    if block.get("enabled") is False:
+        return "mcp.refine.enabled=false"
+    if block.get("require_extractable_tags", True) and not extract_tag_pairs(query):
+        return "no_extractable_tags"
+    if block.get("skip_on_feedback_errors", True) and feedback_has_error_markers(feedback, cfg):
+        return "feedback_error_markers"
+    return None
+
+
+def convert_query_ok(query: str, cfg: dict[str, Any], *, timeout: float) -> bool:
+    """True if Overpass convert returns usable XML for ``query``."""
+    q = (query or "").strip()
+    if not q:
+        return False
+    url = str((cfg.get("overpass") or {}).get("convert_url") or "").rstrip("/")
+    if not url:
+        return False
+    try:
+        r = requests.get(
+            url,
+            params={"data": q, "target": "xml"},
+            timeout=timeout,
+        )
+        if not r.ok:
+            return False
+        text = (r.text or "").strip()
+        return bool(text) and ("<" in text)
+    except requests.RequestException:
+        return False
+
+
+def paper_dry_run_nonempty(query: str, cfg: dict[str, Any], *, timeout: float) -> bool | None:
+    """Execute on paper interpreter; True/False nonempty, None if cannot run."""
+    q = (query or "").strip()
+    url = str((cfg.get("overpass") or {}).get("interpreter_url") or "").rstrip("/")
+    if not q or not url:
+        return None
+    try:
+        r = requests.post(url, data={"data": q}, timeout=timeout)
+        if not r.ok:
+            return False
+        payload = r.json()
+        n = _count_elements(payload if isinstance(payload, dict) else {})
+        return isinstance(n, int) and n > 0
+    except (requests.RequestException, json.JSONDecodeError, ValueError, TypeError):
+        return False
+
+
+def accept_mcp_refined(
+    draft: str,
+    refined: str,
+    feedback: str,
+    cfg: dict[str, Any],
+) -> tuple[bool, str]:
+    """Decide whether to keep ``refined`` over ``draft``. Returns (accept, reason)."""
+    block = refine_cfg(cfg)
+    accept = dict(block.get("accept") or {})
+    d = (draft or "").strip()
+    r = (refined or "").strip()
+
+    if accept.get("require_nonempty_refined", True) and not r:
+        return False, "empty_refined"
+    if r == d:
+        return True, "unchanged"
+    if block.get("skip_on_feedback_errors", True) and feedback_has_error_markers(feedback, cfg):
+        return False, "feedback_error_markers"
+
+    min_chrf = accept.get("min_chrf_vs_draft")
+    if min_chrf is not None and d and r:
+        try:
+            from .evaluate import _chrf
+
+            sim = float(_chrf(r, d))
+            if sim < float(min_chrf):
+                return False, f"chrf_vs_draft={sim:.3f}<{float(min_chrf)}"
+        except Exception as exc:
+            return False, f"chrf_unavailable:{type(exc).__name__}"
+
+    timeout = float(accept.get("convert_timeout_seconds") or block.get("timeout_seconds") or 45)
+    if accept.get("require_convert_ok", True):
+        refined_ok = convert_query_ok(r, cfg, timeout=timeout)
+        if not refined_ok:
+            draft_ok = convert_query_ok(d, cfg, timeout=timeout) if d else False
+            if draft_ok or not d:
+                return False, "convert_failed_refined"
+            # both fail — still prefer draft to avoid compounding rewrite damage
+            return False, "convert_failed_both"
+
+    if accept.get("paper_dry_run"):
+        t_ex = float(accept.get("paper_dry_run_timeout_seconds") or timeout)
+        ref_nonempty = paper_dry_run_nonempty(r, cfg, timeout=t_ex)
+        draft_nonempty = paper_dry_run_nonempty(d, cfg, timeout=t_ex) if d else None
+        if ref_nonempty is False and draft_nonempty is True:
+            return False, "paper_dry_run_refined_empty"
+
+    return True, "accepted"
+
+
 def collect_mcp_feedback(query: str, cfg: dict[str, Any]) -> str:
     """Run both MCP stacks on tags found in ``query``; return text for refine prompt."""
     mcp = McpConfig.from_cfg(cfg)

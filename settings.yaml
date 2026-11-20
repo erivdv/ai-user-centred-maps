@@ -53,13 +53,80 @@ mcp:
   tagging_schema_url: http://127.0.0.1:3000
   osm_mcp_url: http://127.0.0.1:8888
   timeout_seconds: 45
-  # Top EX models to evaluate with MCP / k10 (ALAN submit filter)
   models:
     - qwen3.8:27b
     - qwen2.5-coder:14b
     - qwen2.5-coder:32b
     - qwen3-coder:30b
     - qwen2.5-coder:7b
+  refine:
+    enabled: true
+    require_extractable_tags: true
+    skip_on_feedback_errors: true
+    # If any marker appears in feedback text, skip rewrite / reject refine
+    feedback_error_markers:
+      - '"error"'
+      - Server not initialized
+      - MCP RPC failed
+      - "DOWN"
+      - No key=value tags extracted
+    accept:
+      require_nonempty_refined: true
+      # Keep draft if Overpass convert fails on refined (and succeeds on draft)
+      require_convert_ok: true
+      convert_timeout_seconds: 45
+      # If chrF(refined, draft) is below this, keep draft (too aggressive rewrite)
+      min_chrf_vs_draft: 0.35
+      # Optional: execute both on paper interpreter (slow; off by default)
+      paper_dry_run: false
+      paper_dry_run_timeout_seconds: 45
+
+# RAG retrieval polish (fix 4) — applies to all RAG* / rag_mcp* / finetuned_lora_rag
+retrieval:
+  # Optional per-model k override (keys = exact Ollama / model ids used at infer time)
+  k_by_model: {}
+  hybrid:
+    enabled: true
+    dense_weight: 0.7
+    bm25_weight: 0.3
+    bm25_k1: 1.5
+    bm25_b: 0.75
+  mmr:
+    enabled: true
+    lambda: 0.7
+    # Retrieve this many × k candidates, then MMR-select down to k
+    candidate_multiplier: 3
+
+# Deterministic QL repairs beyond the core formalize pass (fix 3)
+formalize:
+  dual_location_filters:
+    enabled: true
+    # When (around…)(area…) appear back-to-back, keep this kind: around | area | first
+    prefer: around
+
+# Nominatim / place sense (fix 5) — no Python hardcoding of places
+place_resolution:
+  enabled: true
+  search_limit: 10
+  # Case-insensitive lookup → replacement query string sent to Nominatim
+  query_aliases: {}
+  # Prefer these addresstype values when several Nominatim hits exist (earlier = higher)
+  prefer_addresstypes:
+    - city
+    - municipality
+    - town
+    - village
+  # Soft-penalize these when any preferred type is also present
+  demote_addresstypes:
+    - state
+    - province
+    - county
+    - region
+    - country
+  # If non-empty, prefer/demote only when the geocode string matches a pattern;
+  # if empty and apply_preference_always, always apply prefer/demote.
+  city_intent_patterns: []
+  apply_preference_always: true
 
 overpass:
   backend: paper

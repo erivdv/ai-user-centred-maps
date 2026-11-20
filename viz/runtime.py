@@ -251,7 +251,9 @@ class RuntimeManager:
             if self.backend == "hf":
                 from src.methods import build_prompt_for_example
 
-                prompt = build_prompt_for_example(example, self.cfg, method=method)
+                prompt = build_prompt_for_example(
+                    example, self.cfg, method=method, model=self.model
+                )
                 text = self._hf_generate_locked(prompt)
                 from src.infer import extract_query
 

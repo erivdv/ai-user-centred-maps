@@ -246,7 +246,10 @@ def build_prompt(nl: str, cfg: dict[str, Any], method: str = "zero_shot") -> str
     from .methods import build_prompt_for_example
 
     return build_prompt_for_example(
-        Example(index=-1, nl=nl, gold_query="", bbox=""), cfg, method
+        Example(index=-1, nl=nl, gold_query="", bbox=""),
+        cfg,
+        method,
+        model=None,
     )
 
 
@@ -268,7 +271,11 @@ def predict(
         )
 
     t0 = time.perf_counter()
-    gen = ollama.generate(model, build_prompt_for_example(example, cfg, method=method), cfg)
+    gen = ollama.generate(
+        model,
+        build_prompt_for_example(example, cfg, method=method, model=model),
+        cfg,
+    )
     elapsed = time.perf_counter() - t0
     return Prediction(
         index=example.index,

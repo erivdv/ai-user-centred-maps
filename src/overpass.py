@@ -75,7 +75,13 @@ class OverpassXMLConverter:
 
 
 class Nominatim:
-    def __init__(self, url: str, cache_dir: Path, save_frequency: int = 10):
+    def __init__(
+        self,
+        url: str,
+        cache_dir: Path,
+        save_frequency: int = 10,
+        place_resolution: dict[str, Any] | None = None,
+    ):
         self.url = url
         cache_dir.mkdir(parents=True, exist_ok=True)
         self.cache_file = cache_dir / "nominatim_cache.json"
@@ -84,22 +90,69 @@ class Nominatim:
             with self.cache_file.open(encoding="utf-8") as handle:
                 self.cache = json.load(handle)
         self.save_frequency = save_frequency
+        self.place_resolution = dict(place_resolution or {})
 
     def save_cache(self) -> None:
         with self.cache_file.open("w", encoding="utf-8") as handle:
             json.dump(self.cache, handle, indent=2)
 
+    def _alias_query(self, text: str) -> str:
+        aliases = self.place_resolution.get("query_aliases") or {}
+        if not isinstance(aliases, dict) or not aliases:
+            return text
+        key = text.casefold()
+        for src, dst in aliases.items():
+            if str(src).casefold() == key:
+                return str(dst)
+        return text
+
+    def _city_intent(self, text: str) -> bool:
+        patterns = list(self.place_resolution.get("city_intent_patterns") or [])
+        if not patterns:
+            return bool(self.place_resolution.get("apply_preference_always", True))
+        return any(re.search(str(p), text) for p in patterns)
+
+    def _rank_results(self, results: list[dict[str, Any]], *, text: str) -> list[dict[str, Any]]:
+        """Reorder Nominatim hits using prefer/demote lists from settings."""
+        if not self.place_resolution.get("enabled", True):
+            return results
+        if not self._city_intent(text):
+            return results
+        prefer = [str(x).casefold() for x in (self.place_resolution.get("prefer_addresstypes") or [])]
+        demote = [str(x).casefold() for x in (self.place_resolution.get("demote_addresstypes") or [])]
+        if not prefer and not demote:
+            return results
+
+        def score(row: dict[str, Any]) -> tuple[int, float, int]:
+            addr = str(row.get("addresstype") or row.get("type") or "").casefold()
+            pref_i = prefer.index(addr) if addr in prefer else len(prefer) + 1
+            dem_i = demote.index(addr) if addr in demote else -1
+            # lower pref_i better; demoted rows sorted after non-demoted
+            dem_flag = 1 if dem_i >= 0 and any(
+                str(r.get("addresstype") or r.get("type") or "").casefold() in prefer
+                for r in results
+            ) else 0
+            importance = float(row.get("importance") or 0.0)
+            return (dem_flag, pref_i, -importance)
+
+        return sorted(results, key=score)
+
     def query(self, text: str, centre: bool = False, bbox: bool = False, timeout: int = 30) -> dict[str, Any] | None:
         assert sum([centre, bbox]) <= 1
         text = text.strip().strip('"')
+        text = self._alias_query(text)
         cache_key = text
         if centre:
             cache_key += "_centre"
         if bbox:
             cache_key += "_bbox"
+        # include resolution fingerprint so settings changes invalidate cache keys
+        if self.place_resolution.get("enabled", True):
+            cache_key += "_pr1"
         if cache_key in self.cache:
             return self.cache[cache_key]
 
+        limit = str(int(self.place_resolution.get("search_limit") or 5))
         attempts: list[dict[str, str]] = [{"q": text}]
         m = re.match(r"^(\d{4,5})(?:\s+.+)?$", text)
         if m:
@@ -111,7 +164,8 @@ class Nominatim:
 
         output: dict[str, Any] | None = None
         for extra in attempts:
-            results = self._nominatim_search(timeout=timeout, **extra)
+            results = self._nominatim_search(timeout=timeout, limit=limit, **extra)
+            results = self._rank_results(results, text=text)
             output = self._nominatim_pick(results, centre=centre, bbox=bbox)
             if output is not None:
                 break
@@ -121,8 +175,10 @@ class Nominatim:
             self.save_cache()
         return output
 
-    def _nominatim_search(self, timeout: int = 30, **extra: str) -> list[dict[str, Any]]:
-        params = {"format": "jsonv2", "limit": "5", **extra}
+    def _nominatim_search(
+        self, timeout: int = 30, limit: str = "5", **extra: str
+    ) -> list[dict[str, Any]]:
+        params = {"format": "jsonv2", "limit": limit, **extra}
         try:
             response = requests.get(self.url, params=params, timeout=timeout, headers=DEFAULT_HEADERS)
             response.raise_for_status()
@@ -933,7 +989,11 @@ class OverpassServices:
         cache_dir = Path(protocol["cache_path"])
         overpass_cfg = protocol["overpass"]
         self.converter = OverpassXMLConverter(overpass_cfg["convert_url"], cache_dir)
-        self.nominatim = Nominatim(overpass_cfg["nominatim_url"], cache_dir)
+        self.nominatim = Nominatim(
+            overpass_cfg["nominatim_url"],
+            cache_dir,
+            place_resolution=dict(protocol.get("place_resolution") or {}),
+        )
         self.overpass = Overpass(overpass_cfg["interpreter_url"], cache_dir)
         self.timeout = int(overpass_cfg.get("timeout_seconds", 60))
         self.pred_timeout = int(overpass_cfg.get("pred_timeout_seconds", self.timeout))

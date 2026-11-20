@@ -482,7 +482,54 @@ def _reject_reason(query: str) -> str | None:
     return None
 
 
-def formalize_query(query: str) -> FormalizeResult:
+_DUAL_LOCATION_RE = re.compile(
+    r"(\(\s*(?:around|area|bbox)\b[^)]*\))\s*(\(\s*(?:around|area|bbox)\b[^)]*\))",
+    re.I,
+)
+
+
+def _location_kind(filter_text: str) -> str:
+    t = (filter_text or "").lstrip("( \t").lower()
+    if t.startswith("around"):
+        return "around"
+    if t.startswith("area"):
+        return "area"
+    if t.startswith("bbox"):
+        return "bbox"
+    return "other"
+
+
+def _strip_dual_location_filters(
+    query: str, ops: list[str], *, prefer: str
+) -> str:
+    """Remove illegal back-to-back location filters; keep one per ``prefer`` policy."""
+    prefer = (prefer or "around").strip().lower()
+
+    def _choose(a: str, b: str) -> str:
+        if prefer == "first":
+            return a
+        ka, kb = _location_kind(a), _location_kind(b)
+        if prefer in (ka, kb):
+            return a if ka == prefer else b
+        return a
+
+    q = query
+    n = 0
+    while True:
+        m = _DUAL_LOCATION_RE.search(q)
+        if not m:
+            break
+        keep = _choose(m.group(1), m.group(2))
+        q = q[: m.start()] + keep + q[m.end() :]
+        n += 1
+        if n > 64:
+            break
+    if n:
+        ops.append(f"strip_dual_location:{n}:{prefer}")
+    return q
+
+
+def formalize_query(query: str, cfg: dict[str, Any] | None = None) -> FormalizeResult:
     ops: list[str] = []
     original = query or ""
     q = extract_query(original)
@@ -505,6 +552,14 @@ def formalize_query(query: str) -> FormalizeResult:
     q = _normalize_out_variants(q, ops)
     q = _dedupe_union_arms(q, ops)
     q = _strip_absurd_around(q, ops)
+
+    formalize_block = dict((cfg or {}).get("formalize") or {})
+    dual = dict(formalize_block.get("dual_location_filters") or {})
+    if dual.get("enabled", True):
+        q = _strip_dual_location_filters(
+            q, ops, prefer=str(dual.get("prefer") or "around")
+        )
+
     q = _inject_bbox(q, ops)
 
     for open_ch, close_ch, label in (("[", "]", "brackets"), ("(", ")", "parens")):
@@ -530,14 +585,16 @@ def formalize_query(query: str) -> FormalizeResult:
     return FormalizeResult(query=q, ops=ops, changed=changed)
 
 
-def formalize_record(row: dict[str, Any]) -> dict[str, Any]:
+def formalize_record(
+    row: dict[str, Any], cfg: dict[str, Any] | None = None
+) -> dict[str, Any]:
     out = dict(row)
     raw_pred = row.get("pred_query") or ""
     if not str(raw_pred).strip() and row.get("raw_output"):
         raw_pred = extract_query(str(row["raw_output"]))
         out["pred_query_extracted"] = raw_pred
 
-    result = formalize_query(str(raw_pred))
+    result = formalize_query(str(raw_pred), cfg=cfg)
     out["pred_query_raw"] = raw_pred
     out["pred_query"] = result.query
     out["formalize_ops"] = result.ops

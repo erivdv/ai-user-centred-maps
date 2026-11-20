@@ -2,7 +2,7 @@ cache/
 .venv/
 **/__pycache__/
 *.pyc
-docs/
+docs/*
 .env
 .env.*
 viz/vendor/
@@ -10,6 +10,7 @@ logs/
 checkpoints/
 third_party/
 data/sft/*.jsonl
-# local MapLibre assets (download with scripts/fetch_basemap_assets.sh)
+archive/test_holdout/
+archive/ungated_mcp/
 viz/fonts/
 viz/sprites/

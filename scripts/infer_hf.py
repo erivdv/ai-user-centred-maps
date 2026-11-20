@@ -140,7 +140,9 @@ def main() -> None:
     model.eval()
 
     for i, ex in enumerate(todo, start=1):
-        user_text = build_prompt_for_example(ex, cfg, method=args.method)
+        user_text = build_prompt_for_example(
+            ex, cfg, method=args.method, model=args.model_name
+        )
         prompt = _build_chat_prompt(tokenizer, user_text)
         t0 = time.perf_counter()
         inputs = tokenizer(prompt, return_tensors="pt")

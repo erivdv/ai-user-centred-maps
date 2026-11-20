@@ -356,7 +356,7 @@ class VizHandler(BaseHTTPRequestHandler):
             # Uses RAG (+ MCP refine when method is rag_mcp*) via RuntimeManager
             pred = mgr.generate_example(example, method=method)
             extracted = pred.pred_query or extract_query(pred.raw_output) or ""
-            formalized = formalize_query(extracted)
+            formalized = formalize_query(extracted, cfg=self.cfg)
             query = (formalized.query or extracted or "").strip()
             return self._json(
                 200,
@@ -404,7 +404,11 @@ def run_viz_server(
             file=sys.stderr,
         )
 
-    nominatim = Nominatim(cfg["overpass"]["nominatim_url"], Path(cfg["cache_path"]))
+    nominatim = Nominatim(
+        cfg["overpass"]["nominatim_url"],
+        Path(cfg["cache_path"]),
+        place_resolution=dict(cfg.get("place_resolution") or {}),
+    )
     runtime_mod.MANAGER = RuntimeManager(cfg)
 
     VizHandler.cfg = cfg

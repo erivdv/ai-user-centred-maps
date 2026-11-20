@@ -7,7 +7,12 @@ from typing import Any
 
 from .data import Example
 from .infer import Ollama, Prediction, detect_inference_gpu, extract_query
-from .mcp_bridge import collect_mcp_feedback, mcp_status
+from .mcp_bridge import (
+    accept_mcp_refined,
+    collect_mcp_feedback,
+    mcp_status,
+    should_skip_mcp_refine,
+)
 from .methods import build_prompt_for_example, method_cfg
 
 
@@ -30,17 +35,19 @@ def predict_with_mcp(
     method: str,
     gpu: str | None = None,
 ) -> Prediction:
-    """Draft (zero-shot for ``mcp``, RAG for ``rag_mcp*``), then MCP refine."""
     mc = method_cfg(cfg, method)
     max_rounds = int(mc.get("max_rounds", 1))  # 1 = one refine after draft
     status = mcp_status(cfg)
     mcp_ok = bool(status["tagging_schema_ok"] or status["osm_mcp_ok"])
 
     t0 = time.perf_counter()
-    draft_prompt = build_prompt_for_example(example, cfg, method=method)
+    draft_prompt = build_prompt_for_example(
+        example, cfg, method=method, model=model
+    )
     draft = ollama.generate(model, draft_prompt, cfg)
     raw_parts = [draft.content or ""]
-    query = extract_query(draft.content) or (draft.content or "").strip()
+    draft_query = extract_query(draft.content) or (draft.content or "").strip()
+    query = draft_query
 
     # If MCP is off: keep the draft only (zero-shot or RAG depending on method).
     if not mcp_ok:
@@ -51,6 +58,15 @@ def predict_with_mcp(
     else:
         for _ in range(max(0, max_rounds)):
             feedback = collect_mcp_feedback(query, cfg)
+            skip_reason = should_skip_mcp_refine(query, feedback, cfg)
+            if skip_reason:
+                raw_parts.append(
+                    "---MCP_SKIP_REFINE---\n"
+                    f"reason={skip_reason}\n"
+                    f"---MCP_FEEDBACK---\n{feedback}"
+                )
+                break
+
             refine = ollama.generate(
                 model,
                 _refine_prompt(cfg, example.nl, query, feedback),
@@ -59,8 +75,17 @@ def predict_with_mcp(
             raw_parts.append("---MCP_REFINE---\n" + (refine.content or ""))
             raw_parts.append("---MCP_FEEDBACK---\n" + feedback)
             new_q = extract_query(refine.content) or (refine.content or "").strip()
-            if new_q:
+            if not new_q:
+                raw_parts.append("---MCP_REJECT---\nreason=empty_refined")
+                break
+
+            ok, reason = accept_mcp_refined(draft_query, new_q, feedback, cfg)
+            raw_parts.append(f"---MCP_ACCEPT---\naccepted={ok} reason={reason}")
+            if ok:
                 query = new_q
+            else:
+                query = draft_query
+                break
 
     elapsed = time.perf_counter() - t0
     return Prediction(
