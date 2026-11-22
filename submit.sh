@@ -64,7 +64,8 @@ if [[ "${1:-}" == "--run" ]]; then
   unset _ollama_lib
   export OLLAMA_LOAD_TIMEOUT=30m
   export INFERENCE_GPU="${SLURM_JOB_PARTITION:-unknown}"
-
+  export OLLAMA_CONTEXT_LENGTH="${OLLAMA_CONTEXT_LENGTH:-8192}"
+  
   unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy || true
   export NO_PROXY="127.0.0.1,localhost,::1"
   export no_proxy="$NO_PROXY"
