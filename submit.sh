@@ -9,6 +9,7 @@
 #   METHOD=rag_few_shot_k15 ./submit.sh # RAG k=15
 #   METHOD=rag_few_shot_k20 ./submit.sh # RAG k=20
 #   METHOD=rag_few_shot_k25 ./submit.sh # RAG k=25 (thesis buffer)
+#   METHOD=rag_few_shot_k30 ./submit.sh # RAG k=30 (ceiling probe)
 #   METHOD=mcp ./submit.sh              # zero-shot draft + MCP (no RAG)
 #   METHOD=rag_mcp ./submit.sh          # RAG k=5 + MCP (needs MCP on node)
 #   METHOD=rag_mcp_k10 ./submit.sh      # RAG k=10 + MCP
@@ -28,9 +29,9 @@ EXPECTED="${EXPECTED:-1000}"
 METHOD="${METHOD:-zero_shot}"
 
 case "$METHOD" in
-  zero_shot|few_shot|rag_few_shot|rag_few_shot_k10|rag_few_shot_k15|rag_few_shot_k20|rag_few_shot_k25|mcp|rag_mcp|rag_mcp_k10|rag_mcp_k20) ;;
+  zero_shot|few_shot|rag_few_shot|rag_few_shot_k10|rag_few_shot_k15|rag_few_shot_k20|rag_few_shot_k25|rag_few_shot_k30|mcp|rag_mcp|rag_mcp_k10|rag_mcp_k20) ;;
   *)
-    echo "ERROR: METHOD must be zero_shot|few_shot|rag_few_shot|rag_few_shot_k{10,15,20,25}|mcp|rag_mcp|rag_mcp_k{10,20} (got: $METHOD)" >&2
+    echo "ERROR: METHOD must be zero_shot|few_shot|rag_few_shot|rag_few_shot_k{10,15,20,25,30}|mcp|rag_mcp|rag_mcp_k{10,20} (got: $METHOD)" >&2
     exit 1
     ;;
 esac
@@ -124,7 +125,7 @@ if [[ "${1:-}" == "--run" ]]; then
 
   # Preload MiniLM once so RAG* methods do not hit the Hub per item
   case "$METHOD" in
-    rag_few_shot|rag_few_shot_k10|rag_few_shot_k15|rag_few_shot_k20|rag_few_shot_k25|rag_mcp|rag_mcp_k10|rag_mcp_k20)
+    rag_few_shot|rag_few_shot_k10|rag_few_shot_k15|rag_few_shot_k20|rag_few_shot_k25|rag_few_shot_k30|rag_mcp|rag_mcp_k10|rag_mcp_k20)
       echo "Preloading sentence-transformers for $METHOD…"
       python - <<'PY' || { echo "ERROR: sBERT preload failed"; exit 1; }
 from sentence_transformers import SentenceTransformer
@@ -249,7 +250,7 @@ for MODEL in "${MODELS[@]}"; do
 
   # RAG / MCP: sBERT + longer prompts (+ MCP refine ≈ 2× LLM calls).
   case "$METHOD" in
-    rag_few_shot|rag_few_shot_k10|rag_few_shot_k15|rag_few_shot_k20|rag_few_shot_k25|rag_mcp|rag_mcp_k10|rag_mcp_k20)
+    rag_few_shot|rag_few_shot_k10|rag_few_shot_k15|rag_few_shot_k20|rag_few_shot_k25|rag_few_shot_k30|rag_mcp|rag_mcp_k10|rag_mcp_k20)
       case "$TIME" in
         16:00:00) TIME=48:00:00; MEM=24G ;;
         24:00:00) TIME=48:00:00 ;;

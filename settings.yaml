@@ -29,6 +29,9 @@ methods:
   rag_few_shot_k25:
     k: 25
     sbert_model: sentence-transformers/all-MiniLM-L6-v2
+  rag_few_shot_k30:
+    k: 30
+    sbert_model: sentence-transformers/all-MiniLM-L6-v2
   mcp:
     # Zero-shot draft + MCP refine (no RAG exemplars)
     max_rounds: 1
@@ -174,6 +177,8 @@ viz:
       label: RAG few shot (k=20)
     - id: rag_few_shot_k25
       label: RAG few shot (k=25)
+    - id: rag_few_shot_k30
+      label: RAG few shot (k=30)
     - id: mcp
       label: MCP (no RAG)
     - id: rag_mcp
