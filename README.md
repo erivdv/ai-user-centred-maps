@@ -39,7 +39,6 @@ export OVERPASS_CONVERT_URL=http://127.0.0.1:18081/api/convert
 export OVERPASS_CACHE_MAX_MB=8192
 ```
 
-Demo (updated OSM): see [MAPLIBRE_DEMO_REPRODUCE.md](docs/MAPLIBRE_DEMO_REPRODUCE.md).  
 MapLibre: `python scripts/maplibre.py --host 127.0.0.1 --port 8765 --no-open-browser`
 
 ## Methods

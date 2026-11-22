@@ -390,14 +390,19 @@ def load_predictions(path: Path) -> list[Prediction]:
 
 
 def build_generation_payload(preds: list[Prediction]) -> dict[str, Any]:
-    rows = [prediction_to_generation(p) for p in sorted(preds, key=lambda p: p.index)]
-    times = [p.inference_seconds for p in preds if p.inference_seconds is not None]
+    # Keep last Prediction per index (resume / double-write can duplicate rows).
+    by_index: dict[int, Prediction] = {}
+    for p in preds:
+        by_index[int(p.index)] = p
+    ordered = [by_index[i] for i in sorted(by_index)]
+    rows = [prediction_to_generation(p) for p in ordered]
+    times = [p.inference_seconds for p in ordered if p.inference_seconds is not None]
     mean = round(float(sum(times) / len(times)), 2) if times else None
-    model = preds[0].model if preds else None
+    model = ordered[0].model if ordered else None
     return {
         "model": model,
         "split": None,
-        "gpu": majority_gpu(preds),
+        "gpu": majority_gpu(ordered),
         "n": len(rows),
         "mean_inference_seconds": mean,
         "rows": rows,

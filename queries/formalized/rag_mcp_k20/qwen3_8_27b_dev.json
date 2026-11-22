@@ -3,22 +3,6 @@
     "index": 0,
     "nl": "castle in Deutschland",
     "gold_query": "[out:json][timeout:180];{{geocodeArea:\"Deutschland\"}}->.searchArea;(node[\"historic\"=\"castle\"](area.searchArea););out;>;out skel qt;",
-    "raw_output": "[out:json][timeout:120];{{geocodeArea:\"Deutschland\"}}->.searchArea;(node[\"historic\"=\"castle\"](area.searchArea);way[\"historic\"=\"castle\"](area.searchArea);relation[\"historic\"=\"castle\"](area.searchArea););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:180];{{geocodeArea:\"Deutschland\"}}->.searchArea;(node[\"historic\"=\"castle\"](area.searchArea);way[\"historic\"=\"castle\"](area.searchArea);relation[\"historic\"=\"castle\"](area.searchArea););out center;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag historic=castle: {\"tag\": \"historic=castle\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T10:51:45.646Z\"}\ngrab tag-stats historic=castle: {\"key\": \"historic\", \"stats\": {\"key\": \"historic\", \"count_all\": 2349984, \"count_all_fraction\": 0.0002, \"users_all\": 0, \"values\": 4164}, \"popular_values\": [{\"value\": \"memorial\", \"count\": 521191, \"fraction\": 0.2218, \"in_wiki\": true, \"description\": \"Small memorials, usually remembering special persons, people who lost th...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T10:51:45.779Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T10:51:45.779Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:180];{{geocodeArea:\"Deutschland\"}}->.searchArea;(node[\"historic\"=\"castle\"](area.searchArea);way[\"historic\"=\"castle\"](area.searchArea);relation[\"historic\"=\"castle\"](area.searchArea););out center;",
-    "bbox": "46.232103,7.461090,46.621147,8.052979",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 23.2984,
-    "pred_query_raw": "[out:json][timeout:180];{{geocodeArea:\"Deutschland\"}}->.searchArea;(node[\"historic\"=\"castle\"](area.searchArea);way[\"historic\"=\"castle\"](area.searchArea);relation[\"historic\"=\"castle\"](area.searchArea););out center;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 0,
-    "nl": "castle in Deutschland",
-    "gold_query": "[out:json][timeout:180];{{geocodeArea:\"Deutschland\"}}->.searchArea;(node[\"historic\"=\"castle\"](area.searchArea););out;>;out skel qt;",
     "raw_output": "[out:json][timeout:120];{{geocodeArea:\"Deutschland\"}}->.searchArea;(node[\"historic\"=\"castle\"](area.searchArea););out;>;out skel qt;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag historic=castle: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag historic=castle: {\"tag\": \"historic=castle\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:36:41.384Z\"}\ngrab tag-stats historic=castle: {\"key\": \"historic\", \"stats\": {\"key\": \"historic\", \"count_all\": 2349984, \"count_all_fraction\": 0.0002, \"users_all\": 0, \"values\": 4164}, \"popular_values\": [{\"value\": \"memorial\", \"count\": 521191, \"fraction\": 0.2218, \"in_wiki\": true, \"description\": \"Small memorials, usually remembering special persons, people who lost th...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:37:11.430Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:37:11.430Z\\\"}\"}",
     "pred_query": "[out:json][timeout:120];{{geocodeArea:\"Deutschland\"}}->.searchArea;(node[\"historic\"=\"castle\"](area.searchArea););out;>;out skel qt;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
@@ -30,22 +14,6 @@
       "noop"
     ],
     "formalize_changed": false
-  },
-  {
-    "index": 1,
-    "nl": "Tram railways in Magnitogorsk which are not located in a railway yard and without spur, siding or crossover tracks",
-    "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Magnitogorsk\"}}->.searchArea;way[\"railway\"=\"tram\"][\"service\"!=\"yard\"][\"service\"!=\"spur\"][\"service\"!=\"siding\"][\"service\"!=\"crossover\"](area.searchArea);out;>;out skel;",
-    "raw_output": "[out:json];{{geocodeArea:\"Magnitogorsk\"}}->.searchArea;way[\"railway\"=\"tram\"][\"service\"!=\"yard\"][\"service\"!=\"spur\"][\"service\"!=\"siding\"][\"service\"!=\"crossover\"](area.searchArea);out skel;\n---MCP_REFINE---\n[out:json];{{geocodeArea:\"Magnitogorsk\"}}->.searchArea;way[\"railway\"=\"tram\"](area.searchArea)->.allTrams;way[\"railway\"=\"tram\"][\"service\"~\"yard|spur|siding|crossover\"](area.searchArea)->.excluded;.allTrams-.excluded;out skel;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag railway=tram: {\"tag\": \"railway=tram\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T10:51:59.382Z\"}\ngrab tag-stats railway=tram: {\"key\": \"railway\", \"stats\": {\"key\": \"railway\", \"count_all\": 8546775, \"count_all_fraction\": 0.0007, \"users_all\": 0, \"values\": 623}, \"popular_values\": [{\"value\": \"rail\", \"count\": 2849876, \"fraction\": 0.3334, \"in_wiki\": true, \"description\": \"Rails of a typical gauge track.\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"value...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T10:52:29.464Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T10:52:29.464Z\\\"}\"}",
-    "pred_query": "[out:json];{{geocodeArea:\"Magnitogorsk\"}}->.searchArea;way[\"railway\"=\"tram\"](area.searchArea)->.allTrams;way[\"railway\"=\"tram\"][\"service\"~\"yard|spur|siding|crossover\"](area.searchArea)->.excluded;.allTrams-.excluded;\nout; >;\nout skel qt;",
-    "bbox": "-2.021408,30.103569,-1.931511,30.212746",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 46.2605,
-    "pred_query_raw": "[out:json];{{geocodeArea:\"Magnitogorsk\"}}->.searchArea;way[\"railway\"=\"tram\"](area.searchArea)->.allTrams;way[\"railway\"=\"tram\"][\"service\"~\"yard|spur|siding|crossover\"](area.searchArea)->.excluded;.allTrams-.excluded;out skel;",
-    "formalize_ops": [
-      "ensure_recurse_out"
-    ],
-    "formalize_changed": true
   },
   {
     "index": 1,
@@ -67,22 +35,6 @@
     "index": 2,
     "nl": "Glass and clothes recycling places in Gironde",
     "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Gironde\"}}->.searchArea;(node[\"amenity\"=\"recycling\"][\"recycling:glass\"!~\".\"][\"recycling:clothes\"!~\".\"](area.searchArea););out center;",
-    "raw_output": "[out:json][timeout:25];{{geocodeArea:\"Gironde\"}}->.searchArea;(node[\"recycling:glass\"][\"recycling:clothes\"](area.searchArea);way[\"recycling:glass\"][\"recycling:clothes\"](area.searchArea);relation[\"recycling:glass\"][\"recycling:clothes\"](area.searchArea););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:25];{{geocodeArea:\"Gironde\"}}->.searchArea;(node[\"amenity\"=\"recycling_centre\"][\"recycling:glass\"=\"yes\"][\"recycling:clothes\"=\"yes\"](area.searchArea);way[\"amenity\"=\"recycling_centre\"][\"recycling:glass\"=\"yes\"][\"recycling:clothes\"=\"yes\"](area.searchArea);relation[\"amenity\"=\"recycling_centre\"][\"recycling:glass\"=\"yes\"][\"recycling:clothes\"=\"yes\"](area.searchArea););out;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[out:json][timeout:25];{{geocodeArea:\"Gironde\"}}->.searchArea;(node[\"amenity\"=\"recycling_centre\"][\"recycling:glass\"=\"yes\"][\"recycling:clothes\"=\"yes\"](area.searchArea);way[\"amenity\"=\"recycling_centre\"][\"recycling:glass\"=\"yes\"][\"recycling:clothes\"=\"yes\"](area.searchArea);relation[\"amenity\"=\"recycling_centre\"][\"recycling:glass\"=\"yes\"][\"recycling:clothes\"=\"yes\"](area.searchArea););out;>;out skel qt;",
-    "bbox": "-2.021408,30.103569,-1.931511,30.212746",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 18.1022,
-    "pred_query_raw": "[out:json][timeout:25];{{geocodeArea:\"Gironde\"}}->.searchArea;(node[\"amenity\"=\"recycling_centre\"][\"recycling:glass\"=\"yes\"][\"recycling:clothes\"=\"yes\"](area.searchArea);way[\"amenity\"=\"recycling_centre\"][\"recycling:glass\"=\"yes\"][\"recycling:clothes\"=\"yes\"](area.searchArea);relation[\"amenity\"=\"recycling_centre\"][\"recycling:glass\"=\"yes\"][\"recycling:clothes\"=\"yes\"](area.searchArea););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 2,
-    "nl": "Glass and clothes recycling places in Gironde",
-    "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Gironde\"}}->.searchArea;(node[\"amenity\"=\"recycling\"][\"recycling:glass\"!~\".\"][\"recycling:clothes\"!~\".\"](area.searchArea););out center;",
     "raw_output": "[out:json][timeout:25];{{geocodeArea:\"Gironde\"}}->.searchArea;(node[\"amenity\"=\"recycling\"][\"recycling:glass\"][\"recycling:clothes\"](area.searchArea);way[\"amenity\"=\"recycling\"][\"recycling:glass\"][\"recycling:clothes\"](area.searchArea);relation[\"amenity\"=\"recycling\"][\"recycling:glass\"][\"recycling:clothes\"](area.searchArea););out;>;out skel qt;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag amenity=recycling: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag amenity=recycling: {\"tag\": \"amenity=recycling\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:37:23.767Z\"}\ngrab tag-stats amenity=recycling: {\"key\": \"amenity\", \"stats\": {\"key\": \"amenity\", \"count_all\": 35416117, \"count_all_fraction\": 0.0029, \"users_all\": 0, \"values\": 9512}, \"popular_values\": [{\"value\": \"parking\", \"count\": 6967473, \"fraction\": 0.1967, \"in_wiki\": true, \"description\": \"A place for parking cars.\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"value\"...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:37:53.808Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:37:53.808Z\\\"}\"}",
     "pred_query": "[out:json][timeout:25];{{geocodeArea:\"Gironde\"}}->.searchArea;(node[\"amenity\"=\"recycling\"][\"recycling:glass\"][\"recycling:clothes\"](area.searchArea);way[\"amenity\"=\"recycling\"][\"recycling:glass\"][\"recycling:clothes\"](area.searchArea);relation[\"amenity\"=\"recycling\"][\"recycling:glass\"][\"recycling:clothes\"](area.searchArea););out;>;out skel qt;",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
@@ -90,22 +42,6 @@
     "gpu": "2080ti",
     "inference_seconds": 36.0072,
     "pred_query_raw": "[out:json][timeout:25];{{geocodeArea:\"Gironde\"}}->.searchArea;(node[\"amenity\"=\"recycling\"][\"recycling:glass\"][\"recycling:clothes\"](area.searchArea);way[\"amenity\"=\"recycling\"][\"recycling:glass\"][\"recycling:clothes\"](area.searchArea);relation[\"amenity\"=\"recycling\"][\"recycling:glass\"][\"recycling:clothes\"](area.searchArea););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 3,
-    "nl": "Nodes and ways that were edited between 2019-02-11T00:00:00Z and 2019-02-11T23:55:59Z by the user with the ID 7725447",
-    "gold_query": "[out:xml][timeout:30];(way(uid:7725447)(changed:\"2019-02-11T00:00:00Z\",\"2019-02-11T23:55:59Z\");node(uid:7725447)(changed:\"2019-02-11T00:00:00Z\",\"2019-02-11T23:55:59Z\"););out meta;>;out meta qt;",
-    "raw_output": "[out:xml][timeout:30];(way(uid:7725447)(changed:\"2019-02-11T00:00:00Z\",\"2019-02-11T23:55:59Z\");node(uid:7725447)(changed:\"2019-02-11T00:00:00Z\",\"2019-02-11T23:55:59Z\"););out meta;>;out meta qt;\n---MCP_REFINE---\n[out:xml][timeout:30];(way(uid:7725447)(changed:\"2019-02-11T00:00:00Z\",\"2019-02-11T23:55:59Z\");node(uid:7725447)(changed:\"2019-02-11T00:00:00Z\",\"2019-02-11T23:55:59Z\"););out meta;>;out meta qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[out:xml][timeout:30];(way(uid:7725447)(changed:\"2019-02-11T00:00:00Z\",\"2019-02-11T23:55:59Z\");node(uid:7725447)(changed:\"2019-02-11T00:00:00Z\",\"2019-02-11T23:55:59Z\"););out meta;>;out meta qt;",
-    "bbox": "35.604556,139.727898,35.651159,139.796047",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 19.9124,
-    "pred_query_raw": "[out:xml][timeout:30];(way(uid:7725447)(changed:\"2019-02-11T00:00:00Z\",\"2019-02-11T23:55:59Z\");node(uid:7725447)(changed:\"2019-02-11T00:00:00Z\",\"2019-02-11T23:55:59Z\"););out meta;>;out meta qt;",
     "formalize_ops": [
       "noop"
     ],
@@ -131,22 +67,6 @@
     "index": 4,
     "nl": "Schools with Gemeindeschlüssel 05166032",
     "gold_query": "[out:csv(::lat,::lon,\"addr:city\",\"addr:street\",\"addr:housenumber\",\"name\")];area[\"de:amtlicher_gemeindeschluessel\"=\"05166032\"]->.suchgebiet;(relation[\"amenity\"=\"school\"](area.suchgebiet);node[\"amenity\"=\"school\"](area.suchgebiet);way[\"amenity\"=\"school\"](area.suchgebiet););out center;",
-    "raw_output": "[out:json][timeout:25];area[\"addr:gemeinde\"=\"05166032\"]->.searchArea;(node[\"amenity\"=\"school\"](area.searchArea);way[\"amenity\"=\"school\"](area.searchArea);relation[\"amenity\"=\"school\"](area.searchArea););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:25];area[\"boundary\"=\"administrative\"][\"admin_level\"=\"9\"][\"ref\"=\"05166032\"]->.searchArea;(node[\"amenity\"=\"school\"](area.searchArea);way[\"amenity\"=\"school\"](area.searchArea);relation[\"amenity\"=\"school\"](area.searchArea););out;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag addr:gemeinde=05166032: {\"tag\": \"addr:gemeinde=05166032\", \"validation\": {\"valid\": false}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T10:53:31.039Z\"}\ngrab validate-tag amenity=school: {\"tag\": \"amenity=school\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T10:53:31.087Z\"}\ngrab tag-stats addr:gemeinde=05166032: {\"key\": \"addr:gemeinde\", \"stats\": {\"key\": \"addr:gemeinde\", \"count_all\": 0, \"count_all_fraction\": 0, \"users_all\": 0, \"values\": 0}, \"popular_values\": [], \"values_count\": 0, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T10:53:31.140Z\"}\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T10:54:01.295Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T10:54:01.295Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:25];area[\"boundary\"=\"administrative\"][\"admin_level\"=\"9\"][\"ref\"=\"05166032\"]->.searchArea;(node[\"amenity\"=\"school\"](area.searchArea);way[\"amenity\"=\"school\"](area.searchArea);relation[\"amenity\"=\"school\"](area.searchArea););out;>;out skel qt;",
-    "bbox": "35.604556,139.727898,35.651159,139.796047",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 63.9506,
-    "pred_query_raw": "[out:json][timeout:25];area[\"boundary\"=\"administrative\"][\"admin_level\"=\"9\"][\"ref\"=\"05166032\"]->.searchArea;(node[\"amenity\"=\"school\"](area.searchArea);way[\"amenity\"=\"school\"](area.searchArea);relation[\"amenity\"=\"school\"](area.searchArea););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 4,
-    "nl": "Schools with Gemeindeschlüssel 05166032",
-    "gold_query": "[out:csv(::lat,::lon,\"addr:city\",\"addr:street\",\"addr:housenumber\",\"name\")];area[\"de:amtlicher_gemeindeschluessel\"=\"05166032\"]->.suchgebiet;(relation[\"amenity\"=\"school\"](area.suchgebiet);node[\"amenity\"=\"school\"](area.suchgebiet);way[\"amenity\"=\"school\"](area.suchgebiet););out center;",
     "raw_output": "Overpass Query:\narea[\"de:amtlicher_gemeindeschluessel\"=\"05166032\"]->.suchgebiet;(node[\"amenity\"=\"school\"](area.suchgebiet);way[\"amenity\"=\"school\"](area.suchgebiet);relation[\"amenity\"=\"school\"](area.suchgebiet););out geom;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag de:amtlicher_gemeindeschluessel=05166032: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag amenity=school: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag de:amtlicher_gemeindeschluessel=05166032: {\"tag\": \"de:amtlicher_gemeindeschluessel=05166032\", \"validation\": {\"valid\": false}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:38:05.513Z\"}\ngrab validate-tag amenity=school: {\"tag\": \"amenity=school\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:38:05.529Z\"}\ngrab tag-stats de:amtlicher_gemeindeschluessel=05166032: {\"key\": \"de:amtlicher_gemeindeschluessel\", \"stats\": {\"key\": \"de:amtlicher_gemeindeschluessel\", \"count_all\": 12194, \"count_all_fraction\": 0, \"users_all\": 0, \"values\": 11481}, \"popular_values\": [{\"value\": \"09376147\", \"count\": 19, \"fraction\": 0.0016, \"in_wiki\": false, \"description\": \"\", \"desclang\": \"\", \"descdir\": \"\"}, ...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:38:35.604Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:38:35.604Z\\\"}\"}",
     "pred_query": "area[\"de:amtlicher_gemeindeschluessel\"=\"05166032\"]->.suchgebiet;(node[\"amenity\"=\"school\"](area.suchgebiet);way[\"amenity\"=\"school\"](area.suchgebiet);relation[\"amenity\"=\"school\"](area.suchgebiet););out geom;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
@@ -154,22 +74,6 @@
     "gpu": "2080ti",
     "inference_seconds": 36.3374,
     "pred_query_raw": "area[\"de:amtlicher_gemeindeschluessel\"=\"05166032\"]->.suchgebiet;(node[\"amenity\"=\"school\"](area.suchgebiet);way[\"amenity\"=\"school\"](area.suchgebiet);relation[\"amenity\"=\"school\"](area.suchgebiet););out geom;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 5,
-    "nl": "Note with no highway, no landuse, no leisure, no natural, no boundary, no route in Arrondissement Dendermonde in Belgium",
-    "gold_query": "[out:json][timeout:60];{{geocodeArea:\"Arrondissement Dendermonde\"}}->.searchArea;(way[\"note\"][\"highway\"!~\".*\"][\"landuse\"!~\".*\"][\"leisure\"!~\".*\"][\"natural\"!~\".*\"][\"boundary\"!~\".*\"][\"route\"!~\".*\"](area.searchArea););out;>;out skel qt;",
-    "raw_output": "[out:json][timeout:25];{{geocodeArea:\"Dendermonde\"}}->.searchArea;(node[\"highway\"!~\".*\"][\"landuse\"!~\".*\"][\"leisure\"!~\".*\"][\"natural\"!~\".*\"][\"boundary\"!~\".*\"][\"route\"!~\".*\"](area.searchArea););out;>;out skel qt;\n---MCP_REFINE---\nOverpass Query:\n[out:json][timeout:25];{{geocodeArea:\"Arrondissement Dendermonde\"}}->.searchArea;node[\"highway\"!~\".*\"][\"landuse\"!~\".*\"][\"leisure\"!~\".*\"][\"natural\"!~\".*\"][\"boundary\"!~\".*\"][\"route\"!~\".*\"](area.searchArea);out;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[out:json][timeout:25];{{geocodeArea:\"Arrondissement Dendermonde\"}}->.searchArea;node[\"highway\"!~\".*\"][\"landuse\"!~\".*\"][\"leisure\"!~\".*\"][\"natural\"!~\".*\"][\"boundary\"!~\".*\"][\"route\"!~\".*\"](area.searchArea);out;>;out skel qt;",
-    "bbox": "46.232103,7.461090,46.621147,8.052979",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 25.3027,
-    "pred_query_raw": "[out:json][timeout:25];{{geocodeArea:\"Arrondissement Dendermonde\"}}->.searchArea;node[\"highway\"!~\".*\"][\"landuse\"!~\".*\"][\"leisure\"!~\".*\"][\"natural\"!~\".*\"][\"boundary\"!~\".*\"][\"route\"!~\".*\"](area.searchArea);out;>;out skel qt;",
     "formalize_ops": [
       "noop"
     ],
@@ -195,22 +99,6 @@
     "index": 6,
     "nl": "Railway stations in Sverige",
     "gold_query": "area[\"name\"=\"Sverige\"]->.boundaryarea;(node[\"railway\"=\"station\"](area.boundaryarea);way[\"railway\"=\"station\"](area.boundaryarea);relation[\"railway\"=\"station\"](area.boundaryarea););out meta;>;out meta qt;",
-    "raw_output": "[out:json][timeout:100];{{geocodeArea:\"Sverige\"}}->.searchArea;(node[\"railway\"=\"station\"](area.searchArea);way[\"railway\"=\"station\"](area.searchArea);relation[\"railway\"=\"station\"](area.searchArea););out qt geom;\n---MCP_REFINE---\n[out:json][timeout:100];area[\"ISO3166-1\"=\"SE\"]->.searchArea;(node[\"railway\"=\"station\"](area.searchArea);way[\"railway\"=\"station\"](area.searchArea);relation[\"railway\"=\"station\"](area.searchArea););out qt geom;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag railway=station: {\"tag\": \"railway=station\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T10:54:52.223Z\"}\ngrab tag-stats railway=station: {\"key\": \"railway\", \"stats\": {\"key\": \"railway\", \"count_all\": 8546775, \"count_all_fraction\": 0.0007, \"users_all\": 0, \"values\": 623}, \"popular_values\": [{\"value\": \"rail\", \"count\": 2849876, \"fraction\": 0.3334, \"in_wiki\": true, \"description\": \"Rails of a typical gauge track.\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"value...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T10:55:22.283Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T10:55:22.283Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:100];area[\"ISO3166-1\"=\"SE\"]->.searchArea;(node[\"railway\"=\"station\"](area.searchArea);way[\"railway\"=\"station\"](area.searchArea);relation[\"railway\"=\"station\"](area.searchArea););out qt geom;",
-    "bbox": "46.232103,7.461090,46.621147,8.052979",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 41.988,
-    "pred_query_raw": "[out:json][timeout:100];area[\"ISO3166-1\"=\"SE\"]->.searchArea;(node[\"railway\"=\"station\"](area.searchArea);way[\"railway\"=\"station\"](area.searchArea);relation[\"railway\"=\"station\"](area.searchArea););out qt geom;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 6,
-    "nl": "Railway stations in Sverige",
-    "gold_query": "area[\"name\"=\"Sverige\"]->.boundaryarea;(node[\"railway\"=\"station\"](area.boundaryarea);way[\"railway\"=\"station\"](area.boundaryarea);relation[\"railway\"=\"station\"](area.boundaryarea););out meta;>;out meta qt;",
     "raw_output": "[out:json][timeout:100];{{geocodeArea:\"Sverige\"}}->.searchArea;(node[\"railway\"=\"station\"](area.searchArea);way[\"railway\"=\"station\"](area.searchArea);relation[\"railway\"=\"station\"](area.searchArea););out qt geom;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag railway=station: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag railway=station: {\"tag\": \"railway=station\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:39:20.284Z\"}\ngrab tag-stats railway=station: {\"key\": \"railway\", \"stats\": {\"key\": \"railway\", \"count_all\": 8546775, \"count_all_fraction\": 0.0007, \"users_all\": 0, \"values\": 623}, \"popular_values\": [{\"value\": \"rail\", \"count\": 2849876, \"fraction\": 0.3334, \"in_wiki\": true, \"description\": \"Rails of a typical gauge track.\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"value...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:39:49.773Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:39:49.773Z\\\"}\"}",
     "pred_query": "[out:json][timeout:100];{{geocodeArea:\"Sverige\"}}->.searchArea;(node[\"railway\"=\"station\"](area.searchArea);way[\"railway\"=\"station\"](area.searchArea);relation[\"railway\"=\"station\"](area.searchArea););out qt geom;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
@@ -222,22 +110,6 @@
       "noop"
     ],
     "formalize_changed": false
-  },
-  {
-    "index": 7,
-    "nl": "surface, amount and lenght of roads that are not for bicycles, pedestrians or service and not under construction in Czerniewicz,Jaraguá do Sul",
-    "gold_query": "[out:csv(\"surface\",\"length\")];{{geocodeArea:\"Czerniewicz,Jaraguá do Sul\"}}->.searchArea;way[\"highway\"][\"highway\"!~\"^(construction|cycleway|footway|path|proposed|service|track)$\"][\"surface\"](area.searchArea);for(t[\"surface\"]){make stat surface=_.val,count=count(ways),length=sum(length());out;}",
-    "raw_output": "[out:csv(\"surface\",\"length\")];{{geocodeArea:\"Czerniewicz,Jaraguá do Sul\"}}->.searchArea;way[\"highway\"][\"highway\"!~\"^(construction|cycleway|footway|path|proposed|service|track)$\"][\"surface\"](area.searchArea);for(t[\"surface\"]){make stat surface=_.val,count=count(ways),length=sum(length());out;}\n---MCP_REFINE---\n[out:csv(\"surface\",\"count\",\"length\")];\n{{geocodeArea:\"Czerniewicz,Jaraguá do Sul\"}}->.searchArea;\nway(area.searchArea)[\"highway\"][\"surface\"][\"highway\"!~\"^(construction|cycleway|footway|path|proposed|service|track)$\"];\nfor(t[\"surface\"]){make stat surface=_.val,count=count(ways),length=sum(length());out;}\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[out:csv(\"surface\",\"count\",\"length\")];\n{{geocodeArea:\"Czerniewicz,Jaraguá do Sul\"}}->.searchArea;\nway(area.searchArea)[\"highway\"][\"surface\"][\"highway\"!~\"^(construction|cycleway|footway|path|proposed|service|track)$\"];\nfor(t[\"surface\"]){make stat surface=_.val,count=count(ways),length=sum(length());out;};",
-    "bbox": "-2.021408,30.103569,-1.931511,30.212746",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 24.2454,
-    "pred_query_raw": "[out:csv(\"surface\",\"count\",\"length\")];\n{{geocodeArea:\"Czerniewicz,Jaraguá do Sul\"}}->.searchArea;\nway(area.searchArea)[\"highway\"][\"surface\"][\"highway\"!~\"^(construction|cycleway|footway|path|proposed|service|track)$\"];\nfor(t[\"surface\"]){make stat surface=_.val,count=count(ways),length=sum(length());out;}",
-    "formalize_ops": [
-      "add_trailing_semicolon"
-    ],
-    "formalize_changed": true
   },
   {
     "index": 7,
@@ -259,22 +131,6 @@
     "index": 8,
     "nl": "Way with the attribute service having a value emergency_access in Quebec",
     "gold_query": "[out:xml][timeout:25];{{geocodeArea:\"Quebec\"}}->.searchArea;(way[\"service\"=\"emergency_access\"](area.searchArea););out meta;>;out meta qt;",
-    "raw_output": "[out:xml][timeout:25];{{geocodeArea:\"Quebec\"}}->.searchArea;(way[\"service\"=\"emergency_access\"](area.searchArea););out meta;>;out meta qt;\n---MCP_REFINE---\n[out:xml][timeout:25];\narea[\"name\"=\"Québec\"][\"boundary\"=\"administrative\"]->.searchArea;\nway[\"service\"=\"emergency_access\"](area.searchArea);\nout meta;\n>;\nout meta qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag service=emergency_access: {\"tag\": \"service=emergency_access\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T10:55:59.817Z\"}\ngrab tag-stats service=emergency_access: {\"key\": \"service\", \"stats\": {\"key\": \"service\", \"count_all\": 31577716, \"count_all_fraction\": 0.0026, \"users_all\": 0, \"values\": 3952}, \"popular_values\": [{\"value\": \"driveway\", \"count\": 19584875, \"fraction\": 0.6202, \"in_wiki\": true, \"description\": \"Specifies that a road is a driveway, typically leading to a residence o...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T10:56:29.904Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T10:56:29.904Z\\\"}\"}",
-    "pred_query": "[out:xml][timeout:25];\narea[\"name\"=\"Québec\"][\"boundary\"=\"administrative\"]->.searchArea;\nway[\"service\"=\"emergency_access\"](area.searchArea);\nout meta;\n>;\nout meta qt;",
-    "bbox": "52.472273,13.404350,52.505199,13.475761",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 47.9031,
-    "pred_query_raw": "[out:xml][timeout:25];\narea[\"name\"=\"Québec\"][\"boundary\"=\"administrative\"]->.searchArea;\nway[\"service\"=\"emergency_access\"](area.searchArea);\nout meta;\n>;\nout meta qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 8,
-    "nl": "Way with the attribute service having a value emergency_access in Quebec",
-    "gold_query": "[out:xml][timeout:25];{{geocodeArea:\"Quebec\"}}->.searchArea;(way[\"service\"=\"emergency_access\"](area.searchArea););out meta;>;out meta qt;",
     "raw_output": "[out:json][timeout:25];{{geocodeArea:\"Quebec\"}}->.searchArea;(way[\"service\"=\"emergency_access\"](area.searchArea););out;>;out skel qt;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag service=emergency_access: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag service=emergency_access: {\"tag\": \"service=emergency_access\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:39:56.817Z\"}\ngrab tag-stats service=emergency_access: {\"key\": \"service\", \"stats\": {\"key\": \"service\", \"count_all\": 31577716, \"count_all_fraction\": 0.0026, \"users_all\": 0, \"values\": 3952}, \"popular_values\": [{\"value\": \"driveway\", \"count\": 19584875, \"fraction\": 0.6202, \"in_wiki\": true, \"description\": \"Specifies that a road is a driveway, typically leading to a residence o...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:39:57.421Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:39:57.421Z\\\"}\"}",
     "pred_query": "[out:json][timeout:25];{{geocodeArea:\"Quebec\"}}->.searchArea;(way[\"service\"=\"emergency_access\"](area.searchArea););out;>;out skel qt;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
@@ -282,22 +138,6 @@
     "gpu": "2080ti",
     "inference_seconds": 4.2273,
     "pred_query_raw": "[out:json][timeout:25];{{geocodeArea:\"Quebec\"}}->.searchArea;(way[\"service\"=\"emergency_access\"](area.searchArea););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 9,
-    "nl": "Office buildings in current view",
-    "gold_query": "[out:json][timeout:25];(node[\"building\"=\"office\"]({{bbox}});way[\"building\"=\"office\"]({{bbox}});relation[\"building\"=\"office\"]({{bbox}}););out;>;out skel qt;",
-    "raw_output": "[out:json][timeout:25];(node[\"building\"=\"office\"]({{bbox}});way[\"building\"=\"office\"]({{bbox}});relation[\"building\"=\"office\"]({{bbox}}););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:25];(node[\"building\"=\"office\"]({{bbox}});way[\"building\"=\"office\"]({{bbox}});relation[\"building\"=\"office\"]({{bbox}}););out;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag building=office: {\"tag\": \"building=office\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T10:56:45.702Z\"}\ngrab tag-stats building=office: {\"key\": \"building\", \"stats\": {\"key\": \"building\", \"count_all\": 714713964, \"count_all_fraction\": 0.0583, \"users_all\": 0, \"values\": 9504}, \"popular_values\": [{\"value\": \"yes\", \"count\": 565422639, \"fraction\": 0.7911, \"in_wiki\": true, \"description\": \"A building of an unspecified type.\", \"desclang\": \"en\", \"descdir\": \"ltr\"}...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T10:56:45.986Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T10:56:45.986Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:25];(node[\"building\"=\"office\"]({{bbox}});way[\"building\"=\"office\"]({{bbox}});relation[\"building\"=\"office\"]({{bbox}}););out;>;out skel qt;",
-    "bbox": "40.755125,-73.986053,40.769687,-73.966141",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 10.2097,
-    "pred_query_raw": "[out:json][timeout:25];(node[\"building\"=\"office\"]({{bbox}});way[\"building\"=\"office\"]({{bbox}});relation[\"building\"=\"office\"]({{bbox}}););out;>;out skel qt;",
     "formalize_ops": [
       "noop"
     ],
@@ -323,22 +163,6 @@
     "index": 10,
     "nl": "Pipeline markers in current view",
     "gold_query": "[out:json][timeout:25];(node[\"pipeline\"=\"marker\"]({{bbox}});way[\"pipeline\"=\"marker\"]({{bbox}});relation[\"pipeline\"=\"marker\"]({{bbox}}););out;>;out skel qt;",
-    "raw_output": "[out:json][timeout:25];(node[\"man_made\"=\"pipeline\"]({{bbox}});way[\"man_made\"=\"pipeline\"]({{bbox}});relation[\"man_made\"=\"pipeline\"]({{bbox}}););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:25];(node[\"man_made\"=\"pipeline\"]({{bbox}});way[\"man_made\"=\"pipeline\"]({{bbox}});relation[\"man_made\"=\"pipeline\"]({{bbox}}););out center;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag man_made=pipeline: {\"tag\": \"man_made=pipeline\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T10:57:01.944Z\"}\ngrab tag-stats man_made=pipeline: {\"key\": \"man_made\", \"stats\": {\"key\": \"man_made\", \"count_all\": 10337547, \"count_all_fraction\": 0.0008, \"users_all\": 0, \"values\": 3747}, \"popular_values\": [{\"value\": \"storage_tank\", \"count\": 899681, \"fraction\": 0.087, \"in_wiki\": true, \"description\": \"A container that holds liquids or compressed gases.\", \"desclang\": \"e...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T10:57:32.258Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T10:57:32.258Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:25];(node[\"man_made\"=\"pipeline\"]({{bbox}});way[\"man_made\"=\"pipeline\"]({{bbox}});relation[\"man_made\"=\"pipeline\"]({{bbox}}););out center;",
-    "bbox": "46.232103,7.461090,46.621147,8.052979",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 50.9558,
-    "pred_query_raw": "[out:json][timeout:25];(node[\"man_made\"=\"pipeline\"]({{bbox}});way[\"man_made\"=\"pipeline\"]({{bbox}});relation[\"man_made\"=\"pipeline\"]({{bbox}}););out center;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 10,
-    "nl": "Pipeline markers in current view",
-    "gold_query": "[out:json][timeout:25];(node[\"pipeline\"=\"marker\"]({{bbox}});way[\"pipeline\"=\"marker\"]({{bbox}});relation[\"pipeline\"=\"marker\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "[out:json][timeout:25];(node[\"man_made\"=\"pipeline_marker\"]({{bbox}});way[\"man_made\"=\"pipeline_marker\"]({{bbox}});relation[\"man_made\"=\"pipeline_marker\"]({{bbox}}););out;>;out skel qt;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag man_made=pipeline_marker: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag man_made=pipeline_marker: {\"tag\": \"man_made=pipeline_marker\", \"validation\": {\"valid\": false, \"suggestion\": \"pipeline\"}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:40:10.643Z\"}\ngrab tag-stats man_made=pipeline_marker: {\"key\": \"man_made\", \"stats\": {\"key\": \"man_made\", \"count_all\": 10337547, \"count_all_fraction\": 0.0008, \"users_all\": 0, \"values\": 3747}, \"popular_values\": [{\"value\": \"storage_tank\", \"count\": 899681, \"fraction\": 0.087, \"in_wiki\": true, \"description\": \"A container that holds liquids or compressed gases.\", \"desclang\": \"e...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:40:11.241Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:40:11.241Z\\\"}\"}",
     "pred_query": "[out:json][timeout:25];(node[\"man_made\"=\"pipeline_marker\"]({{bbox}});way[\"man_made\"=\"pipeline_marker\"]({{bbox}});relation[\"man_made\"=\"pipeline_marker\"]({{bbox}}););out;>;out skel qt;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
@@ -346,22 +170,6 @@
     "gpu": "2080ti",
     "inference_seconds": 9.3878,
     "pred_query_raw": "[out:json][timeout:25];(node[\"man_made\"=\"pipeline_marker\"]({{bbox}});way[\"man_made\"=\"pipeline_marker\"]({{bbox}});relation[\"man_made\"=\"pipeline_marker\"]({{bbox}}););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 11,
-    "nl": "roads in civil parishes in South Somerset",
-    "gold_query": "[out:csv(\"name\";false)][timeout:25];{{geocodeArea:\"South Somerset\"}}->.searchArea;(node[\"designation\"][\"admin_level\"=\"10\"](area.searchArea);way[\"designation\"][\"admin_level\"=\"10\"](area.searchArea);relation[\"designation\"][\"admin_level\"=\"10\"](area.searchArea););out;",
-    "raw_output": "[out:json][timeout:25];{{geocodeArea:\"South Somerset\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"10\"](area.searchArea);)->.parishes;(way[\"highway\"](area.parishes););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:60];{{geocodeArea:\"South Somerset\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"10\"](area.searchArea);)->.parishes;(way[\"highway\"](area.parishes);relation[\"highway\"](area.parishes););out;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag boundary=administrative: {\"tag\": \"boundary=administrative\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T10:57:53.158Z\"}\ngrab validate-tag admin_level=10: {\"tag\": \"admin_level=10\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T10:57:53.229Z\"}\ngrab tag-stats boundary=administrative: {\"key\": \"boundary\", \"stats\": {\"key\": \"boundary\", \"count_all\": 2670590, \"count_all_fraction\": 0.0002, \"users_all\": 0, \"values\": 584}, \"popular_values\": [{\"value\": \"administrative\", \"count\": 2171312, \"fraction\": 0.813, \"in_wiki\": true, \"description\": \"An administrative boundary recognised by governments for administra...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T10:57:53.408Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T10:57:53.408Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:60];{{geocodeArea:\"South Somerset\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"10\"](area.searchArea);)->.parishes;(way[\"highway\"](area.parishes);relation[\"highway\"](area.parishes););out;>;out skel qt;",
-    "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 28.388,
-    "pred_query_raw": "[out:json][timeout:60];{{geocodeArea:\"South Somerset\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"10\"](area.searchArea);)->.parishes;(way[\"highway\"](area.parishes);relation[\"highway\"](area.parishes););out;>;out skel qt;",
     "formalize_ops": [
       "noop"
     ],
@@ -387,22 +195,6 @@
     "index": 12,
     "nl": "Gas stations with bio fuel in Україна",
     "gold_query": "[out:json][timeout:250];{{geocodeArea:\"Україна\"}}->.searchArea;(node[\"amenity\"=\"fuel\"][\"fuel:biogas\"=\"yes\"](area.searchArea);way[\"amenity\"=\"fuel\"][\"fuel:biogas\"=\"yes\"](area.searchArea);relation[\"amenity\"=\"fuel\"][\"fuel:biogas\"=\"yes\"](area.searchArea););out;>;out skel qt;",
-    "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Україна\"}}->.searchArea;(node[\"amenity\"=\"fuel\"][\"fuel:bio\"=\"yes\"](area.searchArea);way[\"amenity\"=\"fuel\"][\"fuel:bio\"=\"yes\"](area.searchArea);relation[\"amenity\"=\"fuel\"][\"fuel:bio\"=\"yes\"](area.searchArea););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:250];{{geocodeArea:\"Україна\"}}->.searchArea;(node[\"amenity\"=\"fuel\"][\"fuel:bio_diesel\"](area.searchArea);way[\"amenity\"=\"fuel\"][\"fuel:bio_diesel\"](area.searchArea);relation[\"amenity\"=\"fuel\"][\"fuel:bio_diesel\"](area.searchArea);node[\"amenity\"=\"fuel\"][\"fuel:biodiesel\"](area.searchArea);way[\"amenity\"=\"fuel\"][\"fuel:biodiesel\"](area.searchArea);relation[\"amenity\"=\"fuel\"][\"fuel:biodiesel\"](area.searchArea);node[\"amenity\"=\"fuel\"][\"fuel:e85\"](area.searchArea);way[\"amenity\"=\"fuel\"][\"fuel:e85\"](area.searchArea);relation[\"amenity\"=\"fuel\"][\"fuel:e85\"](area.searchArea););out;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag amenity=fuel: {\"tag\": \"amenity=fuel\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T10:58:19.644Z\"}\ngrab validate-tag fuel:bio=yes: {\"tag\": \"fuel:bio=yes\", \"validation\": {\"valid\": false}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T10:58:19.672Z\"}\ngrab tag-stats amenity=fuel: {\"key\": \"amenity\", \"stats\": {\"key\": \"amenity\", \"count_all\": 35416117, \"count_all_fraction\": 0.0029, \"users_all\": 0, \"values\": 9512}, \"popular_values\": [{\"value\": \"parking\", \"count\": 6967473, \"fraction\": 0.1967, \"in_wiki\": true, \"description\": \"A place for parking cars.\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"value\"...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T10:58:46.402Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T10:58:46.402Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Україна\"}}->.searchArea;(node[\"amenity\"=\"fuel\"][\"fuel:bio_diesel\"](area.searchArea);way[\"amenity\"=\"fuel\"][\"fuel:bio_diesel\"](area.searchArea);relation[\"amenity\"=\"fuel\"][\"fuel:bio_diesel\"](area.searchArea);node[\"amenity\"=\"fuel\"][\"fuel:biodiesel\"](area.searchArea);way[\"amenity\"=\"fuel\"][\"fuel:biodiesel\"](area.searchArea);relation[\"amenity\"=\"fuel\"][\"fuel:biodiesel\"](area.searchArea);node[\"amenity\"=\"fuel\"][\"fuel:e85\"](area.searchArea);way[\"amenity\"=\"fuel\"][\"fuel:e85\"](area.searchArea);relation[\"amenity\"=\"fuel\"][\"fuel:e85\"](area.searchArea););out;>;out skel qt;",
-    "bbox": "52.472273,13.404350,52.505199,13.475761",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 46.2651,
-    "pred_query_raw": "[out:json][timeout:250];{{geocodeArea:\"Україна\"}}->.searchArea;(node[\"amenity\"=\"fuel\"][\"fuel:bio_diesel\"](area.searchArea);way[\"amenity\"=\"fuel\"][\"fuel:bio_diesel\"](area.searchArea);relation[\"amenity\"=\"fuel\"][\"fuel:bio_diesel\"](area.searchArea);node[\"amenity\"=\"fuel\"][\"fuel:biodiesel\"](area.searchArea);way[\"amenity\"=\"fuel\"][\"fuel:biodiesel\"](area.searchArea);relation[\"amenity\"=\"fuel\"][\"fuel:biodiesel\"](area.searchArea);node[\"amenity\"=\"fuel\"][\"fuel:e85\"](area.searchArea);way[\"amenity\"=\"fuel\"][\"fuel:e85\"](area.searchArea);relation[\"amenity\"=\"fuel\"][\"fuel:e85\"](area.searchArea););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 12,
-    "nl": "Gas stations with bio fuel in Україна",
-    "gold_query": "[out:json][timeout:250];{{geocodeArea:\"Україна\"}}->.searchArea;(node[\"amenity\"=\"fuel\"][\"fuel:biogas\"=\"yes\"](area.searchArea);way[\"amenity\"=\"fuel\"][\"fuel:biogas\"=\"yes\"](area.searchArea);relation[\"amenity\"=\"fuel\"][\"fuel:biogas\"=\"yes\"](area.searchArea););out;>;out skel qt;",
     "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Україна\"}}->.searchArea;(node[\"amenity\"=\"fuel\"][\"fuel:bio\"=\"yes\"](area.searchArea);way[\"amenity\"=\"fuel\"][\"fuel:bio\"=\"yes\"](area.searchArea);relation[\"amenity\"=\"fuel\"][\"fuel:bio\"=\"yes\"](area.searchArea););out;>;out skel qt;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag amenity=fuel: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag fuel:bio=yes: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag amenity=fuel: {\"tag\": \"amenity=fuel\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:40:30.386Z\"}\ngrab validate-tag fuel:bio=yes: {\"tag\": \"fuel:bio=yes\", \"validation\": {\"valid\": false}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:40:30.402Z\"}\ngrab tag-stats amenity=fuel: {\"key\": \"amenity\", \"stats\": {\"key\": \"amenity\", \"count_all\": 35416117, \"count_all_fraction\": 0.0029, \"users_all\": 0, \"values\": 9512}, \"popular_values\": [{\"value\": \"parking\", \"count\": 6967473, \"fraction\": 0.1967, \"in_wiki\": true, \"description\": \"A place for parking cars.\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"value\"...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:40:30.496Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:40:30.496Z\\\"}\"}",
     "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Україна\"}}->.searchArea;(node[\"amenity\"=\"fuel\"][\"fuel:bio\"=\"yes\"](area.searchArea);way[\"amenity\"=\"fuel\"][\"fuel:bio\"=\"yes\"](area.searchArea);relation[\"amenity\"=\"fuel\"][\"fuel:bio\"=\"yes\"](area.searchArea););out;>;out skel qt;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
@@ -414,22 +206,6 @@
       "noop"
     ],
     "formalize_changed": false
-  },
-  {
-    "index": 13,
-    "nl": "Admin level 9 in Budapest",
-    "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Budapest\"}}->.searchArea;(relation[\"admin_level\"=\"9\"](area.searchArea););out geom;",
-    "raw_output": "[out:json][timeout:25];{{geocodeArea:\"Budapest\"}}->.searchArea;(relation[\"admin_level\"=\"9\"](area.searchArea););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:60];\narea[\"name\"=\"Budapest\"][\"admin_level\"~\"4|6\"]->.budapest;\n(\n  relation[\"admin_level\"=\"9\"](area.budapest);\n);\nout body;\n>;\nout skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag admin_level=9: {\"tag\": \"admin_level=9\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T10:59:01.586Z\"}\ngrab tag-stats admin_level=9: {\"key\": \"admin_level\", \"stats\": {\"key\": \"admin_level\", \"count_all\": 2228939, \"count_all_fraction\": 0.0002, \"users_all\": 0, \"values\": 109}, \"popular_values\": [{\"value\": \"8\", \"count\": 755023, \"fraction\": 0.3387, \"in_wiki\": true, \"description\": \"The administrative level \\\"8\\\" as defined in OSM's country-specific defini...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T10:59:31.645Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T10:59:31.645Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:60];\narea[\"name\"=\"Budapest\"][\"admin_level\"~\"4|6\"]->.budapest;\n(\n relation[\"admin_level\"=\"9\"](area.budapest);\n);\nout body;\n>;\nout skel qt;",
-    "bbox": "35.604556,139.727898,35.651159,139.796047",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 45.3391,
-    "pred_query_raw": "[out:json][timeout:60];\narea[\"name\"=\"Budapest\"][\"admin_level\"~\"4|6\"]->.budapest;\n(\n  relation[\"admin_level\"=\"9\"](area.budapest);\n);\nout body;\n>;\nout skel qt;",
-    "formalize_ops": [
-      "normalize_whitespace"
-    ],
-    "formalize_changed": true
   },
   {
     "index": 13,
@@ -451,22 +227,6 @@
     "index": 14,
     "nl": "library in Hamburg",
     "gold_query": "(area[\"name\"=\"Hamburg\"][\"admin_level\"=\"4\"];)->.bndarea;(node[\"amenity\"=\"library\"](area.bndarea);way[\"amenity\"=\"library\"](area.bndarea);relation[\"amenity\"=\"library\"](area.bndarea););out;>;out skel qt;",
-    "raw_output": "(area[\"name\"=\"Hamburg\"][\"admin_level\"=\"4\"];)->.bndarea;(node[\"amenity\"=\"library\"](area.bndarea);way[\"amenity\"=\"library\"](area.bndarea);relation[\"amenity\"=\"library\"](area.bndarea););out;>;out skel qt;\n---MCP_REFINE---\nOverpass Query:\n(area[\"name\"=\"Hamburg\"][\"admin_level\"=\"6\"];)->.bndarea;(node[\"amenity\"=\"library\"](area.bndarea);way[\"amenity\"=\"library\"](area.bndarea);relation[\"amenity\"=\"library\"](area.bndarea););out;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag name=Hamburg: {\"tag\": \"name=Hamburg\", \"validation\": {\"valid\": false, \"suggestion\": \"A\"}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T10:59:47.017Z\"}\ngrab validate-tag admin_level=4: {\"tag\": \"admin_level=4\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T10:59:47.034Z\"}\ngrab validate-tag amenity=library: {\"tag\": \"amenity=library\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T10:59:47.050Z\"}\ngrab tag-stats name=Hamburg: {\"key\": \"name\", \"stats\": {\"key\": \"name\", \"count_all\": 116915276, \"count_all_fraction\": 0.0095, \"users_all\": 0, \"values\": 40527393}, \"popular_values\": [{\"value\": \"Ozon\", \"count\": 59832, \"fraction\": 0.0005, \"in_wiki\": false, \"description\": \"\", \"desclang\": \"\", \"descdir\": \"\"}, {\"value\": \"Hauptstraße\", \"count\": 58892, \"f...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T10:59:47.303Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T10:59:47.303Z\\\"}\"}",
-    "pred_query": "()->.bndarea;(node[\"amenity\"=\"library\"](area.bndarea);way[\"amenity\"=\"library\"](area.bndarea);relation[\"amenity\"=\"library\"](area.bndarea););out;>;out skel qt;",
-    "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 22.893,
-    "pred_query_raw": "(area[\"name\"=\"Hamburg\"][\"admin_level\"=\"6\"];)->.bndarea;(node[\"amenity\"=\"library\"](area.bndarea);way[\"amenity\"=\"library\"](area.bndarea);relation[\"amenity\"=\"library\"](area.bndarea););out;>;out skel qt;",
-    "formalize_ops": [
-      "strip_unused_area_pivot:1"
-    ],
-    "formalize_changed": true
-  },
-  {
-    "index": 14,
-    "nl": "library in Hamburg",
-    "gold_query": "(area[\"name\"=\"Hamburg\"][\"admin_level\"=\"4\"];)->.bndarea;(node[\"amenity\"=\"library\"](area.bndarea);way[\"amenity\"=\"library\"](area.bndarea);relation[\"amenity\"=\"library\"](area.bndarea););out;>;out skel qt;",
     "raw_output": "(area[\"name\"=\"Hamburg\"][\"admin_level\"=\"4\"];)->.bndarea;(node[\"amenity\"=\"library\"](area.bndarea);way[\"amenity\"=\"library\"](area.bndarea);relation[\"amenity\"=\"library\"](area.bndarea););out;>;out skel qt;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag name=Hamburg: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag admin_level=4: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag amenity=library: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag name=Hamburg: {\"tag\": \"name=Hamburg\", \"validation\": {\"valid\": false, \"suggestion\": \"A\"}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:40:39.086Z\"}\ngrab validate-tag admin_level=4: {\"tag\": \"admin_level=4\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:40:39.101Z\"}\ngrab validate-tag amenity=library: {\"tag\": \"amenity=library\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:40:39.117Z\"}\ngrab tag-stats name=Hamburg: {\"key\": \"name\", \"stats\": {\"key\": \"name\", \"count_all\": 116915276, \"count_all_fraction\": 0.0095, \"users_all\": 0, \"values\": 40527393}, \"popular_values\": [{\"value\": \"Ozon\", \"count\": 59832, \"fraction\": 0.0005, \"in_wiki\": false, \"description\": \"\", \"desclang\": \"\", \"descdir\": \"\"}, {\"value\": \"Hauptstraße\", \"count\": 58892, \"f...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:40:39.168Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:40:39.168Z\\\"}\"}",
     "pred_query": "()->.bndarea;(node[\"amenity\"=\"library\"](area.bndarea);way[\"amenity\"=\"library\"](area.bndarea);relation[\"amenity\"=\"library\"](area.bndarea););out;>;out skel qt;",
     "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
@@ -478,22 +238,6 @@
       "strip_unused_area_pivot:1"
     ],
     "formalize_changed": true
-  },
-  {
-    "index": 15,
-    "nl": "Changes made by the user with the ID 9388982 on 2019-08-02 between 00:00:00 and 23:55:59",
-    "gold_query": "[out:xml][timeout:300];(way(uid:9388982)(changed:\"2019-08-02T00:00:00Z\",\"2019-08-02T23:55:59Z\");node(uid:9388982)(changed:\"2019-08-02T00:00:00Z\",\"2019-08-02T23:55:59Z\"););out meta;>;out meta qt;",
-    "raw_output": "[out:xml][timeout:30];(way(uid:9388982)(changed:\"2019-08-02T00:00:00Z\",\"2019-08-02T23:55:59Z\");node(uid:9388982)(changed:\"2019-08-02T00:00:00Z\",\"2019-08-02T23:55:59Z\"););out meta;>;out meta qt;\n---MCP_REFINE---\n[out:xml][timeout:30];(node(uid:9388982)(changed:\"2019-08-02T00:00:00Z\",\"2019-08-02T23:55:59Z\");way(uid:9388982)(changed:\"2019-08-02T00:00:00Z\",\"2019-08-02T23:55:59Z\");relation(uid:9388982)(changed:\"2019-08-02T00:00:00Z\",\"2019-08-02T23:55:59Z\"););out meta;>;out meta qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[out:xml][timeout:30];(node(uid:9388982)(changed:\"2019-08-02T00:00:00Z\",\"2019-08-02T23:55:59Z\");way(uid:9388982)(changed:\"2019-08-02T00:00:00Z\",\"2019-08-02T23:55:59Z\");relation(uid:9388982)(changed:\"2019-08-02T00:00:00Z\",\"2019-08-02T23:55:59Z\"););out meta;>;out meta qt;",
-    "bbox": "52.472273,13.404350,52.505199,13.475761",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 18.2066,
-    "pred_query_raw": "[out:xml][timeout:30];(node(uid:9388982)(changed:\"2019-08-02T00:00:00Z\",\"2019-08-02T23:55:59Z\");way(uid:9388982)(changed:\"2019-08-02T00:00:00Z\",\"2019-08-02T23:55:59Z\");relation(uid:9388982)(changed:\"2019-08-02T00:00:00Z\",\"2019-08-02T23:55:59Z\"););out meta;>;out meta qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
   },
   {
     "index": 15,
@@ -515,22 +259,6 @@
     "index": 16,
     "nl": "Admin level 5 in Maroc",
     "gold_query": "[out:xml][timeout:50];{{geocodeArea:\"Maroc\"}}->.searchArea;(relation[\"admin_level\"=\"5\"](area.searchArea););out;>;out skel qt;",
-    "raw_output": "[out:xml][timeout:500];{{geocodeArea:\"Maroc\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"5\"](area.searchArea););out meta;>;out meta qt;\n---MCP_REFINE---\n[out:xml][timeout:300];{{geocodeArea:\"Maroc\"}}->.searchArea;relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"5\"](area.searchArea);out meta;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag boundary=administrative: {\"tag\": \"boundary=administrative\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:00:28.802Z\"}\ngrab validate-tag admin_level=5: {\"tag\": \"admin_level=5\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:00:28.821Z\"}\ngrab tag-stats boundary=administrative: {\"key\": \"boundary\", \"stats\": {\"key\": \"boundary\", \"count_all\": 2670590, \"count_all_fraction\": 0.0002, \"users_all\": 0, \"values\": 584}, \"popular_values\": [{\"value\": \"administrative\", \"count\": 2171312, \"fraction\": 0.813, \"in_wiki\": true, \"description\": \"An administrative boundary recognised by governments for administra...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:00:58.904Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:00:58.904Z\\\"}\"}",
-    "pred_query": "[out:xml][timeout:300];{{geocodeArea:\"Maroc\"}}->.searchArea;relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"5\"](area.searchArea);\nout; >;\nout skel qt;",
-    "bbox": "31.271508,121.455917,31.552208,121.825333",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 43.6657,
-    "pred_query_raw": "[out:xml][timeout:300];{{geocodeArea:\"Maroc\"}}->.searchArea;relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"5\"](area.searchArea);out meta;",
-    "formalize_ops": [
-      "ensure_recurse_out"
-    ],
-    "formalize_changed": true
-  },
-  {
-    "index": 16,
-    "nl": "Admin level 5 in Maroc",
-    "gold_query": "[out:xml][timeout:50];{{geocodeArea:\"Maroc\"}}->.searchArea;(relation[\"admin_level\"=\"5\"](area.searchArea););out;>;out skel qt;",
     "raw_output": "[out:xml][timeout:500];{{geocodeArea:\"Maroc\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"5\"](area.searchArea););out meta;>;out meta qt;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag boundary=administrative: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag admin_level=5: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag boundary=administrative: {\"tag\": \"boundary=administrative\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:40:50.446Z\"}\ngrab validate-tag admin_level=5: {\"tag\": \"admin_level=5\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:40:50.463Z\"}\ngrab tag-stats boundary=administrative: {\"key\": \"boundary\", \"stats\": {\"key\": \"boundary\", \"count_all\": 2670590, \"count_all_fraction\": 0.0002, \"users_all\": 0, \"values\": 584}, \"popular_values\": [{\"value\": \"administrative\", \"count\": 2171312, \"fraction\": 0.813, \"in_wiki\": true, \"description\": \"An administrative boundary recognised by governments for administra...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:41:20.511Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:41:20.511Z\\\"}\"}",
     "pred_query": "[out:xml][timeout:500];{{geocodeArea:\"Maroc\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"5\"](area.searchArea););out meta;>;out meta qt;",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
@@ -542,22 +270,6 @@
       "noop"
     ],
     "formalize_changed": false
-  },
-  {
-    "index": 17,
-    "nl": "nodes on the London Underground network that were not created by JOSM or Yahoo",
-    "gold_query": "[out:csv(::type,::id,\"railway\",\"public_transport\",\"subway\",\"name\";true;\" || \")][timeout:25];(relation[\"network\"=\"London Underground\"][\"type\"~\"route\"];)->.a;(.a;>>;)->.b;(node.b[~\".\"~\".\"][\"created_by\"!~\"JOSM|Yahoo\"];);out meta;",
-    "raw_output": "[out:json][timeout:25];(node[\"network\"=\"London Underground\"][\"created_by\"!~\"JOSM|Yahoo\"];);out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:25];node[\"operator\"~\"London Underground|TfL\"][\"created_by\"!~\"JOSM|Yahoo\"];out;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag network=London Underground: {\"tag\": \"network=London Underground\", \"validation\": {\"valid\": false}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:01:16.264Z\"}\ngrab tag-stats network=London Underground: {\"key\": \"network\", \"stats\": {\"key\": \"network\", \"count_all\": 3876141, \"count_all_fraction\": 0.0003, \"users_all\": 0, \"values\": 40615}, \"popular_values\": [{\"value\": \"lwn\", \"count\": 216102, \"fraction\": 0.0558, \"in_wiki\": true, \"description\": \"Specifies a hiking route as a local route.\", \"desclang\": \"en\", \"descdir\": \"ltr...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:01:16.403Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:01:16.403Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:25];node[\"operator\"~\"London Underground|TfL\"][\"created_by\"!~\"JOSM|Yahoo\"]({{bbox}});out;",
-    "bbox": "52.472273,13.404350,52.505199,13.475761",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 23.9821,
-    "pred_query_raw": "[out:json][timeout:25];node[\"operator\"~\"London Underground|TfL\"][\"created_by\"!~\"JOSM|Yahoo\"];out;",
-    "formalize_ops": [
-      "inject_bbox:1"
-    ],
-    "formalize_changed": true
   },
   {
     "index": 17,
@@ -580,22 +292,6 @@
     "index": 18,
     "nl": "Admin level 6 in algeria",
     "gold_query": "[out:csv(::id,\"name\",\"name:ar\",\"name:fr\",::count;true;\",\")];{{geocodeArea:\"algeria\"}}->.searchArea;(relation[\"admin_level\"=\"6\"](area.searchArea););out meta;>;out count;",
-    "raw_output": "[out:json][timeout:625];{{geocodeArea:\"algeria\"}}->.searchArea;(relation[\"admin_level\"=\"6\"](area.searchArea););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:600];area[\"name\"=\"Algeria\"][\"admin_level\"=\"2\"]->.algeria;relation[\"admin_level\"=\"6\"](area.algeria);out body;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag admin_level=6: {\"tag\": \"admin_level=6\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:01:36.877Z\"}\ngrab tag-stats admin_level=6: {\"key\": \"admin_level\", \"stats\": {\"key\": \"admin_level\", \"count_all\": 2228939, \"count_all_fraction\": 0.0002, \"users_all\": 0, \"values\": 109}, \"popular_values\": [{\"value\": \"8\", \"count\": 755023, \"fraction\": 0.3387, \"in_wiki\": true, \"description\": \"The administrative level \\\"8\\\" as defined in OSM's country-specific defini...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:02:02.748Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:02:02.748Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:600];area[\"name\"=\"Algeria\"][\"admin_level\"=\"2\"]->.algeria;relation[\"admin_level\"=\"6\"](area.algeria);out body;>;out skel qt;",
-    "bbox": "31.271508,121.455917,31.552208,121.825333",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 41.7952,
-    "pred_query_raw": "[out:json][timeout:600];area[\"name\"=\"Algeria\"][\"admin_level\"=\"2\"]->.algeria;relation[\"admin_level\"=\"6\"](area.algeria);out body;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 18,
-    "nl": "Admin level 6 in algeria",
-    "gold_query": "[out:csv(::id,\"name\",\"name:ar\",\"name:fr\",::count;true;\",\")];{{geocodeArea:\"algeria\"}}->.searchArea;(relation[\"admin_level\"=\"6\"](area.searchArea););out meta;>;out count;",
     "raw_output": "[out:json][timeout:500];{{geocodeArea:\"algeria\"}}->.searchArea;(relation[\"admin_level\"=\"6\"](area.searchArea););out ids;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag admin_level=6: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag admin_level=6: {\"tag\": \"admin_level=6\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:41:35.792Z\"}\ngrab tag-stats admin_level=6: {\"key\": \"admin_level\", \"stats\": {\"key\": \"admin_level\", \"count_all\": 2228939, \"count_all_fraction\": 0.0002, \"users_all\": 0, \"values\": 109}, \"popular_values\": [{\"value\": \"8\", \"count\": 755023, \"fraction\": 0.3387, \"in_wiki\": true, \"description\": \"The administrative level \\\"8\\\" as defined in OSM's country-specific defini...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:41:35.850Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:41:35.850Z\\\"}\"}",
     "pred_query": "[out:json][timeout:500];{{geocodeArea:\"algeria\"}}->.searchArea;(relation[\"admin_level\"=\"6\"](area.searchArea););\nout; >;\nout skel qt;",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
@@ -612,22 +308,6 @@
     "index": 19,
     "nl": "Places in the Netherlands with a name like \"Bel Company\"",
     "gold_query": "[out:json][timeout:60];{{geocodeArea:\"Netherlands\"}}->.searchArea;(node[\"name\"~\"Belcompany\"](area.searchArea);node[\"name\"~\"Bel company\"](area.searchArea);node[\"name\"~\"Bel Company\"](area.searchArea);node[\"name\"~\"bel company\"](area.searchArea);node[\"name\"~\"belcompany\"](area.searchArea););out;>;out skel qt;",
-    "raw_output": "[out:json][timeout:60];{{geocodeArea:\"Netherlands\"}}->.searchArea;(node[\"name\"~\"Bel Company\"](area.searchArea);way[\"name\"~\"Bel Company\"](area.searchArea););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:60];\narea[\"name\"=\"Netherlands\"]->.searchArea;\n(\n  node[\"name\"~\"Bel Company\"](area.searchArea);\n  way[\"name\"~\"Bel Company\"](area.searchArea);\n  relation[\"name\"~\"Bel Company\"](area.searchArea);\n);\nout;\n>;\nout skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[out:json][timeout:60];\narea[\"name\"=\"Netherlands\"]->.searchArea;\n(\n node[\"name\"~\"Bel Company\"](area.searchArea);\n way[\"name\"~\"Bel Company\"](area.searchArea);\n relation[\"name\"~\"Bel Company\"](area.searchArea);\n);\nout;\n>;\nout skel qt;",
-    "bbox": "46.232103,7.461090,46.621147,8.052979",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 13.775,
-    "pred_query_raw": "[out:json][timeout:60];\narea[\"name\"=\"Netherlands\"]->.searchArea;\n(\n  node[\"name\"~\"Bel Company\"](area.searchArea);\n  way[\"name\"~\"Bel Company\"](area.searchArea);\n  relation[\"name\"~\"Bel Company\"](area.searchArea);\n);\nout;\n>;\nout skel qt;",
-    "formalize_ops": [
-      "normalize_whitespace"
-    ],
-    "formalize_changed": true
-  },
-  {
-    "index": 19,
-    "nl": "Places in the Netherlands with a name like \"Bel Company\"",
-    "gold_query": "[out:json][timeout:60];{{geocodeArea:\"Netherlands\"}}->.searchArea;(node[\"name\"~\"Belcompany\"](area.searchArea);node[\"name\"~\"Bel company\"](area.searchArea);node[\"name\"~\"Bel Company\"](area.searchArea);node[\"name\"~\"bel company\"](area.searchArea);node[\"name\"~\"belcompany\"](area.searchArea););out;>;out skel qt;",
     "raw_output": "[out:json][timeout:60];{{geocodeArea:\"Netherlands\"}}->.searchArea;(node[\"name\"~\"Bel Company\"](area.searchArea);way[\"name\"~\"Bel Company\"](area.searchArea);relation[\"name\"~\"Bel Company\"](area.searchArea););out;>;out skel qt;\n---MCP_SKIP_REFINE---\nreason=no_extractable_tags\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
     "pred_query": "[out:json][timeout:60];{{geocodeArea:\"Netherlands\"}}->.searchArea;(node[\"name\"~\"Bel Company\"](area.searchArea);way[\"name\"~\"Bel Company\"](area.searchArea);relation[\"name\"~\"Bel Company\"](area.searchArea););out;>;out skel qt;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
@@ -635,22 +315,6 @@
     "gpu": "2080ti",
     "inference_seconds": 5.4487,
     "pred_query_raw": "[out:json][timeout:60];{{geocodeArea:\"Netherlands\"}}->.searchArea;(node[\"name\"~\"Bel Company\"](area.searchArea);way[\"name\"~\"Bel Company\"](area.searchArea);relation[\"name\"~\"Bel Company\"](area.searchArea););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 20,
-    "nl": "ways with the ids 613126639,613126640,613126642,613126643,613126644,613126645,613126647,613126648,613126649,613126650,613126652,613126654,613126655,613126656,613126657,613126658,613126659,613126660,613126661,613126662",
-    "gold_query": "[out:xml];way(id:613126639,613126640,613126642,613126643,613126644,613126645,613126647,613126648,613126649,613126650,613126652,613126654,613126655,613126656,613126657,613126658,613126659,613126660,613126661,613126662);out meta;>;out meta;",
-    "raw_output": "[out:xml];way(id:613126639,613126640,613126642,613126643,613126644,613126645,613126647,613126648,613126649,613126650,613126652,613126654,613126655,613126656,613126657,613126658,613126659,613126660,613126661,613126662);out meta;>;out meta;\n---MCP_REFINE---\nOverpass Query:\n[out:xml];way(id:613126639,613126640,613126642,613126643,613126644,613126645,613126647,613126648,613126649,613126650,613126652,613126654,613126655,613126656,613126657,613126658,613126659,613126660,613126661,613126662);out meta;>;out meta;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[out:xml];way(id:613126639,613126640,613126642,613126643,613126644,613126645,613126647,613126648,613126649,613126650,613126652,613126654,613126655,613126656,613126657,613126658,613126659,613126660,613126661,613126662);out meta;>;out meta;",
-    "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 17.2564,
-    "pred_query_raw": "[out:xml];way(id:613126639,613126640,613126642,613126643,613126644,613126645,613126647,613126648,613126649,613126650,613126652,613126654,613126655,613126656,613126657,613126658,613126659,613126660,613126661,613126662);out meta;>;out meta;",
     "formalize_ops": [
       "noop"
     ],
@@ -676,22 +340,6 @@
     "index": 21,
     "nl": "a node that is newer than 2018-01-25 in Seignanx canton in France",
     "gold_query": "[out:json][timeout:25];area[\"name\"=\"Seignanx\"]->.searchArea;(node(newer:\"2018-01-25T07:00:00Z\")(area.searchArea););out center;>;out skel qt;",
-    "raw_output": "[timeout:400];{{geocodeArea:\"Seignanx\"}}->.searchArea;node(area.searchArea)(newer:\"2018-01-25T07:00:00Z\");out meta;>;out meta qt;\n---MCP_REFINE---\n[timeout:400];{{geocodeArea:\"Seignanx\"}}->.searchArea;node(area.searchArea)(newer:\"2018-01-25T07:00:00Z\");out meta;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[timeout:400];{{geocodeArea:\"Seignanx\"}}->.searchArea;node(area.searchArea)(newer:\"2018-01-25T07:00:00Z\");out meta;",
-    "bbox": "46.232103,7.461090,46.621147,8.052979",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 18.6664,
-    "pred_query_raw": "[timeout:400];{{geocodeArea:\"Seignanx\"}}->.searchArea;node(area.searchArea)(newer:\"2018-01-25T07:00:00Z\");out meta;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 21,
-    "nl": "a node that is newer than 2018-01-25 in Seignanx canton in France",
-    "gold_query": "[out:json][timeout:25];area[\"name\"=\"Seignanx\"]->.searchArea;(node(newer:\"2018-01-25T07:00:00Z\")(area.searchArea););out center;>;out skel qt;",
     "raw_output": "[out:json][timeout:250];{{geocodeArea:\"Seignanx\"}}->.searchArea;(node(newer:\"2018-01-25T00:00:00Z\")(area.searchArea););out meta;>;out skel qt;\n---MCP_SKIP_REFINE---\nreason=no_extractable_tags\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
     "pred_query": "[out:json][timeout:250];{{geocodeArea:\"Seignanx\"}}->.searchArea;(node(newer:\"2018-01-25T00:00:00Z\")(area.searchArea););out meta;>;out skel qt;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
@@ -699,22 +347,6 @@
     "gpu": "2080ti",
     "inference_seconds": 5.9415,
     "pred_query_raw": "[out:json][timeout:250];{{geocodeArea:\"Seignanx\"}}->.searchArea;(node(newer:\"2018-01-25T00:00:00Z\")(area.searchArea););out meta;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 22,
-    "nl": "Ways and nodes with the uid 8610571 changed between 2018-09-05T00:00:00Z and 2018-09-05T23:50:59Z",
-    "gold_query": "[out:xml][timeout:30];(way(uid:8610571)(changed:\"2018-09-05T00:00:00Z\",\"2018-09-05T23:50:59Z\");node(uid:8610571)(changed:\"2018-09-05T00:00:00Z\",\"2018-09-05T23:50:59Z\"););out meta;>;out meta qt;",
-    "raw_output": "[out:xml][timeout:30];(way(uid:8610571)(changed:\"2018-09-05T00:00:00Z\",\"2018-09-05T23:50:59Z\");node(uid:8610571)(changed:\"2018-09-05T00:00:00Z\",\"2018-09-05T23:50:59Z\"););out meta;>;out meta qt;\n---MCP_REFINE---\n[out:xml][timeout:30];(way(uid:8610571)(changed:\"2018-09-05T00:00:00Z\",\"2018-09-05T23:50:59Z\");node(uid:8610571)(changed:\"2018-09-05T00:00:00Z\",\"2018-09-05T23:50:59Z\"););out meta;>;out meta qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[out:xml][timeout:30];(way(uid:8610571)(changed:\"2018-09-05T00:00:00Z\",\"2018-09-05T23:50:59Z\");node(uid:8610571)(changed:\"2018-09-05T00:00:00Z\",\"2018-09-05T23:50:59Z\"););out meta;>;out meta qt;",
-    "bbox": "52.472273,13.404350,52.505199,13.475761",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 14.9927,
-    "pred_query_raw": "[out:xml][timeout:30];(way(uid:8610571)(changed:\"2018-09-05T00:00:00Z\",\"2018-09-05T23:50:59Z\");node(uid:8610571)(changed:\"2018-09-05T00:00:00Z\",\"2018-09-05T23:50:59Z\"););out meta;>;out meta qt;",
     "formalize_ops": [
       "noop"
     ],
@@ -740,22 +372,6 @@
     "index": 23,
     "nl": "microbreweries and breweries as well as Brewpub breweries in the current view",
     "gold_query": "node[\"microbrewery\"=\"yes\"]({{bbox}});out;node[\"brewery\"=\"yes\"]({{bbox}});out;node[\"brewery\"=\"Brewpub\"]({{bbox}});out;node[\"building\"=\"brewery\"]({{bbox}});out;node[\"craft\"=\"brewery\"]({{bbox}});out;",
-    "raw_output": "[out:json][timeout:25];(node[\"amenity\"=\"brewery\"]({{bbox}});way[\"amenity\"=\"brewery\"]({{bbox}});relation[\"amenity\"=\"brewery\"]({{bbox}});node[\"building\"=\"brewery\"]({{bbox}});way[\"building\"=\"brewery\"]({{bbox}});relation[\"building\"=\"brewery\"]({{bbox}});node[\"craft\"=\"brewery\"]({{bbox}});way[\"craft\"=\"brewery\"]({{bbox}});relation[\"craft\"=\"brewery\"]({{bbox}});node[\"industrial\"=\"brewery\"]({{bbox}});way[\"industrial\"=\"brewery\"]({{bbox}});relation[\"industrial\"=\"brewery\"]({{bbox}});node[\"microbrewery\"=\"yes\"]({{bbox}});way[\"microbrewery\"=\"yes\"]({{bbox}});relation[\"microbrewery\"=\"yes\"]({{bbox}});node[\"amenity\"=\"brewpub\"]({{bbox}});way[\"amenity\"=\"brewpub\"]({{bbox}});relation[\"amenity\"=\"brewpub\"]({{bbox}}););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:25];(node[\"craft\"=\"brewery\"]({{bbox}});way[\"craft\"=\"brewery\"]({{bbox}});relation[\"craft\"=\"brewery\"]({{bbox}});node[\"industrial\"=\"brewery\"]({{bbox}});way[\"industrial\"=\"brewery\"]({{bbox}});relation[\"industrial\"=\"brewery\"]({{bbox}});node[\"microbrewery\"=\"yes\"]({{bbox}});way[\"microbrewery\"=\"yes\"]({{bbox}});relation[\"microbrewery\"=\"yes\"]({{bbox}}););out;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag amenity=brewery: {\"tag\": \"amenity=brewery\", \"validation\": {\"valid\": false}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:03:27.515Z\"}\ngrab validate-tag building=brewery: {\"tag\": \"building=brewery\", \"validation\": {\"valid\": false}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:03:27.543Z\"}\ngrab validate-tag craft=brewery: {\"tag\": \"craft=brewery\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:03:27.583Z\"}\ngrab validate-tag industrial=brewery: {\"tag\": \"industrial=brewery\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:03:27.616Z\"}\ngrab validate-tag microbrewery=yes: {\"tag\": \"microbrewery=yes\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:03:27.643Z\"}\ngrab validate-tag amenity=brewpub: {\"tag\": \"amenity=brewpub\", \"validation\": {\"valid\": false, \"suggestion\": \"pub\"}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:03:27.662Z\"}\ngrab tag-stats amenity=brewery: {\"key\": \"amenity\", \"stats\": {\"key\": \"amenity\", \"count_all\": 35416117, \"count_all_fraction\": 0.0029, \"users_all\": 0, \"values\": 9512}, \"popular_values\": [{\"value\": \"parking\", \"count\": 6967473, \"fraction\": 0.1967, \"in_wiki\": true, \"description\": \"A place for parking cars.\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"value\"...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:03:57.708Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:03:57.708Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:25];(node[\"craft\"=\"brewery\"]({{bbox}});way[\"craft\"=\"brewery\"]({{bbox}});relation[\"craft\"=\"brewery\"]({{bbox}});node[\"industrial\"=\"brewery\"]({{bbox}});way[\"industrial\"=\"brewery\"]({{bbox}});relation[\"industrial\"=\"brewery\"]({{bbox}});node[\"microbrewery\"=\"yes\"]({{bbox}});way[\"microbrewery\"=\"yes\"]({{bbox}});relation[\"microbrewery\"=\"yes\"]({{bbox}}););out;>;out skel qt;",
-    "bbox": "52.472273,13.404350,52.505199,13.475761",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 55.2804,
-    "pred_query_raw": "[out:json][timeout:25];(node[\"craft\"=\"brewery\"]({{bbox}});way[\"craft\"=\"brewery\"]({{bbox}});relation[\"craft\"=\"brewery\"]({{bbox}});node[\"industrial\"=\"brewery\"]({{bbox}});way[\"industrial\"=\"brewery\"]({{bbox}});relation[\"industrial\"=\"brewery\"]({{bbox}});node[\"microbrewery\"=\"yes\"]({{bbox}});way[\"microbrewery\"=\"yes\"]({{bbox}});relation[\"microbrewery\"=\"yes\"]({{bbox}}););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 23,
-    "nl": "microbreweries and breweries as well as Brewpub breweries in the current view",
-    "gold_query": "node[\"microbrewery\"=\"yes\"]({{bbox}});out;node[\"brewery\"=\"yes\"]({{bbox}});out;node[\"brewery\"=\"Brewpub\"]({{bbox}});out;node[\"building\"=\"brewery\"]({{bbox}});out;node[\"craft\"=\"brewery\"]({{bbox}});out;",
     "raw_output": "[out:json][timeout:25];(node[\"industrial\"=\"microbrewery\"]({{bbox}});way[\"industrial\"=\"microbrewery\"]({{bbox}});relation[\"industrial\"=\"microbrewery\"]({{bbox}});node[\"microbrewery\"=\"yes\"]({{bbox}});way[\"microbrewery\"=\"yes\"]({{bbox}});relation[\"microbrewery\"=\"yes\"]({{bbox}});node[\"amenity\"=\"brewery\"]({{bbox}});way[\"amenity\"=\"brewery\"]({{bbox}});relation[\"amenity\"=\"brewery\"]({{bbox}});node[\"industrial\"=\"brewery\"]({{bbox}});way[\"industrial\"=\"brewery\"]({{bbox}});relation[\"industrial\"=\"brewery\"]({{bbox}});node[\"amenity\"=\"brewpub\"]({{bbox}});way[\"amenity\"=\"brewpub\"]({{bbox}});relation[\"amenity\"=\"brewpub\"]({{bbox}}););out;>;out skel qt;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag industrial=microbrewery: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag microbrewery=yes: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag amenity=brewery: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag industrial=brewery: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag amenity=brewpub: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag industrial=microbrewery: {\"tag\": \"industrial=microbrewery\", \"validation\": {\"valid\": false, \"suggestion\": \"brewery\"}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:42:14.255Z\"}\ngrab validate-tag microbrewery=yes: {\"tag\": \"microbrewery=yes\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:42:14.275Z\"}\ngrab validate-tag amenity=brewery: {\"tag\": \"amenity=brewery\", \"validation\": {\"valid\": false}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:42:14.291Z\"}\ngrab validate-tag industrial=brewery: {\"tag\": \"industrial=brewery\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:42:14.308Z\"}\ngrab validate-tag amenity=brewpub: {\"tag\": \"amenity=brewpub\", \"validation\": {\"valid\": false, \"suggestion\": \"pub\"}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:42:14.326Z\"}\ngrab tag-stats industrial=microbrewery: {\"key\": \"industrial\", \"stats\": {\"key\": \"industrial\", \"count_all\": 356606, \"count_all_fraction\": 0, \"users_all\": 0, \"values\": 1972}, \"popular_values\": [{\"value\": \"oil\", \"count\": 137187, \"fraction\": 0.3847, \"in_wiki\": true, \"description\": \"Oil industry - includes the global processes of exploration, extraction, refini...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:42:14.983Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:42:14.983Z\\\"}\"}",
     "pred_query": "[out:json][timeout:25];(node[\"industrial\"=\"microbrewery\"]({{bbox}});way[\"industrial\"=\"microbrewery\"]({{bbox}});relation[\"industrial\"=\"microbrewery\"]({{bbox}});node[\"microbrewery\"=\"yes\"]({{bbox}});way[\"microbrewery\"=\"yes\"]({{bbox}});relation[\"microbrewery\"=\"yes\"]({{bbox}});node[\"amenity\"=\"brewery\"]({{bbox}});way[\"amenity\"=\"brewery\"]({{bbox}});relation[\"amenity\"=\"brewery\"]({{bbox}});node[\"industrial\"=\"brewery\"]({{bbox}});way[\"industrial\"=\"brewery\"]({{bbox}});relation[\"industrial\"=\"brewery\"]({{bbox}});node[\"amenity\"=\"brewpub\"]({{bbox}});way[\"amenity\"=\"brewpub\"]({{bbox}});relation[\"amenity\"=\"brewpub\"]({{bbox}}););out;>;out skel qt;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
@@ -772,22 +388,6 @@
     "index": 24,
     "nl": "Way with the attribute usage having a value main in Colorado",
     "gold_query": "[out:xml][timeout:25];{{geocodeArea:\"Colorado\"}}->.searchArea;(way[\"usage\"=\"main\"](area.searchArea););out meta;>;out meta qt;",
-    "raw_output": "[out:xml][timeout:25];{{geocodeArea:\"Colorado\"}}->.searchArea;(way[\"usage\"=\"main\"](area.searchArea););out meta;>;out meta qt;\n---MCP_REFINE---\n[out:json][timeout:25];{{geocodeArea:\"Colorado\"}}->.searchArea;way[\"usage\"=\"main\"](area.searchArea);out;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag usage=main: {\"tag\": \"usage=main\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:04:17.291Z\"}\ngrab tag-stats usage=main: {\"key\": \"usage\", \"stats\": {\"key\": \"usage\", \"count_all\": 2013734, \"count_all_fraction\": 0.0002, \"users_all\": 0, \"values\": 536}, \"popular_values\": [{\"value\": \"main\", \"count\": 1235281, \"fraction\": 0.6134, \"in_wiki\": true, \"description\": \"Specifies that a railway is a main line, presumably heavy traffic, often double tr...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:04:47.359Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:04:47.359Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:25];{{geocodeArea:\"Colorado\"}}->.searchArea;way[\"usage\"=\"main\"](area.searchArea);\nout; >;\nout skel qt;",
-    "bbox": "31.271508,121.455917,31.552208,121.825333",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 41.6061,
-    "pred_query_raw": "[out:json][timeout:25];{{geocodeArea:\"Colorado\"}}->.searchArea;way[\"usage\"=\"main\"](area.searchArea);out;",
-    "formalize_ops": [
-      "ensure_recurse_out"
-    ],
-    "formalize_changed": true
-  },
-  {
-    "index": 24,
-    "nl": "Way with the attribute usage having a value main in Colorado",
-    "gold_query": "[out:xml][timeout:25];{{geocodeArea:\"Colorado\"}}->.searchArea;(way[\"usage\"=\"main\"](area.searchArea););out meta;>;out meta qt;",
     "raw_output": "[out:xml][timeout:25];{{geocodeArea:\"Colorado\"}}->.searchArea;(way[\"usage\"=\"main\"](area.searchArea););out meta;>;out meta qt;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag usage=main: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag usage=main: {\"tag\": \"usage=main\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:42:17.472Z\"}\ngrab tag-stats usage=main: {\"key\": \"usage\", \"stats\": {\"key\": \"usage\", \"count_all\": 2013734, \"count_all_fraction\": 0.0002, \"users_all\": 0, \"values\": 536}, \"popular_values\": [{\"value\": \"main\", \"count\": 1235281, \"fraction\": 0.6134, \"in_wiki\": true, \"description\": \"Specifies that a railway is a main line, presumably heavy traffic, often double tr...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:42:47.504Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:42:47.504Z\\\"}\"}",
     "pred_query": "[out:xml][timeout:25];{{geocodeArea:\"Colorado\"}}->.searchArea;(way[\"usage\"=\"main\"](area.searchArea););out meta;>;out meta qt;",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
@@ -795,22 +395,6 @@
     "gpu": "2080ti",
     "inference_seconds": 32.5124,
     "pred_query_raw": "[out:xml][timeout:25];{{geocodeArea:\"Colorado\"}}->.searchArea;(way[\"usage\"=\"main\"](area.searchArea););out meta;>;out meta qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 25,
-    "nl": "buildings in Split in current view",
-    "gold_query": "[out:csv(::lat,::lon;true;\",\")][timeout:250];area[\"name\"=\"Split\"]->.b;relation[\"name\"=\"Split\"](area.b);map_to_area->.a;(node[\"building\"](area.a)({{bbox}});way[\"building\"](area.a)({{bbox}});relation[\"building\"]({{bbox}}););out center;",
-    "raw_output": "Overpass Query:\n[out:json][timeout:25];(node[\"building\"][\"name\"~\"Split\"]({{bbox}});way[\"building\"][\"name\"~\"Split\"]({{bbox}});relation[\"building\"][\"name\"~\"Split\"]({{bbox}}););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:25];(node[\"building\"]({{bbox}});way[\"building\"]({{bbox}});relation[\"building\"]({{bbox}}););out;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[out:json][timeout:25];(node[\"building\"]({{bbox}});way[\"building\"]({{bbox}});relation[\"building\"]({{bbox}}););out;>;out skel qt;",
-    "bbox": "52.472273,13.404350,52.505199,13.475761",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 12.7987,
-    "pred_query_raw": "[out:json][timeout:25];(node[\"building\"]({{bbox}});way[\"building\"]({{bbox}});relation[\"building\"]({{bbox}}););out;>;out skel qt;",
     "formalize_ops": [
       "noop"
     ],
@@ -836,22 +420,6 @@
     "index": 26,
     "nl": "All Hemes post offices in current view",
     "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"post_office\"][\"operator\"=\"Hermes\"]({{bbox}});way[\"amenity\"=\"post_office\"][\"operator\"=\"Hermes\"]({{bbox}});relation[\"amenity\"=\"post_office\"][\"operator\"=\"Hermes\"]({{bbox}}););out;>;out skel qt;",
-    "raw_output": "[out:json][timeout:25];(node[\"amenity\"=\"post_office\"][\"brand\"=\"Hemes\"]({{bbox}});way[\"amenity\"=\"post_office\"][\"brand\"=\"Hemes\"]({{bbox}});relation[\"amenity\"=\"post_office\"][\"brand\"=\"Hemes\"]({{bbox}}););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:25];(node[\"amenity\"=\"post_office\"][\"operator\"~\"Hemes\",i]({{bbox}});way[\"amenity\"=\"post_office\"][\"operator\"~\"Hemes\",i]({{bbox}});relation[\"amenity\"=\"post_office\"][\"operator\"~\"Hemes\",i]({{bbox}});node[\"amenity\"=\"post_office\"][\"name\"~\"Hemes\",i]({{bbox}});way[\"amenity\"=\"post_office\"][\"name\"~\"Hemes\",i]({{bbox}});relation[\"amenity\"=\"post_office\"][\"name\"~\"Hemes\",i]({{bbox}}););out;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag amenity=post_office: {\"tag\": \"amenity=post_office\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:05:15.215Z\"}\ngrab validate-tag brand=Hemes: {\"tag\": \"brand=Hemes\", \"validation\": {\"valid\": false}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:05:15.248Z\"}\ngrab tag-stats amenity=post_office: {\"key\": \"amenity\", \"stats\": {\"key\": \"amenity\", \"count_all\": 35416117, \"count_all_fraction\": 0.0029, \"users_all\": 0, \"values\": 9512}, \"popular_values\": [{\"value\": \"parking\", \"count\": 6967473, \"fraction\": 0.1967, \"in_wiki\": true, \"description\": \"A place for parking cars.\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"value\"...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:05:44.962Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:05:44.962Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:25];(node[\"amenity\"=\"post_office\"][\"operator\"~\"Hemes\",i]({{bbox}});way[\"amenity\"=\"post_office\"][\"operator\"~\"Hemes\",i]({{bbox}});relation[\"amenity\"=\"post_office\"][\"operator\"~\"Hemes\",i]({{bbox}});node[\"amenity\"=\"post_office\"][\"name\"~\"Hemes\",i]({{bbox}});way[\"amenity\"=\"post_office\"][\"name\"~\"Hemes\",i]({{bbox}});relation[\"amenity\"=\"post_office\"][\"name\"~\"Hemes\",i]({{bbox}}););out;>;out skel qt;",
-    "bbox": "52.472273,13.404350,52.505199,13.475761",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 45.4366,
-    "pred_query_raw": "[out:json][timeout:25];(node[\"amenity\"=\"post_office\"][\"operator\"~\"Hemes\",i]({{bbox}});way[\"amenity\"=\"post_office\"][\"operator\"~\"Hemes\",i]({{bbox}});relation[\"amenity\"=\"post_office\"][\"operator\"~\"Hemes\",i]({{bbox}});node[\"amenity\"=\"post_office\"][\"name\"~\"Hemes\",i]({{bbox}});way[\"amenity\"=\"post_office\"][\"name\"~\"Hemes\",i]({{bbox}});relation[\"amenity\"=\"post_office\"][\"name\"~\"Hemes\",i]({{bbox}}););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 26,
-    "nl": "All Hemes post offices in current view",
-    "gold_query": "[out:json][timeout:25];(node[\"amenity\"=\"post_office\"][\"operator\"=\"Hermes\"]({{bbox}});way[\"amenity\"=\"post_office\"][\"operator\"=\"Hermes\"]({{bbox}});relation[\"amenity\"=\"post_office\"][\"operator\"=\"Hermes\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "[out:json][timeout:25];(node[\"amenity\"=\"post_office\"][\"brand\"~\"^[hH]emes\"]({{bbox}});way[\"amenity\"=\"post_office\"][\"brand\"~\"^[hH]emes\"]({{bbox}});relation[\"amenity\"=\"post_office\"][\"brand\"~\"^[hH]emes\"]({{bbox}}););out;>;out skel qt;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag amenity=post_office: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag amenity=post_office: {\"tag\": \"amenity=post_office\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:43:02.974Z\"}\ngrab tag-stats amenity=post_office: {\"key\": \"amenity\", \"stats\": {\"key\": \"amenity\", \"count_all\": 35416117, \"count_all_fraction\": 0.0029, \"users_all\": 0, \"values\": 9512}, \"popular_values\": [{\"value\": \"parking\", \"count\": 6967473, \"fraction\": 0.1967, \"in_wiki\": true, \"description\": \"A place for parking cars.\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"value\"...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:43:33.026Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:43:33.026Z\\\"}\"}",
     "pred_query": "[out:json][timeout:25];(node[\"amenity\"=\"post_office\"][\"brand\"~\"^[hH]emes\"]({{bbox}});way[\"amenity\"=\"post_office\"][\"brand\"~\"^[hH]emes\"]({{bbox}});relation[\"amenity\"=\"post_office\"][\"brand\"~\"^[hH]emes\"]({{bbox}}););out;>;out skel qt;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
@@ -859,22 +427,6 @@
     "gpu": "2080ti",
     "inference_seconds": 34.795,
     "pred_query_raw": "[out:json][timeout:25];(node[\"amenity\"=\"post_office\"][\"brand\"~\"^[hH]emes\"]({{bbox}});way[\"amenity\"=\"post_office\"][\"brand\"~\"^[hH]emes\"]({{bbox}});relation[\"amenity\"=\"post_office\"][\"brand\"~\"^[hH]emes\"]({{bbox}}););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 27,
-    "nl": "residential, tertiary or unclassified highways in the selected window",
-    "gold_query": "[out:json][timeout:25];(way[\"highway\"=\"residential\"]({{bbox}});node(w);way[\"highway\"=\"tertiary\"]({{bbox}});node(w);way[\"highway\"=\"unclassified\"]({{bbox}});node(w););out;>;out skel qt;",
-    "raw_output": "[out:json][timeout:25];(way[\"highway\"~\"residential|tertiary|unclassified\"]({{bbox}}););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:25];(way[\"highway\"~\"^(residential|tertiary|unclassified)$\"]({{bbox}}););out;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[out:json][timeout:25];(way[\"highway\"~\"^(residential|tertiary|unclassified)$\"]({{bbox}}););out;>;out skel qt;",
-    "bbox": "46.232103,7.461090,46.621147,8.052979",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 10.6104,
-    "pred_query_raw": "[out:json][timeout:25];(way[\"highway\"~\"^(residential|tertiary|unclassified)$\"]({{bbox}}););out;>;out skel qt;",
     "formalize_ops": [
       "noop"
     ],
@@ -900,22 +452,6 @@
     "index": 28,
     "nl": "fuel in Friuli Venezia Giulia",
     "gold_query": "[out:xml][timeout:25];{{geocodeArea:\"Friuli Venezia Giulia\"}}->.searchArea;(node[\"amenity\"=\"fuel\"](area.searchArea);way[\"amenity\"=\"fuel\"](area.searchArea););out skel;>;out skel qt;",
-    "raw_output": "Overpass Query:\n[out:xml][timeout:25];{{geocodeArea:\"Friuli Venezia Giulia\"}}->.searchArea;(node[\"amenity\"=\"fuel\"](area.searchArea);way[\"amenity\"=\"fuel\"](area.searchArea););out center;>;out skel qt;\n---MCP_REFINE---\n[out:xml][timeout:25];{{geocodeArea:\"Friuli Venezia Giulia\"}}->.searchArea;(node[\"amenity\"=\"fuel\"](area.searchArea);way[\"amenity\"=\"fuel\"](area.searchArea));out center;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag amenity=fuel: {\"tag\": \"amenity=fuel\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:06:08.147Z\"}\ngrab tag-stats amenity=fuel: {\"key\": \"amenity\", \"stats\": {\"key\": \"amenity\", \"count_all\": 35416117, \"count_all_fraction\": 0.0029, \"users_all\": 0, \"values\": 9512}, \"popular_values\": [{\"value\": \"parking\", \"count\": 6967473, \"fraction\": 0.1967, \"in_wiki\": true, \"description\": \"A place for parking cars.\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"value\"...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:06:08.749Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:06:08.749Z\\\"}\"}",
-    "pred_query": "[out:xml][timeout:25];{{geocodeArea:\"Friuli Venezia Giulia\"}}->.searchArea;(node[\"amenity\"=\"fuel\"](area.searchArea);way[\"amenity\"=\"fuel\"](area.searchArea));out center;>;out skel qt;",
-    "bbox": "-2.021408,30.103569,-1.931511,30.212746",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 16.5826,
-    "pred_query_raw": "[out:xml][timeout:25];{{geocodeArea:\"Friuli Venezia Giulia\"}}->.searchArea;(node[\"amenity\"=\"fuel\"](area.searchArea);way[\"amenity\"=\"fuel\"](area.searchArea));out center;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 28,
-    "nl": "fuel in Friuli Venezia Giulia",
-    "gold_query": "[out:xml][timeout:25];{{geocodeArea:\"Friuli Venezia Giulia\"}}->.searchArea;(node[\"amenity\"=\"fuel\"](area.searchArea);way[\"amenity\"=\"fuel\"](area.searchArea););out skel;>;out skel qt;",
     "raw_output": "[out:xml][timeout:25];{{geocodeArea:\"Friuli Venezia Giulia\"}}->.searchArea;(node[\"amenity\"=\"fuel\"](area.searchArea);way[\"amenity\"=\"fuel\"](area.searchArea);relation[\"amenity\"=\"fuel\"](area.searchArea););out center;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag amenity=fuel: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag amenity=fuel: {\"tag\": \"amenity=fuel\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:43:43.095Z\"}\ngrab tag-stats amenity=fuel: {\"key\": \"amenity\", \"stats\": {\"key\": \"amenity\", \"count_all\": 35416117, \"count_all_fraction\": 0.0029, \"users_all\": 0, \"values\": 9512}, \"popular_values\": [{\"value\": \"parking\", \"count\": 6967473, \"fraction\": 0.1967, \"in_wiki\": true, \"description\": \"A place for parking cars.\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"value\"...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:44:13.153Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:44:13.153Z\\\"}\"}",
     "pred_query": "[out:xml][timeout:25];{{geocodeArea:\"Friuli Venezia Giulia\"}}->.searchArea;(node[\"amenity\"=\"fuel\"](area.searchArea);way[\"amenity\"=\"fuel\"](area.searchArea);relation[\"amenity\"=\"fuel\"](area.searchArea););out center;",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
@@ -932,22 +468,6 @@
     "index": 29,
     "nl": "Minor power lines in current view",
     "gold_query": "[out:json][timeout:25];(node[\"power\"=\"minor_line\"]({{bbox}});way[\"power\"=\"minor_line\"]({{bbox}});relation[\"power\"=\"minor_line\"]({{bbox}}););out;>;out skel qt;",
-    "raw_output": "[out:json][timeout:25];(node[\"power\"=\"minor_line\"]({{bbox}});way[\"power\"=\"minor_line\"]({{bbox}});relation[\"power\"=\"minor_line\"]({{bbox}}););out;>;out skel qt;\n---MCP_REFINE---\nOverpass Query:\n[out:json][timeout:25];(way[\"power\"=\"line\"]({{bbox}});relation[\"power\"=\"line\"]({{bbox}}););out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag power=minor_line: {\"tag\": \"power=minor_line\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:06:24.974Z\"}\ngrab tag-stats power=minor_line: {\"key\": \"power\", \"stats\": {\"key\": \"power\", \"count_all\": 52398024, \"count_all_fraction\": 0.0043, \"users_all\": 0, \"values\": 748}, \"popular_values\": [{\"value\": \"pole\", \"count\": 21194035, \"fraction\": 0.4045, \"in_wiki\": true, \"description\": \"A single pole supporting power lines, often a wood, steel, or concrete mast desi...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:06:55.047Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:06:55.047Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:25];(way[\"power\"=\"line\"]({{bbox}});relation[\"power\"=\"line\"]({{bbox}}););\nout; >;\nout skel qt;",
-    "bbox": "35.604556,139.727898,35.651159,139.796047",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 49.2511,
-    "pred_query_raw": "[out:json][timeout:25];(way[\"power\"=\"line\"]({{bbox}});relation[\"power\"=\"line\"]({{bbox}}););out skel qt;",
-    "formalize_ops": [
-      "ensure_recurse_out"
-    ],
-    "formalize_changed": true
-  },
-  {
-    "index": 29,
-    "nl": "Minor power lines in current view",
-    "gold_query": "[out:json][timeout:25];(node[\"power\"=\"minor_line\"]({{bbox}});way[\"power\"=\"minor_line\"]({{bbox}});relation[\"power\"=\"minor_line\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "[out:json][timeout:25];(node[\"power\"=\"minor_line\"]({{bbox}});way[\"power\"=\"minor_line\"]({{bbox}});relation[\"power\"=\"minor_line\"]({{bbox}}););out;>;out skel qt;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag power=minor_line: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag power=minor_line: {\"tag\": \"power=minor_line\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:44:17.307Z\"}\ngrab tag-stats power=minor_line: {\"key\": \"power\", \"stats\": {\"key\": \"power\", \"count_all\": 52398024, \"count_all_fraction\": 0.0043, \"users_all\": 0, \"values\": 748}, \"popular_values\": [{\"value\": \"pole\", \"count\": 21194035, \"fraction\": 0.4045, \"in_wiki\": true, \"description\": \"A single pole supporting power lines, often a wood, steel, or concrete mast desi...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:44:17.404Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:44:17.404Z\\\"}\"}",
     "pred_query": "[out:json][timeout:25];(node[\"power\"=\"minor_line\"]({{bbox}});way[\"power\"=\"minor_line\"]({{bbox}});relation[\"power\"=\"minor_line\"]({{bbox}}););out;>;out skel qt;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
@@ -955,22 +475,6 @@
     "gpu": "2080ti",
     "inference_seconds": 4.2468,
     "pred_query_raw": "[out:json][timeout:25];(node[\"power\"=\"minor_line\"]({{bbox}});way[\"power\"=\"minor_line\"]({{bbox}});relation[\"power\"=\"minor_line\"]({{bbox}}););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 30,
-    "nl": "second hand shops in Provence-Alpes-Côte d'Azur in France",
-    "gold_query": "{{geocodeArea:\"Provence-Alpes-Côte d'Azur,France\"}}->.PACA;node[\"shop\"=\"clothes\"](area.PACA)->.fringues;node.fringues[\"second_hand\"];out skel;way[\"shop\"=\"clothes\"](area.PACA)->.fringues;way.fringues[\"second_hand\"];out skel;>;out skel;",
-    "raw_output": "[out:json][timeout:25];{{geocodeArea:\"Provence-Alpes-Côte d'Azur,France\"}}->.searchArea;(node[\"shop\"=\"second_hand\"](area.searchArea);way[\"shop\"=\"second_hand\"](area.searchArea);relation[\"shop\"=\"second_hand\"](area.searchArea););out center;\n---MCP_REFINE---\nOverpass Query:\n[out:json][timeout:60];{{geocodeArea:\"Provence-Alpes-Côte d'Azur,France\"}}->.searchArea;(node[\"shop\"=\"second_hand\"](area.searchArea);way[\"shop\"=\"second_hand\"](area.searchArea);relation[\"shop\"=\"second_hand\"](area.searchArea););out center;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag shop=second_hand: {\"tag\": \"shop=second_hand\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:07:16.036Z\"}\ngrab tag-stats shop=second_hand: {\"key\": \"shop\", \"stats\": {\"key\": \"shop\", \"count_all\": 7307065, \"count_all_fraction\": 0.0006, \"users_all\": 0, \"values\": 11248}, \"popular_values\": [{\"value\": \"convenience\", \"count\": 850149, \"fraction\": 0.1163, \"in_wiki\": true, \"description\": \"A small local shop carrying a variety of everyday products, such as packaged...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:07:42.451Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:07:42.451Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:60];{{geocodeArea:\"Provence-Alpes-Côte d'Azur,France\"}}->.searchArea;(node[\"shop\"=\"second_hand\"](area.searchArea);way[\"shop\"=\"second_hand\"](area.searchArea);relation[\"shop\"=\"second_hand\"](area.searchArea););out center;",
-    "bbox": "52.472273,13.404350,52.505199,13.475761",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 38.4443,
-    "pred_query_raw": "[out:json][timeout:60];{{geocodeArea:\"Provence-Alpes-Côte d'Azur,France\"}}->.searchArea;(node[\"shop\"=\"second_hand\"](area.searchArea);way[\"shop\"=\"second_hand\"](area.searchArea);relation[\"shop\"=\"second_hand\"](area.searchArea););out center;",
     "formalize_ops": [
       "noop"
     ],
@@ -996,22 +500,6 @@
     "index": 31,
     "nl": "Bicycle parking in current view",
     "gold_query": "[out:json];(node[\"amenity\"=\"bicycle_parking\"]({{bbox}});relation[\"amenity\"=\"bicycle_parking\"]({{bbox}});way[\"amenity\"=\"bicycle_parking\"]({{bbox}}););out;>;out skel qt;",
-    "raw_output": "[out:json][timeout:25];(node[\"amenity\"=\"bicycle_parking\"]({{bbox}});way[\"amenity\"=\"bicycle_parking\"]({{bbox}});relation[\"amenity\"=\"bicycle_parking\"]({{bbox}}););out;>;out skel qt;\n---MCP_REFINE---\nOverpass Query:\n[out:json][timeout:25];(node[\"amenity\"=\"bicycle_parking\"]({{bbox}});way[\"amenity\"=\"bicycle_parking\"]({{bbox}});relation[\"amenity\"=\"bicycle_parking\"]({{bbox}}););out body;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag amenity=bicycle_parking: {\"tag\": \"amenity=bicycle_parking\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:07:52.177Z\"}\ngrab tag-stats amenity=bicycle_parking: {\"key\": \"amenity\", \"stats\": {\"key\": \"amenity\", \"count_all\": 35416117, \"count_all_fraction\": 0.0029, \"users_all\": 0, \"values\": 9512}, \"popular_values\": [{\"value\": \"parking\", \"count\": 6967473, \"fraction\": 0.1967, \"in_wiki\": true, \"description\": \"A place for parking cars.\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"value\"...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:07:52.277Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:07:52.277Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:25];(node[\"amenity\"=\"bicycle_parking\"]({{bbox}});way[\"amenity\"=\"bicycle_parking\"]({{bbox}});relation[\"amenity\"=\"bicycle_parking\"]({{bbox}}););out body;>;out skel qt;",
-    "bbox": "52.472273,13.404350,52.505199,13.475761",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 10.6107,
-    "pred_query_raw": "[out:json][timeout:25];(node[\"amenity\"=\"bicycle_parking\"]({{bbox}});way[\"amenity\"=\"bicycle_parking\"]({{bbox}});relation[\"amenity\"=\"bicycle_parking\"]({{bbox}}););out body;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 31,
-    "nl": "Bicycle parking in current view",
-    "gold_query": "[out:json];(node[\"amenity\"=\"bicycle_parking\"]({{bbox}});relation[\"amenity\"=\"bicycle_parking\"]({{bbox}});way[\"amenity\"=\"bicycle_parking\"]({{bbox}}););out;>;out skel qt;",
     "raw_output": "[out:json][timeout:25];(node[\"amenity\"=\"bicycle_parking\"]({{bbox}});way[\"amenity\"=\"bicycle_parking\"]({{bbox}});relation[\"amenity\"=\"bicycle_parking\"]({{bbox}}););out;>;out skel qt;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag amenity=bicycle_parking: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag amenity=bicycle_parking: {\"tag\": \"amenity=bicycle_parking\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:44:56.065Z\"}\ngrab tag-stats amenity=bicycle_parking: {\"key\": \"amenity\", \"stats\": {\"key\": \"amenity\", \"count_all\": 35416117, \"count_all_fraction\": 0.0029, \"users_all\": 0, \"values\": 9512}, \"popular_values\": [{\"value\": \"parking\", \"count\": 6967473, \"fraction\": 0.1967, \"in_wiki\": true, \"description\": \"A place for parking cars.\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"value\"...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:45:26.104Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:45:26.104Z\\\"}\"}",
     "pred_query": "[out:json][timeout:25];(node[\"amenity\"=\"bicycle_parking\"]({{bbox}});way[\"amenity\"=\"bicycle_parking\"]({{bbox}});relation[\"amenity\"=\"bicycle_parking\"]({{bbox}}););out;>;out skel qt;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
@@ -1019,22 +507,6 @@
     "gpu": "2080ti",
     "inference_seconds": 33.6882,
     "pred_query_raw": "[out:json][timeout:25];(node[\"amenity\"=\"bicycle_parking\"]({{bbox}});way[\"amenity\"=\"bicycle_parking\"]({{bbox}});relation[\"amenity\"=\"bicycle_parking\"]({{bbox}}););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 32,
-    "nl": "Administrative boundaries of subdistricts in Chhattisgarh",
-    "gold_query": "[out:xml][timeout:500];{{geocodeArea:\"Chhattisgarh\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"6\"](area.searchArea););out meta;>;out meta qt;",
-    "raw_output": "[out:xml][timeout:500];{{geocodeArea:\"Chhattisgarh\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"6\"](area.searchArea););out meta;>;out meta qt;\n---MCP_REFINE---\n[out:xml][timeout:500];{{geocodeArea:\"Chhattisgarh\"}}->.searchArea;relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"6\"](area.searchArea);out meta;>;out meta qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag boundary=administrative: {\"tag\": \"boundary=administrative\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:08:02.065Z\"}\ngrab validate-tag admin_level=6: {\"tag\": \"admin_level=6\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:08:02.082Z\"}\ngrab tag-stats boundary=administrative: {\"key\": \"boundary\", \"stats\": {\"key\": \"boundary\", \"count_all\": 2670590, \"count_all_fraction\": 0.0002, \"users_all\": 0, \"values\": 584}, \"popular_values\": [{\"value\": \"administrative\", \"count\": 2171312, \"fraction\": 0.813, \"in_wiki\": true, \"description\": \"An administrative boundary recognised by governments for administra...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:08:02.180Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:08:02.180Z\\\"}\"}",
-    "pred_query": "[out:xml][timeout:500];{{geocodeArea:\"Chhattisgarh\"}}->.searchArea;relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"6\"](area.searchArea);out meta;>;out meta qt;",
-    "bbox": "46.232103,7.461090,46.621147,8.052979",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 9.3208,
-    "pred_query_raw": "[out:xml][timeout:500];{{geocodeArea:\"Chhattisgarh\"}}->.searchArea;relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"6\"](area.searchArea);out meta;>;out meta qt;",
     "formalize_ops": [
       "noop"
     ],
@@ -1060,22 +532,6 @@
     "index": 33,
     "nl": "Changes made by the user with the ID 7863709 on 2018-08-01 between 00:00:00 and 23:30:59",
     "gold_query": "[out:xml][timeout:30];(way(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\");node(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\"););out meta;>;out meta qt;",
-    "raw_output": "[out:xml][timeout:600];(way(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\");node(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\"););out meta;>;out meta qt;\n---MCP_REFINE---\n[out:xml][timeout:600];(node(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\");way(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\");relation(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\"););out meta;>;out meta qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[out:xml][timeout:600];(node(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\");way(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\");relation(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\"););out meta;>;out meta qt;",
-    "bbox": "-2.021408,30.103569,-1.931511,30.212746",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 15.4919,
-    "pred_query_raw": "[out:xml][timeout:600];(node(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\");way(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\");relation(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\"););out meta;>;out meta qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 33,
-    "nl": "Changes made by the user with the ID 7863709 on 2018-08-01 between 00:00:00 and 23:30:59",
-    "gold_query": "[out:xml][timeout:30];(way(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\");node(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\"););out meta;>;out meta qt;",
     "raw_output": "[out:xml][timeout:30];(way(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\");node(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\"););out meta;>;out meta qt;\n---MCP_SKIP_REFINE---\nreason=no_extractable_tags\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
     "pred_query": "[out:xml][timeout:30];(way(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\");node(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\"););out meta;>;out meta qt;",
     "bbox": "-2.021408,30.103569,-1.931511,30.212746",
@@ -1083,22 +539,6 @@
     "gpu": "2080ti",
     "inference_seconds": 5.4535,
     "pred_query_raw": "[out:xml][timeout:30];(way(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\");node(uid:7863709)(changed:\"2018-08-01T00:00:00Z\",\"2018-08-01T23:30:59Z\"););out meta;>;out meta qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 34,
-    "nl": "a library with a name in Norway",
-    "gold_query": "[out:json][timeout:225];{{geocodeArea:\"Norway\"}}->.searchArea;(node[\"amenity\"=\"library\"][\"name\"](area.searchArea);way[\"amenity\"=\"library\"][\"name\"](area.searchArea););out;>;out skel qt;",
-    "raw_output": "[out:json][timeout:25];{{geocodeArea:\"Norway\"}}->.searchArea;(node[\"amenity\"=\"library\"][\"name\"](area.searchArea);way[\"amenity\"=\"library\"][\"name\"](area.searchArea);relation[\"amenity\"=\"library\"][\"name\"](area.searchArea););out;>;\n---MCP_REFINE---\n[out:json][timeout:25];{{geocodeArea:\"Norway\"}}->.searchArea;(node[\"amenity\"=\"library\"][\"name\"](area.searchArea);way[\"amenity\"=\"library\"][\"name\"](area.searchArea);relation[\"amenity\"=\"library\"][\"name\"](area.searchArea););out;>;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag amenity=library: {\"tag\": \"amenity=library\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:08:29.352Z\"}\ngrab tag-stats amenity=library: {\"key\": \"amenity\", \"stats\": {\"key\": \"amenity\", \"count_all\": 35416117, \"count_all_fraction\": 0.0029, \"users_all\": 0, \"values\": 9512}, \"popular_values\": [{\"value\": \"parking\", \"count\": 6967473, \"fraction\": 0.1967, \"in_wiki\": true, \"description\": \"A place for parking cars.\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"value\"...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:08:59.115Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:08:59.115Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:25];{{geocodeArea:\"Norway\"}}->.searchArea;(node[\"amenity\"=\"library\"][\"name\"](area.searchArea);way[\"amenity\"=\"library\"][\"name\"](area.searchArea);relation[\"amenity\"=\"library\"][\"name\"](area.searchArea););out;>;",
-    "bbox": "-2.021408,30.103569,-1.931511,30.212746",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 44.9943,
-    "pred_query_raw": "[out:json][timeout:25];{{geocodeArea:\"Norway\"}}->.searchArea;(node[\"amenity\"=\"library\"][\"name\"](area.searchArea);way[\"amenity\"=\"library\"][\"name\"](area.searchArea);relation[\"amenity\"=\"library\"][\"name\"](area.searchArea););out;>;",
     "formalize_ops": [
       "noop"
     ],
@@ -1124,22 +564,6 @@
     "index": 35,
     "nl": "Places with a house number in Karnataka",
     "gold_query": "[out:csv(::count,::count:nodes,::count:ways,::count:relations)][timeout:25];{{geocodeArea:\"Karnataka\"}}->.searchArea;(node[\"addr:housenumber\"](area.searchArea);way[\"addr:housenumber\"](area.searchArea);relation[\"addr:housenumber\"](area.searchArea););out count;",
-    "raw_output": "[out:csv(::count,::count:nodes,::count:ways,::count:relations)][timeout:25];{{geocodeArea:\"Karnataka\"}}->.searchArea;(node[\"addr:housenumber\"](area.searchArea);way[\"addr:housenumber\"](area.searchArea);relation[\"addr:housenumber\"](area.searchArea););out count;\n---MCP_REFINE---\n[out:json][timeout:25];\narea[\"name\"=\"Karnataka\"][\"admin_level\"=\"4\"]->.searchArea;\n(\n  node[\"addr:housenumber\"](area.searchArea);\n  way[\"addr:housenumber\"](area.searchArea);\n  relation[\"addr:housenumber\"](area.searchArea);\n);\nout count;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[out:json][timeout:25];\narea[\"name\"=\"Karnataka\"][\"admin_level\"=\"4\"]->.searchArea;\n(\n node[\"addr:housenumber\"](area.searchArea);\n way[\"addr:housenumber\"](area.searchArea);\n relation[\"addr:housenumber\"](area.searchArea);\n);\nout count;",
-    "bbox": "31.271508,121.455917,31.552208,121.825333",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 16.4842,
-    "pred_query_raw": "[out:json][timeout:25];\narea[\"name\"=\"Karnataka\"][\"admin_level\"=\"4\"]->.searchArea;\n(\n  node[\"addr:housenumber\"](area.searchArea);\n  way[\"addr:housenumber\"](area.searchArea);\n  relation[\"addr:housenumber\"](area.searchArea);\n);\nout count;",
-    "formalize_ops": [
-      "normalize_whitespace"
-    ],
-    "formalize_changed": true
-  },
-  {
-    "index": 35,
-    "nl": "Places with a house number in Karnataka",
-    "gold_query": "[out:csv(::count,::count:nodes,::count:ways,::count:relations)][timeout:25];{{geocodeArea:\"Karnataka\"}}->.searchArea;(node[\"addr:housenumber\"](area.searchArea);way[\"addr:housenumber\"](area.searchArea);relation[\"addr:housenumber\"](area.searchArea););out count;",
     "raw_output": "[out:json][timeout:25];{{geocodeArea:\"Karnataka\"}}->.searchArea;(node[\"addr:housenumber\"](area.searchArea);way[\"addr:housenumber\"](area.searchArea);relation[\"addr:housenumber\"](area.searchArea););out;>;out skel qt;\n---MCP_SKIP_REFINE---\nreason=no_extractable_tags\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
     "pred_query": "[out:json][timeout:25];{{geocodeArea:\"Karnataka\"}}->.searchArea;(node[\"addr:housenumber\"](area.searchArea);way[\"addr:housenumber\"](area.searchArea);relation[\"addr:housenumber\"](area.searchArea););out;>;out skel qt;",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
@@ -1147,22 +571,6 @@
     "gpu": "2080ti",
     "inference_seconds": 6.6389,
     "pred_query_raw": "[out:json][timeout:25];{{geocodeArea:\"Karnataka\"}}->.searchArea;(node[\"addr:housenumber\"](area.searchArea);way[\"addr:housenumber\"](area.searchArea);relation[\"addr:housenumber\"](area.searchArea););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 36,
-    "nl": "major roads 20 meters around coordinates 49.798213, 5.522851",
-    "gold_query": "[out:json];(way[\"highway\"~\"^(primary|secondary|tertiary|motorway|trunk|residential|trunk_link|primary_link|secondary_link|tertiary_link|living_street)$\"](around:20,49.798213,5.522851);>;);out;",
-    "raw_output": "[out:json];way[\"highway\"~\"^(motorway|trunk|primary|secondary)$\"](around:20,49.798213,5.522851);(._;>;);out qt;\n---MCP_REFINE---\n[out:json];(way[\"highway\"=\"motorway\"](around:20,49.798213,5.522851);way[\"highway\"=\"trunk\"](around:20,49.798213,5.522851);way[\"highway\"=\"primary\"](around:20,49.798213,5.522851);way[\"highway\"=\"secondary\"](around:20,49.798213,5.522851););(._;>;);out qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[out:json];(way[\"highway\"=\"motorway\"](around:20,49.798213,5.522851);way[\"highway\"=\"trunk\"](around:20,49.798213,5.522851);way[\"highway\"=\"primary\"](around:20,49.798213,5.522851);way[\"highway\"=\"secondary\"](around:20,49.798213,5.522851););(._;>;);out qt;",
-    "bbox": "40.755125,-73.986053,40.769687,-73.966141",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 14.7463,
-    "pred_query_raw": "[out:json];(way[\"highway\"=\"motorway\"](around:20,49.798213,5.522851);way[\"highway\"=\"trunk\"](around:20,49.798213,5.522851);way[\"highway\"=\"primary\"](around:20,49.798213,5.522851);way[\"highway\"=\"secondary\"](around:20,49.798213,5.522851););(._;>;);out qt;",
     "formalize_ops": [
       "noop"
     ],
@@ -1188,22 +596,6 @@
     "index": 37,
     "nl": "Farms in Brazil whose name starts with \"Sitio \"",
     "gold_query": "[out:json][timeout:900];{{geocodeArea:\"Brasil\"}}->.searchArea;(node[\"place\"=\"farm\"][\"name\"~\"^Sitio \"](area.searchArea);way[\"place\"=\"farm\"][\"name\"~\"^Sitio \"](area.searchArea);relation[\"place\"=\"farm\"][\"name\"~\"^Sitio \"](area.searchArea););out;>;out skel qt;",
-    "raw_output": "[out:xml][timeout:900];{{geocodeArea:\"Brasil\"}}->.searchArea;(node[\"name\"~\"^Sitio \"][\"place\"=\"farm\"](area.searchArea);way[\"name\"~\"^Sitio \"][\"landuse\"=\"farm\"](area.searchArea);relation[\"name\"~\"^Sitio \"][\"landuse\"=\"farm\"](area.searchArea););out meta;>;out meta qt;\n---MCP_REFINE---\n[out:xml][timeout:900];{{geocodeArea:\"Brasil\"}}->.searchArea;(node[\"name\"~\"^Sitio \"][\"place\"=\"farm\"](area.searchArea);way[\"name\"~\"^Sitio \"][\"landuse\"=\"farm\"](area.searchArea);relation[\"name\"~\"^Sitio \"][\"landuse\"=\"farm\"](area.searchArea););out body;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag place=farm: {\"tag\": \"place=farm\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:09:51.574Z\"}\ngrab validate-tag landuse=farm: {\"tag\": \"landuse=farm\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:09:51.620Z\"}\ngrab tag-stats place=farm: {\"key\": \"place\", \"stats\": {\"key\": \"place\", \"count_all\": 9565292, \"count_all_fraction\": 0.0008, \"users_all\": 0, \"values\": 766}, \"popular_values\": [{\"value\": \"hamlet\", \"count\": 2140861, \"fraction\": 0.2238, \"in_wiki\": true, \"description\": \"A smaller rural community, typically with fewer than 100-200 inhabitants, and li...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:10:21.251Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:10:21.251Z\\\"}\"}",
-    "pred_query": "[out:xml][timeout:900];{{geocodeArea:\"Brasil\"}}->.searchArea;(node[\"name\"~\"^Sitio \"][\"place\"=\"farm\"](area.searchArea);way[\"name\"~\"^Sitio \"][\"landuse\"=\"farm\"](area.searchArea);relation[\"name\"~\"^Sitio \"][\"landuse\"=\"farm\"](area.searchArea););\nout; >;\nout skel qt;",
-    "bbox": "46.232103,7.461090,46.621147,8.052979",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 62.6805,
-    "pred_query_raw": "[out:xml][timeout:900];{{geocodeArea:\"Brasil\"}}->.searchArea;(node[\"name\"~\"^Sitio \"][\"place\"=\"farm\"](area.searchArea);way[\"name\"~\"^Sitio \"][\"landuse\"=\"farm\"](area.searchArea);relation[\"name\"~\"^Sitio \"][\"landuse\"=\"farm\"](area.searchArea););out body;",
-    "formalize_ops": [
-      "ensure_recurse_out"
-    ],
-    "formalize_changed": true
-  },
-  {
-    "index": 37,
-    "nl": "Farms in Brazil whose name starts with \"Sitio \"",
-    "gold_query": "[out:json][timeout:900];{{geocodeArea:\"Brasil\"}}->.searchArea;(node[\"place\"=\"farm\"][\"name\"~\"^Sitio \"](area.searchArea);way[\"place\"=\"farm\"][\"name\"~\"^Sitio \"](area.searchArea);relation[\"place\"=\"farm\"][\"name\"~\"^Sitio \"](area.searchArea););out;>;out skel qt;",
     "raw_output": "[out:json][timeout:900];{{geocodeArea:\"Brasil\"}}->.searchArea;(node[\"place\"=\"farm\"][\"name\"~\"^Sitio \"](area.searchArea);way[\"place\"=\"farm\"][\"name\"~\"^Sitio \"](area.searchArea);relation[\"place\"=\"farm\"][\"name\"~\"^Sitio \"](area.searchArea););out;>;out skel qt;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag place=farm: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag place=farm: {\"tag\": \"place=farm\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:46:34.868Z\"}\ngrab tag-stats place=farm: {\"key\": \"place\", \"stats\": {\"key\": \"place\", \"count_all\": 9565292, \"count_all_fraction\": 0.0008, \"users_all\": 0, \"values\": 766}, \"popular_values\": [{\"value\": \"hamlet\", \"count\": 2140861, \"fraction\": 0.2238, \"in_wiki\": true, \"description\": \"A smaller rural community, typically with fewer than 100-200 inhabitants, and li...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:47:02.132Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:47:02.132Z\\\"}\"}",
     "pred_query": "[out:json][timeout:900];{{geocodeArea:\"Brasil\"}}->.searchArea;(node[\"place\"=\"farm\"][\"name\"~\"^Sitio \"](area.searchArea);way[\"place\"=\"farm\"][\"name\"~\"^Sitio \"](area.searchArea);relation[\"place\"=\"farm\"][\"name\"~\"^Sitio \"](area.searchArea););out;>;out skel qt;",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
@@ -1215,22 +607,6 @@
       "noop"
     ],
     "formalize_changed": false
-  },
-  {
-    "index": 38,
-    "nl": "subway entrance in Kharkiv",
-    "gold_query": "[out:json][timeout:25];{{geocodeArea:\"Kharkiv\"}}->.searchArea;(node[\"railway\"=\"subway_entrance\"](area.searchArea););out;>;out skel qt;",
-    "raw_output": "[out:json][timeout:25];{{geocodeArea:\"Kharkiv\"}}->.searchArea;(node[\"railway\"=\"subway_entrance\"](area.searchArea);way[\"railway\"=\"subway_entrance\"](area.searchArea););out;>;out skel qt;\n---MCP_REFINE---\nOverpass Query:\n[out:json][timeout:25];\narea[\"name\"=\"Kharkiv\"]->.searchArea;\n(\n  node[\"railway\"=\"subway_entrance\"](area.searchArea);\n  way[\"railway\"=\"subway_entrance\"](area.searchArea);\n);\nout body;\n>;\nout skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag railway=subway_entrance: {\"tag\": \"railway=subway_entrance\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:10:47.752Z\"}\ngrab tag-stats railway=subway_entrance: {\"key\": \"railway\", \"stats\": {\"key\": \"railway\", \"count_all\": 8546775, \"count_all_fraction\": 0.0007, \"users_all\": 0, \"values\": 623}, \"popular_values\": [{\"value\": \"rail\", \"count\": 2849876, \"fraction\": 0.3334, \"in_wiki\": true, \"description\": \"Rails of a typical gauge track.\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"value...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:11:17.786Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:11:17.786Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:25];\narea[\"name\"=\"Kharkiv\"]->.searchArea;\n(\n node[\"railway\"=\"subway_entrance\"](area.searchArea);\n way[\"railway\"=\"subway_entrance\"](area.searchArea);\n);\nout body;\n>;\nout skel qt;",
-    "bbox": "35.604556,139.727898,35.651159,139.796047",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 52.9393,
-    "pred_query_raw": "[out:json][timeout:25];\narea[\"name\"=\"Kharkiv\"]->.searchArea;\n(\n  node[\"railway\"=\"subway_entrance\"](area.searchArea);\n  way[\"railway\"=\"subway_entrance\"](area.searchArea);\n);\nout body;\n>;\nout skel qt;",
-    "formalize_ops": [
-      "normalize_whitespace"
-    ],
-    "formalize_changed": true
   },
   {
     "index": 38,
@@ -1252,22 +628,6 @@
     "index": 39,
     "nl": "surface, amount and lenght of roads that are not for bicycles, pedestrians or service and not under construction in Estrada Nova,Jaraguá do Sul",
     "gold_query": "[out:csv(\"surface\",\"length\")];{{geocodeArea:\"Estrada Nova,Jaraguá do Sul\"}}->.searchArea;way[\"highway\"][\"highway\"!~\"^(construction|cycleway|footway|path|proposed|service|track)$\"][\"surface\"](area.searchArea);for(t[\"surface\"]){make stat surface=_.val,count=count(ways),length=sum(length());out;}",
-    "raw_output": "[out:csv(\"surface\",\"length\")];{{geocodeArea:\"Estrada Nova,Jaraguá do Sul\"}}->.searchArea;way[\"highway\"][\"highway\"!~\"^(construction|cycleway|footway|path|proposed|service|track)$\"][\"surface\"](area.searchArea);for(t[\"surface\"]){make stat surface=_.val,count=count(ways),length=sum(length());out;}\n---MCP_REFINE---\n[out:json];\narea[\"name\"=\"Estrada Nova\"][\"boundary\"=\"administrative\"]->.searchArea;\nway(area.searchArea)[\"highway\"][\"highway\"!~\"^(construction|cycleway|footway|path|proposed|service|track)$\"][\"surface\"];\nout tags;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[out:json];\narea[\"name\"=\"Estrada Nova\"][\"boundary\"=\"administrative\"]->.searchArea;\nway(area.searchArea)[\"highway\"][\"highway\"!~\"^(construction|cycleway|footway|path|proposed|service|track)$\"][\"surface\"];\nout; >;\nout skel qt;",
-    "bbox": "46.232103,7.461090,46.621147,8.052979",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 24.5834,
-    "pred_query_raw": "[out:json];\narea[\"name\"=\"Estrada Nova\"][\"boundary\"=\"administrative\"]->.searchArea;\nway(area.searchArea)[\"highway\"][\"highway\"!~\"^(construction|cycleway|footway|path|proposed|service|track)$\"][\"surface\"];\nout tags;",
-    "formalize_ops": [
-      "ensure_recurse_out"
-    ],
-    "formalize_changed": true
-  },
-  {
-    "index": 39,
-    "nl": "surface, amount and lenght of roads that are not for bicycles, pedestrians or service and not under construction in Estrada Nova,Jaraguá do Sul",
-    "gold_query": "[out:csv(\"surface\",\"length\")];{{geocodeArea:\"Estrada Nova,Jaraguá do Sul\"}}->.searchArea;way[\"highway\"][\"highway\"!~\"^(construction|cycleway|footway|path|proposed|service|track)$\"][\"surface\"](area.searchArea);for(t[\"surface\"]){make stat surface=_.val,count=count(ways),length=sum(length());out;}",
     "raw_output": "[out:csv(\"surface\",\"length\")];{{geocodeArea:\"Estrada Nova,Jaraguá do Sul\"}}->.searchArea;way[\"highway\"][\"highway\"!~\"^(construction|cycleway|footway|path|proposed|service|track)$\"][\"surface\"](area.searchArea);for(t[\"surface\"]){make stat surface=_.val,count=count(ways),length=sum(length());out;}\n---MCP_SKIP_REFINE---\nreason=no_extractable_tags\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
     "pred_query": "[out:csv(\"surface\",\"length\")];{{geocodeArea:\"Estrada Nova,Jaraguá do Sul\"}}->.searchArea;way[\"highway\"][\"highway\"!~\"^(construction|cycleway|footway|path|proposed|service|track)$\"][\"surface\"](area.searchArea);for(t[\"surface\"]){make stat surface=_.val,count=count(ways),length=sum(length());out;};",
     "bbox": "46.232103,7.461090,46.621147,8.052979",
@@ -1284,22 +644,6 @@
     "index": 40,
     "nl": "the ways with the ids 109026389, 109026393, 11786859, 11786872, 11787438, 11787748, 11787791, 11787792 and 11787795 in Cuyahoga County, Ohio",
     "gold_query": "[out:json][timeout:50];{{geocodeArea:\"Cuyahoga County, Ohio\"}}->.county;(way(109026389)(area.county);way(109026393)(area.county);way(11786859)(area.county);way(11786872)(area.county);way(11787438)(area.county);way(11787748)(area.county);way(11787791)(area.county);way(11787792)(area.county);way(11787795)(area.county););out;>;out skel qt;",
-    "raw_output": "[out:json][timeout:25];{{geocodeArea:\"Cuyahoga County, Ohio\"}}->.searchArea;(way(id:109026389,109026393,11786859,11786872,11787438,11787748,11787791,11787792,11787795)(area.searchArea););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:25];{{geocodeArea:\"Cuyahoga County, Ohio\"}}->.searchArea;(way(id:109026389,109026393,11786859,11786872,11787438,11787748,11787791,11787792,11787795)(area.searchArea););out;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[out:json][timeout:25];{{geocodeArea:\"Cuyahoga County, Ohio\"}}->.searchArea;(way(id:109026389,109026393,11786859,11786872,11787438,11787748,11787791,11787792,11787795)(area.searchArea););out;>;out skel qt;",
-    "bbox": "35.604556,139.727898,35.651159,139.796047",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 19.8114,
-    "pred_query_raw": "[out:json][timeout:25];{{geocodeArea:\"Cuyahoga County, Ohio\"}}->.searchArea;(way(id:109026389,109026393,11786859,11786872,11787438,11787748,11787791,11787792,11787795)(area.searchArea););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 40,
-    "nl": "the ways with the ids 109026389, 109026393, 11786859, 11786872, 11787438, 11787748, 11787791, 11787792 and 11787795 in Cuyahoga County, Ohio",
-    "gold_query": "[out:json][timeout:50];{{geocodeArea:\"Cuyahoga County, Ohio\"}}->.county;(way(109026389)(area.county);way(109026393)(area.county);way(11786859)(area.county);way(11786872)(area.county);way(11787438)(area.county);way(11787748)(area.county);way(11787791)(area.county);way(11787792)(area.county);way(11787795)(area.county););out;>;out skel qt;",
     "raw_output": "[out:json][timeout:25];{{geocodeArea:\"Cuyahoga County, Ohio\"}}->.searchArea;(way(id:109026389,109026393,11786859,11786872,11787438,11787748,11787791,11787792,11787795)(area.searchArea););out;>;out skel qt;\n---MCP_SKIP_REFINE---\nreason=no_extractable_tags\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
     "pred_query": "[out:json][timeout:25];{{geocodeArea:\"Cuyahoga County, Ohio\"}}->.searchArea;(way(id:109026389,109026393,11786859,11786872,11787438,11787748,11787791,11787792,11787795)(area.searchArea););out;>;out skel qt;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
@@ -1307,22 +651,6 @@
     "gpu": "2080ti",
     "inference_seconds": 7.0892,
     "pred_query_raw": "[out:json][timeout:25];{{geocodeArea:\"Cuyahoga County, Ohio\"}}->.searchArea;(way(id:109026389,109026393,11786859,11786872,11787438,11787748,11787791,11787792,11787795)(area.searchArea););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 41,
-    "nl": "Towns, cities and villages in South West Michigan",
-    "gold_query": "[out:json][timeout:25];(node[\"place\"~\"town|city|village\"](poly:\"42.018852 -86.543936  42.173052 -86.311891  42.277522 -85.338449  42.296435 -84.996369  42.069738 -84.979901  41.75964 -84.989564  41.760151 -86.825925\"););out;>;out skel qt;",
-    "raw_output": "[out:json][timeout:25];{{geocodeArea:\"South West Michigan\"}}->.searchArea;(node[\"place\"~\"town|city|village\"](area.searchArea);way[\"place\"~\"town|city|village\"](area.searchArea);relation[\"place\"~\"town|city|village\"](area.searchArea););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:25];{{geocodeArea:\"South West Michigan\"}}->.searchArea;(node[\"place\"~\"town|city|village\"](area.searchArea);way[\"place\"~\"town|city|village\"](area.searchArea);relation[\"place\"~\"town|city|village\"](area.searchArea););out;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[out:json][timeout:25];{{geocodeArea:\"South West Michigan\"}}->.searchArea;(node[\"place\"~\"town|city|village\"](area.searchArea);way[\"place\"~\"town|city|village\"](area.searchArea);relation[\"place\"~\"town|city|village\"](area.searchArea););out;>;out skel qt;",
-    "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 18.132,
-    "pred_query_raw": "[out:json][timeout:25];{{geocodeArea:\"South West Michigan\"}}->.searchArea;(node[\"place\"~\"town|city|village\"](area.searchArea);way[\"place\"~\"town|city|village\"](area.searchArea);relation[\"place\"~\"town|city|village\"](area.searchArea););out;>;out skel qt;",
     "formalize_ops": [
       "noop"
     ],
@@ -1348,22 +676,6 @@
     "index": 42,
     "nl": "Find Zamenhof and Esperanto in current view",
     "gold_query": "[out:xml][timeout:60000];(node[\"name\"~\"Zamenhof\"]({{bbox}});way[\"name\"~\"Zamenhof\"]({{bbox}});node[\"name\"~\"Esperanto\"]({{bbox}});way[\"name\"~\"Esperanto\"]({{bbox}}););out meta;",
-    "raw_output": "[out:json][timeout:25];(node[\"name\"~\"esperanto\"]({{bbox}});way[\"name\"~\"esperanto\"]({{bbox}});node[\"name\"~\"Esperanto\"]({{bbox}});way[\"name\"~\"Esperanto\"]({{bbox}});node[\"name\"~\"Zamenhof\"]({{bbox}});way[\"name\"~\"Zamenhof\"]({{bbox}}););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:25];(node[\"name\"~\"esperanto|zamenhof\",i]({{bbox}});way[\"name\"~\"esperanto|zamenhof\",i]({{bbox}});relation[\"name\"~\"esperanto|zamenhof\",i]({{bbox}}););out;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[out:json][timeout:25];(node[\"name\"~\"esperanto|zamenhof\",i]({{bbox}});way[\"name\"~\"esperanto|zamenhof\",i]({{bbox}});relation[\"name\"~\"esperanto|zamenhof\",i]({{bbox}}););out;>;out skel qt;",
-    "bbox": "52.472273,13.404350,52.505199,13.475761",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 12.2804,
-    "pred_query_raw": "[out:json][timeout:25];(node[\"name\"~\"esperanto|zamenhof\",i]({{bbox}});way[\"name\"~\"esperanto|zamenhof\",i]({{bbox}});relation[\"name\"~\"esperanto|zamenhof\",i]({{bbox}}););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 42,
-    "nl": "Find Zamenhof and Esperanto in current view",
-    "gold_query": "[out:xml][timeout:60000];(node[\"name\"~\"Zamenhof\"]({{bbox}});way[\"name\"~\"Zamenhof\"]({{bbox}});node[\"name\"~\"Esperanto\"]({{bbox}});way[\"name\"~\"Esperanto\"]({{bbox}}););out meta;",
     "raw_output": "[out:json][timeout:25];(node[\"name\"~\"Zamenhof|Esperanto\"]({{bbox}});way[\"name\"~\"Zamenhof|Esperanto\"]({{bbox}});relation[\"name\"~\"Zamenhof|Esperanto\"]({{bbox}}););out;>;out skel qt;\n---MCP_SKIP_REFINE---\nreason=no_extractable_tags\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
     "pred_query": "[out:json][timeout:25];(node[\"name\"~\"Zamenhof|Esperanto\"]({{bbox}});way[\"name\"~\"Zamenhof|Esperanto\"]({{bbox}});relation[\"name\"~\"Zamenhof|Esperanto\"]({{bbox}}););out;>;out skel qt;",
     "bbox": "52.472273,13.404350,52.505199,13.475761",
@@ -1380,24 +692,6 @@
     "index": 43,
     "nl": "bowling alley, bandstands, clubs, dance halls, social clubs, hackerspaces, bars, pubs, biergartens, cafes, nightclubs or event venues in the selected window",
     "gold_query": "node[\"leisure\"~\"bowling_alley|bandstand|club|dance|social_club|hackerspace\"]({{bbox}});out;node[\"amenity\"~\"bar|pub|biergarten|cafe|nightclub|events_venue\"]({{bbox}});out;",
-    "raw_output": "[out:json][timeout:25];(nwr[\"amenity\"~\"^(bandstand|club|dance|social_club|bar|pub|biergarten|cafe|nightclub)$\"]({{bbox}});nwr[\"leisure\"=\"bowling\"]({{bbox}});nwr[\"office\"=\"hackerspace\"]({{bbox}});nwr[\"tourism\"=\"event_venue\"]({{bbox}}););out;>;out skel qt;\n---MCP_REFINE---\nOverpass Query:\n[out:json][timeout:25];(nwr[\"amenity\"~\"^(bandstand|club|dance|social\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag leisure=bowling: {\"tag\": \"leisure=bowling\", \"validation\": {\"valid\": false, \"suggestion\": \"bowling_alley\"}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:13:00.704Z\"}\ngrab validate-tag office=hackerspace: {\"tag\": \"office=hackerspace\", \"validation\": {\"valid\": false}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:13:00.746Z\"}\ngrab validate-tag tourism=event_venue: {\"tag\": \"tourism=event_venue\", \"validation\": {\"valid\": false}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:13:00.782Z\"}\ngrab tag-stats leisure=bowling: {\"key\": \"leisure\", \"stats\": {\"key\": \"leisure\", \"count_all\": 12021261, \"count_all_fraction\": 0.001, \"users_all\": 0, \"values\": 1804}, \"popular_values\": [{\"value\": \"swimming_pool\", \"count\": 3102557, \"fraction\": 0.2581, \"in_wiki\": true, \"description\": \"A swimming pool (water area only)\", \"desclang\": \"en\", \"descdir\": \"lt...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:13:30.862Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:13:30.862Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:25];(nwr[\"amenity\"~\"^(bandstand|club|dance|social]));",
-    "bbox": "35.604556,139.727898,35.651159,139.796047",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 70.7547,
-    "pred_query_raw": "[out:json][timeout:25];(nwr[\"amenity\"~\"^(bandstand|club|dance|social",
-    "formalize_ops": [
-      "balance_brackets:+1/-0",
-      "balance_parens:+2/-0",
-      "add_trailing_semicolon"
-    ],
-    "formalize_changed": true
-  },
-  {
-    "index": 43,
-    "nl": "bowling alley, bandstands, clubs, dance halls, social clubs, hackerspaces, bars, pubs, biergartens, cafes, nightclubs or event venues in the selected window",
-    "gold_query": "node[\"leisure\"~\"bowling_alley|bandstand|club|dance|social_club|hackerspace\"]({{bbox}});out;node[\"amenity\"~\"bar|pub|biergarten|cafe|nightclub|events_venue\"]({{bbox}});out;",
     "raw_output": "[out:json][timeout:25];(nwr[\"leisure\"=\"bowling\"]({{bbox}});nwr[\"amenity\"=\"bandstand\"]({{bbox}});nwr[\"amenity\"=\"club\"]({{bbox}});nwr[\"leisure\"=\"dance\"]({{bbox}});nwr[\"amenity\"=\"social_club\"]({{bbox}});nwr[\"office\"=\"hackerspace\"]({{bbox}});nwr[\"amenity\"=\"bar\"]({{bbox}});nwr[\"amenity\"=\"pub\"]({{bbox}});nwr[\"amenity\"=\"biergarten\"]({{bbox}});nwr[\"amenity\"=\"cafe\"]({{bbox}});nwr[\"amenity\"=\"nightclub\"]({{bbox}});nwr[\"tourism\"=\"event_venue\"]({{bbox}}););out;>;out skel qt;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag leisure=bowling: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag amenity=bandstand: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag amenity=club: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag leisure=dance: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag amenity=social_club: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag office=hackerspace: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag amenity=bar: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag amenity=pub: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag leisure=bowling: {\"tag\": \"leisure=bowling\", \"validation\": {\"valid\": false, \"suggestion\": \"bowling_alley\"}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:48:13.984Z\"}\ngrab validate-tag amenity=bandstand: {\"tag\": \"amenity=bandstand\", \"validation\": {\"valid\": false}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:48:14.000Z\"}\ngrab validate-tag amenity=club: {\"tag\": \"amenity=club\", \"validation\": {\"valid\": false, \"suggestion\": \"nightclub\"}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:48:14.017Z\"}\ngrab validate-tag leisure=dance: {\"tag\": \"leisure=dance\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:48:14.034Z\"}\ngrab validate-tag amenity=social_club: {\"tag\": \"amenity=social_club\", \"validation\": {\"valid\": false}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:48:14.051Z\"}\ngrab validate-tag office=hackerspace: {\"tag\": \"office=hackerspace\", \"validation\": {\"valid\": false}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:48:14.067Z\"}\ngrab validate-tag amenity=bar: {\"tag\": \"amenity=bar\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:48:14.084Z\"}\ngrab validate-tag amenity=pub: {\"tag\": \"amenity=pub\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:48:14.100Z\"}\ngrab tag-stats leisure=bowling: {\"key\": \"leisure\", \"stats\": {\"key\": \"leisure\", \"count_all\": 12021261, \"count_all_fraction\": 0.001, \"users_all\": 0, \"values\": 1804}, \"popular_values\": [{\"value\": \"swimming_pool\", \"count\": 3102557, \"fraction\": 0.2581, \"in_wiki\": true, \"description\": \"A swimming pool (water area only)\", \"desclang\": \"en\", \"descdir\": \"lt...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:48:44.160Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:48:44.160Z\\\"}\"}",
     "pred_query": "[out:json][timeout:25];(nwr[\"leisure\"=\"bowling\"]({{bbox}});nwr[\"amenity\"=\"bandstand\"]({{bbox}});nwr[\"amenity\"=\"club\"]({{bbox}});nwr[\"leisure\"=\"dance\"]({{bbox}});nwr[\"amenity\"=\"social_club\"]({{bbox}});nwr[\"office\"=\"hackerspace\"]({{bbox}});nwr[\"amenity\"=\"bar\"]({{bbox}});nwr[\"amenity\"=\"pub\"]({{bbox}});nwr[\"amenity\"=\"biergarten\"]({{bbox}});nwr[\"amenity\"=\"cafe\"]({{bbox}});nwr[\"amenity\"=\"nightclub\"]({{bbox}});nwr[\"tourism\"=\"event_venue\"]({{bbox}}););out;>;out skel qt;",
     "bbox": "35.604556,139.727898,35.651159,139.796047",
@@ -1405,22 +699,6 @@
     "gpu": "2080ti",
     "inference_seconds": 40.4481,
     "pred_query_raw": "[out:json][timeout:25];(nwr[\"leisure\"=\"bowling\"]({{bbox}});nwr[\"amenity\"=\"bandstand\"]({{bbox}});nwr[\"amenity\"=\"club\"]({{bbox}});nwr[\"leisure\"=\"dance\"]({{bbox}});nwr[\"amenity\"=\"social_club\"]({{bbox}});nwr[\"office\"=\"hackerspace\"]({{bbox}});nwr[\"amenity\"=\"bar\"]({{bbox}});nwr[\"amenity\"=\"pub\"]({{bbox}});nwr[\"amenity\"=\"biergarten\"]({{bbox}});nwr[\"amenity\"=\"cafe\"]({{bbox}});nwr[\"amenity\"=\"nightclub\"]({{bbox}});nwr[\"tourism\"=\"event_venue\"]({{bbox}}););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 44,
-    "nl": "bicycle rental in Saint-Étienne, France",
-    "gold_query": "area[\"wikipedia\"=\"fr:Saint-Étienne\"]->.a;(node[\"amenity\"=\"bicycle_rental\"](area.a);way[\"amenity\"=\"bicycle_rental\"](area.a);relation[\"amenity\"=\"bicycle_rental\"](area.a););out;>;out skel qt;",
-    "raw_output": "Overpass Query:\narea[\"wikipedia\"=\"fr:Saint-Étienne\"]->.a;(node[\"amenity\"=\"bicycle_rental\"](area.a);way[\"amenity\"=\"bicycle_rental\"](area.a);relation[\"amenity\"=\"bicycle_rental\"](area.a););out;>;out skel qt;\n---MCP_REFINE---\narea[\"name\"=\"Saint-Étienne\"][\"boundary\"=\"administrative\"]->.a;\n(node[\"amenity\"=\"bicycle_rental\"](area.a);\n way[\"amenity\"=\"bicycle_rental\"](area.a);\n relation[\"amenity\"=\"bicycle_rental\"](area.a);\n);\nout body;\n>;\nout skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag wikipedia=fr:Saint-Étienne: {\"tag\": \"wikipedia=fr:Saint-Étienne\", \"validation\": {\"valid\": false}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:14:07.175Z\"}\ngrab validate-tag amenity=bicycle_rental: {\"tag\": \"amenity=bicycle_rental\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:14:07.193Z\"}\ngrab tag-stats wikipedia=fr:Saint-Étienne: {\"key\": \"wikipedia\", \"stats\": {\"key\": \"wikipedia\", \"count_all\": 2351792, \"count_all_fraction\": 0.0002, \"users_all\": 0, \"values\": 1554678}, \"popular_values\": [{\"value\": \"ja:東海道新幹線\", \"count\": 6656, \"fraction\": 0.0028, \"in_wiki\": false, \"description\": \"\", \"desclang\": \"\", \"descdir\": \"\"}, {\"value\": \"zh:沪昆高速铁路\", \"count\": ...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:14:37.265Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:14:37.265Z\\\"}\"}",
-    "pred_query": "area[\"name\"=\"Saint-Étienne\"][\"boundary\"=\"administrative\"]->.a;\n(node[\"amenity\"=\"bicycle_rental\"](area.a);\n way[\"amenity\"=\"bicycle_rental\"](area.a);\n relation[\"amenity\"=\"bicycle_rental\"](area.a);\n);\nout body;\n>;\nout skel qt;",
-    "bbox": "31.271508,121.455917,31.552208,121.825333",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 49.9652,
-    "pred_query_raw": "area[\"name\"=\"Saint-Étienne\"][\"boundary\"=\"administrative\"]->.a;\n(node[\"amenity\"=\"bicycle_rental\"](area.a);\n way[\"amenity\"=\"bicycle_rental\"](area.a);\n relation[\"amenity\"=\"bicycle_rental\"](area.a);\n);\nout body;\n>;\nout skel qt;",
     "formalize_ops": [
       "noop"
     ],
@@ -1446,22 +724,6 @@
     "index": 45,
     "nl": "an administrative boundary in Switzerland with admin level 8 and it does not have BFS Nummer as swisstopo",
     "gold_query": "[out:json][timeout:250];{{geocodeArea:\"Switzerland\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"][\"swisstopo:BFS_NUMMER\"!~\".*\"](area.searchArea););out;>;out skel qt;",
-    "raw_output": "[out:json][timeout:120];{{geocodeArea:\"Switzerland\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"][\"swisstopo:BFS_NUMMER\"!~\".*\"](area.searchArea););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:120];{{geocodeArea:\"Switzerland\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"]![\"swisstopo:BFS_NUMMER\"](area.searchArea););out body;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag boundary=administrative: {\"tag\": \"boundary=administrative\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:14:57.337Z\"}\ngrab validate-tag admin_level=8: {\"tag\": \"admin_level=8\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:14:57.355Z\"}\ngrab tag-stats boundary=administrative: {\"key\": \"boundary\", \"stats\": {\"key\": \"boundary\", \"count_all\": 2670590, \"count_all_fraction\": 0.0002, \"users_all\": 0, \"values\": 584}, \"popular_values\": [{\"value\": \"administrative\", \"count\": 2171312, \"fraction\": 0.813, \"in_wiki\": true, \"description\": \"An administrative boundary recognised by governments for administra...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:15:27.404Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:15:27.404Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:120];{{geocodeArea:\"Switzerland\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"]![\"swisstopo:BFS_NUMMER\"](area.searchArea););out body;>;out skel qt;",
-    "bbox": "31.271508,121.455917,31.552208,121.825333",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 57.2675,
-    "pred_query_raw": "[out:json][timeout:120];{{geocodeArea:\"Switzerland\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"]![\"swisstopo:BFS_NUMMER\"](area.searchArea););out body;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 45,
-    "nl": "an administrative boundary in Switzerland with admin level 8 and it does not have BFS Nummer as swisstopo",
-    "gold_query": "[out:json][timeout:250];{{geocodeArea:\"Switzerland\"}}->.searchArea;(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"][\"swisstopo:BFS_NUMMER\"!~\".*\"](area.searchArea););out;>;out skel qt;",
     "raw_output": "Overpass Query:\n[out:json];(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"][\"ISO3166-1\"=\"CH\"][\"swisstopo:BFS_Nummer\"!~\".*\"];);out;>;out skel;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag boundary=administrative: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag admin_level=8: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag ISO3166-1=CH: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag boundary=administrative: {\"tag\": \"boundary=administrative\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:49:29.124Z\"}\ngrab validate-tag admin_level=8: {\"tag\": \"admin_level=8\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:49:29.142Z\"}\ngrab validate-tag ISO3166-1=CH: {\"tag\": \"ISO3166-1=CH\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:49:29.176Z\"}\ngrab tag-stats boundary=administrative: {\"key\": \"boundary\", \"stats\": {\"key\": \"boundary\", \"count_all\": 2670590, \"count_all_fraction\": 0.0002, \"users_all\": 0, \"values\": 584}, \"popular_values\": [{\"value\": \"administrative\", \"count\": 2171312, \"fraction\": 0.813, \"in_wiki\": true, \"description\": \"An administrative boundary recognised by governments for administra...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:49:59.222Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:49:59.222Z\\\"}\"}",
     "pred_query": "[out:json];(relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"][\"ISO3166-1\"=\"CH\"][\"swisstopo:BFS_Nummer\"!~\".*\"]({{bbox}}););out;>;out skel;",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
@@ -1478,22 +740,6 @@
     "index": 46,
     "nl": "designated bicycle path in the current view also for walking by foot",
     "gold_query": "way[\"highway\"=\"path\"][\"bicycle\"=\"designated\"]({{bbox}})->.bike;(way.bike;-(way.bike[\"foot\"=\"yes\"];way.bike[\"foot\"=\"designated\"];););out meta geom; {{bbox=area:3606195356}}",
-    "raw_output": "[out:json];(way[\"highway\"=\"path\"][\"bicycle\"=\"designated\"][\"foot\"~\"yes|designated\"]({{bbox}});way[\"highway\"=\"cycleway\"][\"foot\"~\"yes|designated\"]({{bbox}}););out;>;out skel qt;\n---MCP_REFINE---\n[out:json];(way[\"highway\"=\"path\"][\"bicycle\"=\"designated\"][\"foot\"~\"^(yes|designated)$\"]({{bbox}});way[\"highway\"=\"cycleway\"][\"foot\"~\"^(yes|designated)$\"]({{bbox}}););out;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag highway=path: {\"tag\": \"highway=path\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:15:54.380Z\"}\ngrab validate-tag bicycle=designated: {\"tag\": \"bicycle=designated\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:15:54.411Z\"}\ngrab validate-tag highway=cycleway: {\"tag\": \"highway=cycleway\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:15:54.430Z\"}\ngrab tag-stats highway=path: {\"key\": \"highway\", \"stats\": {\"key\": \"highway\", \"count_all\": 304969481, \"count_all_fraction\": 0.0249, \"users_all\": 0, \"values\": 674}, \"popular_values\": [{\"value\": \"residential\", \"count\": 70174414, \"fraction\": 0.2301, \"in_wiki\": true, \"description\": \"Road in a residential area\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:15:55.070Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:15:55.070Z\\\"}\"}",
-    "pred_query": "[out:json];(way[\"highway\"=\"path\"][\"bicycle\"=\"designated\"][\"foot\"~\"^(yes|designated)$\"]({{bbox}});way[\"highway\"=\"cycleway\"][\"foot\"~\"^(yes|designated)$\"]({{bbox}}););out;>;out skel qt;",
-    "bbox": "40.755125,-73.986053,40.769687,-73.966141",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 18.135,
-    "pred_query_raw": "[out:json];(way[\"highway\"=\"path\"][\"bicycle\"=\"designated\"][\"foot\"~\"^(yes|designated)$\"]({{bbox}});way[\"highway\"=\"cycleway\"][\"foot\"~\"^(yes|designated)$\"]({{bbox}}););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 46,
-    "nl": "designated bicycle path in the current view also for walking by foot",
-    "gold_query": "way[\"highway\"=\"path\"][\"bicycle\"=\"designated\"]({{bbox}})->.bike;(way.bike;-(way.bike[\"foot\"=\"yes\"];way.bike[\"foot\"=\"designated\"];););out meta geom; {{bbox=area:3606195356}}",
     "raw_output": "[out:json];(way[\"highway\"=\"path\"][\"bicycle\"=\"designated\"][\"foot\"=\"yes\"]({{bbox}});way[\"highway\"=\"path\"][\"bicycle\"=\"designated\"][\"foot\"=\"designated\"]({{bbox}}););out;>;out skel qt;\n---MCP_SKIP_REFINE---\nreason=feedback_error_markers\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ntagging-schema suggest_improvements: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag highway=path: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag bicycle=designated: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag foot=yes: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ntagging-schema validate_tag foot=designated: {\"error\": \"tagging-schema MCP RPC failed: HTTP 400: {\\\"jsonrpc\\\":\\\"2.0\\\",\\\"error\\\":{\\\"code\\\":-32000,\\\"message\\\":\\\"Bad Request: Server not initialized\\\"},\\\"id\\\":null}\"}\ngrab validate-tag highway=path: {\"tag\": \"highway=path\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:50:05.552Z\"}\ngrab validate-tag bicycle=designated: {\"tag\": \"bicycle=designated\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:50:05.569Z\"}\ngrab validate-tag foot=yes: {\"tag\": \"foot=yes\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:50:05.601Z\"}\ngrab validate-tag foot=designated: {\"tag\": \"foot=designated\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:50:05.616Z\"}\ngrab tag-stats highway=path: {\"key\": \"highway\", \"stats\": {\"key\": \"highway\", \"count_all\": 304969481, \"count_all_fraction\": 0.0249, \"users_all\": 0, \"values\": 674}, \"popular_values\": [{\"value\": \"residential\", \"count\": 70174414, \"fraction\": 0.2301, \"in_wiki\": true, \"description\": \"Road in a residential area\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:50:35.667Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:50:35.667Z\\\"}\"}",
     "pred_query": "[out:json];(way[\"highway\"=\"path\"][\"bicycle\"=\"designated\"][\"foot\"=\"yes\"]({{bbox}});way[\"highway\"=\"path\"][\"bicycle\"=\"designated\"][\"foot\"=\"designated\"]({{bbox}}););out;>;out skel qt;",
     "bbox": "40.755125,-73.986053,40.769687,-73.966141",
@@ -1501,22 +747,6 @@
     "gpu": "2080ti",
     "inference_seconds": 36.4379,
     "pred_query_raw": "[out:json];(way[\"highway\"=\"path\"][\"bicycle\"=\"designated\"][\"foot\"=\"yes\"]({{bbox}});way[\"highway\"=\"path\"][\"bicycle\"=\"designated\"][\"foot\"=\"designated\"]({{bbox}}););out;>;out skel qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 47,
-    "nl": "parking spots next to the road in the selected window",
-    "gold_query": "[out:json][timeout:25];(way[\"highway\"][\"parking:lane:right\"]({{bbox}});way[\"highway\"][\"parking:lane:both\"]({{bbox}});way[\"highway\"][\"parking:lane:left\"]({{bbox}}););out;>;out skel qt;",
-    "raw_output": "[out:json][timeout:25];(node[\"amenity\"=\"parking\"][\"parking\"=\"lane\"]({{bbox}});way[\"amenity\"=\"parking\"][\"parking\"=\"lane\"]({{bbox}});relation[\"amenity\"=\"parking\"][\"parking\"=\"lane\"]({{bbox}}););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:25];(node[\"amenity\"=\"parking\"][\"parking\"~\"^(lane|street)$\"]({{bbox}});way[\"amenity\"=\"parking\"][\"parking\"~\"^(lane|street)$\"]({{bbox}});relation[\"amenity\"=\"parking\"][\"parking\"~\"^(lane|street)$\"]({{bbox}}););out;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag amenity=parking: {\"tag\": \"amenity=parking\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:16:32.683Z\"}\ngrab validate-tag parking=lane: {\"tag\": \"parking=lane\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:16:32.716Z\"}\ngrab tag-stats amenity=parking: {\"key\": \"amenity\", \"stats\": {\"key\": \"amenity\", \"count_all\": 35416117, \"count_all_fraction\": 0.0029, \"users_all\": 0, \"values\": 9512}, \"popular_values\": [{\"value\": \"parking\", \"count\": 6967473, \"fraction\": 0.1967, \"in_wiki\": true, \"description\": \"A place for parking cars.\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"value\"...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:16:32.819Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:16:32.819Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:25];(node[\"amenity\"=\"parking\"][\"parking\"~\"^(lane|street)$\"]({{bbox}});way[\"amenity\"=\"parking\"][\"parking\"~\"^(lane|street)$\"]({{bbox}});relation[\"amenity\"=\"parking\"][\"parking\"~\"^(lane|street)$\"]({{bbox}}););out;>;out skel qt;",
-    "bbox": "40.755125,-73.986053,40.769687,-73.966141",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 39.2173,
-    "pred_query_raw": "[out:json][timeout:25];(node[\"amenity\"=\"parking\"][\"parking\"~\"^(lane|street)$\"]({{bbox}});way[\"amenity\"=\"parking\"][\"parking\"~\"^(lane|street)$\"]({{bbox}});relation[\"amenity\"=\"parking\"][\"parking\"~\"^(lane|street)$\"]({{bbox}}););out;>;out skel qt;",
     "formalize_ops": [
       "noop"
     ],
@@ -1542,22 +772,6 @@
     "index": 48,
     "nl": "Ways and nodes with the uid 9847941 changed between 2019-06-25T00:00:00Z and 2019-06-25T23:57:59Z",
     "gold_query": "[out:xml][timeout:250];(way(uid:9847941)(changed:\"2019-06-25T00:00:00Z\",\"2019-06-25T23:57:59Z\");node(uid:9847941)(changed:\"2019-06-25T00:00:00Z\",\"2019-06-25T23:57:59Z\"););out meta;>;out meta qt;",
-    "raw_output": "[out:xml][timeout:30];(way(uid:9847941)(changed:\"2019-06-25T00:00:00Z\",\"2019-06-25T23:57:59Z\");node(uid:9847941)(changed:\"2019-06-25T00:00:00Z\",\"2019-06-25T23:57:59Z\"););out meta;>;out meta qt;\n---MCP_REFINE---\n[out:xml][timeout:30];(way(uid:9847941)(changed:\"2019-06-25T00:00:00Z\",\"2019-06-25T23:57:59Z\");node(uid:9847941)(changed:\"2019-06-25T00:00:00Z\",\"2019-06-25T23:57:59Z\"););out meta;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
-    "pred_query": "[out:xml][timeout:30];(way(uid:9847941)(changed:\"2019-06-25T00:00:00Z\",\"2019-06-25T23:57:59Z\");node(uid:9847941)(changed:\"2019-06-25T00:00:00Z\",\"2019-06-25T23:57:59Z\"););\nout; >;\nout skel qt;",
-    "bbox": "31.271508,121.455917,31.552208,121.825333",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 19.085,
-    "pred_query_raw": "[out:xml][timeout:30];(way(uid:9847941)(changed:\"2019-06-25T00:00:00Z\",\"2019-06-25T23:57:59Z\");node(uid:9847941)(changed:\"2019-06-25T00:00:00Z\",\"2019-06-25T23:57:59Z\"););out meta;",
-    "formalize_ops": [
-      "ensure_recurse_out"
-    ],
-    "formalize_changed": true
-  },
-  {
-    "index": 48,
-    "nl": "Ways and nodes with the uid 9847941 changed between 2019-06-25T00:00:00Z and 2019-06-25T23:57:59Z",
-    "gold_query": "[out:xml][timeout:250];(way(uid:9847941)(changed:\"2019-06-25T00:00:00Z\",\"2019-06-25T23:57:59Z\");node(uid:9847941)(changed:\"2019-06-25T00:00:00Z\",\"2019-06-25T23:57:59Z\"););out meta;>;out meta qt;",
     "raw_output": "[out:xml][timeout:30];(way(uid:9847941)(changed:\"2019-06-25T00:00:00Z\",\"2019-06-25T23:57:59Z\");node(uid:9847941)(changed:\"2019-06-25T00:00:00Z\",\"2019-06-25T23:57:59Z\"););out meta;>;out meta qt;\n---MCP_SKIP_REFINE---\nreason=no_extractable_tags\n---MCP_FEEDBACK---\nMCP status: tagging-schema=up @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\nNo key=value tags extracted from the draft query.",
     "pred_query": "[out:xml][timeout:30];(way(uid:9847941)(changed:\"2019-06-25T00:00:00Z\",\"2019-06-25T23:57:59Z\");node(uid:9847941)(changed:\"2019-06-25T00:00:00Z\",\"2019-06-25T23:57:59Z\"););out meta;>;out meta qt;",
     "bbox": "31.271508,121.455917,31.552208,121.825333",
@@ -1565,22 +779,6 @@
     "gpu": "2080ti",
     "inference_seconds": 6.0183,
     "pred_query_raw": "[out:xml][timeout:30];(way(uid:9847941)(changed:\"2019-06-25T00:00:00Z\",\"2019-06-25T23:57:59Z\");node(uid:9847941)(changed:\"2019-06-25T00:00:00Z\",\"2019-06-25T23:57:59Z\"););out meta;>;out meta qt;",
-    "formalize_ops": [
-      "noop"
-    ],
-    "formalize_changed": false
-  },
-  {
-    "index": 49,
-    "nl": "sand in current view",
-    "gold_query": "[out:json][timeout:25];(node[\"natural\"=\"sand\"]({{bbox}});way[\"natural\"=\"sand\"]({{bbox}});relation[\"natural\"=\"sand\"]({{bbox}}););out;>;out skel qt;",
-    "raw_output": "[out:json][timeout:25];(node[\"natural\"=\"sand\"]({{bbox}});way[\"natural\"=\"sand\"]({{bbox}});relation[\"natural\"=\"sand\"]({{bbox}}););out;>;out skel qt;\n---MCP_REFINE---\n[out:json][timeout:25];(node[\"natural\"=\"sand\"]({{bbox}});way[\"natural\"=\"sand\"]({{bbox}});relation[\"natural\"=\"sand\"]({{bbox}}););out body;>;out skel qt;\n---MCP_FEEDBACK---\nMCP status: tagging-schema=DOWN @ http://127.0.0.1:3001; grab-osm=up @ http://127.0.0.1:8888\ngrab validate-tag natural=sand: {\"tag\": \"natural=sand\", \"validation\": {\"valid\": true}, \"source\": \"Taginfo API\", \"timestamp\": \"2026-11-20T11:17:08.444Z\"}\ngrab tag-stats natural=sand: {\"key\": \"natural\", \"stats\": {\"key\": \"natural\", \"count_all\": 96496812, \"count_all_fraction\": 0.0079, \"users_all\": 0, \"values\": 1213}, \"popular_values\": [{\"value\": \"tree\", \"count\": 35077992, \"fraction\": 0.3635, \"in_wiki\": true, \"description\": \"A single tree.\", \"desclang\": \"en\", \"descdir\": \"ltr\"}, {\"value\": \"water\", \"c...\ngrab overpass/query element_count≈error:osm-mcp /api/overpass/query: HTTP 500 {\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-11-20T11:17:37.181Z\"}: {\"error\": \"osm-mcp /api/overpass/query: HTTP 500 {\\\"error\\\":\\\"Internal Server Error\\\",\\\"message\\\":\\\"An unexpected error occurred\\\",\\\"timestamp\\\":\\\"2026-11-20T11:17:37.181Z\\\"}\"}",
-    "pred_query": "[out:json][timeout:25];(node[\"natural\"=\"sand\"]({{bbox}});way[\"natural\"=\"sand\"]({{bbox}});relation[\"natural\"=\"sand\"]({{bbox}}););out body;>;out skel qt;",
-    "bbox": "49.53100223931169,8.533029556274414,49.54654209123097,8.623580932617188",
-    "model": "qwen3.8:27b",
-    "gpu": "2080ti",
-    "inference_seconds": 42.2326,
-    "pred_query_raw": "[out:json][timeout:25];(node[\"natural\"=\"sand\"]({{bbox}});way[\"natural\"=\"sand\"]({{bbox}});relation[\"natural\"=\"sand\"]({{bbox}}););out body;>;out skel qt;",
     "formalize_ops": [
       "noop"
     ],
