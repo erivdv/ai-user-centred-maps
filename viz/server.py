@@ -48,7 +48,9 @@ VIZ_DIR = Path(__file__).resolve().parent
 VENDOR_DIR = VIZ_DIR / "vendor"
 STYLES_DIR = VIZ_DIR / "styles"
 
-_DEFAULT_PMTILES = Path("/data/evandevyver/tiles/planet.pmtiles")
+_DEFAULT_PMTILES = Path(
+    os.environ.get("DATA_ROOT", str(Path.home() / "osm-stack"))
+) / "tiles" / "planet.pmtiles"
 
 
 def resolve_pmtiles_path() -> Path | None:

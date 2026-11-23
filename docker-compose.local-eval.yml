@@ -1,7 +1,10 @@
-# Cyto fully local EX/EXSOFT (+ OQS convert): Overpass + Nominatim on localhost.
+# Local Overpass + Nominatim on localhost (user-agnostic paths).
+#   export DATA_ROOT=$HOME/osm-stack
+#   export OVERPASS_PAPER_DB=$DATA_ROOT/overpass-paper    # or overpass-updated
+#   export NOMINATIM_DATA=$DATA_ROOT/nominatim
 #   bash scripts/deploy.sh
-#   # or:
-#   docker compose -f docker-compose.local-eval.yml up -d --build
+#   # or: docker compose -f docker-compose.local-eval.yml up -d --build
+# From-scratch PBF / paper dump: docs/MAPLIBRE_DEMO_REPRODUCE.md
 
 services:
   overpass:
@@ -10,7 +13,8 @@ services:
     ports:
       - "127.0.0.1:18081:80"
     volumes:
-      - ${OVERPASS_PAPER_DB:-/data/evandevyver/overpass-paper}:/db
+      # Set OVERPASS_PAPER_DB (absolute path to folder containing db/nodes.bin)
+      - ${OVERPASS_PAPER_DB:?Set OVERPASS_PAPER_DB to your Overpass DB root}:/db
     environment:
       OVERPASS_META: attic
       OVERPASS_USE_AREAS: "true"
@@ -25,6 +29,7 @@ services:
     ports:
       - "127.0.0.1:18080:8080"
     environment:
+      # File name is fixed by the image; content may be a regional Geofabrik extract.
       PBF_PATH: /nominatim/data/planet-latest.osm.pbf
       REPLICATION_URL: https://planet.openstreetmap.org/replication/day/
       FREEZE: "true"
@@ -34,8 +39,9 @@ services:
       IMPORT_STYLE: full
       NOMINATIM_PASSWORD: ${NOMINATIM_PASSWORD:-changeme_nominatim}
     volumes:
-      - ${NOMINATIM_DATA:-/data/evandevyver/nominatim}/postgres:/var/lib/postgresql/14/main
-      - ${NOMINATIM_DATA:-/data/evandevyver/nominatim}/flatnode:/nominatim/flatnode
-      - ${NOMINATIM_DATA:-/data/evandevyver/nominatim}/planet:/nominatim/data
-    shm_size: ${NOMINATIM_SHM:-64g}
+      # Set NOMINATIM_DATA (absolute path; must include planet/planet-latest.osm.pbf)
+      - ${NOMINATIM_DATA:?Set NOMINATIM_DATA}/postgres:/var/lib/postgresql/14/main
+      - ${NOMINATIM_DATA}/flatnode:/nominatim/flatnode
+      - ${NOMINATIM_DATA}/planet:/nominatim/data
+    shm_size: ${NOMINATIM_SHM:-16g}
     restart: unless-stopped

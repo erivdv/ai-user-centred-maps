@@ -27,19 +27,36 @@ submit.sh          ALAN Ollama ICL
 
 Ports: Overpass **18081**, Nominatim **18080**, MapLibre **8765**, Ollama **11434**, MCP tagging **3001**, Grab MCP **8888**.
 
-## Quick start
+## Quick start (any machine)
+
+**From empty server → working app:** follow **[docs/MAPLIBRE_DEMO_REPRODUCE.md](docs/MAPLIBRE_DEMO_REPRODUCE.md)** (public APIs, or local Overpass/Nominatim from a Geofabrik PBF, or the [paper Overpass dump](https://www.cl.uni-heidelberg.de/~rschuman/files/overpassnl/db_dump/)).
+
+Fastest smoke test (public Overpass, no local OSM DB):
 
 ```bash
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 bash scripts/fetch_maplibre.sh
-bash scripts/deploy.sh   # Cyto paper stack
+ollama pull qwen2.5-coder:7b
+export OVERPASS_INTERPRETER_URL=https://overpass-api.de/api/interpreter
+export OVERPASS_NOMINATIM_URL=https://nominatim.openstreetmap.org/search
+export OVERPASS_CONVERT_URL=https://overpass-api.de/api/convert
+python scripts/maplibre.py --host 127.0.0.1 --port 8765 --no-open-browser
+```
+
+Local stack (after you have `db/nodes.bin` + Nominatim PBF under `$DATA_ROOT`):
+
+```bash
+export DATA_ROOT=$HOME/osm-stack
+export OVERPASS_PAPER_DB=$DATA_ROOT/overpass-updated   # or overpass-paper
+export NOMINATIM_DATA=$DATA_ROOT/nominatim
+bash scripts/deploy.sh
 export OVERPASS_INTERPRETER_URL=http://127.0.0.1:18081/api/interpreter
 export OVERPASS_NOMINATIM_URL=http://127.0.0.1:18080/search
 export OVERPASS_CONVERT_URL=http://127.0.0.1:18081/api/convert
 export OVERPASS_CACHE_MAX_MB=8192
+python scripts/maplibre.py --host 127.0.0.1 --port 8765 --no-open-browser
 ```
-
-MapLibre: `python scripts/maplibre.py --host 127.0.0.1 --port 8765 --no-open-browser`
 
 ## Methods
 

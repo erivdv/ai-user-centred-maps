@@ -22,4 +22,4 @@ else
     || curl -fsSL -o "$VENDOR/pmtiles.js" "https://unpkg.com/pmtiles@${PMTILES_VER}/dist/pmtiles.js"
 fi
 ls -lh "$VENDOR"
-echo "Done. Viz will load /vendor/* locally (no CDN at runtime)."
+echo "Done. Viz will load /vendor/* locally."
