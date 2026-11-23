@@ -32,6 +32,21 @@ methods:
   rag_few_shot_k30:
     k: 30
     sbert_model: sentence-transformers/all-MiniLM-L6-v2
+  rag_few_shot_k40:
+    k: 40
+    sbert_model: sentence-transformers/all-MiniLM-L6-v2
+  rag_few_shot_k50:
+    k: 50
+    sbert_model: sentence-transformers/all-MiniLM-L6-v2
+  rag_few_shot_k100:
+    k: 100
+    sbert_model: sentence-transformers/all-MiniLM-L6-v2
+  rag_few_shot_k150:
+    k: 150
+    sbert_model: sentence-transformers/all-MiniLM-L6-v2
+  rag_few_shot_k200:
+    k: 200
+    sbert_model: sentence-transformers/all-MiniLM-L6-v2
   mcp:
     # Zero-shot draft + MCP refine (no RAG exemplars)
     max_rounds: 1
@@ -179,6 +194,16 @@ viz:
       label: RAG few shot (k=25)
     - id: rag_few_shot_k30
       label: RAG few shot (k=30)
+    - id: rag_few_shot_k40
+      label: RAG few shot (k=40)
+    - id: rag_few_shot_k50
+      label: RAG few shot (k=50)
+    - id: rag_few_shot_k100
+      label: RAG few shot (k=100)
+    - id: rag_few_shot_k150
+      label: RAG few shot (k=150)
+    - id: rag_few_shot_k200
+      label: RAG few shot (k=200)
     - id: mcp
       label: MCP (no RAG)
     - id: rag_mcp
