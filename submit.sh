@@ -239,6 +239,7 @@ for MODEL in "${MODELS[@]}"; do
   fi
 
   M=$(echo "$MODEL" | tr '[:upper:]' '[:lower:]')
+  # FORCE_CONSTRAINT=a5000 overrides the default feature list for this submit.
   case "$M" in
     *70b*|*120b*|*480b*)
       echo "SKIP (too large): $MODEL"
@@ -260,6 +261,9 @@ for MODEL in "${MODELS[@]}"; do
       CONSTRAINT="rtx2080ti|a5000"; MEM=24G; TIME=24:00:00
       ;;
   esac
+  if [[ -n "${FORCE_CONSTRAINT:-}" ]]; then
+    CONSTRAINT="$FORCE_CONSTRAINT"
+  fi
 
   # RAG / MCP: sBERT + longer prompts (+ MCP refine ≈ 2× LLM calls).
   case "$METHOD" in
