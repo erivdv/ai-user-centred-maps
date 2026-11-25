@@ -226,6 +226,39 @@ def _run_ollama_cell(
     os.environ["OLLAMA_CONTEXT_LENGTH"] = str(ctx)
     gpu = detect_inference_gpu(job.model)
     method = job.method
+    timed_idx = indices[warmup:] if warmup else indices
+    label_method = method if job.backend != "not_pursued" else "not_pursued/zero_shot"
+
+    # Fail fast: do not burn n×50 attempts when the tag is not pulled
+    try:
+        available = set(ollama.list_models())
+    except Exception as exc:
+        available = set()
+        print(f"  WARN could not list Ollama models: {exc}", flush=True)
+    if available and job.model not in available:
+        note = f"model not in Ollama; run: ollama pull {job.model}"
+        print(f"  SKIP {note}", flush=True)
+        return CellResult(
+            method=label_method,
+            model=job.model,
+            backend=job.backend,
+            source_path=str(job.source_path),
+            n=len(timed_idx),
+            warmup=warmup,
+            seed=-1,
+            gpu=gpu,
+            ollama_context_length=ctx,
+            mean_s=None,
+            median_s=None,
+            p90_s=None,
+            min_s=None,
+            max_s=None,
+            n_ok=0,
+            n_fail=len(timed_idx),
+            times_s=[],
+            status="failed",
+            note=note,
+        )
 
     # Warmup (discarded)
     for i, idx in enumerate(indices[:warmup]):
@@ -240,9 +273,9 @@ def _run_ollama_cell(
         except Exception as exc:
             print(f"  warmup {i+1}/{warmup} idx={idx} FAIL {exc}", flush=True)
 
-    timed_idx = indices[warmup:] if warmup else indices
     times: list[float] = []
     n_fail = 0
+    last_err = ""
     for j, idx in enumerate(timed_idx, start=1):
         ex = examples_by_idx[idx]
         try:
@@ -259,11 +292,16 @@ def _run_ollama_cell(
             print(f"  {j}/{len(timed_idx)} idx={idx} {elapsed:.2f}s", flush=True)
         except Exception as exc:
             n_fail += 1
-            print(f"  {j}/{len(timed_idx)} idx={idx} FAIL {type(exc).__name__}: {exc}", flush=True)
+            last_err = f"{type(exc).__name__}: {exc}"
+            print(f"  {j}/{len(timed_idx)} idx={idx} FAIL {last_err}", flush=True)
+            # Same missing-model error on every call — abort the cell
+            if "not found in Ollama" in str(exc):
+                print("  aborting cell (model missing)", flush=True)
+                break
 
     stats = _summarize_times(times)
     return CellResult(
-        method=method if job.backend != "not_pursued" else "not_pursued/zero_shot",
+        method=label_method,
         model=job.model,
         backend=job.backend,
         source_path=str(job.source_path),
@@ -278,9 +316,10 @@ def _run_ollama_cell(
         min_s=stats["min_s"],  # type: ignore[arg-type]
         max_s=stats["max_s"],  # type: ignore[arg-type]
         n_ok=len(times),
-        n_fail=n_fail,
+        n_fail=n_fail if times else len(timed_idx),
         times_s=times,
         status="ok" if times and n_fail == 0 else ("partial" if times else "failed"),
+        note=last_err if (not times and last_err) else "",
     )
 
 
@@ -505,6 +544,11 @@ def main() -> None:
         help="Output JSON path (CSV written alongside)",
     )
     p.add_argument("--dry-run", action="store_true", help="List jobs only")
+    p.add_argument(
+        "--print-pull",
+        action="store_true",
+        help="Print unique ollama pull commands for discovered models, then exit",
+    )
     p.add_argument("--resume", action="store_true", help="Skip method/model already in --out")
     p.add_argument(
         "--methods",
@@ -564,7 +608,25 @@ def main() -> None:
     for j in jobs:
         print(f"  [{j.backend}] {j.method} | {j.model} <- {j.source_path.name}", flush=True)
 
-    if args.dry_run:
+    if args.dry_run or args.print_pull:
+        models = sorted(
+            {
+                j.model
+                for j in jobs
+                if j.backend in ("ollama", "not_pursued") and not str(j.model).endswith("-lora")
+            }
+        )
+        if args.print_pull:
+            print("\n# Pull missing models (unique Ollama tags):", flush=True)
+            for m in models:
+                print(f"ollama pull {m}", flush=True)
+            print(
+                "\n# Or one loop:\n"
+                + "for m in "
+                + " ".join(f"'{m}'" for m in models)
+                + "; do ollama pull \"$m\"; done",
+                flush=True,
+            )
         return
 
     done = _load_done(args.out) if args.resume else set()
