@@ -1,0 +1,3006 @@
+Bench: n_timed=50 warmup=2 seed=42 indices[:5]=[6, 25, 27, 30, 32]… total_picked=52
+Discovered 112 cells (MCP excluded)
+  [ollama] few_shot | MichelRosselli/apertus:8b-instruct-2509-q4_k_m <- MichelRosselli_apertus_8b-instruct-2509-q4_k_m_dev.json
+  [ollama] few_shot | deepseek-coder-v2:16b <- deepseek-coder-v2_16b_dev.json
+  [ollama] few_shot | gemma3:1b <- gemma3_1b_dev.json
+  [ollama] few_shot | llama3.1:8b <- llama3_1_8b_dev.json
+  [ollama] few_shot | llama3.2:3b <- llama3_2_3b_dev.json
+  [ollama] few_shot | openchat:7b <- openchat_7b_dev.json
+  [ollama] few_shot | phi4-mini:3.8b <- phi4-mini_3_8b_dev.json
+  [ollama] few_shot | qwen2.5-coder:14b <- qwen2_5-coder_14b_dev.json
+  [ollama] few_shot | qwen2.5-coder:1.5b <- qwen2_5-coder_1_5b_dev.json
+  [ollama] few_shot | qwen2.5-coder:32b <- qwen2_5-coder_32b_dev.json
+  [ollama] few_shot | qwen2.5-coder:3b <- qwen2_5-coder_3b_dev.json
+  [ollama] few_shot | qwen2.5-coder:7b <- qwen2_5-coder_7b_dev.json
+  [ollama] few_shot | qwen3-coder:30b <- qwen3-coder_30b_dev.json
+  [ollama] few_shot | qwen3:1.7b <- qwen3_1_7b_dev.json
+  [ollama] few_shot | qwen3.5:9b <- qwen3_5_9b_dev.json
+  [ollama] few_shot | qwen3.8:27b <- qwen3_8_27b_dev.json
+  [ollama] few_shot | starcoder2:15b <- starcoder2_15b_dev.json
+  [ollama] few_shot | starcoder2:7b <- starcoder2_7b_dev.json
+  [hf_lora] finetuned_lora | qwen2.5-coder:14b-lora <- qwen2_5-coder_14b-lora_dev.json
+  [hf_lora] finetuned_lora | qwen2.5-coder:32b-lora <- qwen2_5-coder_32b-lora_dev.json
+  [hf_lora] finetuned_lora | qwen2.5-coder:7b-lora <- qwen2_5-coder_7b-lora_dev.json
+  [hf_lora] finetuned_lora_rag | qwen2.5-coder:14b-lora <- qwen2_5-coder_14b-lora_dev.json
+  [hf_lora] finetuned_lora_rag | qwen2.5-coder:32b-lora <- qwen2_5-coder_32b-lora_dev.json
+  [hf_lora] finetuned_lora_rag | qwen2.5-coder:7b-lora <- qwen2_5-coder_7b-lora_dev.json
+  [ollama] rag_few_shot | MichelRosselli/apertus:8b-instruct-2509-q4_k_m <- MichelRosselli_apertus_8b-instruct-2509-q4_k_m_dev.json
+  [ollama] rag_few_shot | deepseek-coder-v2:16b <- deepseek-coder-v2_16b_dev.json
+  [ollama] rag_few_shot | gemma3:1b <- gemma3_1b_dev.json
+  [ollama] rag_few_shot | llama3.1:8b <- llama3_1_8b_dev.json
+  [ollama] rag_few_shot | llama3.2:3b <- llama3_2_3b_dev.json
+  [ollama] rag_few_shot | openchat:7b <- openchat_7b_dev.json
+  [ollama] rag_few_shot | phi4-mini:3.8b <- phi4-mini_3_8b_dev.json
+  [ollama] rag_few_shot | qwen2.5-coder:14b <- qwen2_5-coder_14b_dev.json
+  [ollama] rag_few_shot | qwen2.5-coder:1.5b <- qwen2_5-coder_1_5b_dev.json
+  [ollama] rag_few_shot | qwen2.5-coder:32b <- qwen2_5-coder_32b_dev.json
+  [ollama] rag_few_shot | qwen2.5-coder:3b <- qwen2_5-coder_3b_dev.json
+  [ollama] rag_few_shot | qwen2.5-coder:7b <- qwen2_5-coder_7b_dev.json
+  [ollama] rag_few_shot | qwen3-coder:30b <- qwen3-coder_30b_dev.json
+  [ollama] rag_few_shot | qwen3:1.7b <- qwen3_1_7b_dev.json
+  [ollama] rag_few_shot | qwen3.5:9b <- qwen3_5_9b_dev.json
+  [ollama] rag_few_shot | qwen3.8:27b <- qwen3_8_27b_dev.json
+  [ollama] rag_few_shot | starcoder2:15b <- starcoder2_15b_dev.json
+  [ollama] rag_few_shot | starcoder2:7b <- starcoder2_7b_dev.json
+  [ollama] rag_few_shot_k10 | qwen2.5-coder:14b <- qwen2_5-coder_14b_dev.json
+  [ollama] rag_few_shot_k10 | qwen2.5-coder:32b <- qwen2_5-coder_32b_dev.json
+  [ollama] rag_few_shot_k10 | qwen2.5-coder:7b <- qwen2_5-coder_7b_dev.json
+  [ollama] rag_few_shot_k10 | qwen3-coder:30b <- qwen3-coder_30b_dev.json
+  [ollama] rag_few_shot_k10 | qwen3.8:27b <- qwen3_8_27b_dev.json
+  [ollama] rag_few_shot_k100 | qwen2.5-coder:14b <- qwen2_5-coder_14b_dev.json
+  [ollama] rag_few_shot_k100 | qwen2.5-coder:7b <- qwen2_5-coder_7b_dev.json
+  [ollama] rag_few_shot_k100 | qwen3-coder:30b <- qwen3-coder_30b_dev.json
+  [ollama] rag_few_shot_k100 | qwen3.8:27b <- qwen3_8_27b_dev.json
+  [ollama] rag_few_shot_k15 | qwen2.5-coder:14b <- qwen2_5-coder_14b_dev.json
+  [ollama] rag_few_shot_k15 | qwen2.5-coder:32b <- qwen2_5-coder_32b_dev.json
+  [ollama] rag_few_shot_k15 | qwen2.5-coder:7b <- qwen2_5-coder_7b_dev.json
+  [ollama] rag_few_shot_k15 | qwen3-coder:30b <- qwen3-coder_30b_dev.json
+  [ollama] rag_few_shot_k15 | qwen3.8:27b <- qwen3_8_27b_dev.json
+  [ollama] rag_few_shot_k150 | qwen2.5-coder:14b <- qwen2_5-coder_14b_dev.json
+  [ollama] rag_few_shot_k150 | qwen2.5-coder:7b <- qwen2_5-coder_7b_dev.json
+  [ollama] rag_few_shot_k150 | qwen3-coder:30b <- qwen3-coder_30b_dev.json
+  [ollama] rag_few_shot_k150 | qwen3.8:27b <- qwen3_8_27b_dev.json
+  [ollama] rag_few_shot_k20 | qwen2.5-coder:14b <- qwen2_5-coder_14b_dev.json
+  [ollama] rag_few_shot_k20 | qwen2.5-coder:32b <- qwen2_5-coder_32b_dev.json
+  [ollama] rag_few_shot_k20 | qwen2.5-coder:7b <- qwen2_5-coder_7b_dev.json
+  [ollama] rag_few_shot_k20 | qwen3-coder:30b <- qwen3-coder_30b_dev.json
+  [ollama] rag_few_shot_k20 | qwen3.8:27b <- qwen3_8_27b_dev.json
+  [ollama] rag_few_shot_k200 | qwen2.5-coder:14b <- qwen2_5-coder_14b_dev.json
+  [ollama] rag_few_shot_k200 | qwen2.5-coder:32b <- qwen2_5-coder_32b_dev.json
+  [ollama] rag_few_shot_k200 | qwen2.5-coder:7b <- qwen2_5-coder_7b_dev.json
+  [ollama] rag_few_shot_k200 | qwen3-coder:30b <- qwen3-coder_30b_dev.json
+  [ollama] rag_few_shot_k200 | qwen3.8:27b <- qwen3_8_27b_dev.json
+  [ollama] rag_few_shot_k25 | qwen2.5-coder:14b <- qwen2_5-coder_14b_dev.json
+  [ollama] rag_few_shot_k25 | qwen2.5-coder:32b <- qwen2_5-coder_32b_dev.json
+  [ollama] rag_few_shot_k25 | qwen2.5-coder:7b <- qwen2_5-coder_7b_dev.json
+  [ollama] rag_few_shot_k25 | qwen3-coder:30b <- qwen3-coder_30b_dev.json
+  [ollama] rag_few_shot_k25 | qwen3.8:27b <- qwen3_8_27b_dev.json
+  [ollama] rag_few_shot_k30 | qwen2.5-coder:14b <- qwen2_5-coder_14b_dev.json
+  [ollama] rag_few_shot_k30 | qwen2.5-coder:32b <- qwen2_5-coder_32b_dev.json
+  [ollama] rag_few_shot_k30 | qwen2.5-coder:7b <- qwen2_5-coder_7b_dev.json
+  [ollama] rag_few_shot_k30 | qwen3-coder:30b <- qwen3-coder_30b_dev.json
+  [ollama] rag_few_shot_k30 | qwen3.8:27b <- qwen3_8_27b_dev.json
+  [ollama] rag_few_shot_k40 | qwen2.5-coder:14b <- qwen2_5-coder_14b_dev.json
+  [ollama] rag_few_shot_k40 | qwen2.5-coder:32b <- qwen2_5-coder_32b_dev.json
+  [ollama] rag_few_shot_k40 | qwen2.5-coder:7b <- qwen2_5-coder_7b_dev.json
+  [ollama] rag_few_shot_k40 | qwen3-coder:30b <- qwen3-coder_30b_dev.json
+  [ollama] rag_few_shot_k40 | qwen3.8:27b <- qwen3_8_27b_dev.json
+  [ollama] rag_few_shot_k50 | qwen2.5-coder:14b <- qwen2_5-coder_14b_dev.json
+  [ollama] rag_few_shot_k50 | qwen2.5-coder:32b <- qwen2_5-coder_32b_dev.json
+  [ollama] rag_few_shot_k50 | qwen2.5-coder:7b <- qwen2_5-coder_7b_dev.json
+  [ollama] rag_few_shot_k50 | qwen3-coder:30b <- qwen3-coder_30b_dev.json
+  [ollama] rag_few_shot_k50 | qwen3.8:27b <- qwen3_8_27b_dev.json
+  [ollama] zero_shot | MichelRosselli/apertus:8b-instruct-2509-q4_k_m <- MichelRosselli_apertus_8b-instruct-2509-q4_k_m_dev.json
+  [ollama] zero_shot | deepseek-coder-v2:16b <- deepseek-coder-v2_16b_dev.json
+  [ollama] zero_shot | gemma3:1b <- gemma3_1b_dev.json
+  [ollama] zero_shot | llama3.1:8b <- llama3_1_8b_dev.json
+  [ollama] zero_shot | llama3.2:3b <- llama3_2_3b_dev.json
+  [ollama] zero_shot | openchat:7b <- openchat_7b_dev.json
+  [ollama] zero_shot | phi4-mini:3.8b <- phi4-mini_3_8b_dev.json
+  [ollama] zero_shot | qwen2.5-coder:14b <- qwen2_5-coder_14b_dev.json
+  [ollama] zero_shot | qwen2.5-coder:1.5b <- qwen2_5-coder_1_5b_dev.json
+  [ollama] zero_shot | qwen2.5-coder:32b <- qwen2_5-coder_32b_dev.json
+  [ollama] zero_shot | qwen2.5-coder:3b <- qwen2_5-coder_3b_dev.json
+  [ollama] zero_shot | qwen2.5-coder:7b <- qwen2_5-coder_7b_dev.json
+  [ollama] zero_shot | qwen3-coder:30b <- qwen3-coder_30b_dev.json
+  [ollama] zero_shot | qwen3:1.7b <- qwen3_1_7b_dev.json
+  [ollama] zero_shot | qwen3.5:9b <- qwen3_5_9b_dev.json
+  [ollama] zero_shot | qwen3.8:27b <- qwen3_8_27b_dev.json
+  [ollama] zero_shot | starcoder2:15b <- starcoder2_15b_dev.json
+  [ollama] zero_shot | starcoder2:7b <- starcoder2_7b_dev.json
+  [not_pursued] zero_shot | gpt-oss:20b <- gpt-oss_20b_dev.json
+  [not_pursued] zero_shot | olmo-3.1:32b <- olmo-3_1_32b_dev.json
+  [not_pursued] zero_shot | olmo-3:7b <- olmo-3_7b_dev.json
+  [not_pursued] zero_shot | opencoder:8b <- opencoder_8b_dev.json
+Preloading sBERT / train embeddings…
+Batches:   0%|          | 0/100 [00:00<?, ?it/s]Batches:   1%|          | 1/100 [00:00<00:29,  3.32it/s]Batches:  11%|█         | 11/100 [00:00<00:02, 33.85it/s]Batches:  23%|██▎       | 23/100 [00:00<00:01, 59.84it/s]Batches:  36%|███▌      | 36/100 [00:00<00:00, 80.93it/s]Batches:  49%|████▉     | 49/100 [00:00<00:00, 94.56it/s]Batches:  63%|██████▎   | 63/100 [00:00<00:00, 107.56it/s]Batches:  77%|███████▋  | 77/100 [00:00<00:00, 116.20it/s]Batches:  91%|█████████ | 91/100 [00:01<00:00, 122.74it/s]Batches: 100%|██████████| 100/100 [00:01<00:00, 92.10it/s]
+sBERT ready
+
+=== few_shot | MichelRosselli/apertus:8b-instruct-2509-q4_k_m (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.37s
+  2/50 idx=30 0.54s
+  3/50 idx=32 0.31s
+  4/50 idx=89 0.45s
+  5/50 idx=94 0.30s
+  6/50 idx=95 0.51s
+  7/50 idx=99 0.57s
+  8/50 idx=104 0.43s
+  9/50 idx=114 0.45s
+  10/50 idx=142 0.50s
+  11/50 idx=159 0.33s
+  12/50 idx=163 1.13s
+  13/50 idx=203 0.62s
+  14/50 idx=220 1.13s
+  15/50 idx=223 0.48s
+  16/50 idx=225 0.35s
+  17/50 idx=228 0.34s
+  18/50 idx=238 0.50s
+  19/50 idx=250 0.42s
+  20/50 idx=281 0.30s
+  21/50 idx=284 15.65s
+  22/50 idx=344 0.48s
+  23/50 idx=348 0.84s
+  24/50 idx=367 0.48s
+  25/50 idx=389 0.39s
+  26/50 idx=429 0.86s
+  27/50 idx=432 0.45s
+  28/50 idx=459 0.75s
+  29/50 idx=517 0.38s
+  30/50 idx=558 0.75s
+  31/50 idx=574 0.32s
+  32/50 idx=603 0.39s
+  33/50 idx=604 0.57s
+  34/50 idx=616 0.41s
+  35/50 idx=654 0.54s
+  36/50 idx=665 0.71s
+  37/50 idx=692 0.64s
+  38/50 idx=714 0.29s
+  39/50 idx=718 0.48s
+  40/50 idx=733 0.90s
+  41/50 idx=754 0.63s
+  42/50 idx=758 0.22s
+  43/50 idx=759 0.40s
+  44/50 idx=777 0.50s
+  45/50 idx=781 0.81s
+  46/50 idx=825 0.31s
+  47/50 idx=828 0.56s
+  48/50 idx=890 0.46s
+  49/50 idx=913 0.50s
+  50/50 idx=980 0.79s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== few_shot | deepseek-coder-v2:16b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 1.03s
+  2/50 idx=30 2.00s
+  3/50 idx=32 2.83s
+  4/50 idx=89 2.55s
+  5/50 idx=94 0.94s
+  6/50 idx=95 2.43s
+  7/50 idx=99 3.42s
+  8/50 idx=104 1.50s
+  9/50 idx=114 1.29s
+  10/50 idx=142 1.52s
+  11/50 idx=159 1.57s
+  12/50 idx=163 2.60s
+  13/50 idx=203 2.37s
+  14/50 idx=220 2.74s
+  15/50 idx=223 2.06s
+  16/50 idx=225 4.08s
+  17/50 idx=228 2.29s
+  18/50 idx=238 3.55s
+  19/50 idx=250 1.29s
+  20/50 idx=281 0.97s
+  21/50 idx=284 1.46s
+  22/50 idx=344 1.46s
+  23/50 idx=348 2.37s
+  24/50 idx=367 1.79s
+  25/50 idx=389 3.67s
+  26/50 idx=429 2.89s
+  27/50 idx=432 2.59s
+  28/50 idx=459 2.39s
+  29/50 idx=517 1.37s
+  30/50 idx=558 4.35s
+  31/50 idx=574 1.39s
+  32/50 idx=603 1.83s
+  33/50 idx=604 2.24s
+  34/50 idx=616 1.22s
+  35/50 idx=654 1.30s
+  36/50 idx=665 1.56s
+  37/50 idx=692 2.40s
+  38/50 idx=714 1.36s
+  39/50 idx=718 5.88s
+  40/50 idx=733 3.68s
+  41/50 idx=754 2.34s
+  42/50 idx=758 0.84s
+  43/50 idx=759 1.72s
+  44/50 idx=777 4.44s
+  45/50 idx=781 2.72s
+  46/50 idx=825 FAIL HTTPError: 500 Server Error: Internal Server Error for url: http://127.0.0.1:11434/api/chat
+  47/50 idx=828 3.48s
+  48/50 idx=890 1.40s
+  49/50 idx=913 1.79s
+  50/50 idx=980 3.77s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== few_shot | gemma3:1b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.06s
+  2/50 idx=30 0.29s
+  3/50 idx=32 0.26s
+  4/50 idx=89 0.25s
+  5/50 idx=94 0.27s
+  6/50 idx=95 0.23s
+  7/50 idx=99 0.31s
+  8/50 idx=104 0.19s
+  9/50 idx=114 0.43s
+  10/50 idx=142 0.23s
+  11/50 idx=159 0.27s
+  12/50 idx=163 0.64s
+  13/50 idx=203 0.40s
+  14/50 idx=220 0.55s
+  15/50 idx=223 0.28s
+  16/50 idx=225 0.24s
+  17/50 idx=228 0.09s
+  18/50 idx=238 0.24s
+  19/50 idx=250 0.23s
+  20/50 idx=281 0.08s
+  21/50 idx=284 0.22s
+  22/50 idx=344 0.06s
+  23/50 idx=348 0.11s
+  24/50 idx=367 0.19s
+  25/50 idx=389 0.09s
+  26/50 idx=429 0.31s
+  27/50 idx=432 0.17s
+  28/50 idx=459 0.22s
+  29/50 idx=517 0.25s
+  30/50 idx=558 0.28s
+  31/50 idx=574 0.21s
+  32/50 idx=603 0.07s
+  33/50 idx=604 0.24s
+  34/50 idx=616 0.06s
+  35/50 idx=654 0.30s
+  36/50 idx=665 0.28s
+  37/50 idx=692 0.11s
+  38/50 idx=714 0.10s
+  39/50 idx=718 0.22s
+  40/50 idx=733 0.40s
+  41/50 idx=754 0.21s
+  42/50 idx=758 0.07s
+  43/50 idx=759 0.27s
+  44/50 idx=777 0.25s
+  45/50 idx=781 0.35s
+  46/50 idx=825 0.25s
+  47/50 idx=828 0.48s
+  48/50 idx=890 0.09s
+  49/50 idx=913 0.24s
+  50/50 idx=980 0.29s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== few_shot | llama3.1:8b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.44s
+  2/50 idx=30 0.49s
+  3/50 idx=32 0.45s
+  4/50 idx=89 0.39s
+  5/50 idx=94 0.37s
+  6/50 idx=95 0.65s
+  7/50 idx=99 0.60s
+  8/50 idx=104 0.37s
+  9/50 idx=114 0.42s
+  10/50 idx=142 0.45s
+  11/50 idx=159 0.37s
+  12/50 idx=163 0.74s
+  13/50 idx=203 0.61s
+  14/50 idx=220 0.57s
+  15/50 idx=223 0.41s
+  16/50 idx=225 0.45s
+  17/50 idx=228 0.31s
+  18/50 idx=238 0.48s
+  19/50 idx=250 0.27s
+  20/50 idx=281 0.49s
+  21/50 idx=284 0.38s
+  22/50 idx=344 0.32s
+  23/50 idx=348 1.04s
+  24/50 idx=367 0.48s
+  25/50 idx=389 0.50s
+  26/50 idx=429 0.56s
+  27/50 idx=432 0.62s
+  28/50 idx=459 0.70s
+  29/50 idx=517 0.46s
+  30/50 idx=558 0.61s
+  31/50 idx=574 0.34s
+  32/50 idx=603 0.51s
+  33/50 idx=604 0.62s
+  34/50 idx=616 0.68s
+  35/50 idx=654 0.46s
+  36/50 idx=665 0.51s
+  37/50 idx=692 1.65s
+  38/50 idx=714 0.36s
+  39/50 idx=718 0.46s
+  40/50 idx=733 0.61s
+  41/50 idx=754 0.36s
+  42/50 idx=758 0.36s
+  43/50 idx=759 0.45s
+  44/50 idx=777 0.47s
+  45/50 idx=781 0.42s
+  46/50 idx=825 0.36s
+  47/50 idx=828 0.59s
+  48/50 idx=890 0.47s
+  49/50 idx=913 0.53s
+  50/50 idx=980 0.49s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== few_shot | llama3.2:3b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.21s
+  2/50 idx=30 0.28s
+  3/50 idx=32 0.22s
+  4/50 idx=89 0.22s
+  5/50 idx=94 0.22s
+  6/50 idx=95 0.30s
+  7/50 idx=99 0.39s
+  8/50 idx=104 0.21s
+  9/50 idx=114 0.25s
+  10/50 idx=142 0.28s
+  11/50 idx=159 0.22s
+  12/50 idx=163 0.51s
+  13/50 idx=203 0.35s
+  14/50 idx=220 0.51s
+  15/50 idx=223 0.32s
+  16/50 idx=225 0.22s
+  17/50 idx=228 0.36s
+  18/50 idx=238 0.27s
+  19/50 idx=250 0.19s
+  20/50 idx=281 0.30s
+  21/50 idx=284 0.21s
+  22/50 idx=344 0.17s
+  23/50 idx=348 0.31s
+  24/50 idx=367 0.28s
+  25/50 idx=389 0.25s
+  26/50 idx=429 0.35s
+  27/50 idx=432 0.26s
+  28/50 idx=459 0.57s
+  29/50 idx=517 0.28s
+  30/50 idx=558 0.32s
+  31/50 idx=574 0.26s
+  32/50 idx=603 0.29s
+  33/50 idx=604 0.30s
+  34/50 idx=616 0.29s
+  35/50 idx=654 0.25s
+  36/50 idx=665 0.28s
+  37/50 idx=692 0.60s
+  38/50 idx=714 0.28s
+  39/50 idx=718 0.27s
+  40/50 idx=733 0.68s
+  41/50 idx=754 0.25s
+  42/50 idx=758 0.12s
+  43/50 idx=759 0.23s
+  44/50 idx=777 0.29s
+  45/50 idx=781 0.27s
+  46/50 idx=825 0.18s
+  47/50 idx=828 0.80s
+  48/50 idx=890 0.26s
+  49/50 idx=913 0.27s
+  50/50 idx=980 0.35s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== few_shot | openchat:7b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.69s
+  2/50 idx=30 0.53s
+  3/50 idx=32 0.42s
+  4/50 idx=89 0.34s
+  5/50 idx=94 0.29s
+  6/50 idx=95 0.45s
+  7/50 idx=99 0.53s
+  8/50 idx=104 0.45s
+  9/50 idx=114 0.38s
+  10/50 idx=142 0.56s
+  11/50 idx=159 0.48s
+  12/50 idx=163 0.85s
+  13/50 idx=203 0.93s
+  14/50 idx=220 0.86s
+  15/50 idx=223 0.61s
+  16/50 idx=225 0.37s
+  17/50 idx=228 0.35s
+  18/50 idx=238 0.58s
+  19/50 idx=250 0.36s
+  20/50 idx=281 0.43s
+  21/50 idx=284 0.55s
+  22/50 idx=344 0.30s
+  23/50 idx=348 0.48s
+  24/50 idx=367 0.56s
+  25/50 idx=389 0.50s
+  26/50 idx=429 0.50s
+  27/50 idx=432 0.51s
+  28/50 idx=459 0.86s
+  29/50 idx=517 0.53s
+  30/50 idx=558 0.72s
+  31/50 idx=574 0.49s
+  32/50 idx=603 0.52s
+  33/50 idx=604 0.46s
+  34/50 idx=616 0.47s
+  35/50 idx=654 0.35s
+  36/50 idx=665 0.51s
+  37/50 idx=692 1.00s
+  38/50 idx=714 0.47s
+  39/50 idx=718 0.23s
+  40/50 idx=733 1.32s
+  41/50 idx=754 0.41s
+  42/50 idx=758 0.53s
+  43/50 idx=759 0.58s
+  44/50 idx=777 0.44s
+  45/50 idx=781 0.39s
+  46/50 idx=825 0.26s
+  47/50 idx=828 0.70s
+  48/50 idx=890 0.34s
+  49/50 idx=913 0.63s
+  50/50 idx=980 1.22s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== few_shot | phi4-mini:3.8b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.40s
+  2/50 idx=30 0.56s
+  3/50 idx=32 0.30s
+  4/50 idx=89 0.35s
+  5/50 idx=94 0.22s
+  6/50 idx=95 0.22s
+  7/50 idx=99 0.20s
+  8/50 idx=104 0.29s
+  9/50 idx=114 0.30s
+  10/50 idx=142 0.26s
+  11/50 idx=159 0.52s
+  12/50 idx=163 0.36s
+  13/50 idx=203 1.45s
+  14/50 idx=220 0.41s
+  15/50 idx=223 0.21s
+  16/50 idx=225 0.25s
+  17/50 idx=228 0.21s
+  18/50 idx=238 0.21s
+  19/50 idx=250 0.32s
+  20/50 idx=281 0.21s
+  21/50 idx=284 0.67s
+  22/50 idx=344 0.34s
+  23/50 idx=348 0.23s
+  24/50 idx=367 0.55s
+  25/50 idx=389 0.36s
+  26/50 idx=429 0.22s
+  27/50 idx=432 0.29s
+  28/50 idx=459 0.21s
+  29/50 idx=517 0.29s
+  30/50 idx=558 0.23s
+  31/50 idx=574 0.25s
+  32/50 idx=603 0.27s
+  33/50 idx=604 0.27s
+  34/50 idx=616 0.35s
+  35/50 idx=654 0.26s
+  36/50 idx=665 0.25s
+  37/50 idx=692 0.47s
+  38/50 idx=714 0.16s
+  39/50 idx=718 0.21s
+  40/50 idx=733 0.31s
+  41/50 idx=754 0.20s
+  42/50 idx=758 0.25s
+  43/50 idx=759 0.20s
+  44/50 idx=777 0.28s
+  45/50 idx=781 0.61s
+  46/50 idx=825 0.25s
+  47/50 idx=828 0.44s
+  48/50 idx=890 0.27s
+  49/50 idx=913 0.22s
+  50/50 idx=980 0.26s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+RESUME skip few_shot | qwen2.5-coder:14b
+
+=== few_shot | qwen2.5-coder:1.5b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.15s
+  2/50 idx=30 0.22s
+  3/50 idx=32 0.15s
+  4/50 idx=89 0.31s
+  5/50 idx=94 0.19s
+  6/50 idx=95 0.21s
+  7/50 idx=99 0.23s
+  8/50 idx=104 0.18s
+  9/50 idx=114 0.15s
+  10/50 idx=142 0.22s
+  11/50 idx=159 0.18s
+  12/50 idx=163 0.47s
+  13/50 idx=203 0.66s
+  14/50 idx=220 0.48s
+  15/50 idx=223 0.21s
+  16/50 idx=225 0.19s
+  17/50 idx=228 0.20s
+  18/50 idx=238 0.20s
+  19/50 idx=250 0.17s
+  20/50 idx=281 0.19s
+  21/50 idx=284 0.16s
+  22/50 idx=344 0.22s
+  23/50 idx=348 0.31s
+  24/50 idx=367 0.19s
+  25/50 idx=389 0.23s
+  26/50 idx=429 0.21s
+  27/50 idx=432 0.26s
+  28/50 idx=459 0.46s
+  29/50 idx=517 0.21s
+  30/50 idx=558 0.32s
+  31/50 idx=574 0.10s
+  32/50 idx=603 0.18s
+  33/50 idx=604 0.22s
+  34/50 idx=616 0.20s
+  35/50 idx=654 0.36s
+  36/50 idx=665 0.30s
+  37/50 idx=692 0.39s
+  38/50 idx=714 0.18s
+  39/50 idx=718 0.18s
+  40/50 idx=733 0.24s
+  41/50 idx=754 0.20s
+  42/50 idx=758 0.18s
+  43/50 idx=759 0.19s
+  44/50 idx=777 0.20s
+  45/50 idx=781 0.19s
+  46/50 idx=825 0.12s
+  47/50 idx=828 0.23s
+  48/50 idx=890 0.27s
+  49/50 idx=913 0.21s
+  50/50 idx=980 0.54s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== few_shot | qwen2.5-coder:32b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 1.76s
+  2/50 idx=30 2.15s
+  3/50 idx=32 1.52s
+  4/50 idx=89 1.65s
+  5/50 idx=94 1.25s
+  6/50 idx=95 2.66s
+  7/50 idx=99 1.88s
+  8/50 idx=104 1.54s
+  9/50 idx=114 1.41s
+  10/50 idx=142 2.95s
+  11/50 idx=159 1.67s
+  12/50 idx=163 3.57s
+  13/50 idx=203 3.78s
+  14/50 idx=220 3.60s
+  15/50 idx=223 2.58s
+  16/50 idx=225 1.78s
+  17/50 idx=228 1.42s
+  18/50 idx=238 1.33s
+  19/50 idx=250 1.57s
+  20/50 idx=281 1.30s
+  21/50 idx=284 2.45s
+  22/50 idx=344 1.68s
+  23/50 idx=348 1.84s
+  24/50 idx=367 2.89s
+  25/50 idx=389 2.24s
+  26/50 idx=429 2.16s
+  27/50 idx=432 2.28s
+  28/50 idx=459 10.76s
+  29/50 idx=517 1.64s
+  30/50 idx=558 2.03s
+  31/50 idx=574 1.74s
+  32/50 idx=603 2.84s
+  33/50 idx=604 2.48s
+  34/50 idx=616 1.03s
+  35/50 idx=654 1.66s
+  36/50 idx=665 1.57s
+  37/50 idx=692 2.51s
+  38/50 idx=714 0.98s
+  39/50 idx=718 1.89s
+  40/50 idx=733 2.01s
+  41/50 idx=754 1.27s
+  42/50 idx=758 1.38s
+  43/50 idx=759 3.19s
+  44/50 idx=777 2.18s
+  45/50 idx=781 1.53s
+  46/50 idx=825 1.36s
+  47/50 idx=828 3.05s
+  48/50 idx=890 4.36s
+  49/50 idx=913 0.96s
+  50/50 idx=980 2.93s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+RESUME skip few_shot | qwen2.5-coder:3b
+RESUME skip few_shot | qwen2.5-coder:7b
+
+=== few_shot | qwen3-coder:30b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.38s
+  2/50 idx=30 0.38s
+  3/50 idx=32 0.32s
+  4/50 idx=89 0.29s
+  5/50 idx=94 0.26s
+  6/50 idx=95 0.53s
+  7/50 idx=99 0.43s
+  8/50 idx=104 0.33s
+  9/50 idx=114 0.30s
+  10/50 idx=142 0.39s
+  11/50 idx=159 0.37s
+  12/50 idx=163 0.67s
+  13/50 idx=203 1.03s
+  14/50 idx=220 0.68s
+  15/50 idx=223 0.39s
+  16/50 idx=225 0.35s
+  17/50 idx=228 0.33s
+  18/50 idx=238 0.37s
+  19/50 idx=250 0.33s
+  20/50 idx=281 0.26s
+  21/50 idx=284 0.30s
+  22/50 idx=344 0.27s
+  23/50 idx=348 0.43s
+  24/50 idx=367 0.36s
+  25/50 idx=389 0.42s
+  26/50 idx=429 0.41s
+  27/50 idx=432 0.64s
+  28/50 idx=459 0.44s
+  29/50 idx=517 0.33s
+  30/50 idx=558 0.49s
+  31/50 idx=574 0.22s
+  32/50 idx=603 0.37s
+  33/50 idx=604 0.37s
+  34/50 idx=616 0.37s
+  35/50 idx=654 0.44s
+  36/50 idx=665 0.48s
+  37/50 idx=692 0.45s
+  38/50 idx=714 0.28s
+  39/50 idx=718 0.34s
+  40/50 idx=733 0.44s
+  41/50 idx=754 0.25s
+  42/50 idx=758 0.56s
+  43/50 idx=759 0.39s
+  44/50 idx=777 0.38s
+  45/50 idx=781 0.29s
+  46/50 idx=825 0.25s
+  47/50 idx=828 0.81s
+  48/50 idx=890 0.29s
+  49/50 idx=913 0.34s
+  50/50 idx=980 0.55s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== few_shot | qwen3:1.7b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 3.47s
+  2/50 idx=30 2.81s
+  3/50 idx=32 3.27s
+  4/50 idx=89 5.09s
+  5/50 idx=94 1.62s
+  6/50 idx=95 3.64s
+  7/50 idx=99 5.31s
+  8/50 idx=104 2.13s
+  9/50 idx=114 3.19s
+  10/50 idx=142 1.80s
+  11/50 idx=159 1.95s
+  12/50 idx=163 5.24s
+  13/50 idx=203 2.95s
+  14/50 idx=220 2.56s
+  15/50 idx=223 2.75s
+  16/50 idx=225 1.79s
+  17/50 idx=228 2.73s
+  18/50 idx=238 4.84s
+  19/50 idx=250 2.99s
+  20/50 idx=281 2.21s
+  21/50 idx=284 3.45s
+  22/50 idx=344 2.26s
+  23/50 idx=348 3.95s
+  24/50 idx=367 1.68s
+  25/50 idx=389 3.00s
+  26/50 idx=429 2.17s
+  27/50 idx=432 1.56s
+  28/50 idx=459 2.25s
+  29/50 idx=517 3.46s
+  30/50 idx=558 3.28s
+  31/50 idx=574 2.97s
+  32/50 idx=603 2.92s
+  33/50 idx=604 1.94s
+  34/50 idx=616 2.17s
+  35/50 idx=654 3.33s
+  36/50 idx=665 1.95s
+  37/50 idx=692 2.99s
+  38/50 idx=714 7.22s
+  39/50 idx=718 4.05s
+  40/50 idx=733 2.15s
+  41/50 idx=754 3.29s
+  42/50 idx=758 3.12s
+  43/50 idx=759 1.20s
+  44/50 idx=777 1.94s
+  45/50 idx=781 2.86s
+  46/50 idx=825 2.35s
+  47/50 idx=828 4.60s
+  48/50 idx=890 2.88s
+  49/50 idx=913 3.42s
+  50/50 idx=980 3.28s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== few_shot | qwen3.5:9b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 28.34s
+  2/50 idx=30 36.32s
+  3/50 idx=32 36.21s
+  4/50 idx=89 36.15s
+  5/50 idx=94 34.70s
+  6/50 idx=95 35.99s
+  7/50 idx=99 36.10s
+  8/50 idx=104 24.87s
+  9/50 idx=114 36.06s
+  10/50 idx=142 36.03s
+  11/50 idx=159 11.79s
+  12/50 idx=163 36.05s
+  13/50 idx=203 23.82s
+  14/50 idx=220 5.92s
+  15/50 idx=223 36.40s
+  16/50 idx=225 36.15s
+  17/50 idx=228 20.15s
+  18/50 idx=238 10.92s
+  19/50 idx=250 22.46s
+  20/50 idx=281 25.39s
+  21/50 idx=284 36.18s
+  22/50 idx=344 36.27s
+  23/50 idx=348 18.88s
+  24/50 idx=367 15.19s
+  25/50 idx=389 36.17s
+  26/50 idx=429 34.37s
+  27/50 idx=432 36.08s
+  28/50 idx=459 36.12s
+  29/50 idx=517 18.91s
+  30/50 idx=558 36.19s
+  31/50 idx=574 22.69s
+  32/50 idx=603 24.31s
+  33/50 idx=604 36.05s
+  34/50 idx=616 6.06s
+  35/50 idx=654 36.02s
+  36/50 idx=665 36.10s
+  37/50 idx=692 36.21s
+  38/50 idx=714 36.24s
+  39/50 idx=718 36.04s
+  40/50 idx=733 36.05s
+  41/50 idx=754 36.11s
+  42/50 idx=758 7.81s
+  43/50 idx=759 36.27s
+  44/50 idx=777 24.10s
+  45/50 idx=781 27.13s
+  46/50 idx=825 36.19s
+  47/50 idx=828 36.19s
+  48/50 idx=890 6.48s
+  49/50 idx=913 20.34s
+  50/50 idx=980 36.24s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== few_shot | qwen3.8:27b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 7.52s
+  2/50 idx=30 7.79s
+  3/50 idx=32 4.35s
+  4/50 idx=89 5.36s
+  5/50 idx=94 2.54s
+  6/50 idx=95 13.59s
+  7/50 idx=99 15.58s
+  8/50 idx=104 6.81s
+  9/50 idx=114 14.21s
+  10/50 idx=142 9.51s
+  11/50 idx=159 5.31s
+  12/50 idx=163 11.56s
+  13/50 idx=203 6.63s
+  14/50 idx=220 5.88s
+  15/50 idx=223 13.04s
+  16/50 idx=225 4.52s
+  17/50 idx=228 9.03s
+  18/50 idx=238 6.50s
+  19/50 idx=250 5.45s
+  20/50 idx=281 3.93s
+  21/50 idx=284 8.52s
+  22/50 idx=344 12.26s
+  23/50 idx=348 9.40s
+  24/50 idx=367 14.29s
+  25/50 idx=389 6.67s
+  26/50 idx=429 6.48s
+  27/50 idx=432 7.12s
+  28/50 idx=459 13.41s
+  29/50 idx=517 4.45s
+  30/50 idx=558 14.04s
+  31/50 idx=574 5.59s
+  32/50 idx=603 9.68s
+  33/50 idx=604 5.78s
+  34/50 idx=616 4.86s
+  35/50 idx=654 13.05s
+  36/50 idx=665 11.31s
+  37/50 idx=692 16.88s
+  38/50 idx=714 5.55s
+  39/50 idx=718 5.68s
+  40/50 idx=733 4.21s
+  41/50 idx=754 4.03s
+  42/50 idx=758 3.45s
+  43/50 idx=759 15.90s
+  44/50 idx=777 5.87s
+  45/50 idx=781 4.13s
+  46/50 idx=825 3.06s
+  47/50 idx=828 7.04s
+  48/50 idx=890 15.83s
+  49/50 idx=913 8.22s
+  50/50 idx=980 10.54s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== few_shot | starcoder2:15b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.61s
+  2/50 idx=30 0.80s
+  3/50 idx=32 0.73s
+  4/50 idx=89 0.64s
+  5/50 idx=94 0.66s
+  6/50 idx=95 1.96s
+  7/50 idx=99 1.59s
+  8/50 idx=104 0.75s
+  9/50 idx=114 0.77s
+  10/50 idx=142 0.86s
+  11/50 idx=159 0.78s
+  12/50 idx=163 1.95s
+  13/50 idx=203 1.05s
+  14/50 idx=220 1.96s
+  15/50 idx=223 0.78s
+  16/50 idx=225 0.71s
+  17/50 idx=228 0.79s
+  18/50 idx=238 0.79s
+  19/50 idx=250 0.44s
+  20/50 idx=281 0.73s
+  21/50 idx=284 0.63s
+  22/50 idx=344 0.57s
+  23/50 idx=348 1.26s
+  24/50 idx=367 0.92s
+  25/50 idx=389 1.84s
+  26/50 idx=429 1.15s
+  27/50 idx=432 7.77s
+  28/50 idx=459 5.09s
+  29/50 idx=517 0.77s
+  30/50 idx=558 1.12s
+  31/50 idx=574 1.89s
+  32/50 idx=603 0.74s
+  33/50 idx=604 0.87s
+  34/50 idx=616 0.83s
+  35/50 idx=654 1.06s
+  36/50 idx=665 0.77s
+  37/50 idx=692 26.15s
+  38/50 idx=714 0.80s
+  39/50 idx=718 0.66s
+  40/50 idx=733 1.77s
+  41/50 idx=754 0.66s
+  42/50 idx=758 0.68s
+  43/50 idx=759 0.83s
+  44/50 idx=777 1.05s
+  45/50 idx=781 0.61s
+  46/50 idx=825 0.69s
+  47/50 idx=828 2.19s
+  48/50 idx=890 2.39s
+  49/50 idx=913 0.52s
+  50/50 idx=980 0.36s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== few_shot | starcoder2:7b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 11.52s
+  2/50 idx=30 5.84s
+  3/50 idx=32 12.24s
+  4/50 idx=89 4.18s
+  5/50 idx=94 7.71s
+  6/50 idx=95 5.50s
+  7/50 idx=99 7.56s
+  8/50 idx=104 5.89s
+  9/50 idx=114 6.52s
+  10/50 idx=142 9.84s
+  11/50 idx=159 16.54s
+  12/50 idx=163 13.61s
+  13/50 idx=203 7.16s
+  14/50 idx=220 13.96s
+  15/50 idx=223 15.42s
+  16/50 idx=225 21.33s
+  17/50 idx=228 11.77s
+  18/50 idx=238 11.62s
+  19/50 idx=250 4.47s
+  20/50 idx=281 7.71s
+  21/50 idx=284 6.58s
+  22/50 idx=344 13.05s
+  23/50 idx=348 16.18s
+  24/50 idx=367 18.87s
+  25/50 idx=389 36.36s
+  26/50 idx=429 19.57s
+  27/50 idx=432 16.42s
+  28/50 idx=459 9.57s
+  29/50 idx=517 13.52s
+  30/50 idx=558 12.63s
+  31/50 idx=574 18.09s
+  32/50 idx=603 16.75s
+  33/50 idx=604 11.51s
+  34/50 idx=616 22.29s
+  35/50 idx=654 17.36s
+  36/50 idx=665 16.90s
+  37/50 idx=692 30.99s
+  38/50 idx=714 6.91s
+  39/50 idx=718 16.27s
+  40/50 idx=733 21.91s
+  41/50 idx=754 8.74s
+  42/50 idx=758 6.92s
+  43/50 idx=759 5.75s
+  44/50 idx=777 6.72s
+  45/50 idx=781 8.81s
+  46/50 idx=825 5.43s
+  47/50 idx=828 6.84s
+  48/50 idx=890 4.05s
+  49/50 idx=913 5.31s
+  50/50 idx=980 12.65s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== finetuned_lora | qwen2.5-coder:14b-lora (hf_lora) ===
+  loading HF base=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ adapter=/home/evandevyver/ai-user-centred-maps/checkpoints/lora/qwen2_5-coder_14b 4bit=False
+`torch_dtype` is deprecated! Use `dtype` instead!
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|███▎      | 1/3 [00:18<00:36, 18.38s/it]Fetching 3 files:  67%|██████▋   | 2/3 [00:34<00:17, 17.28s/it]Fetching 3 files: 100%|██████████| 3/3 [00:38<00:00, 12.94s/it]Fetching 3 files: 100%|██████████| 3/3 [00:38<00:00, 12.94s/it]
+/home/evandevyver/ai-user-centred-maps/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  2.50it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  2.16it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  3.05it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.79it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+/home/evandevyver/ai-user-centred-maps/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  warmup 1/2 idx=6 179.65s
+  warmup 2/2 idx=25 169.62s
+  1/50 idx=27 168.47s
+  2/50 idx=30 168.13s
+  3/50 idx=32 170.72s
+  4/50 idx=89 167.92s
+  5/50 idx=94 169.62s
+  6/50 idx=95 169.50s
+  7/50 idx=99 169.03s
+  8/50 idx=104 170.59s
+  9/50 idx=114 171.36s
+  10/50 idx=142 168.15s
+  11/50 idx=159 170.03s
+  12/50 idx=163 175.39s
+  13/50 idx=203 186.44s
+  14/50 idx=220 182.08s
+  15/50 idx=223 182.84s
+  16/50 idx=225 166.52s
+  17/50 idx=228 165.30s
+  18/50 idx=238 164.74s
+  19/50 idx=250 8.04s
+  20/50 idx=281 164.96s
+  21/50 idx=284 37.06s
+  22/50 idx=344 169.17s
+  23/50 idx=348 176.13s
+  24/50 idx=367 174.45s
+  25/50 idx=389 170.33s
+  26/50 idx=429 170.13s
+  27/50 idx=432 168.73s
+  28/50 idx=459 172.05s
+  29/50 idx=517 172.66s
+  30/50 idx=558 172.16s
+  31/50 idx=574 172.40s
+  32/50 idx=603 174.18s
+  33/50 idx=604 173.07s
+  34/50 idx=616 171.97s
+  35/50 idx=654 166.64s
+  36/50 idx=665 167.28s
+  37/50 idx=692 166.50s
+  38/50 idx=714 165.53s
+  39/50 idx=718 166.13s
+  40/50 idx=733 167.60s
+  41/50 idx=754 167.10s
+  42/50 idx=758 167.52s
+  43/50 idx=759 166.29s
+  44/50 idx=777 165.48s
+  45/50 idx=781 166.82s
+  46/50 idx=825 166.30s
+  47/50 idx=828 166.13s
+  48/50 idx=890 165.02s
+  49/50 idx=913 166.01s
+  50/50 idx=980 8.39s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== finetuned_lora | qwen2.5-coder:32b-lora (hf_lora) ===
+  loading HF base=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ adapter=/home/evandevyver/ai-user-centred-maps/checkpoints/lora/qwen2_5-coder_32b 4bit=False
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  20%|██        | 1/5 [00:30<02:01, 30.49s/it]Fetching 5 files:  40%|████      | 2/5 [00:41<01:01, 20.56s/it]Fetching 5 files:  60%|██████    | 3/5 [00:42<00:28, 14.28s/it]Fetching 5 files:  80%|████████  | 4/5 [00:45<00:11, 11.42s/it]Fetching 5 files: 100%|██████████| 5/5 [00:45<00:00,  9.15s/it]
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:01,  2.83it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:00<00:01,  2.26it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:00,  2.21it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:01<00:00,  2.35it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.47it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.41it/s]
+  warmup 1/2 idx=6 7.62s
+  warmup 2/2 idx=25 7.80s
+  1/50 idx=27 2.79s
+  2/50 idx=30 8.42s
+  3/50 idx=32 5.92s
+  4/50 idx=89 4.22s
+  5/50 idx=94 4.96s
+  6/50 idx=95 9.93s
+  7/50 idx=99 8.94s
+  8/50 idx=104 1.81s
+  9/50 idx=114 5.92s
+  10/50 idx=142 11.64s
+  11/50 idx=159 7.16s
+  12/50 idx=163 14.22s
+  13/50 idx=203 7.39s
+  14/50 idx=220 14.23s
+  15/50 idx=223 10.24s
+  16/50 idx=225 6.33s
+  17/50 idx=228 5.48s
+  18/50 idx=238 6.74s
+  19/50 idx=250 6.46s
+  20/50 idx=281 4.85s
+  21/50 idx=284 16.55s
+  22/50 idx=344 2.19s
+  23/50 idx=348 6.97s
+  24/50 idx=367 7.89s
+  25/50 idx=389 6.59s
+  26/50 idx=429 2.57s
+  27/50 idx=432 8.81s
+  28/50 idx=459 23.25s
+  29/50 idx=517 6.42s
+  30/50 idx=558 7.98s
+  31/50 idx=574 6.81s
+  32/50 idx=603 9.37s
+  33/50 idx=604 7.79s
+  34/50 idx=616 2.15s
+  35/50 idx=654 5.33s
+  36/50 idx=665 15.65s
+  37/50 idx=692 9.85s
+  38/50 idx=714 5.02s
+  39/50 idx=718 7.36s
+  40/50 idx=733 13.85s
+  41/50 idx=754 5.44s
+  42/50 idx=758 5.26s
+  43/50 idx=759 7.82s
+  44/50 idx=777 8.53s
+  45/50 idx=781 6.70s
+  46/50 idx=825 4.92s
+  47/50 idx=828 10.08s
+  48/50 idx=890 14.81s
+  49/50 idx=913 6.76s
+  50/50 idx=980 11.54s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== finetuned_lora | qwen2.5-coder:7b-lora (hf_lora) ===
+  loading HF base=Qwen/Qwen2.5-Coder-7B-Instruct adapter=/home/evandevyver/ai-user-centred-maps/checkpoints/lora/qwen2_5-coder_7b 4bit=True
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:08<00:25,  8.39s/it]Fetching 4 files:  50%|█████     | 2/4 [00:33<00:33, 16.90s/it]Fetching 4 files:  75%|███████▌  | 3/4 [00:35<00:11, 11.87s/it]Fetching 4 files: 100%|██████████| 4/4 [00:38<00:00,  9.73s/it]Fetching 4 files: 100%|██████████| 4/4 [00:38<00:00,  9.73s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:03<00:09,  3.18s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:07<00:08,  4.06s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:11<00:03,  3.97s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:11<00:00,  2.45s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:11<00:00,  2.96s/it]
+  warmup 1/2 idx=6 4.97s
+  warmup 2/2 idx=25 3.40s
+  1/50 idx=27 4.45s
+  2/50 idx=30 5.28s
+  3/50 idx=32 3.96s
+  4/50 idx=89 4.69s
+  5/50 idx=94 3.02s
+  6/50 idx=95 7.10s
+  7/50 idx=99 4.51s
+  8/50 idx=104 4.22s
+  9/50 idx=114 3.93s
+  10/50 idx=142 7.63s
+  11/50 idx=159 4.81s
+  12/50 idx=163 9.31s
+  13/50 idx=203 13.55s
+  14/50 idx=220 9.20s
+  15/50 idx=223 6.40s
+  16/50 idx=225 3.91s
+  17/50 idx=228 2.71s
+  18/50 idx=238 4.27s
+  19/50 idx=250 4.11s
+  20/50 idx=281 3.58s
+  21/50 idx=284 6.24s
+  22/50 idx=344 5.88s
+  23/50 idx=348 4.04s
+  24/50 idx=367 4.85s
+  25/50 idx=389 5.38s
+  26/50 idx=429 5.20s
+  27/50 idx=432 5.66s
+  28/50 idx=459 6.25s
+  29/50 idx=517 4.15s
+  30/50 idx=558 5.52s
+  31/50 idx=574 4.21s
+  32/50 idx=603 4.88s
+  33/50 idx=604 6.30s
+  34/50 idx=616 6.38s
+  35/50 idx=654 6.22s
+  36/50 idx=665 4.81s
+  37/50 idx=692 6.36s
+  38/50 idx=714 2.99s
+  39/50 idx=718 4.71s
+  40/50 idx=733 4.58s
+  41/50 idx=754 3.50s
+  42/50 idx=758 3.61s
+  43/50 idx=759 4.28s
+  44/50 idx=777 5.32s
+  45/50 idx=781 4.17s
+  46/50 idx=825 3.15s
+  47/50 idx=828 4.88s
+  48/50 idx=890 6.68s
+  49/50 idx=913 4.43s
+  50/50 idx=980 8.71s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== finetuned_lora_rag | qwen2.5-coder:14b-lora (hf_lora) ===
+  loading HF base=Qwen/Qwen2.5-Coder-14B-Instruct-AWQ adapter=/home/evandevyver/ai-user-centred-maps/checkpoints/lora/qwen2_5-coder_14b 4bit=False
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  2.24it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  2.26it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  3.30it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.93it/s]
+  warmup 1/2 idx=6 12.71s
+  warmup 2/2 idx=25 6.25s
+  1/50 idx=27 169.54s
+  2/50 idx=30 166.51s
+  3/50 idx=32 4.60s
+  4/50 idx=89 167.41s
+  5/50 idx=94 4.03s
+  6/50 idx=95 169.30s
+  7/50 idx=99 6.57s
+  8/50 idx=104 4.06s
+  9/50 idx=114 15.36s
+  10/50 idx=142 5.30s
+  11/50 idx=159 7.02s
+  12/50 idx=163 10.82s
+  13/50 idx=203 13.59s
+  14/50 idx=220 10.94s
+  15/50 idx=223 5.28s
+  16/50 idx=225 167.08s
+  17/50 idx=228 3.53s
+  18/50 idx=238 4.87s
+  19/50 idx=250 5.12s
+  20/50 idx=281 4.96s
+  21/50 idx=284 166.02s
+  22/50 idx=344 5.98s
+  23/50 idx=348 167.02s
+  24/50 idx=367 4.05s
+  25/50 idx=389 6.67s
+  26/50 idx=429 167.25s
+  27/50 idx=432 6.84s
+  28/50 idx=459 165.31s
+  29/50 idx=517 6.26s
+  30/50 idx=558 6.13s
+  31/50 idx=574 163.56s
+  32/50 idx=603 166.06s
+  33/50 idx=604 167.34s
+  34/50 idx=616 4.45s
+  35/50 idx=654 165.92s
+  36/50 idx=665 6.01s
+  37/50 idx=692 7.85s
+  38/50 idx=714 3.47s
+  39/50 idx=718 3.61s
+  40/50 idx=733 4.71s
+  41/50 idx=754 164.82s
+  42/50 idx=758 166.44s
+  43/50 idx=759 168.89s
+  44/50 idx=777 7.00s
+  45/50 idx=781 4.41s
+  46/50 idx=825 3.89s
+  47/50 idx=828 166.45s
+  48/50 idx=890 166.44s
+  49/50 idx=913 4.99s
+  50/50 idx=980 10.43s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== finetuned_lora_rag | qwen2.5-coder:32b-lora (hf_lora) ===
+  loading HF base=Qwen/Qwen2.5-Coder-32B-Instruct-AWQ adapter=/home/evandevyver/ai-user-centred-maps/checkpoints/lora/qwen2_5-coder_32b 4bit=False
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:01,  2.76it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:00<00:01,  2.64it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:00,  2.51it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:01<00:00,  2.50it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:01<00:00,  2.50it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:01<00:00,  2.53it/s]
+  warmup 1/2 idx=6 8.30s
+  warmup 2/2 idx=25 7.39s
+  1/50 idx=27 7.35s
+  2/50 idx=30 6.61s
+  3/50 idx=32 6.84s
+  4/50 idx=89 5.00s
+  5/50 idx=94 5.45s
+  6/50 idx=95 11.45s
+  7/50 idx=99 9.72s
+  8/50 idx=104 7.21s
+  9/50 idx=114 11.05s
+  10/50 idx=142 11.98s
+  11/50 idx=159 10.03s
+  12/50 idx=163 15.22s
+  13/50 idx=203 12.00s
+  14/50 idx=220 15.15s
+  15/50 idx=223 7.60s
+  16/50 idx=225 7.05s
+  17/50 idx=228 5.11s
+  18/50 idx=238 8.27s
+  19/50 idx=250 7.31s
+  20/50 idx=281 6.36s
+  21/50 idx=284 14.08s
+  22/50 idx=344 3.91s
+  23/50 idx=348 7.78s
+  24/50 idx=367 5.83s
+  25/50 idx=389 8.32s
+  26/50 idx=429 8.62s
+  27/50 idx=432 9.92s
+  28/50 idx=459 25.55s
+  29/50 idx=517 7.78s
+  30/50 idx=558 8.92s
+  31/50 idx=574 7.55s
+  32/50 idx=603 9.44s
+  33/50 idx=604 10.73s
+  34/50 idx=616 4.80s
+  35/50 idx=654 6.07s
+  36/50 idx=665 8.41s
+  37/50 idx=692 11.26s
+  38/50 idx=714 4.69s
+  39/50 idx=718 6.59s
+  40/50 idx=733 7.15s
+  41/50 idx=754 5.65s
+  42/50 idx=758 5.75s
+  43/50 idx=759 9.49s
+  44/50 idx=777 8.99s
+  45/50 idx=781 6.22s
+  46/50 idx=825 5.63s
+  47/50 idx=828 9.01s
+  48/50 idx=890 16.18s
+  49/50 idx=913 7.71s
+  50/50 idx=980 14.99s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== finetuned_lora_rag | qwen2.5-coder:7b-lora (hf_lora) ===
+  loading HF base=Qwen/Qwen2.5-Coder-7B-Instruct adapter=/home/evandevyver/ai-user-centred-maps/checkpoints/lora/qwen2_5-coder_7b 4bit=True
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:03<00:09,  3.05s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:07<00:07,  3.77s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:10<00:03,  3.68s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:10<00:00,  2.75s/it]
+  warmup 1/2 idx=6 5.47s
+  warmup 2/2 idx=25 4.88s
+  1/50 idx=27 4.65s
+  2/50 idx=30 6.50s
+  3/50 idx=32 3.75s
+  4/50 idx=89 3.62s
+  5/50 idx=94 3.03s
+  6/50 idx=95 5.27s
+  7/50 idx=99 5.59s
+  8/50 idx=104 2.33s
+  9/50 idx=114 5.29s
+  10/50 idx=142 5.53s
+  11/50 idx=159 5.63s
+  12/50 idx=163 9.22s
+  13/50 idx=203 5.52s
+  14/50 idx=220 9.56s
+  15/50 idx=223 4.42s
+  16/50 idx=225 4.20s
+  17/50 idx=228 2.82s
+  18/50 idx=238 4.51s
+  19/50 idx=250 4.15s
+  20/50 idx=281 3.82s
+  21/50 idx=284 9.50s
+  22/50 idx=344 8.67s
+  23/50 idx=348 5.05s
+  24/50 idx=367 4.85s
+  25/50 idx=389 5.46s
+  26/50 idx=429 5.32s
+  27/50 idx=432 5.70s
+  28/50 idx=459 14.26s
+  29/50 idx=517 4.10s
+  30/50 idx=558 5.18s
+  31/50 idx=574 4.38s
+  32/50 idx=603 5.47s
+  33/50 idx=604 6.05s
+  34/50 idx=616 2.52s
+  35/50 idx=654 4.86s
+  36/50 idx=665 3.95s
+  37/50 idx=692 6.97s
+  38/50 idx=714 3.76s
+  39/50 idx=718 4.57s
+  40/50 idx=733 4.68s
+  41/50 idx=754 3.59s
+  42/50 idx=758 3.90s
+  43/50 idx=759 4.59s
+  44/50 idx=777 5.35s
+  45/50 idx=781 3.55s
+  46/50 idx=825 3.11s
+  47/50 idx=828 5.51s
+  48/50 idx=890 16.82s
+  49/50 idx=913 4.24s
+  50/50 idx=980 8.44s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot | MichelRosselli/apertus:8b-instruct-2509-q4_k_m (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.92s
+  2/50 idx=30 0.79s
+  3/50 idx=32 0.63s
+  4/50 idx=89 0.47s
+  5/50 idx=94 0.52s
+  6/50 idx=95 1.10s
+  7/50 idx=99 0.83s
+  8/50 idx=104 0.38s
+  9/50 idx=114 0.55s
+  10/50 idx=142 0.83s
+  11/50 idx=159 0.76s
+  12/50 idx=163 1.26s
+  13/50 idx=203 1.08s
+  14/50 idx=220 1.27s
+  15/50 idx=223 0.70s
+  16/50 idx=225 0.74s
+  17/50 idx=228 0.48s
+  18/50 idx=238 0.72s
+  19/50 idx=250 0.64s
+  20/50 idx=281 0.57s
+  21/50 idx=284 1.11s
+  22/50 idx=344 0.88s
+  23/50 idx=348 0.72s
+  24/50 idx=367 0.39s
+  25/50 idx=389 0.74s
+  26/50 idx=429 0.75s
+  27/50 idx=432 0.82s
+  28/50 idx=459 1.83s
+  29/50 idx=517 0.35s
+  30/50 idx=558 0.76s
+  31/50 idx=574 0.63s
+  32/50 idx=603 0.78s
+  33/50 idx=604 1.06s
+  34/50 idx=616 0.41s
+  35/50 idx=654 0.65s
+  36/50 idx=665 0.92s
+  37/50 idx=692 0.89s
+  38/50 idx=714 0.54s
+  39/50 idx=718 0.61s
+  40/50 idx=733 0.72s
+  41/50 idx=754 0.60s
+  42/50 idx=758 0.52s
+  43/50 idx=759 0.70s
+  44/50 idx=777 0.72s
+  45/50 idx=781 0.57s
+  46/50 idx=825 0.53s
+  47/50 idx=828 0.75s
+  48/50 idx=890 0.86s
+  49/50 idx=913 0.59s
+  50/50 idx=980 1.03s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot | deepseek-coder-v2:16b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 FAIL 500 Server Error: Internal Server Error for url: http://127.0.0.1:11434/api/chat
+  1/50 idx=27 2.33s
+  2/50 idx=30 3.85s
+  3/50 idx=32 2.52s
+  4/50 idx=89 3.73s
+  5/50 idx=94 2.28s
+  6/50 idx=95 4.69s
+  7/50 idx=99 6.27s
+  8/50 idx=104 2.12s
+  9/50 idx=114 3.62s
+  10/50 idx=142 3.45s
+  11/50 idx=159 5.06s
+  12/50 idx=163 6.63s
+  13/50 idx=203 3.71s
+  14/50 idx=220 6.38s
+  15/50 idx=223 2.99s
+  16/50 idx=225 3.66s
+  17/50 idx=228 2.02s
+  18/50 idx=238 3.34s
+  19/50 idx=250 2.58s
+  20/50 idx=281 2.26s
+  21/50 idx=284 5.85s
+  22/50 idx=344 4.72s
+  23/50 idx=348 4.68s
+  24/50 idx=367 2.79s
+  25/50 idx=389 2.96s
+  26/50 idx=429 3.87s
+  27/50 idx=432 3.89s
+  28/50 idx=459 3.01s
+  29/50 idx=517 3.39s
+  30/50 idx=558 3.94s
+  31/50 idx=574 2.73s
+  32/50 idx=603 5.21s
+  33/50 idx=604 4.04s
+  34/50 idx=616 2.07s
+  35/50 idx=654 2.29s
+  36/50 idx=665 2.87s
+  37/50 idx=692 4.37s
+  38/50 idx=714 2.09s
+  39/50 idx=718 2.66s
+  40/50 idx=733 3.10s
+  41/50 idx=754 3.20s
+  42/50 idx=758 2.07s
+  43/50 idx=759 2.96s
+  44/50 idx=777 3.02s
+  45/50 idx=781 2.53s
+  46/50 idx=825 2.20s
+  47/50 idx=828 4.55s
+  48/50 idx=890 5.23s
+  49/50 idx=913 2.88s
+  50/50 idx=980 5.20s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot | gemma3:1b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.61s
+  2/50 idx=30 0.69s
+  3/50 idx=32 0.48s
+  4/50 idx=89 0.58s
+  5/50 idx=94 0.42s
+  6/50 idx=95 0.61s
+  7/50 idx=99 0.63s
+  8/50 idx=104 0.47s
+  9/50 idx=114 0.60s
+  10/50 idx=142 0.51s
+  11/50 idx=159 0.88s
+  12/50 idx=163 1.02s
+  13/50 idx=203 0.53s
+  14/50 idx=220 0.91s
+  15/50 idx=223 0.54s
+  16/50 idx=225 0.46s
+  17/50 idx=228 0.41s
+  18/50 idx=238 0.58s
+  19/50 idx=250 0.55s
+  20/50 idx=281 0.55s
+  21/50 idx=284 0.93s
+  22/50 idx=344 0.60s
+  23/50 idx=348 0.57s
+  24/50 idx=367 0.20s
+  25/50 idx=389 0.71s
+  26/50 idx=429 0.61s
+  27/50 idx=432 0.72s
+  28/50 idx=459 1.37s
+  29/50 idx=517 0.48s
+  30/50 idx=558 0.62s
+  31/50 idx=574 0.56s
+  32/50 idx=603 0.56s
+  33/50 idx=604 0.78s
+  34/50 idx=616 0.35s
+  35/50 idx=654 0.41s
+  36/50 idx=665 0.49s
+  37/50 idx=692 0.73s
+  38/50 idx=714 0.37s
+  39/50 idx=718 0.74s
+  40/50 idx=733 0.82s
+  41/50 idx=754 0.76s
+  42/50 idx=758 0.43s
+  43/50 idx=759 0.52s
+  44/50 idx=777 0.55s
+  45/50 idx=781 0.46s
+  46/50 idx=825 0.42s
+  47/50 idx=828 0.66s
+  48/50 idx=890 0.91s
+  49/50 idx=913 0.37s
+  50/50 idx=980 0.77s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot | llama3.1:8b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.36s
+  2/50 idx=30 0.82s
+  3/50 idx=32 0.53s
+  4/50 idx=89 0.47s
+  5/50 idx=94 0.46s
+  6/50 idx=95 0.86s
+  7/50 idx=99 0.80s
+  8/50 idx=104 0.53s
+  9/50 idx=114 0.46s
+  10/50 idx=142 0.53s
+  11/50 idx=159 0.83s
+  12/50 idx=163 0.84s
+  13/50 idx=203 0.81s
+  14/50 idx=220 0.94s
+  15/50 idx=223 0.56s
+  16/50 idx=225 0.36s
+  17/50 idx=228 0.40s
+  18/50 idx=238 0.62s
+  19/50 idx=250 0.58s
+  20/50 idx=281 0.53s
+  21/50 idx=284 0.90s
+  22/50 idx=344 0.65s
+  23/50 idx=348 0.54s
+  24/50 idx=367 0.68s
+  25/50 idx=389 0.71s
+  26/50 idx=429 0.70s
+  27/50 idx=432 0.71s
+  28/50 idx=459 0.91s
+  29/50 idx=517 0.52s
+  30/50 idx=558 0.63s
+  31/50 idx=574 0.59s
+  32/50 idx=603 0.69s
+  33/50 idx=604 0.61s
+  34/50 idx=616 0.48s
+  35/50 idx=654 0.62s
+  36/50 idx=665 0.60s
+  37/50 idx=692 0.82s
+  38/50 idx=714 0.49s
+  39/50 idx=718 0.57s
+  40/50 idx=733 1.05s
+  41/50 idx=754 0.87s
+  42/50 idx=758 0.53s
+  43/50 idx=759 0.48s
+  44/50 idx=777 0.76s
+  45/50 idx=781 0.49s
+  46/50 idx=825 0.43s
+  47/50 idx=828 0.84s
+  48/50 idx=890 0.85s
+  49/50 idx=913 0.44s
+  50/50 idx=980 0.77s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot | llama3.2:3b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.43s
+  2/50 idx=30 0.62s
+  3/50 idx=32 0.31s
+  4/50 idx=89 0.61s
+  5/50 idx=94 0.36s
+  6/50 idx=95 0.56s
+  7/50 idx=99 0.51s
+  8/50 idx=104 0.34s
+  9/50 idx=114 0.29s
+  10/50 idx=142 0.33s
+  11/50 idx=159 0.42s
+  12/50 idx=163 0.53s
+  13/50 idx=203 0.52s
+  14/50 idx=220 0.54s
+  15/50 idx=223 0.48s
+  16/50 idx=225 0.41s
+  17/50 idx=228 0.26s
+  18/50 idx=238 0.22s
+  19/50 idx=250 0.33s
+  20/50 idx=281 0.28s
+  21/50 idx=284 0.50s
+  22/50 idx=344 0.46s
+  23/50 idx=348 0.37s
+  24/50 idx=367 0.44s
+  25/50 idx=389 0.42s
+  26/50 idx=429 0.35s
+  27/50 idx=432 0.42s
+  28/50 idx=459 0.46s
+  29/50 idx=517 0.44s
+  30/50 idx=558 0.39s
+  31/50 idx=574 0.37s
+  32/50 idx=603 0.41s
+  33/50 idx=604 0.44s
+  34/50 idx=616 0.22s
+  35/50 idx=654 0.44s
+  36/50 idx=665 0.44s
+  37/50 idx=692 0.49s
+  38/50 idx=714 0.27s
+  39/50 idx=718 0.31s
+  40/50 idx=733 0.65s
+  41/50 idx=754 0.45s
+  42/50 idx=758 0.30s
+  43/50 idx=759 0.46s
+  44/50 idx=777 0.42s
+  45/50 idx=781 0.29s
+  46/50 idx=825 0.28s
+  47/50 idx=828 0.39s
+  48/50 idx=890 0.50s
+  49/50 idx=913 0.25s
+  50/50 idx=980 0.39s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot | openchat:7b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.75s
+  2/50 idx=30 0.70s
+  3/50 idx=32 0.53s
+  4/50 idx=89 0.74s
+  5/50 idx=94 0.46s
+  6/50 idx=95 0.92s
+  7/50 idx=99 1.10s
+  8/50 idx=104 0.55s
+  9/50 idx=114 0.62s
+  10/50 idx=142 0.91s
+  11/50 idx=159 0.88s
+  12/50 idx=163 1.10s
+  13/50 idx=203 1.63s
+  14/50 idx=220 1.07s
+  15/50 idx=223 0.67s
+  16/50 idx=225 0.52s
+  17/50 idx=228 0.40s
+  18/50 idx=238 0.58s
+  19/50 idx=250 0.68s
+  20/50 idx=281 0.58s
+  21/50 idx=284 0.92s
+  22/50 idx=344 0.78s
+  23/50 idx=348 0.43s
+  24/50 idx=367 0.64s
+  25/50 idx=389 0.68s
+  26/50 idx=429 0.66s
+  27/50 idx=432 0.74s
+  28/50 idx=459 1.91s
+  29/50 idx=517 0.59s
+  30/50 idx=558 0.70s
+  31/50 idx=574 0.58s
+  32/50 idx=603 0.69s
+  33/50 idx=604 0.83s
+  34/50 idx=616 0.36s
+  35/50 idx=654 0.63s
+  36/50 idx=665 0.65s
+  37/50 idx=692 0.81s
+  38/50 idx=714 0.44s
+  39/50 idx=718 0.70s
+  40/50 idx=733 0.63s
+  41/50 idx=754 0.67s
+  42/50 idx=758 0.49s
+  43/50 idx=759 0.64s
+  44/50 idx=777 0.68s
+  45/50 idx=781 0.50s
+  46/50 idx=825 0.49s
+  47/50 idx=828 0.67s
+  48/50 idx=890 0.72s
+  49/50 idx=913 0.71s
+  50/50 idx=980 0.91s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot | phi4-mini:3.8b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.65s
+  2/50 idx=30 0.98s
+  3/50 idx=32 0.91s
+  4/50 idx=89 1.04s
+  5/50 idx=94 0.84s
+  6/50 idx=95 1.12s
+  7/50 idx=99 1.23s
+  8/50 idx=104 1.15s
+  9/50 idx=114 0.70s
+  10/50 idx=142 1.06s
+  11/50 idx=159 1.24s
+  12/50 idx=163 1.66s
+  13/50 idx=203 1.50s
+  14/50 idx=220 1.51s
+  15/50 idx=223 1.45s
+  16/50 idx=225 0.75s
+  17/50 idx=228 0.73s
+  18/50 idx=238 1.12s
+  19/50 idx=250 0.72s
+  20/50 idx=281 0.66s
+  21/50 idx=284 1.46s
+  22/50 idx=344 1.46s
+  23/50 idx=348 1.16s
+  24/50 idx=367 0.72s
+  25/50 idx=389 1.26s
+  26/50 idx=429 1.23s
+  27/50 idx=432 1.19s
+  28/50 idx=459 1.10s
+  29/50 idx=517 0.94s
+  30/50 idx=558 1.11s
+  31/50 idx=574 1.05s
+  32/50 idx=603 1.11s
+  33/50 idx=604 0.71s
+  34/50 idx=616 1.32s
+  35/50 idx=654 0.99s
+  36/50 idx=665 1.09s
+  37/50 idx=692 1.76s
+  38/50 idx=714 1.07s
+  39/50 idx=718 1.23s
+  40/50 idx=733 2.27s
+  41/50 idx=754 1.31s
+  42/50 idx=758 26.99s
+  43/50 idx=759 0.95s
+  44/50 idx=777 1.47s
+  45/50 idx=781 1.23s
+  46/50 idx=825 0.88s
+  47/50 idx=828 1.22s
+  48/50 idx=890 1.36s
+  49/50 idx=913 0.80s
+  50/50 idx=980 1.25s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot | qwen2.5-coder:14b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.61s
+  2/50 idx=30 1.01s
+  3/50 idx=32 0.93s
+  4/50 idx=89 0.71s
+  5/50 idx=94 0.78s
+  6/50 idx=95 1.58s
+  7/50 idx=99 1.26s
+  8/50 idx=104 0.95s
+  9/50 idx=114 0.97s
+  10/50 idx=142 1.27s
+  11/50 idx=159 1.23s
+  12/50 idx=163 2.07s
+  13/50 idx=203 2.04s
+  14/50 idx=220 2.04s
+  15/50 idx=223 1.11s
+  16/50 idx=225 1.06s
+  17/50 idx=228 0.66s
+  18/50 idx=238 1.05s
+  19/50 idx=250 1.01s
+  20/50 idx=281 0.88s
+  21/50 idx=284 1.78s
+  22/50 idx=344 1.09s
+  23/50 idx=348 1.09s
+  24/50 idx=367 1.35s
+  25/50 idx=389 1.20s
+  26/50 idx=429 1.08s
+  27/50 idx=432 1.32s
+  28/50 idx=459 2.61s
+  29/50 idx=517 1.12s
+  30/50 idx=558 1.16s
+  31/50 idx=574 1.00s
+  32/50 idx=603 1.18s
+  33/50 idx=604 1.52s
+  34/50 idx=616 0.74s
+  35/50 idx=654 1.25s
+  36/50 idx=665 1.07s
+  37/50 idx=692 1.50s
+  38/50 idx=714 0.78s
+  39/50 idx=718 1.00s
+  40/50 idx=733 1.92s
+  41/50 idx=754 0.86s
+  42/50 idx=758 0.77s
+  43/50 idx=759 0.89s
+  44/50 idx=777 1.21s
+  45/50 idx=781 0.82s
+  46/50 idx=825 0.72s
+  47/50 idx=828 1.45s
+  48/50 idx=890 1.33s
+  49/50 idx=913 1.01s
+  50/50 idx=980 1.86s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot | qwen2.5-coder:1.5b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.32s
+  2/50 idx=30 0.36s
+  3/50 idx=32 0.24s
+  4/50 idx=89 0.46s
+  5/50 idx=94 0.23s
+  6/50 idx=95 0.32s
+  7/50 idx=99 0.31s
+  8/50 idx=104 0.35s
+  9/50 idx=114 0.24s
+  10/50 idx=142 0.30s
+  11/50 idx=159 0.29s
+  12/50 idx=163 0.46s
+  13/50 idx=203 5.84s
+  14/50 idx=220 0.52s
+  15/50 idx=223 0.25s
+  16/50 idx=225 0.24s
+  17/50 idx=228 0.19s
+  18/50 idx=238 0.32s
+  19/50 idx=250 0.32s
+  20/50 idx=281 0.24s
+  21/50 idx=284 0.40s
+  22/50 idx=344 0.30s
+  23/50 idx=348 0.33s
+  24/50 idx=367 0.17s
+  25/50 idx=389 0.23s
+  26/50 idx=429 0.27s
+  27/50 idx=432 0.26s
+  28/50 idx=459 0.34s
+  29/50 idx=517 0.25s
+  30/50 idx=558 0.27s
+  31/50 idx=574 0.25s
+  32/50 idx=603 0.29s
+  33/50 idx=604 0.35s
+  34/50 idx=616 0.23s
+  35/50 idx=654 0.19s
+  36/50 idx=665 0.19s
+  37/50 idx=692 0.36s
+  38/50 idx=714 0.21s
+  39/50 idx=718 0.27s
+  40/50 idx=733 0.41s
+  41/50 idx=754 0.52s
+  42/50 idx=758 0.20s
+  43/50 idx=759 0.33s
+  44/50 idx=777 0.26s
+  45/50 idx=781 0.22s
+  46/50 idx=825 0.19s
+  47/50 idx=828 0.24s
+  48/50 idx=890 0.42s
+  49/50 idx=913 0.28s
+  50/50 idx=980 0.40s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot | qwen2.5-coder:32b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 1.28s
+  2/50 idx=30 2.84s
+  3/50 idx=32 1.77s
+  4/50 idx=89 1.53s
+  5/50 idx=94 1.57s
+  6/50 idx=95 3.34s
+  7/50 idx=99 2.50s
+  8/50 idx=104 1.95s
+  9/50 idx=114 1.84s
+  10/50 idx=142 2.64s
+  11/50 idx=159 2.66s
+  12/50 idx=163 4.30s
+  13/50 idx=203 4.40s
+  14/50 idx=220 4.36s
+  15/50 idx=223 2.11s
+  16/50 idx=225 2.59s
+  17/50 idx=228 1.41s
+  18/50 idx=238 2.14s
+  19/50 idx=250 2.07s
+  20/50 idx=281 1.72s
+  21/50 idx=284 3.73s
+  22/50 idx=344 2.10s
+  23/50 idx=348 2.17s
+  24/50 idx=367 3.05s
+  25/50 idx=389 2.46s
+  26/50 idx=429 2.58s
+  27/50 idx=432 2.75s
+  28/50 idx=459 5.13s
+  29/50 idx=517 2.23s
+  30/50 idx=558 2.49s
+  31/50 idx=574 2.02s
+  32/50 idx=603 2.64s
+  33/50 idx=604 2.96s
+  34/50 idx=616 1.48s
+  35/50 idx=654 2.56s
+  36/50 idx=665 2.28s
+  37/50 idx=692 3.12s
+  38/50 idx=714 1.74s
+  39/50 idx=718 2.10s
+  40/50 idx=733 4.84s
+  41/50 idx=754 1.75s
+  42/50 idx=758 1.75s
+  43/50 idx=759 1.99s
+  44/50 idx=777 2.49s
+  45/50 idx=781 1.78s
+  46/50 idx=825 1.61s
+  47/50 idx=828 3.53s
+  48/50 idx=890 4.33s
+  49/50 idx=913 2.21s
+  50/50 idx=980 4.12s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot | qwen2.5-coder:3b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.51s
+  2/50 idx=30 0.42s
+  3/50 idx=32 0.32s
+  4/50 idx=89 0.41s
+  5/50 idx=94 0.27s
+  6/50 idx=95 0.71s
+  7/50 idx=99 0.44s
+  8/50 idx=104 0.38s
+  9/50 idx=114 0.33s
+  10/50 idx=142 0.42s
+  11/50 idx=159 0.34s
+  12/50 idx=163 0.68s
+  13/50 idx=203 0.80s
+  14/50 idx=220 0.74s
+  15/50 idx=223 0.49s
+  16/50 idx=225 0.39s
+  17/50 idx=228 0.23s
+  18/50 idx=238 0.36s
+  19/50 idx=250 0.34s
+  20/50 idx=281 0.35s
+  21/50 idx=284 0.55s
+  22/50 idx=344 0.31s
+  23/50 idx=348 0.34s
+  24/50 idx=367 0.38s
+  25/50 idx=389 0.38s
+  26/50 idx=429 0.35s
+  27/50 idx=432 0.45s
+  28/50 idx=459 1.27s
+  29/50 idx=517 0.38s
+  30/50 idx=558 0.40s
+  31/50 idx=574 0.33s
+  32/50 idx=603 0.39s
+  33/50 idx=604 0.47s
+  34/50 idx=616 0.23s
+  35/50 idx=654 0.33s
+  36/50 idx=665 0.47s
+  37/50 idx=692 0.50s
+  38/50 idx=714 0.29s
+  39/50 idx=718 0.33s
+  40/50 idx=733 0.66s
+  41/50 idx=754 0.30s
+  42/50 idx=758 0.31s
+  43/50 idx=759 0.38s
+  44/50 idx=777 0.40s
+  45/50 idx=781 0.32s
+  46/50 idx=825 0.28s
+  47/50 idx=828 0.48s
+  48/50 idx=890 0.63s
+  49/50 idx=913 0.45s
+  50/50 idx=980 0.57s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot | qwen2.5-coder:7b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.33s
+  2/50 idx=30 0.65s
+  3/50 idx=32 0.48s
+  4/50 idx=89 0.66s
+  5/50 idx=94 0.47s
+  6/50 idx=95 0.89s
+  7/50 idx=99 0.68s
+  8/50 idx=104 0.51s
+  9/50 idx=114 0.60s
+  10/50 idx=142 0.81s
+  11/50 idx=159 0.70s
+  12/50 idx=163 1.09s
+  13/50 idx=203 0.81s
+  14/50 idx=220 1.07s
+  15/50 idx=223 0.56s
+  16/50 idx=225 0.54s
+  17/50 idx=228 0.43s
+  18/50 idx=238 0.60s
+  19/50 idx=250 0.57s
+  20/50 idx=281 0.54s
+  21/50 idx=284 0.95s
+  22/50 idx=344 0.57s
+  23/50 idx=348 0.55s
+  24/50 idx=367 0.70s
+  25/50 idx=389 0.67s
+  26/50 idx=429 0.70s
+  27/50 idx=432 0.69s
+  28/50 idx=459 1.63s
+  29/50 idx=517 0.61s
+  30/50 idx=558 0.62s
+  31/50 idx=574 0.51s
+  32/50 idx=603 0.63s
+  33/50 idx=604 0.66s
+  34/50 idx=616 0.37s
+  35/50 idx=654 0.56s
+  36/50 idx=665 0.57s
+  37/50 idx=692 0.84s
+  38/50 idx=714 0.43s
+  39/50 idx=718 0.58s
+  40/50 idx=733 1.00s
+  41/50 idx=754 0.58s
+  42/50 idx=758 0.43s
+  43/50 idx=759 0.46s
+  44/50 idx=777 0.62s
+  45/50 idx=781 0.50s
+  46/50 idx=825 0.47s
+  47/50 idx=828 0.78s
+  48/50 idx=890 1.08s
+  49/50 idx=913 0.60s
+  50/50 idx=980 0.96s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot | qwen3-coder:30b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.96s
+  2/50 idx=30 1.41s
+  3/50 idx=32 1.01s
+  4/50 idx=89 0.85s
+  5/50 idx=94 0.85s
+  6/50 idx=95 1.58s
+  7/50 idx=99 1.32s
+  8/50 idx=104 1.06s
+  9/50 idx=114 0.98s
+  10/50 idx=142 0.94s
+  11/50 idx=159 1.21s
+  12/50 idx=163 1.91s
+  13/50 idx=203 1.35s
+  14/50 idx=220 1.85s
+  15/50 idx=223 1.01s
+  16/50 idx=225 0.99s
+  17/50 idx=228 0.76s
+  18/50 idx=238 1.00s
+  19/50 idx=250 1.00s
+  20/50 idx=281 0.97s
+  21/50 idx=284 1.59s
+  22/50 idx=344 1.39s
+  23/50 idx=348 1.23s
+  24/50 idx=367 0.88s
+  25/50 idx=389 1.24s
+  26/50 idx=429 1.13s
+  27/50 idx=432 1.21s
+  28/50 idx=459 2.42s
+  29/50 idx=517 1.04s
+  30/50 idx=558 1.14s
+  31/50 idx=574 1.06s
+  32/50 idx=603 1.22s
+  33/50 idx=604 1.56s
+  34/50 idx=616 1.27s
+  35/50 idx=654 1.23s
+  36/50 idx=665 1.04s
+  37/50 idx=692 1.43s
+  38/50 idx=714 0.89s
+  39/50 idx=718 1.01s
+  40/50 idx=733 1.11s
+  41/50 idx=754 0.92s
+  42/50 idx=758 0.95s
+  43/50 idx=759 0.95s
+  44/50 idx=777 1.15s
+  45/50 idx=781 0.94s
+  46/50 idx=825 0.89s
+  47/50 idx=828 1.38s
+  48/50 idx=890 1.74s
+  49/50 idx=913 1.02s
+  50/50 idx=980 1.63s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot | qwen3:1.7b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 1.39s
+  2/50 idx=30 3.00s
+  3/50 idx=32 1.85s
+  4/50 idx=89 2.44s
+  5/50 idx=94 5.00s
+  6/50 idx=95 6.23s
+  7/50 idx=99 1.97s
+  8/50 idx=104 1.97s
+  9/50 idx=114 2.39s
+  10/50 idx=142 2.37s
+  11/50 idx=159 1.95s
+  12/50 idx=163 5.63s
+  13/50 idx=203 2.85s
+  14/50 idx=220 4.08s
+  15/50 idx=223 2.38s
+  16/50 idx=225 4.65s
+  17/50 idx=228 1.68s
+  18/50 idx=238 3.49s
+  19/50 idx=250 2.48s
+  20/50 idx=281 2.44s
+  21/50 idx=284 3.20s
+  22/50 idx=344 3.47s
+  23/50 idx=348 3.14s
+  24/50 idx=367 3.03s
+  25/50 idx=389 1.95s
+  26/50 idx=429 10.23s
+  27/50 idx=432 2.03s
+  28/50 idx=459 3.15s
+  29/50 idx=517 5.00s
+  30/50 idx=558 2.51s
+  31/50 idx=574 3.67s
+  32/50 idx=603 2.61s
+  33/50 idx=604 3.60s
+  34/50 idx=616 3.86s
+  35/50 idx=654 2.79s
+  36/50 idx=665 2.24s
+  37/50 idx=692 2.67s
+  38/50 idx=714 2.25s
+  39/50 idx=718 2.60s
+  40/50 idx=733 4.31s
+  41/50 idx=754 1.21s
+  42/50 idx=758 1.67s
+  43/50 idx=759 2.94s
+  44/50 idx=777 2.59s
+  45/50 idx=781 2.41s
+  46/50 idx=825 1.84s
+  47/50 idx=828 2.58s
+  48/50 idx=890 10.48s
+  49/50 idx=913 2.65s
+  50/50 idx=980 2.30s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot | qwen3.5:9b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 35.83s
+  2/50 idx=30 36.24s
+  3/50 idx=32 18.27s
+  4/50 idx=89 18.71s
+  5/50 idx=94 2.37s
+  6/50 idx=95 35.82s
+  7/50 idx=99 21.94s
+  8/50 idx=104 35.98s
+  9/50 idx=114 5.34s
+  10/50 idx=142 31.18s
+  11/50 idx=159 28.01s
+  12/50 idx=163 36.56s
+  13/50 idx=203 36.24s
+  14/50 idx=220 36.61s
+  15/50 idx=223 5.02s
+  16/50 idx=225 36.06s
+  17/50 idx=228 17.50s
+  18/50 idx=238 24.39s
+  19/50 idx=250 35.90s
+  20/50 idx=281 27.14s
+  21/50 idx=284 23.10s
+  22/50 idx=344 23.58s
+  23/50 idx=348 31.79s
+  24/50 idx=367 31.13s
+  25/50 idx=389 34.14s
+  26/50 idx=429 36.13s
+  27/50 idx=432 3.38s
+  28/50 idx=459 36.56s
+  29/50 idx=517 36.19s
+  30/50 idx=558 24.75s
+  31/50 idx=574 20.88s
+  32/50 idx=603 20.50s
+  33/50 idx=604 30.37s
+  34/50 idx=616 36.14s
+  35/50 idx=654 4.97s
+  36/50 idx=665 27.88s
+  37/50 idx=692 21.48s
+  38/50 idx=714 2.91s
+  39/50 idx=718 36.03s
+  40/50 idx=733 36.17s
+  41/50 idx=754 32.77s
+  42/50 idx=758 3.60s
+  43/50 idx=759 6.64s
+  44/50 idx=777 36.25s
+  45/50 idx=781 26.00s
+  46/50 idx=825 4.03s
+  47/50 idx=828 36.14s
+  48/50 idx=890 6.36s
+  49/50 idx=913 30.27s
+  50/50 idx=980 8.83s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot | qwen3.8:27b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 5.24s
+  2/50 idx=30 4.85s
+  3/50 idx=32 3.76s
+  4/50 idx=89 4.33s
+  5/50 idx=94 3.67s
+  6/50 idx=95 4.45s
+  7/50 idx=99 5.27s
+  8/50 idx=104 3.07s
+  9/50 idx=114 4.51s
+  10/50 idx=142 3.66s
+  11/50 idx=159 3.67s
+  12/50 idx=163 5.78s
+  13/50 idx=203 18.28s
+  14/50 idx=220 3.91s
+  15/50 idx=223 14.49s
+  16/50 idx=225 6.84s
+  17/50 idx=228 2.28s
+  18/50 idx=238 4.41s
+  19/50 idx=250 3.39s
+  20/50 idx=281 2.74s
+  21/50 idx=284 7.85s
+  22/50 idx=344 15.23s
+  23/50 idx=348 8.21s
+  24/50 idx=367 6.49s
+  25/50 idx=389 3.94s
+  26/50 idx=429 5.78s
+  27/50 idx=432 4.12s
+  28/50 idx=459 13.05s
+  29/50 idx=517 4.57s
+  30/50 idx=558 12.45s
+  31/50 idx=574 5.59s
+  32/50 idx=603 4.61s
+  33/50 idx=604 6.40s
+  34/50 idx=616 12.41s
+  35/50 idx=654 8.69s
+  36/50 idx=665 5.28s
+  37/50 idx=692 4.10s
+  38/50 idx=714 5.16s
+  39/50 idx=718 3.49s
+  40/50 idx=733 5.99s
+  41/50 idx=754 4.91s
+  42/50 idx=758 4.99s
+  43/50 idx=759 6.88s
+  44/50 idx=777 7.40s
+  45/50 idx=781 3.09s
+  46/50 idx=825 3.65s
+  47/50 idx=828 5.45s
+  48/50 idx=890 14.02s
+  49/50 idx=913 7.69s
+  50/50 idx=980 5.80s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot | starcoder2:15b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 6.52s
+  2/50 idx=30 15.39s
+  3/50 idx=32 7.80s
+  4/50 idx=89 7.50s
+  5/50 idx=94 6.61s
+  6/50 idx=95 14.51s
+  7/50 idx=99 243.54s
+  8/50 idx=104 7.79s
+  9/50 idx=114 7.78s
+  10/50 idx=142 11.57s
+  11/50 idx=159 10.08s
+  12/50 idx=163 17.35s
+  13/50 idx=203 12.43s
+  14/50 idx=220 16.93s
+  15/50 idx=223 8.25s
+  16/50 idx=225 6.29s
+  17/50 idx=228 5.97s
+  18/50 idx=238 7.95s
+  19/50 idx=250 7.92s
+  20/50 idx=281 8.71s
+  21/50 idx=284 16.15s
+  22/50 idx=344 7.29s
+  23/50 idx=348 9.07s
+  24/50 idx=367 9.91s
+  25/50 idx=389 12.07s
+  26/50 idx=429 10.06s
+  27/50 idx=432 10.95s
+  28/50 idx=459 12.58s
+  29/50 idx=517 8.54s
+  30/50 idx=558 11.44s
+  31/50 idx=574 8.66s
+  32/50 idx=603 10.63s
+  33/50 idx=604 11.34s
+  34/50 idx=616 5.17s
+  35/50 idx=654 12.83s
+  36/50 idx=665 9.66s
+  37/50 idx=692 12.77s
+  38/50 idx=714 6.53s
+  39/50 idx=718 10.28s
+  40/50 idx=733 16.87s
+  41/50 idx=754 8.80s
+  42/50 idx=758 7.27s
+  43/50 idx=759 8.33s
+  44/50 idx=777 10.51s
+  45/50 idx=781 14.09s
+  46/50 idx=825 6.85s
+  47/50 idx=828 10.20s
+  48/50 idx=890 239.18s
+  49/50 idx=913 9.05s
+  50/50 idx=980 15.60s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot | starcoder2:7b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.48s
+  2/50 idx=30 0.63s
+  3/50 idx=32 0.52s
+  4/50 idx=89 0.51s
+  5/50 idx=94 0.46s
+  6/50 idx=95 0.88s
+  7/50 idx=99 0.68s
+  8/50 idx=104 0.58s
+  9/50 idx=114 0.59s
+  10/50 idx=142 0.91s
+  11/50 idx=159 0.68s
+  12/50 idx=163 1.16s
+  13/50 idx=203 3.62s
+  14/50 idx=220 1.13s
+  15/50 idx=223 0.65s
+  16/50 idx=225 0.81s
+  17/50 idx=228 0.40s
+  18/50 idx=238 0.61s
+  19/50 idx=250 0.52s
+  20/50 idx=281 0.49s
+  21/50 idx=284 0.92s
+  22/50 idx=344 0.66s
+  23/50 idx=348 0.70s
+  24/50 idx=367 0.59s
+  25/50 idx=389 0.57s
+  26/50 idx=429 0.70s
+  27/50 idx=432 0.72s
+  28/50 idx=459 0.54s
+  29/50 idx=517 0.59s
+  30/50 idx=558 0.70s
+  31/50 idx=574 0.61s
+  32/50 idx=603 0.71s
+  33/50 idx=604 0.85s
+  34/50 idx=616 0.49s
+  35/50 idx=654 0.68s
+  36/50 idx=665 0.61s
+  37/50 idx=692 0.85s
+  38/50 idx=714 0.41s
+  39/50 idx=718 0.57s
+  40/50 idx=733 1.03s
+  41/50 idx=754 0.85s
+  42/50 idx=758 0.51s
+  43/50 idx=759 0.49s
+  44/50 idx=777 0.66s
+  45/50 idx=781 0.93s
+  46/50 idx=825 0.44s
+  47/50 idx=828 0.67s
+  48/50 idx=890 0.66s
+  49/50 idx=913 0.71s
+  50/50 idx=980 0.96s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot_k10 | qwen2.5-coder:14b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.89s
+  2/50 idx=30 1.40s
+  3/50 idx=32 1.06s
+  4/50 idx=89 0.95s
+  5/50 idx=94 0.86s
+  6/50 idx=95 1.84s
+  7/50 idx=99 1.49s
+  8/50 idx=104 1.17s
+  9/50 idx=114 1.10s
+  10/50 idx=142 1.50s
+  11/50 idx=159 1.34s
+  12/50 idx=163 2.44s
+  13/50 idx=203 2.30s
+  14/50 idx=220 2.43s
+  15/50 idx=223 1.43s
+  16/50 idx=225 1.31s
+  17/50 idx=228 0.87s
+  18/50 idx=238 1.21s
+  19/50 idx=250 1.14s
+  20/50 idx=281 0.93s
+  21/50 idx=284 2.02s
+  22/50 idx=344 1.27s
+  23/50 idx=348 1.35s
+  24/50 idx=367 1.49s
+  25/50 idx=389 1.39s
+  26/50 idx=429 1.37s
+  27/50 idx=432 1.48s
+  28/50 idx=459 2.09s
+  29/50 idx=517 1.34s
+  30/50 idx=558 1.37s
+  31/50 idx=574 1.08s
+  32/50 idx=603 1.36s
+  33/50 idx=604 1.61s
+  34/50 idx=616 1.31s
+  35/50 idx=654 1.44s
+  36/50 idx=665 1.19s
+  37/50 idx=692 1.74s
+  38/50 idx=714 0.89s
+  39/50 idx=718 1.20s
+  40/50 idx=733 2.05s
+  41/50 idx=754 1.27s
+  42/50 idx=758 1.05s
+  43/50 idx=759 1.05s
+  44/50 idx=777 1.48s
+  45/50 idx=781 1.05s
+  46/50 idx=825 0.89s
+  47/50 idx=828 1.87s
+  48/50 idx=890 1.72s
+  49/50 idx=913 0.90s
+  50/50 idx=980 2.22s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot_k10 | qwen2.5-coder:32b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 1.78s
+  2/50 idx=30 2.73s
+  3/50 idx=32 2.12s
+  4/50 idx=89 2.00s
+  5/50 idx=94 1.77s
+  6/50 idx=95 3.87s
+  7/50 idx=99 3.04s
+  8/50 idx=104 2.38s
+  9/50 idx=114 2.35s
+  10/50 idx=142 3.14s
+  11/50 idx=159 2.60s
+  12/50 idx=163 5.23s
+  13/50 idx=203 5.10s
+  14/50 idx=220 5.36s
+  15/50 idx=223 3.62s
+  16/50 idx=225 3.77s
+  17/50 idx=228 1.74s
+  18/50 idx=238 2.71s
+  19/50 idx=250 2.39s
+  20/50 idx=281 2.09s
+  21/50 idx=284 4.42s
+  22/50 idx=344 4.35s
+  23/50 idx=348 2.63s
+  24/50 idx=367 3.50s
+  25/50 idx=389 2.95s
+  26/50 idx=429 2.99s
+  27/50 idx=432 3.14s
+  28/50 idx=459 4.97s
+  29/50 idx=517 2.79s
+  30/50 idx=558 3.02s
+  31/50 idx=574 2.47s
+  32/50 idx=603 2.99s
+  33/50 idx=604 3.50s
+  34/50 idx=616 2.41s
+  35/50 idx=654 3.02s
+  36/50 idx=665 2.51s
+  37/50 idx=692 3.65s
+  38/50 idx=714 2.13s
+  39/50 idx=718 2.66s
+  40/50 idx=733 3.05s
+  41/50 idx=754 2.70s
+  42/50 idx=758 2.31s
+  43/50 idx=759 2.48s
+  44/50 idx=777 3.00s
+  45/50 idx=781 2.21s
+  46/50 idx=825 1.92s
+  47/50 idx=828 3.87s
+  48/50 idx=890 6.99s
+  49/50 idx=913 1.81s
+  50/50 idx=980 4.18s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot_k10 | qwen2.5-coder:7b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.53s
+  2/50 idx=30 0.74s
+  3/50 idx=32 0.61s
+  4/50 idx=89 0.70s
+  5/50 idx=94 0.47s
+  6/50 idx=95 1.03s
+  7/50 idx=99 0.85s
+  8/50 idx=104 0.68s
+  9/50 idx=114 0.68s
+  10/50 idx=142 0.79s
+  11/50 idx=159 0.68s
+  12/50 idx=163 1.34s
+  13/50 idx=203 0.86s
+  14/50 idx=220 1.31s
+  15/50 idx=223 0.69s
+  16/50 idx=225 0.62s
+  17/50 idx=228 0.49s
+  18/50 idx=238 0.77s
+  19/50 idx=250 0.69s
+  20/50 idx=281 0.60s
+  21/50 idx=284 1.12s
+  22/50 idx=344 0.87s
+  23/50 idx=348 0.70s
+  24/50 idx=367 0.87s
+  25/50 idx=389 0.86s
+  26/50 idx=429 0.77s
+  27/50 idx=432 0.78s
+  28/50 idx=459 1.67s
+  29/50 idx=517 0.68s
+  30/50 idx=558 0.73s
+  31/50 idx=574 0.62s
+  32/50 idx=603 0.74s
+  33/50 idx=604 0.81s
+  34/50 idx=616 0.74s
+  35/50 idx=654 0.71s
+  36/50 idx=665 0.87s
+  37/50 idx=692 0.95s
+  38/50 idx=714 0.56s
+  39/50 idx=718 0.63s
+  40/50 idx=733 1.12s
+  41/50 idx=754 0.59s
+  42/50 idx=758 0.61s
+  43/50 idx=759 0.60s
+  44/50 idx=777 0.77s
+  45/50 idx=781 0.65s
+  46/50 idx=825 0.49s
+  47/50 idx=828 1.10s
+  48/50 idx=890 1.21s
+  49/50 idx=913 0.65s
+  50/50 idx=980 1.09s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot_k10 | qwen3-coder:30b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 1.15s
+  2/50 idx=30 2.38s
+  3/50 idx=32 1.46s
+  4/50 idx=89 1.77s
+  5/50 idx=94 1.21s
+  6/50 idx=95 2.56s
+  7/50 idx=99 2.35s
+  8/50 idx=104 1.68s
+  9/50 idx=114 3.58s
+  10/50 idx=142 2.05s
+  11/50 idx=159 1.81s
+  12/50 idx=163 3.54s
+  13/50 idx=203 3.64s
+  14/50 idx=220 3.56s
+  15/50 idx=223 2.31s
+  16/50 idx=225 2.32s
+  17/50 idx=228 1.40s
+  18/50 idx=238 2.37s
+  19/50 idx=250 1.91s
+  20/50 idx=281 1.56s
+  21/50 idx=284 3.60s
+  22/50 idx=344 2.82s
+  23/50 idx=348 2.18s
+  24/50 idx=367 1.85s
+  25/50 idx=389 2.37s
+  26/50 idx=429 2.34s
+  27/50 idx=432 2.85s
+  28/50 idx=459 5.24s
+  29/50 idx=517 2.57s
+  30/50 idx=558 2.45s
+  31/50 idx=574 1.90s
+  32/50 idx=603 2.64s
+  33/50 idx=604 3.04s
+  34/50 idx=616 2.34s
+  35/50 idx=654 2.80s
+  36/50 idx=665 2.28s
+  37/50 idx=692 3.63s
+  38/50 idx=714 1.95s
+  39/50 idx=718 2.15s
+  40/50 idx=733 2.65s
+  41/50 idx=754 2.27s
+  42/50 idx=758 1.84s
+  43/50 idx=759 2.14s
+  44/50 idx=777 2.72s
+  45/50 idx=781 2.12s
+  46/50 idx=825 1.90s
+  47/50 idx=828 3.36s
+  48/50 idx=890 4.39s
+  49/50 idx=913 2.60s
+  50/50 idx=980 4.00s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot_k10 | qwen3.8:27b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 4.58s
+  2/50 idx=30 5.89s
+  3/50 idx=32 3.63s
+  4/50 idx=89 6.26s
+  5/50 idx=94 3.75s
+  6/50 idx=95 18.53s
+  7/50 idx=99 7.54s
+  8/50 idx=104 3.95s
+  9/50 idx=114 6.78s
+  10/50 idx=142 5.48s
+  11/50 idx=159 4.51s
+  12/50 idx=163 5.00s
+  13/50 idx=203 18.59s
+  14/50 idx=220 6.30s
+  15/50 idx=223 7.99s
+  16/50 idx=225 5.70s
+  17/50 idx=228 2.96s
+  18/50 idx=238 4.02s
+  19/50 idx=250 3.11s
+  20/50 idx=281 3.50s
+  21/50 idx=284 7.70s
+  22/50 idx=344 11.23s
+  23/50 idx=348 6.91s
+  24/50 idx=367 13.14s
+  25/50 idx=389 5.47s
+  26/50 idx=429 7.49s
+  27/50 idx=432 4.89s
+  28/50 idx=459 14.20s
+  29/50 idx=517 4.22s
+  30/50 idx=558 9.87s
+  31/50 idx=574 4.70s
+  32/50 idx=603 8.13s
+  33/50 idx=604 4.51s
+  34/50 idx=616 6.28s
+  35/50 idx=654 7.30s
+  36/50 idx=665 6.57s
+  37/50 idx=692 3.24s
+  38/50 idx=714 3.76s
+  39/50 idx=718 5.75s
+  40/50 idx=733 7.32s
+  41/50 idx=754 6.13s
+  42/50 idx=758 6.19s
+  43/50 idx=759 4.44s
+  44/50 idx=777 4.15s
+  45/50 idx=781 3.51s
+  46/50 idx=825 2.89s
+  47/50 idx=828 7.60s
+  48/50 idx=890 15.95s
+  49/50 idx=913 5.43s
+  50/50 idx=980 6.43s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot_k100 | qwen2.5-coder:14b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 28.94s
+  2/50 idx=30 37.01s
+  3/50 idx=32 30.17s
+  4/50 idx=89 31.91s
+  5/50 idx=94 30.29s
+  6/50 idx=95 65.70s
+  7/50 idx=99 34.78s
+  8/50 idx=104 23.72s
+  9/50 idx=114 25.88s
+  10/50 idx=142 39.36s
+  11/50 idx=159 30.94s
+  12/50 idx=163 70.48s
+  13/50 idx=203 37.27s
+  14/50 idx=220 64.08s
+  15/50 idx=223 33.29s
+  16/50 idx=225 31.69s
+  17/50 idx=228 20.84s
+  18/50 idx=238 25.86s
+  19/50 idx=250 25.06s
+  20/50 idx=281 21.16s
+  21/50 idx=284 48.94s
+  22/50 idx=344 25.73s
+  23/50 idx=348 32.31s
+  24/50 idx=367 33.66s
+  25/50 idx=389 63.67s
+  26/50 idx=429 30.15s
+  27/50 idx=432 34.22s
+  28/50 idx=459 89.39s
+  29/50 idx=517 35.74s
+  30/50 idx=558 59.19s
+  31/50 idx=574 28.97s
+  32/50 idx=603 24.27s
+  33/50 idx=604 22.52s
+  34/50 idx=616 20.45s
+  35/50 idx=654 21.51s
+  36/50 idx=665 22.74s
+  37/50 idx=692 29.93s
+  38/50 idx=714 16.22s
+  39/50 idx=718 23.53s
+  40/50 idx=733 33.39s
+  41/50 idx=754 17.33s
+  42/50 idx=758 16.70s
+  43/50 idx=759 21.49s
+  44/50 idx=777 24.51s
+  45/50 idx=781 20.29s
+  46/50 idx=825 15.86s
+  47/50 idx=828 30.04s
+  48/50 idx=890 45.49s
+  49/50 idx=913 21.50s
+  50/50 idx=980 37.81s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot_k100 | qwen2.5-coder:7b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 3.45s
+  2/50 idx=30 3.70s
+  3/50 idx=32 3.32s
+  4/50 idx=89 3.86s
+  5/50 idx=94 3.23s
+  6/50 idx=95 3.96s
+  7/50 idx=99 3.89s
+  8/50 idx=104 3.31s
+  9/50 idx=114 3.50s
+  10/50 idx=142 3.72s
+  11/50 idx=159 3.77s
+  12/50 idx=163 6.00s
+  13/50 idx=203 4.29s
+  14/50 idx=220 5.84s
+  15/50 idx=223 3.90s
+  16/50 idx=225 3.78s
+  17/50 idx=228 3.45s
+  18/50 idx=238 3.51s
+  19/50 idx=250 3.52s
+  20/50 idx=281 3.07s
+  21/50 idx=284 4.30s
+  22/50 idx=344 3.72s
+  23/50 idx=348 3.79s
+  24/50 idx=367 3.48s
+  25/50 idx=389 3.78s
+  26/50 idx=429 3.75s
+  27/50 idx=432 3.94s
+  28/50 idx=459 5.03s
+  29/50 idx=517 3.88s
+  30/50 idx=558 3.88s
+  31/50 idx=574 3.69s
+  32/50 idx=603 3.74s
+  33/50 idx=604 3.89s
+  34/50 idx=616 3.63s
+  35/50 idx=654 3.44s
+  36/50 idx=665 4.01s
+  37/50 idx=692 4.32s
+  38/50 idx=714 3.09s
+  39/50 idx=718 3.67s
+  40/50 idx=733 4.29s
+  41/50 idx=754 3.32s
+  42/50 idx=758 3.12s
+  43/50 idx=759 3.64s
+  44/50 idx=777 3.85s
+  45/50 idx=781 3.70s
+  46/50 idx=825 3.10s
+  47/50 idx=828 3.76s
+  48/50 idx=890 5.28s
+  49/50 idx=913 3.94s
+  50/50 idx=980 4.78s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot_k100 | qwen3-coder:30b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 6.60s
+  2/50 idx=30 6.50s
+  3/50 idx=32 7.96s
+  4/50 idx=89 7.31s
+  5/50 idx=94 5.22s
+  6/50 idx=95 7.16s
+  7/50 idx=99 6.80s
+  8/50 idx=104 5.62s
+  9/50 idx=114 6.48s
+  10/50 idx=142 7.15s
+  11/50 idx=159 6.62s
+  12/50 idx=163 11.36s
+  13/50 idx=203 7.83s
+  14/50 idx=220 10.91s
+  15/50 idx=223 6.82s
+  16/50 idx=225 7.09s
+  17/50 idx=228 6.00s
+  18/50 idx=238 6.20s
+  19/50 idx=250 5.96s
+  20/50 idx=281 5.18s
+  21/50 idx=284 7.78s
+  22/50 idx=344 7.07s
+  23/50 idx=348 6.79s
+  24/50 idx=367 6.08s
+  25/50 idx=389 6.67s
+  26/50 idx=429 6.38s
+  27/50 idx=432 6.79s
+  28/50 idx=459 54.43s
+  29/50 idx=517 20.82s
+  30/50 idx=558 24.47s
+  31/50 idx=574 21.46s
+  32/50 idx=603 25.24s
+  33/50 idx=604 26.69s
+  34/50 idx=616 22.58s
+  35/50 idx=654 22.83s
+  36/50 idx=665 20.67s
+  37/50 idx=692 29.59s
+  38/50 idx=714 15.39s
+  39/50 idx=718 19.03s
+  40/50 idx=733 37.20s
+  41/50 idx=754 18.05s
+  42/50 idx=758 15.12s
+  43/50 idx=759 18.37s
+  44/50 idx=777 23.84s
+  45/50 idx=781 16.86s
+  46/50 idx=825 15.70s
+  47/50 idx=828 26.71s
+  48/50 idx=890 39.77s
+  49/50 idx=913 19.81s
+  50/50 idx=980 26.19s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot_k100 | qwen3.8:27b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 11.83s
+  2/50 idx=30 12.75s
+  3/50 idx=32 8.51s
+  4/50 idx=89 16.01s
+  5/50 idx=94 7.92s
+  6/50 idx=95 16.53s
+  7/50 idx=99 13.42s
+  8/50 idx=104 11.29s
+  9/50 idx=114 11.31s
+  10/50 idx=142 11.68s
+  11/50 idx=159 11.43s
+  12/50 idx=163 17.99s
+  13/50 idx=203 22.65s
+  14/50 idx=220 18.98s
+  15/50 idx=223 18.26s
+  16/50 idx=225 12.04s
+  17/50 idx=228 10.92s
+  18/50 idx=238 10.80s
+  19/50 idx=250 10.28s
+  20/50 idx=281 9.53s
+  21/50 idx=284 19.43s
+  22/50 idx=344 17.23s
+  23/50 idx=348 16.73s
+  24/50 idx=367 18.86s
+  25/50 idx=389 11.33s
+  26/50 idx=429 10.39s
+  27/50 idx=432 12.80s
+  28/50 idx=459 18.26s
+  29/50 idx=517 12.47s
+  30/50 idx=558 14.16s
+  31/50 idx=574 11.00s
+  32/50 idx=603 12.45s
+  33/50 idx=604 13.29s
+  34/50 idx=616 12.83s
+  35/50 idx=654 12.56s
+  36/50 idx=665 13.13s
+  37/50 idx=692 12.64s
+  38/50 idx=714 9.04s
+  39/50 idx=718 10.91s
+  40/50 idx=733 15.68s
+  41/50 idx=754 14.42s
+  42/50 idx=758 8.94s
+  43/50 idx=759 14.66s
+  44/50 idx=777 10.47s
+  45/50 idx=781 11.07s
+  46/50 idx=825 9.24s
+  47/50 idx=828 14.47s
+  48/50 idx=890 18.01s
+  49/50 idx=913 12.05s
+  50/50 idx=980 14.94s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot_k15 | qwen2.5-coder:14b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 45.04s
+  2/50 idx=30 69.63s
+  3/50 idx=32 51.94s
+  4/50 idx=89 53.94s
+  5/50 idx=94 48.84s
+  6/50 idx=95 107.71s
+  7/50 idx=99 78.61s
+  8/50 idx=104 41.01s
+  9/50 idx=114 65.48s
+  10/50 idx=142 117.24s
+  11/50 idx=159 77.02s
+  12/50 idx=163 107.19s
+  13/50 idx=203 99.24s
+  14/50 idx=220 74.27s
+  15/50 idx=223 99.80s
+  16/50 idx=225 22.97s
+  17/50 idx=228 14.81s
+  18/50 idx=238 20.51s
+  19/50 idx=250 18.88s
+  20/50 idx=281 13.67s
+  21/50 idx=284 36.86s
+  22/50 idx=344 28.31s
+  23/50 idx=348 21.10s
+  24/50 idx=367 27.92s
+  25/50 idx=389 25.84s
+  26/50 idx=429 27.50s
+  27/50 idx=432 96.95s
+  28/50 idx=459 260.79s
+  29/50 idx=517 14.70s
+  30/50 idx=558 19.48s
+  31/50 idx=574 17.75s
+  32/50 idx=603 20.28s
+  33/50 idx=604 23.52s
+  34/50 idx=616 17.54s
+  35/50 idx=654 23.91s
+  36/50 idx=665 17.57s
+  37/50 idx=692 24.31s
+  38/50 idx=714 10.59s
+  39/50 idx=718 18.17s
+  40/50 idx=733 33.86s
+  41/50 idx=754 17.31s
+  42/50 idx=758 13.57s
+  43/50 idx=759 13.93s
+  44/50 idx=777 20.56s
+  45/50 idx=781 13.12s
+  46/50 idx=825 11.19s
+  47/50 idx=828 26.69s
+  48/50 idx=890 34.79s
+  49/50 idx=913 10.97s
+  50/50 idx=980 29.55s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot_k15 | qwen2.5-coder:32b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 2.33s
+  2/50 idx=30 3.16s
+  3/50 idx=32 2.43s
+  4/50 idx=89 2.51s
+  5/50 idx=94 2.10s
+  6/50 idx=95 3.71s
+  7/50 idx=99 3.31s
+  8/50 idx=104 2.65s
+  9/50 idx=114 2.59s
+  10/50 idx=142 3.54s
+  11/50 idx=159 3.12s
+  12/50 idx=163 5.84s
+  13/50 idx=203 5.36s
+  14/50 idx=220 5.93s
+  15/50 idx=223 4.23s
+  16/50 idx=225 4.16s
+  17/50 idx=228 2.08s
+  18/50 idx=238 2.93s
+  19/50 idx=250 2.77s
+  20/50 idx=281 2.36s
+  21/50 idx=284 4.92s
+  22/50 idx=344 4.73s
+  23/50 idx=348 3.23s
+  24/50 idx=367 3.39s
+  25/50 idx=389 3.45s
+  26/50 idx=429 3.31s
+  27/50 idx=432 3.49s
+  28/50 idx=459 8.09s
+  29/50 idx=517 3.17s
+  30/50 idx=558 3.31s
+  31/50 idx=574 2.92s
+  32/50 idx=603 3.39s
+  33/50 idx=604 4.30s
+  34/50 idx=616 2.84s
+  35/50 idx=654 3.33s
+  36/50 idx=665 3.59s
+  37/50 idx=692 4.27s
+  38/50 idx=714 2.42s
+  39/50 idx=718 2.90s
+  40/50 idx=733 5.66s
+  41/50 idx=754 2.46s
+  42/50 idx=758 2.28s
+  43/50 idx=759 2.86s
+  44/50 idx=777 3.39s
+  45/50 idx=781 2.60s
+  46/50 idx=825 2.26s
+  47/50 idx=828 4.39s
+  48/50 idx=890 7.64s
+  49/50 idx=913 2.18s
+  50/50 idx=980 5.31s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot_k15 | qwen2.5-coder:7b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 0.62s
+  2/50 idx=30 0.97s
+  3/50 idx=32 0.72s
+  4/50 idx=89 0.65s
+  5/50 idx=94 0.52s
+  6/50 idx=95 1.12s
+  7/50 idx=99 0.99s
+  8/50 idx=104 0.77s
+  9/50 idx=114 0.77s
+  10/50 idx=142 0.95s
+  11/50 idx=159 0.91s
+  12/50 idx=163 1.54s
+  13/50 idx=203 1.01s
+  14/50 idx=220 1.48s
+  15/50 idx=223 0.77s
+  16/50 idx=225 1.08s
+  17/50 idx=228 0.60s
+  18/50 idx=238 0.80s
+  19/50 idx=250 0.77s
+  20/50 idx=281 0.67s
+  21/50 idx=284 1.27s
+  22/50 idx=344 0.93s
+  23/50 idx=348 0.84s
+  24/50 idx=367 0.95s
+  25/50 idx=389 0.86s
+  26/50 idx=429 0.77s
+  27/50 idx=432 0.95s
+  28/50 idx=459 1.44s
+  29/50 idx=517 0.75s
+  30/50 idx=558 0.88s
+  31/50 idx=574 0.83s
+  32/50 idx=603 0.93s
+  33/50 idx=604 0.89s
+  34/50 idx=616 0.81s
+  35/50 idx=654 0.86s
+  36/50 idx=665 0.82s
+  37/50 idx=692 1.05s
+  38/50 idx=714 0.67s
+  39/50 idx=718 0.72s
+  40/50 idx=733 2.51s
+  41/50 idx=754 0.64s
+  42/50 idx=758 0.62s
+  43/50 idx=759 0.72s
+  44/50 idx=777 0.94s
+  45/50 idx=781 0.67s
+  46/50 idx=825 0.64s
+  47/50 idx=828 1.05s
+  48/50 idx=890 0.86s
+  49/50 idx=913 0.64s
+  50/50 idx=980 1.18s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot_k15 | qwen3-coder:30b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 3.17s
+  2/50 idx=30 5.06s
+  3/50 idx=32 5.76s
+  4/50 idx=89 3.32s
+  5/50 idx=94 2.80s
+  6/50 idx=95 6.05s
+  7/50 idx=99 5.00s
+  8/50 idx=104 4.30s
+  9/50 idx=114 3.65s
+  10/50 idx=142 5.87s
+  11/50 idx=159 4.73s
+  12/50 idx=163 7.80s
+  13/50 idx=203 8.15s
+  14/50 idx=220 8.72s
+  15/50 idx=223 4.39s
+  16/50 idx=225 5.52s
+  17/50 idx=228 2.96s
+  18/50 idx=238 4.43s
+  19/50 idx=250 3.85s
+  20/50 idx=281 3.24s
+  21/50 idx=284 7.50s
+  22/50 idx=344 6.35s
+  23/50 idx=348 4.56s
+  24/50 idx=367 5.18s
+  25/50 idx=389 6.64s
+  26/50 idx=429 5.66s
+  27/50 idx=432 6.32s
+  28/50 idx=459 15.88s
+  29/50 idx=517 5.59s
+  30/50 idx=558 5.32s
+  31/50 idx=574 5.79s
+  32/50 idx=603 7.22s
+  33/50 idx=604 6.43s
+  34/50 idx=616 6.66s
+  35/50 idx=654 6.20s
+  36/50 idx=665 4.96s
+  37/50 idx=692 8.42s
+  38/50 idx=714 3.58s
+  39/50 idx=718 5.50s
+  40/50 idx=733 12.17s
+  41/50 idx=754 5.24s
+  42/50 idx=758 3.62s
+  43/50 idx=759 5.85s
+  44/50 idx=777 4.61s
+  45/50 idx=781 3.07s
+  46/50 idx=825 2.69s
+  47/50 idx=828 4.51s
+  48/50 idx=890 6.30s
+  49/50 idx=913 3.18s
+  50/50 idx=980 5.56s
+Saved /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.json and /home/evandevyver/ai-user-centred-maps/results/latency/cyto_bench.csv
+
+=== rag_few_shot_k15 | qwen3.8:27b (ollama) ===
+  warmup 1/2 idx=6 ok
+  warmup 2/2 idx=25 ok
+  1/50 idx=27 5.55s
