@@ -56,12 +56,15 @@ def extract_tag_pairs(query: str) -> list[tuple[str, str]]:
 
 
 class TaggingSchemaMcp:
-    """Client for @gander-tools/osm-tagging-schema-mcp HTTP transport."""
+    """Client for @gander-tools/osm-tagging-schema-mcp HTTP / Streamable MCP transport."""
 
     def __init__(self, base: str, timeout: float = 30.0):
         self.base = base.rstrip("/")
         self.timeout = timeout
         self._rpc_id = 0
+        self._session_id: str | None = None
+        self._rpc_path: str | None = None
+        self._initialized = False
 
     def up(self) -> bool:
         for path in ("/ready", "/health", "/"):
@@ -73,42 +76,117 @@ class TaggingSchemaMcp:
                 continue
         return False
 
+    def _headers(self) -> dict[str, str]:
+        headers = {
+            "Content-Type": "application/json",
+            "Accept": "application/json, text/event-stream",
+        }
+        if self._session_id:
+            headers["Mcp-Session-Id"] = self._session_id
+        return headers
+
+    def _parse_body(self, r: requests.Response) -> Any:
+        text = (r.text or "").strip()
+        if not text:
+            return None
+        # SSE: take last data: JSON line
+        if "data:" in text and text.lstrip().startswith(("event:", "data:")):
+            last = None
+            for line in text.splitlines():
+                if line.startswith("data:"):
+                    last = line[5:].strip()
+            if last:
+                text = last
+        try:
+            return json.loads(text)
+        except json.JSONDecodeError as exc:
+            raise RuntimeError(f"non-JSON MCP response: {text[:200]}") from exc
+
+    def _post_once(self, path: str, payload: dict[str, Any]) -> tuple[Any, requests.Response]:
+        r = requests.post(
+            f"{self.base}{path}",
+            json=payload,
+            headers=self._headers(),
+            timeout=self.timeout,
+        )
+        sid = r.headers.get("Mcp-Session-Id") or r.headers.get("mcp-session-id")
+        if sid:
+            self._session_id = sid
+        if r.status_code == 404:
+            raise FileNotFoundError(path)
+        if not r.ok:
+            raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
+        data = self._parse_body(r)
+        if isinstance(data, dict) and data.get("error"):
+            err = data["error"]
+            msg = err.get("message", err) if isinstance(err, dict) else err
+            raise RuntimeError(str(msg))
+        return (data.get("result", data) if isinstance(data, dict) else data), r
+
     def _rpc(self, method: str, params: dict[str, Any] | None = None) -> Any:
         self._rpc_id += 1
-        payload = {
+        payload: dict[str, Any] = {
             "jsonrpc": "2.0",
             "id": self._rpc_id,
             "method": method,
-            "params": params or {},
         }
-        # Streamable HTTP MCP commonly accepts POST on /mcp or /
+        if params is not None:
+            payload["params"] = params
+        paths = [self._rpc_path] if self._rpc_path else ["/mcp", "/", "/message"]
         last_err: Exception | None = None
-        for path in ("/mcp", "/", "/message"):
+        for path in paths:
+            if not path:
+                continue
             try:
-                r = requests.post(
-                    f"{self.base}{path}",
-                    json=payload,
-                    headers={
-                        "Content-Type": "application/json",
-                        "Accept": "application/json, text/event-stream",
-                    },
-                    timeout=self.timeout,
-                )
-                if r.status_code == 404:
-                    continue
-                if not r.ok:
-                    last_err = RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
-                    continue
-                data = r.json()
-                if isinstance(data, dict) and data.get("error"):
-                    raise RuntimeError(str(data["error"]))
-                return data.get("result", data) if isinstance(data, dict) else data
-            except (requests.RequestException, json.JSONDecodeError) as exc:
+                result, _ = self._post_once(path, payload)
+                self._rpc_path = path
+                return result
+            except FileNotFoundError:
+                continue
+            except (requests.RequestException, RuntimeError, json.JSONDecodeError) as exc:
                 last_err = exc
+                # Stale session → reset and retry once on next call
+                if "not initialized" in str(exc).lower() or "session" in str(exc).lower():
+                    self._initialized = False
+                    self._session_id = None
                 continue
         raise RuntimeError(f"tagging-schema MCP RPC failed: {last_err}")
 
+    def ensure_initialized(self) -> None:
+        if self._initialized:
+            return
+        self._rpc(
+            "initialize",
+            {
+                "protocolVersion": "2024-11-05",
+                "capabilities": {},
+                "clientInfo": {"name": "ai-user-centred-maps", "version": "1.0"},
+            },
+        )
+        # notifications/initialized has no id
+        note = {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized",
+        }
+        paths = [self._rpc_path] if self._rpc_path else ["/mcp", "/", "/message"]
+        for path in paths:
+            if not path:
+                continue
+            try:
+                requests.post(
+                    f"{self.base}{path}",
+                    json=note,
+                    headers=self._headers(),
+                    timeout=self.timeout,
+                )
+                self._rpc_path = path
+                break
+            except requests.RequestException:
+                continue
+        self._initialized = True
+
     def call_tool(self, name: str, arguments: dict[str, Any]) -> Any:
+        self.ensure_initialized()
         return self._rpc("tools/call", {"name": name, "arguments": arguments})
 
     def validate_tag(self, key: str, value: str) -> Any:
