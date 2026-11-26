@@ -94,11 +94,15 @@ mcp:
     require_extractable_tags: true
     skip_on_feedback_errors: true
     # If any marker appears in feedback text, skip rewrite / reject refine
+    # Only treat hard MCP-stack failures as skip triggers — NOT every JSON
+    # field named "error" (Grab Overpass probes often return {"error": ...}
+    # and previously caused 100% MCP_SKIP_REFINE).
     feedback_error_markers:
-      - '"error"'
       - Server not initialized
+      - tagging-schema MCP RPC failed
       - MCP RPC failed
-      - "DOWN"
+      - "tagging-schema=DOWN"
+      - "grab-osm=DOWN"
       - No key=value tags extracted
     accept:
       require_nonempty_refined: true
