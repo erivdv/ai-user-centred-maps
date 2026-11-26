@@ -41,6 +41,9 @@ ALAN_METHODS = (
     "rag_mcp",
     "rag_mcp_k10",
     "rag_mcp_k20",
+    "rag_mcp_k30",
+    "rag_mcp_k40",
+    "rag_mcp_k50",
 )
 
 # Post-ALAN / needs paper Overpass (cyto) — documented, not default submit
@@ -65,12 +68,23 @@ RAG_METHODS = (
     "rag_mcp",
     "rag_mcp_k10",
     "rag_mcp_k20",
+    "rag_mcp_k30",
+    "rag_mcp_k40",
+    "rag_mcp_k50",
     "finetuned_lora_rag",
 )
 
 # MCP refine after draft (needs scripts/start_mcp_servers.sh)
 # mcp = zero-shot draft; rag_mcp* = RAG draft with k from settings
-MCP_METHODS = ("mcp", "rag_mcp", "rag_mcp_k10", "rag_mcp_k20")
+MCP_METHODS = (
+    "mcp",
+    "rag_mcp",
+    "rag_mcp_k10",
+    "rag_mcp_k20",
+    "rag_mcp_k30",
+    "rag_mcp_k40",
+    "rag_mcp_k50",
+)
 
 ALL_METHODS = ALAN_METHODS + CYTO_METHODS + FT_METHODS
 
@@ -358,6 +372,9 @@ def resolve_prompt_path(cfg: dict[str, Any], method: str) -> Path:
         "rag_mcp",
         "rag_mcp_k10",
         "rag_mcp_k20",
+        "rag_mcp_k30",
+        "rag_mcp_k40",
+        "rag_mcp_k50",
         "finetuned_lora_rag",
     ):
         shared = root / "rag_few_shot.txt"

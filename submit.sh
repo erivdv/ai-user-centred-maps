@@ -32,9 +32,9 @@ EXPECTED="${EXPECTED:-1000}"
 METHOD="${METHOD:-zero_shot}"
 
 case "$METHOD" in
-  zero_shot|few_shot|rag_few_shot|rag_few_shot_k10|rag_few_shot_k15|rag_few_shot_k20|rag_few_shot_k25|rag_few_shot_k30|rag_few_shot_k40|rag_few_shot_k50|rag_few_shot_k100|rag_few_shot_k150|rag_few_shot_k200|mcp|rag_mcp|rag_mcp_k10|rag_mcp_k20) ;;
+  zero_shot|few_shot|rag_few_shot|rag_few_shot_k10|rag_few_shot_k15|rag_few_shot_k20|rag_few_shot_k25|rag_few_shot_k30|rag_few_shot_k40|rag_few_shot_k50|rag_few_shot_k100|rag_few_shot_k150|rag_few_shot_k200|mcp|rag_mcp|rag_mcp_k10|rag_mcp_k20|rag_mcp_k30|rag_mcp_k40|rag_mcp_k50) ;;
   *)
-    echo "ERROR: METHOD must be zero_shot|few_shot|rag_few_shot|rag_few_shot_k{10,15,20,25,30,40,50,100,150,200}|mcp|rag_mcp|rag_mcp_k{10,20} (got: $METHOD)" >&2
+    echo "ERROR: METHOD must be zero_shot|few_shot|rag_few_shot|rag_few_shot_k{10,15,20,25,30,40,50,100,150,200}|mcp|rag_mcp|rag_mcp_k{10,20,30,40,50} (got: $METHOD)" >&2
     exit 1
     ;;
 esac
@@ -71,7 +71,7 @@ if [[ "${1:-}" == "--run" ]]; then
     case "$METHOD" in
       rag_few_shot_k200|rag_few_shot_k150) OLLAMA_CONTEXT_LENGTH=65536 ;;
       rag_few_shot_k100) OLLAMA_CONTEXT_LENGTH=32768 ;;
-      rag_few_shot_k50|rag_few_shot_k40) OLLAMA_CONTEXT_LENGTH=16384 ;;
+      rag_few_shot_k50|rag_few_shot_k40|rag_mcp_k50|rag_mcp_k40|rag_mcp_k30) OLLAMA_CONTEXT_LENGTH=16384 ;;
       *) OLLAMA_CONTEXT_LENGTH=8192 ;;
     esac
   fi
@@ -106,7 +106,7 @@ if [[ "${1:-}" == "--run" ]]; then
       wait "$OLLAMA_PID" 2>/dev/null || true
     fi
     case "$METHOD" in
-      mcp|rag_mcp|rag_mcp_k10|rag_mcp_k20)
+      mcp|rag_mcp|rag_mcp_k10|rag_mcp_k20|rag_mcp_k30|rag_mcp_k40|rag_mcp_k50)
         bash "$ROOT/scripts/start_mcp_servers.sh" --stop >/dev/null 2>&1 || true
         ;;
     esac
@@ -138,7 +138,7 @@ if [[ "${1:-}" == "--run" ]]; then
 
   # Preload MiniLM once so RAG* methods do not hit the Hub per item
   case "$METHOD" in
-    rag_few_shot|rag_few_shot_k10|rag_few_shot_k15|rag_few_shot_k20|rag_few_shot_k25|rag_few_shot_k30|rag_few_shot_k40|rag_few_shot_k50|rag_few_shot_k100|rag_few_shot_k150|rag_few_shot_k200|rag_mcp|rag_mcp_k10|rag_mcp_k20)
+    rag_few_shot|rag_few_shot_k10|rag_few_shot_k15|rag_few_shot_k20|rag_few_shot_k25|rag_few_shot_k30|rag_few_shot_k40|rag_few_shot_k50|rag_few_shot_k100|rag_few_shot_k150|rag_few_shot_k200|rag_mcp|rag_mcp_k10|rag_mcp_k20|rag_mcp_k30|rag_mcp_k40|rag_mcp_k50)
       echo "Preloading sentence-transformers for $METHOD…"
       python - <<'PY' || { echo "ERROR: sBERT preload failed"; exit 1; }
 from sentence_transformers import SentenceTransformer
@@ -153,7 +153,7 @@ PY
 
   # MCP sidecars (optional — if start fails, infer still runs as draft-only)
   case "$METHOD" in
-    mcp|rag_mcp|rag_mcp_k10|rag_mcp_k20)
+    mcp|rag_mcp|rag_mcp_k10|rag_mcp_k20|rag_mcp_k30|rag_mcp_k40|rag_mcp_k50)
       echo "Starting MCP servers for $METHOD (optional)…"
       if bash "$ROOT/scripts/start_mcp_servers.sh"; then
         export MCP_TAGGING_URL="http://127.0.0.1:${MCP_TAGGING_PORT:-3000}"
@@ -267,7 +267,7 @@ for MODEL in "${MODELS[@]}"; do
 
   # RAG / MCP: sBERT + longer prompts (+ MCP refine ≈ 2× LLM calls).
   case "$METHOD" in
-    rag_few_shot|rag_few_shot_k10|rag_few_shot_k15|rag_few_shot_k20|rag_few_shot_k25|rag_few_shot_k30|rag_few_shot_k40|rag_few_shot_k50|rag_few_shot_k100|rag_few_shot_k150|rag_few_shot_k200|rag_mcp|rag_mcp_k10|rag_mcp_k20)
+    rag_few_shot|rag_few_shot_k10|rag_few_shot_k15|rag_few_shot_k20|rag_few_shot_k25|rag_few_shot_k30|rag_few_shot_k40|rag_few_shot_k50|rag_few_shot_k100|rag_few_shot_k150|rag_few_shot_k200|rag_mcp|rag_mcp_k10|rag_mcp_k20|rag_mcp_k30|rag_mcp_k40|rag_mcp_k50)
       case "$TIME" in
         16:00:00) TIME=48:00:00; MEM=24G ;;
         24:00:00) TIME=48:00:00 ;;
@@ -275,10 +275,10 @@ for MODEL in "${MODELS[@]}"; do
       ;;
   esac
   case "$METHOD" in
-    mcp|rag_mcp|rag_mcp_k10|rag_mcp_k20|rag_few_shot_k100|rag_few_shot_k150|rag_few_shot_k200)
+    mcp|rag_mcp|rag_mcp_k10|rag_mcp_k20|rag_mcp_k30|rag_mcp_k40|rag_mcp_k50|rag_few_shot_k100|rag_few_shot_k150|rag_few_shot_k200)
       TIME=72:00:00
       ;;
-  esac
+    esac
   case "$METHOD" in
     rag_few_shot_k40|rag_few_shot_k50)
       TIME=72:00:00

@@ -63,6 +63,18 @@ methods:
     k: 20
     sbert_model: sentence-transformers/all-MiniLM-L6-v2
     max_rounds: 1
+  rag_mcp_k30:
+    k: 30
+    sbert_model: sentence-transformers/all-MiniLM-L6-v2
+    max_rounds: 1
+  rag_mcp_k40:
+    k: 40
+    sbert_model: sentence-transformers/all-MiniLM-L6-v2
+    max_rounds: 1
+  rag_mcp_k50:
+    k: 50
+    sbert_model: sentence-transformers/all-MiniLM-L6-v2
+    max_rounds: 1
   finetuned_lora: {}
   finetuned_lora_rag: {}
 
