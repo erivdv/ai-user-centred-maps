@@ -1,4 +1,4 @@
-﻿# AI for User-Centred Digital Maps
+# AI for User-Centred Digital Maps
 
 Text-to-OverpassQL on [OverpassNL](https://github.com/raphael-sch/OverpassNL): open-weight LLMs (Ollama ICL + QLoRA), paper Overpass for **OQS / EX / EXSOFT**, MapLibre demo, RAG k-ablation, optional **MCP** refine (gated).
 
@@ -25,7 +25,7 @@ submit.sh          ALAN Ollama ICL
 | **Cyto** | Paper Overpass+Nominatim, EX/OQS, 32B FT, MapLibre, **MCP** (GPU0). Do not kill GPU1 vLLM |
 | Laptop | Dev / docs |
 
-Ports: Overpass **2603**, Nominatim **2602**, MapLibre **2600**, Ollama **2606**, MCP tagging **2604**, Grab MCP **2605**, HF worker **2601**.
+Ports: Overpass **4113**, Nominatim **4112**, MapLibre **4110**, Ollama **4116**, MCP tagging **4114**, Grab MCP **4115**, HF worker **4111**.
 
 MapLibre **✓ / ✗** saves NL–OverpassQL pairs to `dataset/dataset.confirmed.*` or `dataset.rejected.*` (same line format as train). Confirmed pairs feed RAG in the UI only (`viz.include_confirmed_exemplars`); batch eval keeps `retrieval.include_confirmed: false`.
 
@@ -43,7 +43,7 @@ ollama pull qwen2.5-coder:7b
 export OVERPASS_INTERPRETER_URL=https://overpass-api.de/api/interpreter
 export OVERPASS_NOMINATIM_URL=https://nominatim.openstreetmap.org/search
 export OVERPASS_CONVERT_URL=https://overpass-api.de/api/convert
-python scripts/maplibre.py --host 127.0.0.1 --port 2600 --no-open-browser
+python scripts/maplibre.py --host 127.0.0.1 --port 4110 --no-open-browser
 ```
 
 Local stack (after you have `db/nodes.bin` + Nominatim PBF under `$DATA_ROOT`):
@@ -53,11 +53,11 @@ export DATA_ROOT=$HOME/osm-stack
 export OVERPASS_PAPER_DB=$DATA_ROOT/overpass-updated   # or overpass-paper
 export NOMINATIM_DATA=$DATA_ROOT/nominatim
 bash scripts/deploy.sh
-export OVERPASS_INTERPRETER_URL=http://127.0.0.1:2603/api/interpreter
-export OVERPASS_NOMINATIM_URL=http://127.0.0.1:2602/search
-export OVERPASS_CONVERT_URL=http://127.0.0.1:2603/api/convert
+export OVERPASS_INTERPRETER_URL=http://127.0.0.1:4113/api/interpreter
+export OVERPASS_NOMINATIM_URL=http://127.0.0.1:4112/search
+export OVERPASS_CONVERT_URL=http://127.0.0.1:4113/api/convert
 export OVERPASS_CACHE_MAX_MB=8192
-python scripts/maplibre.py --host 127.0.0.1 --port 2600 --no-open-browser
+python scripts/maplibre.py --host 127.0.0.1 --port 4110 --no-open-browser
 ```
 
 ## Methods

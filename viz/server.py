@@ -598,7 +598,7 @@ class VizHandler(BaseHTTPRequestHandler):
 
 def run_viz_server(
     host: str = "127.0.0.1",
-    port: int = 2600,
+    port: int = 4110,
     open_browser: bool = True,
     initial_query: str | None = None,
 ) -> None:

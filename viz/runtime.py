@@ -120,7 +120,7 @@ def ollama_host_from_cfg(cfg: dict) -> str:
         os.environ.get("OLLAMA_HOST")
         or os.environ.get("OVERPASS_OLLAMA_HOST")
         or viz.get("ollama_host")
-        or "http://127.0.0.1:2606"
+        or "http://127.0.0.1:4116"
     )
     if not str(host).startswith("http"):
         host = "http://" + str(host)
@@ -459,7 +459,7 @@ class RuntimeManager:
     # ── HF worker ──────────────────────────────────────────────────────────
 
     def _hf_port(self) -> int:
-        return int(viz_section(self.cfg).get("hf_worker_port") or 2601)
+        return int(viz_section(self.cfg).get("hf_worker_port") or 4111)
 
     def _hf_url(self) -> str:
         return f"http://127.0.0.1:{self._hf_port()}"

@@ -41,4 +41,4 @@ rm -rf "$TMP"
 echo
 echo "Fonts (sample):"; ls "$VIZ/fonts" | head
 echo "Sprites:"; ls -la "$VIZ/sprites/v4"
-echo "Done. Restart: python scripts/maplibre.py --host 127.0.0.1 --port 2600 --no-open-browser"
+echo "Done. Restart: python scripts/maplibre.py --host 127.0.0.1 --port 4110 --no-open-browser"
