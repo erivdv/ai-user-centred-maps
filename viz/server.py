@@ -102,6 +102,18 @@ def _parse_mcp_trace(raw: str | None, status: dict | None = None) -> dict:
     }
 
 
+def _first_inference_text(raw: str | None, extracted: str) -> str:
+    """Model output before MCP markers / post-handling (formalize is separate)."""
+    text = (raw or "").strip()
+    if text:
+        m = re.search(r"^---MCP_", text, re.M)
+        if m:
+            text = text[: m.start()].strip()
+        if text:
+            return text
+    return (extracted or "").strip()
+
+
 def _build_generate_trace(
     *,
     cfg: dict,
@@ -125,7 +137,9 @@ def _build_generate_trace(
     except Exception:
         status = {}
 
-    mcp = _parse_mcp_trace(getattr(pred, "raw_output", None), status)
+    raw = getattr(pred, "raw_output", None)
+    mcp = _parse_mcp_trace(raw, status)
+    first_inference = _first_inference_text(raw, extracted)
     formalize = {
         "before": extracted or "",
         "after": (formalized.query if formalized else "") or "",
@@ -162,6 +176,7 @@ def _build_generate_trace(
 
     return {
         "exemplars": exemplars,
+        "first_inference": first_inference,
         "mcp": mcp,
         "formalize": formalize,
         "sequence": sequence,

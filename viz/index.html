@@ -47,12 +47,14 @@
     .row button { width: auto; white-space:nowrap; margin-top: 0; flex-shrink: 0; }
     .btn-row { display: flex; gap: 0.4rem; margin-top: 0.35rem; }
     .btn-row button { flex: 1; }
-    button.see-details {
+    button.see-details,
+    button.inspect {
       width: auto; align-self: flex-start; margin-top: 0.15rem;
       padding: 0.28rem 0.55rem; font-size: 0.72rem; font-weight: 500;
       background: #2a3830; border-color: #3d5246;
     }
-    button.see-details:hover:not(:disabled) { background: #33443a; }
+    button.see-details:hover:not(:disabled),
+    button.inspect:hover:not(:disabled) { background: #33443a; }
     #detailsPanel { display: none; flex-direction: column; gap: 0.45rem; }
     #detailsPanel.open { display: flex; }
     .pair-row {
@@ -100,7 +102,6 @@
     .runtime.err { color: #f0a0a0; }
     .status { font-size: 0.8rem; color: var(--accent); min-height: 1.2em; }
     .err { color: #f0a0a0; }
-    button.inspect { margin-top: 0.15rem; }
     #inspectPanel {
       display: none; margin-top: 0.35rem; padding: 0.5rem 0.55rem;
       background: #1c2420; border: 1px solid #3d5246; border-radius: 6px;
@@ -762,40 +763,6 @@ out;'></textarea>
       return rows.join("");
     }
 
-    function featureAnchor(f) {
-      const g = f && f.geometry;
-      if (!g) return null;
-      if (g.type === "Point") return g.coordinates;
-      if (g.type === "LineString" && g.coordinates && g.coordinates.length) {
-        return g.coordinates[Math.floor(g.coordinates.length / 2)];
-      }
-      if (g.type === "Polygon" && g.coordinates && g.coordinates[0] && g.coordinates[0].length) {
-        return g.coordinates[0][0];
-      }
-      if (g.type === "MultiPoint" && g.coordinates && g.coordinates.length) return g.coordinates[0];
-      return null;
-    }
-
-    function openFirstPanoramax(fc) {
-      for (const f of fc.features || []) {
-        const props = f.properties || {};
-        if (!panoramaxUrls(props)) continue;
-        const xy = featureAnchor(f);
-        if (!xy) continue;
-        const lngLat = { lng: xy[0], lat: xy[1] };
-        if (!popup) {
-          popup = new maplibregl.Popup({
-            maxWidth: "300px",
-            closeButton: true,
-            closeOnClick: false,
-          });
-        }
-        popup.setLngLat(lngLat).setHTML(popupHtml(props, lngLat)).addTo(map);
-        return true;
-      }
-      return false;
-    }
-
     function escapeHtml(s) {
       return s.replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
     }
@@ -820,8 +787,8 @@ out;'></textarea>
         if (!popup) {
           popup = new maplibregl.Popup({
             maxWidth: "300px",
-            closeButton: true,
-            closeOnClick: false,
+            closeButton: false,
+            closeOnClick: true,
           });
         }
         popup.setLngLat(e.lngLat).setHTML(popupHtml(props, e.lngLat)).addTo(map);
@@ -893,6 +860,14 @@ out;'></textarea>
           const head = `#${ex.rank ?? "-"} · train index ${ex.index ?? "-"} · score ${ex.score ?? "-"}`;
           parts.push(`<pre>${escapeHtml(head)}\nNL: ${escapeHtml(String(ex.nl || ""))}\nQL: ${escapeHtml(String(ex.gold_query || "").slice(0, 400))}</pre>`);
         }
+      }
+
+      parts.push("<h3>First inference (before handling)</h3>");
+      const first = String(trace.first_inference || "").trim();
+      if (first) {
+        parts.push(`<pre>${escapeHtml(first)}</pre>`);
+      } else {
+        parts.push('<p class="empty">No draft output captured.</p>');
       }
 
       const mcp = trace.mcp || {};
@@ -1029,12 +1004,7 @@ out;'></textarea>
         if (inspectPanel.classList.contains("open")) renderInspectPanel(lastTrace);
       }
       const n = (fc.features || []).length;
-      const showed = openFirstPanoramax(fc);
-      setStatus(
-        showed
-          ? `${n} features - Panoramax shown (click other features for tags)`
-          : `${n} features - click a feature for tags / Panoramax`
-      );
+      setStatus(`${n} features - click a feature for tags / Panoramax`);
     }
 
     function actionButtonClick(action) {
