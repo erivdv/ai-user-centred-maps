@@ -660,30 +660,142 @@ out;'></textarea>
       mapBboxHint.textContent = s ? `Current map bbox: ${s}` : "Current map bbox: -";
     }
 
-    function panoramaxId(props) {
-      if (!props) return null;
-      const keys = ["panoramax", "panoramax:id", "panoramax:0", "panoramax:1"];
+    function firstProp(props, keys) {
       for (const k of keys) {
         if (props[k]) return String(props[k]).trim();
-      }
-      for (const [k, v] of Object.entries(props)) {
-        if (/^panoramax/i.test(k) && v) return String(v).trim();
       }
       return null;
     }
 
-    function panoramaxUrls(props) {
-      const raw = panoramaxId(props);
-      if (!raw) return null;
-      if (/^https?:\/\//i.test(raw)) {
-        return { thumb: raw, view: raw };
-      }
-      const id = raw.replace(/^.*\//, "");
+    function commonsFileUrls(fileName) {
+      const name = String(fileName || "")
+        .replace(/^File:/i, "")
+        .trim()
+        .replace(/ /g, "_");
+      if (!name) return null;
+      const enc = encodeURIComponent(name);
       return {
-        thumb: "https://api.panoramax.xyz/api/pictures/" + encodeURIComponent(id) + "/thumb.jpg",
-        sd: "https://api.panoramax.xyz/api/pictures/" + encodeURIComponent(id) + "/sd.jpg",
-        view: "https://api.panoramax.xyz/#focus=pic&pic=" + encodeURIComponent(id),
+        thumb: "https://commons.wikimedia.org/wiki/Special:FilePath/" + enc + "?width=480",
+        view: "https://commons.wikimedia.org/wiki/File:" + enc,
+        label: "Wikimedia Commons",
       };
+    }
+
+    function commonsCategoryUrls(catName) {
+      const name = String(catName || "")
+        .replace(/^Category:/i, "")
+        .trim()
+        .replace(/ /g, "_");
+      if (!name) return null;
+      return {
+        thumb: null,
+        view: "https://commons.wikimedia.org/wiki/Category:" + encodeURIComponent(name),
+        label: "Wikimedia Commons category",
+      };
+    }
+
+    function mediaFromValue(raw) {
+      if (!raw) return null;
+      const v = String(raw).trim();
+      if (!v) return null;
+      if (/^https?:\/\//i.test(v)) {
+        const isImg = /\.(jpe?g|png|gif|webp|svg)(\?|$)/i.test(v) || /\/\/(upload\.)?wikimedia\.org\//i.test(v);
+        return {
+          thumb: isImg || !/wikipedia|wikimedia\.org\/wiki\//i.test(v) ? v : null,
+          view: v,
+          label: "Image",
+        };
+      }
+      if (/^File:/i.test(v) || /\.(jpe?g|png|gif|webp|svg)$/i.test(v)) {
+        return commonsFileUrls(v);
+      }
+      if (/^Category:/i.test(v)) {
+        return commonsCategoryUrls(v);
+      }
+      return null;
+    }
+
+    function featureImageMedia(props) {
+      if (!props) return null;
+
+      // 1) Panoramax UUID / URL
+      const pano =
+        firstProp(props, ["panoramax", "panoramax:id", "panoramax:0", "panoramax:1"]) ||
+        (() => {
+          for (const [k, val] of Object.entries(props)) {
+            if (/^panoramax/i.test(k) && val) return String(val).trim();
+          }
+          return null;
+        })();
+      if (pano) {
+        if (/^https?:\/\//i.test(pano)) {
+          return { thumb: pano, sd: pano, view: pano, label: "Panoramax" };
+        }
+        const id = pano.replace(/^.*\//, "");
+        return {
+          thumb: "https://api.panoramax.xyz/api/pictures/" + encodeURIComponent(id) + "/thumb.jpg",
+          sd: "https://api.panoramax.xyz/api/pictures/" + encodeURIComponent(id) + "/sd.jpg",
+          view: "https://api.panoramax.xyz/#focus=pic&pic=" + encodeURIComponent(id),
+          label: "Panoramax",
+        };
+      }
+
+      // 2) image=* (URL or File:)
+      const image = firstProp(props, ["image", "image:0", "image:1"]);
+      const fromImage = mediaFromValue(image);
+      if (fromImage && (fromImage.thumb || fromImage.view)) return fromImage;
+
+      // 3) wikimedia_commons=File:... or Category:...
+      const commons = firstProp(props, ["wikimedia_commons", "wikimedia_commons:0"]);
+      if (commons) {
+        if (/^Category:/i.test(commons)) return commonsCategoryUrls(commons);
+        if (/^File:/i.test(commons) || /\.(jpe?g|png|gif|webp|svg)$/i.test(commons)) {
+          return commonsFileUrls(commons);
+        }
+        // bare name often means File
+        if (!/^https?:/i.test(commons)) return commonsFileUrls("File:" + commons);
+        return mediaFromValue(commons);
+      }
+
+      // 4) mapillary key → app link (no stable public thumb without API)
+      const mapillary = firstProp(props, ["mapillary", "mapillary:image"]);
+      if (mapillary) {
+        if (/^https?:\/\//i.test(mapillary)) {
+          return { thumb: null, view: mapillary, label: "Mapillary" };
+        }
+        return {
+          thumb: null,
+          view: "https://www.mapillary.com/app/?pKey=" + encodeURIComponent(mapillary),
+          label: "Mapillary",
+        };
+      }
+
+      return null;
+    }
+
+    function mediaHtml(media) {
+      if (!media) return "";
+      const label = media.label || "Image";
+      const href = media.view || media.sd || media.thumb;
+      if (!href) return "";
+      if (media.thumb || media.sd) {
+        const img = media.thumb || media.sd;
+        const fb = media.sd && media.sd !== img ? media.sd : "";
+        return (
+          `<div class="popup-pano">` +
+          `<a class="pano-link" href="${escapeAttr(href)}" target="_blank" rel="noopener noreferrer">` +
+          `<img src="${escapeAttr(img)}" alt="${escapeAttr(label)}" loading="eager" ` +
+          `onerror="if(this.dataset.fallback==='1'){this.style.display='none';var s=this.nextElementSibling;if(s)s.style.display='inline';}` +
+          `else if('${escapeAttr(fb)}'){this.dataset.fallback='1';this.src='${escapeAttr(fb)}';}` +
+          `else{this.style.display='none';var s=this.nextElementSibling;if(s)s.style.display='inline';}" />` +
+          `<span style="display:none">Open ${escapeHtml(label)}</span></a></div>`
+        );
+      }
+      return (
+        `<div class="popup-pano">` +
+        `<a class="pano-link" href="${escapeAttr(href)}" target="_blank" rel="noopener noreferrer">` +
+        `Open ${escapeHtml(label)}</a></div>`
+      );
     }
 
     function osmTypeLetter(t) {
@@ -738,19 +850,8 @@ out;'></textarea>
       const osm = (props.osm_type || "?") + "/" + (props.osm_id || "?");
       const skip = new Set(["osm_type", "osm_id"]);
       const rows = [];
-      const pano = panoramaxUrls(props);
-      if (pano) {
-        const img = pano.thumb || pano.sd || pano.view;
-        const href = pano.view || pano.sd || img;
-        rows.push(
-          `<div class="popup-pano">` +
-          `<a class="pano-link" href="${escapeAttr(href)}" target="_blank" rel="noopener noreferrer">` +
-          `<img src="${escapeAttr(img)}" alt="Panoramax" loading="eager" ` +
-          `onerror="if(this.dataset.fallback){this.style.display='none';this.nextElementSibling.style.display='inline';}` +
-          `else{this.dataset.fallback='1';this.src='${escapeAttr(pano.sd || img)}';}" />` +
-          `<span style="display:none">Open in Panoramax</span></a></div>`
-        );
-      }
+      const media = featureImageMedia(props);
+      if (media) rows.push(mediaHtml(media));
       rows.push(`<div class="popup-title">${escapeHtml(String(name))}</div>`);
       rows.push(`<div class="hint">OSM ${escapeHtml(osm)}</div>`);
       rows.push('<ul class="popup-props">');
