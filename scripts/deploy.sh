@@ -62,21 +62,21 @@ echo "    NOMINATIM_DATA=$NOMINATIM_DATA"
 docker compose -f docker-compose.local-eval.yml up -d --build
 
 echo "==> Overpass interpreter"
-curl -sS "http://127.0.0.1:18081/api/interpreter" \
+curl -sS "http://127.0.0.1:2603/api/interpreter" \
   --data-urlencode 'data=[out:json];node(1);out;' | head -c 400 || true
 echo
 echo "==> Overpass convert (OQS) — may return HTML or XML"
-curl -sS "http://127.0.0.1:18081/api/convert?data=%5Bout%3Ajson%5D%3Bnode%281%29%3Bout%3B&target=xml" \
+curl -sS "http://127.0.0.1:2603/api/convert?data=%5Bout%3Ajson%5D%3Bnode%281%29%3Bout%3B&target=xml" \
   | head -c 300 || true
 echo
 
 echo "Nominatim import (first boot) may take hours todays: docker logs -f nominatim-world"
 echo
 echo "Fully local MapLibre:"
-echo "  export OVERPASS_INTERPRETER_URL=http://127.0.0.1:18081/api/interpreter"
-echo "  export OVERPASS_NOMINATIM_URL=http://127.0.0.1:18080/search"
-echo "  export OVERPASS_CONVERT_URL=http://127.0.0.1:18081/api/convert"
+echo "  export OVERPASS_INTERPRETER_URL=http://127.0.0.1:2603/api/interpreter"
+echo "  export OVERPASS_NOMINATIM_URL=http://127.0.0.1:2602/search"
+echo "  export OVERPASS_CONVERT_URL=http://127.0.0.1:2603/api/convert"
 echo "  export OVERPASS_CACHE_MAX_MB=8192"
-echo "  python scripts/maplibre.py --host 127.0.0.1 --port 8765 --no-open-browser"
+echo "  python scripts/maplibre.py --host 127.0.0.1 --port 2600 --no-open-browser"
 echo
 echo "From-scratch guide: docs/MAPLIBRE_DEMO_REPRODUCE.md"

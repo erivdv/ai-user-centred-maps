@@ -16,7 +16,7 @@ Examples (Cyto)::
   # Full bench (tmux recommended)
   export CUDA_VISIBLE_DEVICES=0
   export INFERENCE_GPU=cyto
-  export OLLAMA_HOST=http://127.0.0.1:11434
+  export OLLAMA_HOST=http://127.0.0.1:2606
   python scripts/bench_latency.py --n 50 --seed 42 --warmup 2
 
   # Resume / subset

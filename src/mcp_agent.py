@@ -26,6 +26,10 @@ def _refine_prompt(cfg: dict[str, Any], nl: str, prev_query: str, feedback: str)
     )
 
 
+class InferenceCancelled(Exception):
+    """Raised when the viz runtime cancel flag is set mid-MCP refine."""
+
+
 def predict_with_mcp(
     example: Example,
     model: str,
@@ -34,13 +38,22 @@ def predict_with_mcp(
     *,
     method: str,
     gpu: str | None = None,
+    cancel_check=None,
 ) -> Prediction:
     mc = method_cfg(cfg, method)
     max_rounds = int(mc.get("max_rounds", 1))  # 1 = one refine after draft
     status = mcp_status(cfg)
     mcp_ok = bool(status["tagging_schema_ok"] or status["osm_mcp_ok"])
 
+    def _cancelled() -> bool:
+        try:
+            return bool(cancel_check and cancel_check())
+        except Exception:
+            return False
+
     t0 = time.perf_counter()
+    if _cancelled():
+        raise InferenceCancelled("cancelled before draft")
     draft_prompt = build_prompt_for_example(
         example, cfg, method=method, model=model
     )
@@ -57,6 +70,8 @@ def predict_with_mcp(
         )
     else:
         for _ in range(max(0, max_rounds)):
+            if _cancelled():
+                raise InferenceCancelled("cancelled during MCP refine")
             feedback = collect_mcp_feedback(query, cfg)
             skip_reason = should_skip_mcp_refine(query, feedback, cfg)
             if skip_reason:
@@ -67,6 +82,8 @@ def predict_with_mcp(
                 )
                 break
 
+            if _cancelled():
+                raise InferenceCancelled("cancelled before MCP rewrite")
             refine = ollama.generate(
                 model,
                 _refine_prompt(cfg, example.nl, query, feedback),

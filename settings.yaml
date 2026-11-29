@@ -11,7 +11,6 @@ generation:
 methods:
   zero_shot: {}
   few_shot:
-    # Staniek et al. Appendix D: 5-shot ICL (first k train rows)
     k: 5
   rag_few_shot:
     # Staniek et al.: sBERT cosine on train NL
@@ -48,10 +47,8 @@ methods:
     k: 200
     sbert_model: sentence-transformers/all-MiniLM-L6-v2
   mcp:
-    # Zero-shot draft + MCP refine (no RAG exemplars)
     max_rounds: 1
   rag_mcp:
-    # RAG k=5 + MCP refine (tagging-schema + Grab osm-mcp)
     k: 5
     sbert_model: sentence-transformers/all-MiniLM-L6-v2
     max_rounds: 1
@@ -78,10 +75,9 @@ methods:
   finetuned_lora: {}
   finetuned_lora_rag: {}
 
-# MCP sidecars for mcp / rag_mcp* (see scripts/start_mcp_servers.sh)
 mcp:
-  tagging_schema_url: http://127.0.0.1:3000
-  osm_mcp_url: http://127.0.0.1:8888
+  tagging_schema_url: http://127.0.0.1:2604
+  osm_mcp_url: http://127.0.0.1:2605
   timeout_seconds: 45
   models:
     - qwen3.8:27b
@@ -93,10 +89,6 @@ mcp:
     enabled: true
     require_extractable_tags: true
     skip_on_feedback_errors: true
-    # If any marker appears in feedback text, skip rewrite / reject refine
-    # Only treat hard MCP-stack failures as skip triggers — NOT every JSON
-    # field named "error" (Grab Overpass probes often return {"error": ...}
-    # and previously caused 100% MCP_SKIP_REFINE).
     feedback_error_markers:
       - Server not initialized
       - tagging-schema MCP RPC failed
@@ -106,18 +98,15 @@ mcp:
       - No key=value tags extracted
     accept:
       require_nonempty_refined: true
-      # Keep draft if Overpass convert fails on refined (and succeeds on draft)
       require_convert_ok: true
       convert_timeout_seconds: 45
-      # If chrF(refined, draft) is below this, keep draft (too aggressive rewrite)
       min_chrf_vs_draft: 0.35
-      # Optional: execute both on paper interpreter (slow; off by default)
       paper_dry_run: false
       paper_dry_run_timeout_seconds: 45
 
-# RAG retrieval polish (fix 4) — applies to all RAG* / rag_mcp* / finetuned_lora_rag
 retrieval:
-  # Optional per-model k override (keys = exact Ollama / model ids used at infer time)
+  # Batch infer/eval: paper train only. MapLibre sets true via viz.include_confirmed_exemplars.
+  include_confirmed: false
   k_by_model: {}
   hybrid:
     enabled: true
@@ -128,46 +117,35 @@ retrieval:
   mmr:
     enabled: true
     lambda: 0.7
-    # Retrieve this many × k candidates, then MMR-select down to k
     candidate_multiplier: 3
 
-# Deterministic QL repairs beyond the core formalize pass (fix 3)
 formalize:
   dual_location_filters:
     enabled: true
-    # When (around…)(area…) appear back-to-back, keep this kind: around | area | first
     prefer: around
 
-# Nominatim / place sense (fix 5) — no Python hardcoding of places
 place_resolution:
   enabled: true
   search_limit: 10
-  # Case-insensitive lookup → replacement query string sent to Nominatim
   query_aliases: {}
-  # Prefer these addresstype values when several Nominatim hits exist (earlier = higher)
   prefer_addresstypes:
     - city
     - municipality
     - town
     - village
-  # Soft-penalize these when any preferred type is also present
   demote_addresstypes:
     - state
     - province
     - county
     - region
     - country
-  # If non-empty, prefer/demote only when the geocode string matches a pattern;
-  # if empty and apply_preference_always, always apply prefer/demote.
   city_intent_patterns: []
   apply_preference_always: true
 
 overpass:
   backend: paper
-  # Fully local defaults (paper Overpass + local Nominatim/convert).
-  # Override with OVERPASS_*_URL env vars if needed; Panoramax images stay remote.
-  convert_url: http://127.0.0.1:18081/api/convert
-  nominatim_url: http://127.0.0.1:18080/search
+  convert_url: http://127.0.0.1:2603/api/convert
+  nominatim_url: http://127.0.0.1:2602/search
   cache_max_mb: 8192
   timeout_seconds: 600
   pred_timeout_seconds: 600
@@ -177,20 +155,21 @@ overpass:
   health_check_every: 25
   backends:
     paper:
-      interpreter_url: http://127.0.0.1:18081/api/interpreter
-      # Space out queries so Overpass/disk can breathe
+      interpreter_url: http://127.0.0.1:2603/api/interpreter
       request_delay_seconds: 0.5
 
 osm_disk:
   root: "D:/osm"
   paper_db: "D:/osm/overpass-paper"
 
-# MapLibre NL → Overpass (locked top-5 EX on formalized/dev rag_few_shot)
+
 viz:
-  ai_model: null          # UI starts on None (GPU free); user selects a model
+  ai_model: null
   ai_method: rag_few_shot
-  ollama_host: http://127.0.0.1:11434
-  hf_worker_port: 8766
+  ollama_host: http://127.0.0.1:2606
+  hf_worker_port: 2601
+  # Merge dataset.confirmed.* into RAG exemplars for the MapLibre UI only
+  include_confirmed_exemplars: true
   score_split: dev
   score_source: formalized
   methods:
@@ -232,7 +211,6 @@ viz:
       label: Fine-tuning
     - id: finetuned_lora_rag
       label: Fine-tuning + RAG
-  # Order = EX rank; FT choosable only when ft_adapter exists on disk
   models:
     - id: qwen3.8:27b
       ollama_tag: qwen3.8:27b
@@ -262,10 +240,10 @@ viz:
 
 environments:
   local:
-    ollama_host: http://localhost:11434
+    ollama_host: http://localhost:2606
     models: [llama3.2:3b]
   alan:
-    ollama_host: http://localhost:11434
+    ollama_host: http://localhost:2606
     models:
       - gemma3:1b
       - qwen2.5-coder:1.5b

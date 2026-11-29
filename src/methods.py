@@ -19,7 +19,7 @@ from typing import Any
 
 import numpy as np
 
-from .data import Example, load_split
+from .data import Example, load_extra_split, load_split
 
 # Runnable on ALAN via:  METHOD=<name> ./submit.sh
 #                        python -m src.infer --method <name> ...
@@ -105,9 +105,37 @@ def _safe_fill(template: str, **fields: str) -> str:
     return out
 
 
-@lru_cache(maxsize=4)
-def _train_examples(dataset_dir: str) -> tuple[Example, ...]:
-    return tuple(load_split(Path(dataset_dir), "train"))
+@lru_cache(maxsize=8)
+def _train_examples(dataset_dir: str, include_confirmed: bool = False) -> tuple[Example, ...]:
+    base = tuple(load_split(Path(dataset_dir), "train"))
+    if not include_confirmed:
+        return base
+    extra = load_extra_split(Path(dataset_dir), "confirmed")
+    if not extra:
+        return base
+    offset = len(base)
+    merged = list(base)
+    for i, ex in enumerate(extra):
+        merged.append(
+            Example(
+                index=offset + i,
+                nl=ex.nl,
+                gold_query=ex.gold_query,
+                bbox=ex.bbox,
+            )
+        )
+    return tuple(merged)
+
+
+def include_confirmed_from_cfg(cfg: dict[str, Any]) -> bool:
+    return bool(retrieval_cfg(cfg).get("include_confirmed"))
+
+
+def clear_retrieval_caches() -> None:
+    """Drop in-process train / embedding / BM25 caches after confirmed pairs change."""
+    _train_examples.cache_clear()
+    _train_nl_embeddings.cache_clear()
+    _bm25_index.cache_clear()
 
 
 @lru_cache(maxsize=2)
@@ -122,10 +150,12 @@ def _sbert_model(model_name: str):
     return SentenceTransformer(model_name)
 
 
-@lru_cache(maxsize=4)
-def _train_nl_embeddings(dataset_dir: str, model_name: str) -> np.ndarray:
+@lru_cache(maxsize=8)
+def _train_nl_embeddings(
+    dataset_dir: str, model_name: str, include_confirmed: bool = False
+) -> np.ndarray:
     """Embed train *NL* only (never gold OverpassQL). Shape (n_train, dim), L2-normalized."""
-    train = _train_examples(dataset_dir)
+    train = _train_examples(dataset_dir, include_confirmed)
     texts = [ex.nl for ex in train]
     model = _sbert_model(model_name)
     emb = model.encode(
@@ -161,7 +191,12 @@ def fixed_exemplars(cfg: dict[str, Any], method: str) -> list[Example]:
     The same k examples are reused for every eval NL.
     """
     k = resolve_retrieval_k(cfg, method)
-    train = list(_train_examples(str(cfg["dataset_path"])))
+    train = list(
+        _train_examples(
+            str(cfg["dataset_path"]),
+            include_confirmed_from_cfg(cfg),
+        )
+    )
     if k <= 0:
         return []
     return train[:k]
@@ -174,10 +209,12 @@ def _tokenize(text: str) -> list[str]:
     return _TOKEN_RE.findall((text or "").lower())
 
 
-@lru_cache(maxsize=4)
-def _bm25_index(dataset_dir: str) -> tuple[list[dict[str, int]], list[int], dict[str, int], float]:
+@lru_cache(maxsize=8)
+def _bm25_index(
+    dataset_dir: str, include_confirmed: bool = False
+) -> tuple[list[dict[str, int]], list[int], dict[str, int], float]:
     """Return (tf_list, doc_len, df, avgdl) for train NL texts."""
-    train = _train_examples(dataset_dir)
+    train = _train_examples(dataset_dir, include_confirmed)
     tfs: list[dict[str, int]] = []
     lengths: list[int] = []
     df: dict[str, int] = {}
@@ -200,8 +237,9 @@ def _bm25_scores(
     *,
     k1: float,
     b: float,
+    include_confirmed: bool = False,
 ) -> np.ndarray:
-    tfs, lengths, df, avgdl = _bm25_index(dataset_dir)
+    tfs, lengths, df, avgdl = _bm25_index(dataset_dir, include_confirmed)
     n = len(tfs)
     q_terms = _tokenize(query_nl)
     scores = np.zeros(n, dtype=np.float32)
@@ -256,20 +294,14 @@ def _mmr_select(
     return selected
 
 
-def retrieve_exemplars(
+def retrieve_exemplar_records(
     cfg: dict[str, Any],
     query_nl: str,
     method: str,
     *,
     model: str | None = None,
-) -> list[Example]:
-    """Pick k train rows per eval NL (rag_few_shot).
-
-    Staniek et al. (TACL 2024): retrieve by sentence-BERT similarity on natural language
-    inputs (Reimers & Gurevych 2019), not BLEU/Jaccard and never on gold OverpassQL.
-
-    Optional hybrid BM25 + MMR diversity from ``settings.yaml`` → ``retrieval``.
-    """
+) -> list[dict[str, Any]]:
+    """Pick k train rows with similarity scores (for prompts + viz inspector)."""
     k = resolve_retrieval_k(cfg, method, model=model)
     if k <= 0 or not (query_nl or "").strip():
         return []
@@ -277,11 +309,12 @@ def retrieve_exemplars(
     dataset_dir = str(cfg["dataset_path"])
     mc = method_cfg(cfg, method)
     model_name = str(mc.get("sbert_model") or DEFAULT_SBERT_MODEL)
-    train = _train_examples(dataset_dir)
+    include_confirmed = include_confirmed_from_cfg(cfg)
+    train = _train_examples(dataset_dir, include_confirmed)
     if not train:
         return []
 
-    train_emb = _train_nl_embeddings(dataset_dir, model_name)
+    train_emb = _train_nl_embeddings(dataset_dir, model_name, include_confirmed)
     sbert = _sbert_model(model_name)
     q = sbert.encode(
         [query_nl],
@@ -299,6 +332,7 @@ def retrieve_exemplars(
             dataset_dir,
             k1=float(hybrid.get("bm25_k1", 1.5)),
             b=float(hybrid.get("bm25_b", 0.75)),
+            include_confirmed=include_confirmed,
         )
         max_b = float(bm25.max()) if len(bm25) else 0.0
         bm25_n = (bm25 / max_b) if max_b > 0 else bm25
@@ -330,7 +364,47 @@ def retrieve_exemplars(
         )
     else:
         chosen = cand_list[:k]
-    return [train[i] for i in chosen]
+
+    out: list[dict[str, Any]] = []
+    for rank, i in enumerate(chosen):
+        ex = train[i]
+        out.append(
+            {
+                "rank": rank,
+                "index": int(ex.index),
+                "nl": ex.nl,
+                "gold_query": ex.gold_query,
+                "bbox": ex.bbox,
+                "score": round(float(scores[i]), 4),
+            }
+        )
+    return out
+
+
+def retrieve_exemplars(
+    cfg: dict[str, Any],
+    query_nl: str,
+    method: str,
+    *,
+    model: str | None = None,
+) -> list[Example]:
+    """Pick k train rows per eval NL (rag_few_shot).
+
+    Staniek et al. (TACL 2024): retrieve by sentence-BERT similarity on natural language
+    inputs (Reimers & Gurevych 2019), not BLEU/Jaccard and never on gold OverpassQL.
+
+    Optional hybrid BM25 + MMR diversity from ``settings.yaml`` → ``retrieval``.
+    """
+    records = retrieve_exemplar_records(cfg, query_nl, method, model=model)
+    return [
+        Example(
+            index=int(r["index"]),
+            nl=str(r["nl"]),
+            gold_query=str(r["gold_query"]),
+            bbox=str(r.get("bbox") or ""),
+        )
+        for r in records
+    ]
 
 
 def format_exemplars(exemplars: list[Example]) -> str:

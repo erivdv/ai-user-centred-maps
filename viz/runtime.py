@@ -83,7 +83,12 @@ def score_model_name(model_id: str, method: str) -> str:
 
 
 def load_scores(cfg: dict, model_id: str | None, method: str) -> dict[str, float | None]:
-    empty = {"OQS": None, "EX": None, "EXSOFT": None}
+    empty = {
+        "OQS": None,
+        "EX": None,
+        "EXSOFT": None,
+        "mean_inference_seconds": None,
+    }
     if not model_id or not method:
         return empty
     viz = viz_section(cfg)
@@ -99,10 +104,13 @@ def load_scores(cfg: dict, model_id: str | None, method: str) -> dict[str, float
         return empty
     scores = data.get("scores") or {}
     out = dict(empty)
-    for k in out:
+    for k in ("OQS", "EX", "EXSOFT"):
         v = scores.get(k)
         if isinstance(v, (int, float)):
             out[k] = float(v)
+    lat = data.get("mean_inference_seconds")
+    if isinstance(lat, (int, float)):
+        out["mean_inference_seconds"] = float(lat)
     return out
 
 
@@ -112,7 +120,7 @@ def ollama_host_from_cfg(cfg: dict) -> str:
         os.environ.get("OLLAMA_HOST")
         or os.environ.get("OVERPASS_OLLAMA_HOST")
         or viz.get("ollama_host")
-        or "http://127.0.0.1:11434"
+        or "http://127.0.0.1:2606"
     )
     if not str(host).startswith("http"):
         host = "http://" + str(host)
@@ -134,6 +142,16 @@ class RuntimeManager:
         self._hf_proc: subprocess.Popen | None = None
         self._hf_key: tuple[str, str, bool] | None = None
         self._warm_ollama: str | None = None
+        self._cancel = threading.Event()
+
+    def request_cancel(self) -> None:
+        self._cancel.set()
+
+    def clear_cancel(self) -> None:
+        self._cancel.clear()
+
+    def is_cancelled(self) -> bool:
+        return self._cancel.is_set()
 
     def state(self) -> dict[str, Any]:
         with self._lock:
@@ -273,8 +291,18 @@ class RuntimeManager:
             ollama = Ollama.from_cfg(ollama_host_from_cfg(self.cfg), self.cfg)
             if method in MCP_METHODS:
                 return predict_with_mcp(
-                    example, tag, ollama, self.cfg, method=method, gpu="cuda"
+                    example,
+                    tag,
+                    ollama,
+                    self.cfg,
+                    method=method,
+                    gpu="cuda",
+                    cancel_check=self.is_cancelled,
                 )
+            if self.is_cancelled():
+                from src.mcp_agent import InferenceCancelled
+
+                raise InferenceCancelled("cancelled before generate")
             return predict(example, tag, ollama, self.cfg, gpu="cuda", method=method)
 
     def free_gpu(self) -> None:
@@ -431,7 +459,7 @@ class RuntimeManager:
     # ── HF worker ──────────────────────────────────────────────────────────
 
     def _hf_port(self) -> int:
-        return int(viz_section(self.cfg).get("hf_worker_port") or 8766)
+        return int(viz_section(self.cfg).get("hf_worker_port") or 2601)
 
     def _hf_url(self) -> str:
         return f"http://127.0.0.1:{self._hf_port()}"

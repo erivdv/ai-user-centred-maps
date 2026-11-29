@@ -88,7 +88,7 @@ if [[ "${1:-}" == "--run" ]]; then
   export HF_HUB_DISABLE_TELEMETRY=1
   mkdir -p "$HF_HOME" "$TRANSFORMERS_CACHE" "$SENTENCE_TRANSFORMERS_HOME"
 
-  PORT=$((11434 + ${SLURM_JOB_ID:-$$} % 2000))
+  PORT=$((2606 + ${SLURM_JOB_ID:-$$} % 2000))
   export OLLAMA_HOST="127.0.0.1:${PORT}"
 
   if [[ ! -f "$ROOT/.venv/bin/activate" ]]; then
@@ -156,8 +156,8 @@ PY
     mcp|rag_mcp|rag_mcp_k10|rag_mcp_k20|rag_mcp_k30|rag_mcp_k40|rag_mcp_k50)
       echo "Starting MCP servers for $METHOD (optional)…"
       if bash "$ROOT/scripts/start_mcp_servers.sh"; then
-        export MCP_TAGGING_URL="http://127.0.0.1:${MCP_TAGGING_PORT:-3000}"
-        export MCP_OSM_URL="http://127.0.0.1:${MCP_OSM_PORT:-8888}"
+        export MCP_TAGGING_URL="http://127.0.0.1:${MCP_TAGGING_PORT:-2604}"
+        export MCP_OSM_URL="http://127.0.0.1:${MCP_OSM_PORT:-2605}"
       else
         echo "WARN: MCP start failed — continuing with draft only (no refine)." >&2
       fi

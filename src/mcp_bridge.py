@@ -19,8 +19,8 @@ TAG_RE = re.compile(r"""["']([a-z0-9_:\-]+)["']\s*=\s*["']([^"']*)["']""", re.I)
 
 @dataclass
 class McpConfig:
-    tagging_url: str = "http://127.0.0.1:3000"
-    osm_url: str = "http://127.0.0.1:8888"
+    tagging_url: str = "http://127.0.0.1:2604"
+    osm_url: str = "http://127.0.0.1:2605"
     timeout: float = 30.0
 
     @classmethod
@@ -30,12 +30,12 @@ class McpConfig:
             tagging_url=str(
                 os.environ.get("MCP_TAGGING_URL")
                 or block.get("tagging_schema_url")
-                or "http://127.0.0.1:3000"
+                or "http://127.0.0.1:2604"
             ).rstrip("/"),
             osm_url=str(
                 os.environ.get("MCP_OSM_URL")
                 or block.get("osm_mcp_url")
-                or "http://127.0.0.1:8888"
+                or "http://127.0.0.1:2605"
             ).rstrip("/"),
             timeout=float(block.get("timeout_seconds") or 30),
         )

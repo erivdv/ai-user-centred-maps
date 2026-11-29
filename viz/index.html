@@ -47,6 +47,12 @@
     .row button { width: auto; white-space:nowrap; margin-top: 0; flex-shrink: 0; }
     .btn-row { display: flex; gap: 0.4rem; margin-top: 0.35rem; }
     .btn-row button { flex: 1; }
+    .pair-row { display: flex; gap: 0.4rem; margin-top: 0.35rem; }
+    .pair-row button { flex: 1; margin-top: 0; font-size: 1.05rem; line-height: 1.1; }
+    button.confirm-pair { background: #2f5a42; border-color: #3f7a58; }
+    button.confirm-pair:hover:not(:disabled) { background: #3a6d50; }
+    button.reject-pair { background: #6b2a2a; border-color: #8f3a3a; }
+    button.reject-pair:hover:not(:disabled) { background: #823333; }
     .meta { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
     .hint { font-size: 0.72rem; color: var(--muted); margin: 0; opacity: 0.9; }
     .ai-panel {
@@ -55,7 +61,7 @@
       display: flex; flex-direction: column; gap: 0.35rem;
     }
     .ai-panel .scores {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rem;
       color: var(--text); font-variant-numeric: tabular-nums;
     }
     .ai-panel .scores span { background: #243028; border-radius: 4px; padding: 0.25rem 0.35rem; text-align: center; }
@@ -64,6 +70,28 @@
     .runtime.err { color: #f0a0a0; }
     .status { font-size: 0.8rem; color: var(--accent); min-height: 1.2em; }
     .err { color: #f0a0a0; }
+    button.stop {
+      background: #6b2a2a; border-color: #8f3a3a; display: none;
+    }
+    button.stop:hover:not(:disabled) { background: #823333; }
+    button.stop.visible { display: block; }
+    button.inspect { margin-top: 0.15rem; }
+    #inspectPanel {
+      display: none; margin-top: 0.35rem; padding: 0.5rem 0.55rem;
+      background: #1c2420; border: 1px solid #3d5246; border-radius: 6px;
+      max-height: 280px; overflow: auto; font-size: 0.72rem; color: var(--text);
+    }
+    #inspectPanel.open { display: block; }
+    #inspectPanel h3 {
+      margin: 0.55rem 0 0.25rem; font-size: 0.75rem; color: var(--accent); font-weight: 650;
+    }
+    #inspectPanel h3:first-child { margin-top: 0; }
+    #inspectPanel pre {
+      margin: 0.2rem 0; white-space: pre-wrap; word-break: break-word;
+      background: #243028; border-radius: 4px; padding: 0.35rem 0.45rem;
+      font-family: ui-monospace, Consolas, monospace; font-size: 0.68rem;
+    }
+    #inspectPanel .empty { color: var(--muted); font-style: italic; }
     #map { width: 100%; height: 100%; }
     .maplibregl-popup-content {
       background: #1c2420; color: var(--text); border: 1px solid #3d5246;
@@ -82,6 +110,12 @@
       cursor: pointer; background: #111;
     }
     .popup-pano a { color: var(--accent); font-size: 0.72rem; }
+    .popup-links {
+      margin-top: 0.5rem; padding-top: 0.4rem; border-top: 1px solid #2a3830;
+      display: flex; flex-direction: column; gap: 0.25rem;
+    }
+    .popup-links a { color: var(--accent); font-size: 0.75rem; text-decoration: none; }
+    .popup-links a:hover { text-decoration: underline; }
     @media (max-width: 860px) {
       #app { grid-template-columns: 1fr; grid-template-rows: auto 55vh; }
     }
@@ -102,6 +136,7 @@
           <span><b>OQS</b><span id="scoreOqs">—</span></span>
           <span><b>EX</b><span id="scoreEx">—</span></span>
           <span><b>EXSOFT</b><span id="scoreExsoft">—</span></span>
+          <span><b>Time</b><span id="scoreTime">—</span></span>
         </div>
         <div class="runtime" id="runtimeNote">GPU free · select a model to load</div>
       </div>
@@ -117,11 +152,19 @@
       <p class="hint" id="mapBboxHint">map bbox: —</p>
 
       <button id="generate" type="button">Generate query</button>
+      <button id="stopBtn" type="button" class="stop" title="Abort running inference or Overpass query">Stop</button>
+      <button id="inspectBtn" type="button" class="secondary inspect" disabled>Inspect inference sequence</button>
+      <div id="inspectPanel" aria-live="polite"></div>
 
       <label for="query">OverpassQL (editable)</label>
       <textarea id="query" spellcheck="false" placeholder='[out:json][timeout:25];
 node["amenity"="cafe"]({{bbox}});
 out;'></textarea>
+
+      <div class="pair-row">
+        <button id="confirmPair" type="button" class="confirm-pair" title="Confirm NL–query pair for RAG" disabled>✓</button>
+        <button id="rejectPair" type="button" class="reject-pair" title="Reject NL–query pair" disabled>✗</button>
+      </div>
 
       <div class="btn-row">
         <button id="run" type="button">Run on map</button>
@@ -138,6 +181,8 @@ out;'></textarea>
     let switching = false;
     let catalog = null;
     let popup = null;
+    let activeAbort = null;
+    let lastTrace = null;
 
     const statusEl = document.getElementById("status");
     const queryEl = document.getElementById("query");
@@ -147,6 +192,11 @@ out;'></textarea>
     const generateBtn = document.getElementById("generate");
     const runBtn = document.getElementById("run");
     const generateRunBtn = document.getElementById("generateRun");
+    const stopBtn = document.getElementById("stopBtn");
+    const inspectBtn = document.getElementById("inspectBtn");
+    const inspectPanel = document.getElementById("inspectPanel");
+    const confirmPairBtn = document.getElementById("confirmPair");
+    const rejectPairBtn = document.getElementById("rejectPair");
     const useMapViewBtn = document.getElementById("useMapView");
     const modelSelect = document.getElementById("modelSelect");
     const methodSelect = document.getElementById("methodSelect");
@@ -155,6 +205,49 @@ out;'></textarea>
     function fmtScore(v) {
       if (v === null || v === undefined || Number.isNaN(v)) return "—";
       return (Math.round(Number(v) * 10) / 10).toFixed(1);
+    }
+
+    function fmtTime(v) {
+      if (v === null || v === undefined || Number.isNaN(v)) return "—";
+      const n = Number(v);
+      if (n < 10) return n.toFixed(1) + "s";
+      return Math.round(n) + "s";
+    }
+
+    function scoreMeta(scores) {
+      const s = scores || {};
+      return "OQS " + fmtScore(s.OQS) + " · " + fmtTime(s.mean_inference_seconds);
+    }
+
+    function isAbortError(e) {
+      return e && (e.name === "AbortError" || /aborted/i.test(String(e.message || e)));
+    }
+
+    function beginAbortable() {
+      if (activeAbort) {
+        try { activeAbort.abort(); } catch (_) {}
+      }
+      activeAbort = new AbortController();
+      return activeAbort;
+    }
+
+    async function requestCancel() {
+      try {
+        await fetch("/api/cancel", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: "{}",
+        });
+      } catch (_) {}
+    }
+
+    async function onStop() {
+      if (activeAbort) {
+        try { activeAbort.abort(); } catch (_) {}
+      }
+      await requestCancel();
+      setBusy(false);
+      setStatus("Stopped");
     }
 
     function setStatus(msg, isErr) {
@@ -176,6 +269,13 @@ out;'></textarea>
       return methodSelect.value || "rag_few_shot";
     }
 
+    function syncPairButtons() {
+      const hasPair = !!(nlEl.value.trim() && queryEl.value.trim());
+      const block = busy || !hasPair;
+      confirmPairBtn.disabled = block;
+      rejectPairBtn.disabled = block;
+    }
+
     function syncGenerateEnabled() {
       const ready = !!(catalog && catalog.runtime && catalog.runtime.ready && selectedModel());
       const block = busy || switching || !ready;
@@ -185,10 +285,12 @@ out;'></textarea>
       useMapViewBtn.disabled = busy;
       modelSelect.disabled = busy || switching;
       methodSelect.disabled = busy || switching || !selectedModel();
+      syncPairButtons();
     }
 
     function setBusy(on) {
       busy = on;
+      stopBtn.classList.toggle("visible", !!on);
       syncGenerateEnabled();
     }
 
@@ -205,11 +307,13 @@ out;'></textarea>
       for (const m of methods) {
         const opt = document.createElement("option");
         opt.value = m.id;
-        opt.textContent = m.label || m.id;
+        const base = m.label || m.id;
+        const scores = (entry && entry.scores && entry.scores[m.id]) || {};
+        opt.textContent = base + " — " + scoreMeta(scores);
         const isFt = m.id === "finetuned_lora" || m.id === "finetuned_lora_rag";
         if (isFt && (!entry || !entry.ft_available)) {
           opt.disabled = true;
-          opt.textContent += " (unavailable)";
+          opt.textContent = base + " (unavailable)";
         }
         methodSelect.appendChild(opt);
       }
@@ -224,7 +328,7 @@ out;'></textarea>
     function updateScores() {
       const mid = selectedModel();
       const method = selectedMethod();
-      let scores = { OQS: null, EX: null, EXSOFT: null };
+      let scores = { OQS: null, EX: null, EXSOFT: null, mean_inference_seconds: null };
       if (mid && catalog) {
         const entry = (catalog.models || []).find((m) => m.id === mid);
         if (entry && entry.scores && entry.scores[method]) {
@@ -236,11 +340,13 @@ out;'></textarea>
       document.getElementById("scoreOqs").textContent = fmtScore(scores.OQS);
       document.getElementById("scoreEx").textContent = fmtScore(scores.EX);
       document.getElementById("scoreExsoft").textContent = fmtScore(scores.EXSOFT);
+      document.getElementById("scoreTime").textContent = fmtTime(scores.mean_inference_seconds);
     }
 
     function applyCatalog(c) {
       catalog = c;
       const prevModel = modelSelect.value;
+      const method = (methodSelect.value || (c.methods && c.methods[0] && c.methods[0].id) || "rag_few_shot");
       const models = c.models || [];
       modelSelect.innerHTML = "";
       const none = document.createElement("option");
@@ -250,7 +356,8 @@ out;'></textarea>
       for (const m of models) {
         const opt = document.createElement("option");
         opt.value = m.id;
-        opt.textContent = m.id + (m.ft_available ? "" : "");
+        const scores = (m.scores && m.scores[method]) || {};
+        opt.textContent = m.id + " — " + scoreMeta(scores);
         modelSelect.appendChild(opt);
       }
       const rtModel = (c.runtime && c.runtime.model) || "";
@@ -353,7 +460,54 @@ out;'></textarea>
       return "https://api.panoramax.xyz/api/pictures/" + encodeURIComponent(raw) + "/sd.jpg";
     }
 
-    function popupHtml(props) {
+    function osmTypeLetter(t) {
+      const s = String(t || "").toLowerCase();
+      if (s === "node" || s === "n") return "n";
+      if (s === "way" || s === "w") return "w";
+      if (s === "relation" || s === "r") return "r";
+      return "";
+    }
+
+    function featureLinksHtml(props, lngLat) {
+      const links = [];
+      const osmType = String(props.osm_type || "").toLowerCase();
+      const osmId = props.osm_id;
+      const hasOsm = osmType && osmId !== undefined && osmId !== null && String(osmId) !== "";
+      const lat = lngLat && typeof lngLat.lat === "number" ? lngLat.lat : null;
+      const lon = lngLat && typeof lngLat.lng === "number" ? lngLat.lng : null;
+      const name = props.name || props.amenity || props.shop || props.tourism || props.highway || "Feature";
+
+      if (hasOsm && ["node", "way", "relation"].includes(osmType)) {
+        links.push(
+          `<a href="https://www.openstreetmap.org/edit?${encodeURIComponent(osmType)}=${encodeURIComponent(String(osmId))}" ` +
+          `target="_blank" rel="noopener noreferrer">Edit in OpenStreetMap</a>`
+        );
+      } else if (lat !== null && lon !== null) {
+        links.push(
+          `<a href="https://www.openstreetmap.org/edit#map=18/${lat}/${lon}" ` +
+          `target="_blank" rel="noopener noreferrer">Edit in OpenStreetMap (map)</a>`
+        );
+      }
+
+      const letter = osmTypeLetter(osmType);
+      if (hasOsm && letter) {
+        const allez = encodeURIComponent(String(name)) + "|" + letter + String(osmId);
+        links.push(
+          `<a href="https://cartes.app/?allez=${allez}" ` +
+          `target="_blank" rel="noopener noreferrer">Open in cartes.app</a>`
+        );
+      } else if (lat !== null && lon !== null) {
+        links.push(
+          `<a href="https://cartes.app/#18/${lat}/${lon}" ` +
+          `target="_blank" rel="noopener noreferrer">Open in cartes.app (map)</a>`
+        );
+      }
+
+      if (!links.length) return "";
+      return `<div class="popup-links">${links.join("")}</div>`;
+    }
+
+    function popupHtml(props, lngLat) {
       const name = props.name || props.amenity || props.shop || props.tourism || props.highway || "Feature";
       const osm = (props.osm_type || "?") + "/" + (props.osm_id || "?");
       const skip = new Set(["osm_type", "osm_id"]);
@@ -370,12 +524,13 @@ out;'></textarea>
       if (pano) {
         rows.push(
           `<div class="popup-pano">` +
-          `<a href="${escapeAttr(pano)}" target="_blank" rel="noopener">` +
+          `<a href="${escapeAttr(pano)}" target="_blank" rel="noopener noreferrer">` +
           `<img src="${escapeAttr(pano)}" alt="Panoramax" loading="lazy" ` +
           `onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />` +
           `<span style="display:none">Open Panoramax / image</span></a></div>`
         );
       }
+      rows.push(featureLinksHtml(props, lngLat));
       return rows.join("");
     }
 
@@ -401,7 +556,7 @@ out;'></textarea>
         const f = feats[0];
         const props = f.properties || {};
         if (!popup) popup = new maplibregl.Popup({ maxWidth: "300px", closeButton: true });
-        popup.setLngLat(e.lngLat).setHTML(popupHtml(props)).addTo(map);
+        popup.setLngLat(e.lngLat).setHTML(popupHtml(props, e.lngLat)).addTo(map);
       });
     }
 
@@ -416,20 +571,20 @@ out;'></textarea>
           type: "fill",
           source: srcId,
           filter: ["==", "$type", "Polygon"],
-          paint: { "fill-color": "#3d9a5f", "fill-opacity": 0.25 },
+          paint: { "fill-color": "#c62828", "fill-opacity": 0.28 },
         });
         map.addLayer({
           id: "custom-line",
           type: "line",
           source: srcId,
-          paint: { "line-color": "#3d9a5f", "line-width": 2 },
+          paint: { "line-color": "#c62828", "line-width": 2 },
         });
         map.addLayer({
           id: "custom-point",
           type: "circle",
           source: srcId,
           filter: ["==", "$type", "Point"],
-          paint: { "circle-radius": 5, "circle-color": "#3d9a5f" },
+          paint: { "circle-radius": 5, "circle-color": "#c62828" },
         });
         bindFeatureClicks();
       }
@@ -453,7 +608,83 @@ out;'></textarea>
       }
     }
 
-    async function generateQuery() {
+    function renderInspectPanel(trace) {
+      if (!trace) {
+        inspectPanel.innerHTML = '<p class="empty">No inference trace yet. Generate a query first.</p>';
+        return;
+      }
+      const parts = [];
+      const exemplars = trace.exemplars || [];
+      parts.push("<h3>Retrieved examples</h3>");
+      if (!exemplars.length) {
+        parts.push('<p class="empty">None (method has no RAG retrieval, or retrieval empty).</p>');
+      } else if (exemplars[0] && exemplars[0].error) {
+        parts.push(`<p class="empty">${escapeHtml(String(exemplars[0].error))}</p>`);
+      } else {
+        for (const ex of exemplars) {
+          const head = `#${ex.rank ?? "—"} · train index ${ex.index ?? "—"} · score ${ex.score ?? "—"}`;
+          parts.push(`<pre>${escapeHtml(head)}\nNL: ${escapeHtml(String(ex.nl || ""))}\nQL: ${escapeHtml(String(ex.gold_query || "").slice(0, 400))}</pre>`);
+        }
+      }
+
+      const mcp = trace.mcp || {};
+      parts.push("<h3>MCP execution sequence</h3>");
+      const status = mcp.status || {};
+      if (status.tagging_schema_url || status.osm_mcp_url) {
+        parts.push(
+          `<pre>tagging-schema: ${escapeHtml(String(status.tagging_schema_url || "—"))} (${status.tagging_schema_ok ? "up" : "down"})\n` +
+          `grab-osm: ${escapeHtml(String(status.osm_mcp_url || "—"))} (${status.osm_mcp_ok ? "up" : "down"})</pre>`
+        );
+      }
+      const calls = mcp.calls || [];
+      if (calls.length) {
+        for (const c of calls) {
+          parts.push(`<pre>${escapeHtml((c.server || "?") + " · " + (c.tool || "?"))}\n${escapeHtml(String(c.summary || ""))}</pre>`);
+        }
+      } else if ((mcp.steps || []).length) {
+        for (const st of mcp.steps) {
+          parts.push(`<pre>${escapeHtml(String(st.kind || "step"))}\n${escapeHtml(String(st.summary || "").slice(0, 500))}</pre>`);
+        }
+      } else {
+        parts.push('<p class="empty">No MCP steps for this run.</p>');
+      }
+
+      const formalize = trace.formalize || {};
+      parts.push("<h3>Deterministic formalisation</h3>");
+      if (formalize.changed) {
+        parts.push(`<pre>ops: ${escapeHtml((formalize.ops || []).join(", ") || "—")}\n\nBEFORE:\n${escapeHtml(String(formalize.before || ""))}\n\nAFTER:\n${escapeHtml(String(formalize.after || ""))}</pre>`);
+      } else {
+        parts.push(`<pre>unchanged\n${escapeHtml(String(formalize.after || formalize.before || "—"))}</pre>`);
+      }
+
+      parts.push("<h3>Overall inference sequence</h3>");
+      const seq = trace.sequence || [];
+      if (!seq.length) {
+        parts.push('<p class="empty">—</p>');
+      } else {
+        parts.push(
+          "<pre>" +
+          escapeHtml(
+            seq
+              .map((s, i) => `${i + 1}. ${s.step || "?"}${s.detail ? " — " + s.detail : ""}`)
+              .join("\n")
+          ) +
+          (trace.inference_seconds != null ? `\n\ninference: ${trace.inference_seconds}s` : "") +
+          "</pre>"
+        );
+      }
+      inspectPanel.innerHTML = parts.join("");
+    }
+
+    function setLastTrace(trace) {
+      lastTrace = trace || null;
+      inspectBtn.disabled = !lastTrace;
+      if (inspectPanel.classList.contains("open")) {
+        renderInspectPanel(lastTrace);
+      }
+    }
+
+    async function generateQuery(signal) {
       const nl = nlEl.value.trim();
       if (!nl) {
         setStatus("Enter natural language first.", true);
@@ -473,13 +704,19 @@ out;'></textarea>
           model: selectedModel(),
           method: selectedMethod(),
         }),
+        signal,
       });
       const data = await res.json();
+      if (data.cancelled || res.status === 499) {
+        setStatus("Stopped");
+        return null;
+      }
       if (!res.ok || data.error) {
         setStatus(data.error || `Generate failed (${res.status})`, true);
         return null;
       }
       queryEl.value = data.query || "";
+      setLastTrace(data.trace || null);
       if (!queryEl.value.trim()) {
         setStatus("Model returned an empty query.", true);
         return null;
@@ -488,42 +725,51 @@ out;'></textarea>
       return data.query;
     }
 
-    async function run() {
+    async function run(signal) {
       const query = queryEl.value.trim();
       if (!query) {
         setStatus("Enter or generate a query first.", true);
         return;
       }
       setStatus("Running…");
-      try {
-        const res = await fetch("/api/geojson", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query, bbox: resolveBbox() }),
-        });
-        const fc = await res.json();
-        if (fc.error && !(fc.features || []).length) {
-          const err = fc.error;
-          const msg = typeof err === "string"
-            ? err
-            : (err.message || err.type || JSON.stringify(err));
-          setStatus(msg, true);
-          return;
-        }
-        ensureLayers(fc);
-        setStatus(`${(fc.features || []).length} features — click a feature for tags / Panoramax`);
-      } catch (e) {
-        setStatus(String(e), true);
+      const res = await fetch("/api/geojson", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query, bbox: resolveBbox() }),
+        signal,
+      });
+      const fc = await res.json();
+      if (fc.cancelled || res.status === 499) {
+        setStatus("Stopped");
+        return;
       }
+      if (fc.error && !(fc.features || []).length) {
+        const err = fc.error;
+        const msg = typeof err === "string"
+          ? err
+          : (err.message || err.type || JSON.stringify(err));
+        setStatus(msg, true);
+        return;
+      }
+      ensureLayers(fc);
+      if (lastTrace && Array.isArray(lastTrace.sequence)) {
+        lastTrace.sequence = lastTrace.sequence.concat([
+          { step: "overpass_run", detail: `${(fc.features || []).length} features` },
+        ]);
+        if (inspectPanel.classList.contains("open")) renderInspectPanel(lastTrace);
+      }
+      setStatus(`${(fc.features || []).length} features — click a feature for tags / Panoramax`);
     }
 
     async function onGenerate() {
       if (busy || switching) return;
+      const ctl = beginAbortable();
       setBusy(true);
       try {
-        await generateQuery();
+        await generateQuery(ctl.signal);
       } catch (e) {
-        setStatus(String(e), true);
+        if (isAbortError(e)) setStatus("Stopped");
+        else setStatus(String(e), true);
       } finally {
         setBusy(false);
       }
@@ -531,9 +777,13 @@ out;'></textarea>
 
     async function onRun() {
       if (busy) return;
+      const ctl = beginAbortable();
       setBusy(true);
       try {
-        await run();
+        await run(ctl.signal);
+      } catch (e) {
+        if (isAbortError(e)) setStatus("Stopped");
+        else setStatus(String(e), true);
       } finally {
         setBusy(false);
       }
@@ -541,20 +791,69 @@ out;'></textarea>
 
     async function onGenerateRun() {
       if (busy || switching) return;
+      const ctl = beginAbortable();
       setBusy(true);
       try {
-        const q = await generateQuery();
-        if (q) await run();
+        const q = await generateQuery(ctl.signal);
+        if (q && !ctl.signal.aborted) await run(ctl.signal);
       } catch (e) {
-        setStatus(String(e), true);
+        if (isAbortError(e)) setStatus("Stopped");
+        else setStatus(String(e), true);
       } finally {
         setBusy(false);
+      }
+    }
+
+    async function submitPairFeedback(action) {
+      const nl = nlEl.value.trim();
+      const query = queryEl.value.trim();
+      if (!nl || !query) {
+        setStatus("Need both natural language and OverpassQL to save a pair.", true);
+        return;
+      }
+      try {
+        const res = await fetch("/api/pair_feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action,
+            nl,
+            query,
+            bbox: resolveBbox(),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || data.error) {
+          setStatus(data.error || `Pair feedback failed (${res.status})`, true);
+          return;
+        }
+        if (action === "confirm") {
+          if (data.skipped) {
+            setStatus("Already confirmed — duplicate skipped.");
+          } else {
+            setStatus("Confirmed — added to dataset.confirmed.* (RAG exemplars).");
+          }
+        } else {
+          setStatus("Rejected — saved to dataset.rejected.*");
+        }
+      } catch (e) {
+        setStatus(String(e), true);
       }
     }
 
     generateBtn.addEventListener("click", onGenerate);
     runBtn.addEventListener("click", onRun);
     generateRunBtn.addEventListener("click", onGenerateRun);
+    stopBtn.addEventListener("click", onStop);
+    confirmPairBtn.addEventListener("click", () => submitPairFeedback("confirm"));
+    rejectPairBtn.addEventListener("click", () => submitPairFeedback("reject"));
+    nlEl.addEventListener("input", syncPairButtons);
+    queryEl.addEventListener("input", syncPairButtons);
+    inspectBtn.addEventListener("click", () => {
+      const open = !inspectPanel.classList.contains("open");
+      inspectPanel.classList.toggle("open", open);
+      if (open) renderInspectPanel(lastTrace);
+    });
     useMapViewBtn.addEventListener("click", () => {
       const s = currentBboxString();
       if (s) bboxEl.value = s;
@@ -566,6 +865,16 @@ out;'></textarea>
       await switchRuntime();
     });
     methodSelect.addEventListener("change", async () => {
+      // Refresh model option labels for the newly selected method's scores/time
+      if (catalog) {
+        const method = selectedMethod();
+        for (const opt of modelSelect.options) {
+          if (!opt.value) continue;
+          const entry = (catalog.models || []).find((m) => m.id === opt.value);
+          const scores = (entry && entry.scores && entry.scores[method]) || {};
+          opt.textContent = opt.value + " — " + scoreMeta(scores);
+        }
+      }
       updateScores();
       if (!selectedModel()) return;
       await switchRuntime();
@@ -645,6 +954,7 @@ out;'></textarea>
         zoom: 7,
       });
       map.addControl(new maplibregl.NavigationControl(), "top-right");
+      map.addControl(new maplibregl.ScaleControl({ maxWidth: 140, unit: "metric" }), "bottom-left");
       map.on("load", updateMapBboxHint);
       map.on("moveend", updateMapBboxHint);
       syncGenerateEnabled();

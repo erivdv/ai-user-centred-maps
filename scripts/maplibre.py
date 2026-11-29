@@ -16,7 +16,7 @@ from viz.server import run_viz_server
 def main() -> None:
     p = argparse.ArgumentParser(description="Launch MapLibre UI for OverpassQL")
     p.add_argument("--host", default="127.0.0.1", help="Bind address (use 0.0.0.0 for LAN)")
-    p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--port", type=int, default=2600)
     p.add_argument(
         "--open-browser",
         action=argparse.BooleanOptionalAction,

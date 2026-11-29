@@ -4,8 +4,8 @@
 #   bash scripts/start_mcp_servers.sh --stop
 #
 # Ports (override with env):
-#   MCP_TAGGING_PORT=3000  → gander osm-tagging-schema-mcp (HTTP)
-#   MCP_OSM_PORT=8888      → GRABOSM/osm-mcp (HTTP REST)
+#   MCP_TAGGING_PORT=2604  → gander osm-tagging-schema-mcp (HTTP)
+#   MCP_OSM_PORT=2605      → GRABOSM/osm-mcp (HTTP REST)
 
 set -euo pipefail
 
@@ -13,8 +13,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 mkdir -p logs third_party
 
-TAGGING_PORT="${MCP_TAGGING_PORT:-3000}"
-OSM_PORT="${MCP_OSM_PORT:-8888}"
+TAGGING_PORT="${MCP_TAGGING_PORT:-2604}"
+OSM_PORT="${MCP_OSM_PORT:-2605}"
 TAGGING_PID_FILE="$ROOT/logs/mcp-tagging.pid"
 OSM_PID_FILE="$ROOT/logs/mcp-osm.pid"
 OSM_DIR="$ROOT/third_party/osm-mcp"

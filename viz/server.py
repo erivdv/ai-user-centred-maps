@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import mimetypes
 import os
+import re
 import sys
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -20,10 +21,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.config import load_settings
-from src.data import Example
+from src.data import Example, append_pair
 from src.formalize import formalize_query
 from src.geojson_overpass import query_to_geojson
 from src.infer import Ollama, extract_query
+from src.mcp_agent import InferenceCancelled
+from src.mcp_bridge import mcp_status
+from src.methods import RAG_METHODS, clear_retrieval_caches, retrieve_exemplar_records
 from src.overpass import Nominatim
 from viz.runtime import (
     RuntimeManager,
@@ -32,6 +36,136 @@ from viz.runtime import (
     ollama_host_from_cfg,
     viz_section,
 )
+
+
+def cfg_for_viz(cfg: dict) -> dict:
+    """Enable confirmed exemplars for MapLibre RAG when viz flag is set."""
+    viz = viz_section(cfg)
+    if not viz.get("include_confirmed_exemplars", True):
+        return cfg
+    out = dict(cfg)
+    retrieval = dict(out.get("retrieval") or {})
+    retrieval["include_confirmed"] = True
+    out["retrieval"] = retrieval
+    return out
+
+
+def _parse_mcp_trace(raw: str | None, status: dict | None = None) -> dict:
+    """Parse MCP marker sections and tool lines from prediction raw_output."""
+    text = raw or ""
+    steps: list[dict] = []
+    calls: list[dict] = []
+    marker_re = re.compile(r"^---(MCP_[A-Z_]+)---\s*$", re.M)
+    parts = marker_re.split(text)
+    # parts: [preamble, MARKER, body, MARKER, body, ...]
+    if len(parts) == 1:
+        if "MCP" in text.upper():
+            steps.append({"kind": "raw", "summary": text[:400]})
+    else:
+        for i in range(1, len(parts), 2):
+            kind = parts[i]
+            body = (parts[i + 1] if i + 1 < len(parts) else "").strip()
+            steps.append(
+                {
+                    "kind": kind,
+                    "summary": body[:600] if body else "",
+                }
+            )
+            if kind in {"MCP_FEEDBACK", "MCP_SKIP_REFINE"} and body:
+                for line in body.splitlines():
+                    line = line.strip()
+                    if not line or line.startswith("reason=") or line.startswith("MCP status:"):
+                        continue
+                    server = None
+                    tool = None
+                    if line.startswith("tagging-schema "):
+                        server = "tagging-schema"
+                        rest = line[len("tagging-schema ") :]
+                        tool = rest.split(":", 1)[0].strip()
+                    elif line.startswith("grab "):
+                        server = "grab-osm"
+                        rest = line[len("grab ") :]
+                        tool = rest.split(":", 1)[0].strip()
+                    if server and tool:
+                        calls.append(
+                            {
+                                "server": server,
+                                "tool": tool,
+                                "summary": line[:320],
+                            }
+                        )
+    return {
+        "status": status or {},
+        "steps": steps,
+        "calls": calls,
+    }
+
+
+def _build_generate_trace(
+    *,
+    cfg: dict,
+    nl: str,
+    model: str | None,
+    method: str,
+    pred,
+    extracted: str,
+    formalized,
+) -> dict:
+    exemplars: list[dict] = []
+    if method in RAG_METHODS:
+        try:
+            exemplars = retrieve_exemplar_records(cfg, nl, method, model=model)
+        except Exception as exc:
+            exemplars = [{"error": str(exc)}]
+
+    status = None
+    try:
+        status = mcp_status(cfg)
+    except Exception:
+        status = {}
+
+    mcp = _parse_mcp_trace(getattr(pred, "raw_output", None), status)
+    formalize = {
+        "before": extracted or "",
+        "after": (formalized.query if formalized else "") or "",
+        "ops": list(getattr(formalized, "ops", None) or []),
+        "changed": bool(getattr(formalized, "changed", False)),
+    }
+
+    sequence: list[dict] = [{"step": "prompt_build", "detail": f"method={method}"}]
+    if exemplars and not (len(exemplars) == 1 and exemplars[0].get("error")):
+        sequence.append(
+            {
+                "step": "retrieve",
+                "detail": f"{len(exemplars)} exemplars",
+            }
+        )
+    sequence.append({"step": "draft_generate", "detail": model or ""})
+    for st in mcp.get("steps") or []:
+        sequence.append(
+            {
+                "step": str(st.get("kind") or "mcp").lower(),
+                "detail": (st.get("summary") or "")[:160],
+            }
+        )
+    sequence.append(
+        {
+            "step": "formalize",
+            "detail": (
+                "changed: " + ", ".join(formalize["ops"])
+                if formalize["changed"]
+                else "unchanged"
+            ),
+        }
+    )
+
+    return {
+        "exemplars": exemplars,
+        "mcp": mcp,
+        "formalize": formalize,
+        "sequence": sequence,
+        "inference_seconds": getattr(pred, "inference_seconds", None),
+    }
 
 
 def viz_ai_config(cfg: dict) -> dict[str, str]:
@@ -252,6 +386,8 @@ class VizHandler(BaseHTTPRequestHandler):
 
         if path == "/api/geojson":
             try:
+                mgr = get_manager()
+                mgr.clear_cancel()
                 query = qs.get("query", [""])[0]
                 bbox = qs.get("bbox", [""])[0] or None
                 if not query.strip():
@@ -266,6 +402,8 @@ class VizHandler(BaseHTTPRequestHandler):
                     bbox=bbox,
                     timeout=int(self.cfg["overpass"].get("timeout_seconds", 120)),
                 )
+                if mgr.is_cancelled():
+                    return self._json(499, {"error": "cancelled", "cancelled": True})
                 return self._json(200, fc)
             except Exception as exc:
                 return self._json(400, {"error": str(exc)})
@@ -287,6 +425,14 @@ class VizHandler(BaseHTTPRequestHandler):
         if u.path == "/api/generate":
             return self._handle_generate(body)
 
+        if u.path == "/api/cancel":
+            mgr = get_manager()
+            mgr.request_cancel()
+            return self._json(200, {"ok": True, "cancelled": True})
+
+        if u.path == "/api/pair_feedback":
+            return self._handle_pair_feedback(body)
+
         if u.path != "/api/geojson":
             self.send_error(404)
             return
@@ -299,6 +445,8 @@ class VizHandler(BaseHTTPRequestHandler):
                 {"type": "FeatureCollection", "features": [], "error": "empty query"},
             )
         try:
+            mgr = get_manager()
+            mgr.clear_cancel()
             fc = query_to_geojson(
                 query,
                 interpreter_url=self.cfg["overpass"]["interpreter_url"],
@@ -306,6 +454,8 @@ class VizHandler(BaseHTTPRequestHandler):
                 bbox=bbox,
                 timeout=int(self.cfg["overpass"].get("timeout_seconds", 120)),
             )
+            if mgr.is_cancelled():
+                return self._json(499, {"error": "cancelled", "cancelled": True})
             return self._json(200, fc)
         except Exception as exc:
             return self._json(400, {"error": str(exc)})
@@ -321,6 +471,56 @@ class VizHandler(BaseHTTPRequestHandler):
         except Exception as exc:
             return self._json(400, {"error": str(exc), "catalog": get_manager().catalog()})
 
+    def _handle_pair_feedback(self, body: dict) -> None:
+        action = str(body.get("action") or "").strip().lower()
+        if action in {"confirm", "v", "yes", "accept"}:
+            name = "confirmed"
+            action = "confirm"
+        elif action in {"reject", "x", "no", "deny"}:
+            name = "rejected"
+            action = "reject"
+        else:
+            return self._json(400, {"error": "action must be confirm or reject"})
+
+        nl = body.get("nl") or ""
+        query = body.get("query") or ""
+        bbox = body.get("bbox")
+        if isinstance(bbox, str):
+            bbox = bbox.strip() or None
+        else:
+            bbox = None
+
+        try:
+            result = append_pair(
+                Path(self.cfg["dataset_path"]),
+                name,
+                nl,
+                query,
+                bbox,
+                dedupe=(name == "confirmed"),
+            )
+        except Exception as exc:
+            return self._json(500, {"error": str(exc), "action": action})
+
+        if not result.get("ok"):
+            return self._json(400, {"error": result.get("reason") or "append failed", "action": action})
+
+        if action == "confirm" and not result.get("skipped"):
+            clear_retrieval_caches()
+
+        return self._json(
+            200,
+            {
+                "ok": True,
+                "action": action,
+                "name": name,
+                "index": result.get("index"),
+                "skipped": bool(result.get("skipped")),
+                "reason": result.get("reason"),
+                "path_prefix": f"dataset/dataset.{name}",
+            },
+        )
+
     def _handle_generate(self, body: dict) -> None:
         nl = (body.get("nl") or "").strip()
         if not nl:
@@ -333,6 +533,7 @@ class VizHandler(BaseHTTPRequestHandler):
             bbox = None
 
         mgr = get_manager()
+        mgr.clear_cancel()
         # Optional client override — switch runtime if needed
         req_model = body.get("model", mgr.model)
         req_method = body.get("method", mgr.method)
@@ -355,11 +556,24 @@ class VizHandler(BaseHTTPRequestHandler):
         method = mgr.method or "rag_few_shot"
         example = Example(index=-1, nl=nl, gold_query="", bbox=bbox or "")
         try:
+            if mgr.is_cancelled():
+                return self._json(499, {"error": "cancelled", "cancelled": True})
             # Uses RAG (+ MCP refine when method is rag_mcp*) via RuntimeManager
             pred = mgr.generate_example(example, method=method)
+            if mgr.is_cancelled():
+                return self._json(499, {"error": "cancelled", "cancelled": True})
             extracted = pred.pred_query or extract_query(pred.raw_output) or ""
             formalized = formalize_query(extracted, cfg=self.cfg)
             query = (formalized.query or extracted or "").strip()
+            trace = _build_generate_trace(
+                cfg=self.cfg,
+                nl=nl,
+                model=model,
+                method=method,
+                pred=pred,
+                extracted=extracted,
+                formalized=formalized,
+            )
             return self._json(
                 200,
                 {
@@ -368,8 +582,11 @@ class VizHandler(BaseHTTPRequestHandler):
                     "method": method,
                     "raw": pred.raw_output,
                     "scores": load_scores(self.cfg, model, method),
+                    "trace": trace,
                 },
             )
+        except InferenceCancelled:
+            return self._json(499, {"error": "cancelled", "cancelled": True})
         except ImportError as exc:
             return self._json(500, {"error": str(exc), "model": model, "method": method})
         except Exception as exc:
@@ -381,13 +598,13 @@ class VizHandler(BaseHTTPRequestHandler):
 
 def run_viz_server(
     host: str = "127.0.0.1",
-    port: int = 8765,
+    port: int = 2600,
     open_browser: bool = True,
     initial_query: str | None = None,
 ) -> None:
     import viz.runtime as runtime_mod
 
-    cfg = load_settings()
+    cfg = cfg_for_viz(load_settings())
     if not (VENDOR_DIR / "maplibre-gl.js").is_file():
         print(
             "ERROR: missing viz/vendor/maplibre-gl.js — run:\n"
