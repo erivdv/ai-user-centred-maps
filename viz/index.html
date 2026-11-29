@@ -135,9 +135,6 @@
 <body>
   <div id="app">
     <aside>
-      <h1>Ask → Edit → Run</h1>
-      <p class="meta" id="basemapNote">MapLibre; basemap from health check. Geometry from local Overpass / Nominatim.</p>
-
       <div class="ai-panel" id="aiPanel">
         <label for="modelSelect" style="margin-top:0">Model</label>
         <select id="modelSelect"><option value="">None</option></select>
@@ -979,11 +976,11 @@ out;'></textarea>
       }
 
       let healthBits = [
-        "Overpass: " + (health.interpreter_url || "?"),
-        "Nominatim: " + (health.nominatim_url || "?"),
+        "Overpass: " + (health.overpass || "?"),
+        "Nominatim: " + (health.nominatim || "?"),
       ];
       if (health.ollama_ok === false) {
-        healthBits.push("Ollama: down (will auto-start on model select)");
+        healthBits.push("Ollama: down");
       } else if (health.ollama_ok === true) {
         healthBits.push("Ollama: ok");
       }
@@ -1014,11 +1011,7 @@ out;'></textarea>
         styleJson.glyphs = location.origin + "/fonts/{fontstack}/{range}.pbf";
         styleJson.sprite = location.origin + "/sprites/v4/light";
         style = styleJson;
-        document.getElementById("basemapNote").textContent =
-          "Fully local: Protomaps planet.pmtiles + local light style/fonts/sprites. Geometry from local Overpass / Nominatim.";
       } else {
-        document.getElementById("basemapNote").textContent =
-          "Local basemap not ready (need planet.pmtiles, pmtiles.js, fonts/, sprites/). Run scripts/fetch_basemap_assets.sh";
         throw new Error("Local basemap assets missing");
       }
 

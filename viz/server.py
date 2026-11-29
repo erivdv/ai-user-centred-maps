@@ -188,6 +188,45 @@ _DEFAULT_PMTILES = Path(
 ) / "tiles" / "planet.pmtiles"
 
 
+def _is_loopback_url(url: str | None) -> bool:
+    u = (url or "").lower()
+    return any(
+        h in u
+        for h in (
+            "://127.0.0.1",
+            "://localhost",
+            "://[::1]",
+            "://0.0.0.0",
+        )
+    )
+
+
+def overpass_display_label(cfg: dict) -> str:
+    """Short label for UI: paper | updated | public."""
+    overpass = cfg.get("overpass") or {}
+    url = str(overpass.get("interpreter_url") or "")
+    if url and not _is_loopback_url(url):
+        return "public"
+    backend = str(overpass.get("backend") or "").strip().lower()
+    db = (
+        os.environ.get("OVERPASS_PAPER_DB")
+        or str((cfg.get("osm_disk") or {}).get("paper_db") or "")
+    ).lower().replace("\\", "/")
+    if "overpass-updated" in db or "/updated" in db or backend == "updated":
+        return "updated"
+    if backend == "public":
+        return "public"
+    return "paper"
+
+
+def nominatim_display_label(cfg: dict) -> str:
+    """Short label for UI: local | public."""
+    url = str((cfg.get("overpass") or {}).get("nominatim_url") or "")
+    if url and not _is_loopback_url(url):
+        return "public"
+    return "local"
+
+
 def resolve_pmtiles_path() -> Path | None:
     raw = (os.environ.get("MAP_PMTILES") or "").strip()
     if raw:
@@ -362,6 +401,8 @@ class VizHandler(BaseHTTPRequestHandler):
                     "interpreter_url": self.cfg["overpass"].get("interpreter_url"),
                     "nominatim_url": self.cfg["overpass"].get("nominatim_url"),
                     "convert_url": self.cfg["overpass"].get("convert_url"),
+                    "overpass": overpass_display_label(self.cfg),
+                    "nominatim": nominatim_display_label(self.cfg),
                     "initial_query": self.initial_query or "",
                     "vendor_ok": (VENDOR_DIR / "maplibre-gl.js").is_file(),
                     "pmtiles_ok": bool(self.pmtiles_path and self.pmtiles_path.is_file()),
