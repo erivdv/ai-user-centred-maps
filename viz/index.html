@@ -47,12 +47,31 @@
     .row button { width: auto; white-space:nowrap; margin-top: 0; flex-shrink: 0; }
     .btn-row { display: flex; gap: 0.4rem; margin-top: 0.35rem; }
     .btn-row button { flex: 1; }
-    .pair-row { display: flex; gap: 0.4rem; margin-top: 0.35rem; }
-    .pair-row button { flex: 1; margin-top: 0; font-size: 1.05rem; line-height: 1.1; }
+    button.see-details {
+      width: auto; align-self: flex-start; margin-top: 0.15rem;
+      padding: 0.28rem 0.55rem; font-size: 0.72rem; font-weight: 500;
+      background: #2a3830; border-color: #3d5246;
+    }
+    button.see-details:hover:not(:disabled) { background: #33443a; }
+    #detailsPanel { display: none; flex-direction: column; gap: 0.45rem; }
+    #detailsPanel.open { display: flex; }
+    .pair-row {
+      display: flex; gap: 0.35rem; margin-top: 0.35rem;
+      justify-content: flex-start; align-items: center;
+    }
+    .pair-row button {
+      width: 1.85rem; height: 1.85rem; flex: 0 0 1.85rem;
+      margin-top: 0; padding: 0; border-radius: 4px;
+      font-size: 0.8rem; line-height: 1; font-weight: 700;
+    }
     button.confirm-pair { background: #2f5a42; border-color: #3f7a58; }
     button.confirm-pair:hover:not(:disabled) { background: #3a6d50; }
     button.reject-pair { background: #6b2a2a; border-color: #8f3a3a; }
     button.reject-pair:hover:not(:disabled) { background: #823333; }
+    button.is-stop {
+      background: #6b2a2a; border-color: #8f3a3a;
+    }
+    button.is-stop:hover:not(:disabled) { background: #823333; }
     .meta { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
     .hint { font-size: 0.72rem; color: var(--muted); margin: 0; opacity: 0.9; }
     .ai-panel {
@@ -81,11 +100,6 @@
     .runtime.err { color: #f0a0a0; }
     .status { font-size: 0.8rem; color: var(--accent); min-height: 1.2em; }
     .err { color: #f0a0a0; }
-    button.stop {
-      background: #6b2a2a; border-color: #8f3a3a; display: none;
-    }
-    button.stop:hover:not(:disabled) { background: #823333; }
-    button.stop.visible { display: block; }
     button.inspect { margin-top: 0.15rem; }
     #inspectPanel {
       display: none; margin-top: 0.35rem; padding: 0.5rem 0.55rem;
@@ -115,12 +129,16 @@
     .popup-props li { display: flex; gap: 0.35rem; border-top: 1px solid #2a3830; padding: 0.2rem 0; }
     .popup-props .k { color: var(--muted); flex: 0 0 38%; word-break: break-all; }
     .popup-props .v { flex: 1; word-break: break-word; }
-    .popup-pano { margin-top: 0.45rem; }
+    .popup-pano { margin: 0 0 0.5rem; }
     .popup-pano img {
-      display: block; width: 100%; border-radius: 6px; border: 1px solid #3d5246;
-      cursor: pointer; background: #111;
+      display: block; width: 100%; max-height: 180px; object-fit: cover;
+      border-radius: 6px; border: 1px solid #3d5246;
+      cursor: pointer; background: #111; pointer-events: auto;
     }
-    .popup-pano a { color: var(--accent); font-size: 0.72rem; }
+    .popup-pano a.pano-link {
+      display: block; color: var(--accent); font-size: 0.72rem;
+      pointer-events: auto;
+    }
     .popup-links {
       margin-top: 0.5rem; padding-top: 0.4rem; border-top: 1px solid #2a3830;
       display: flex; flex-direction: column; gap: 0.25rem;
@@ -144,7 +162,7 @@
           <div class="cell"><span class="lab">OQS</span><span class="val" id="scoreOqs">-</span></div>
           <div class="cell"><span class="lab">EX</span><span class="val" id="scoreEx">-</span></div>
           <div class="cell"><span class="lab">EXSOFT</span><span class="val" id="scoreExsoft">-</span></div>
-          <div class="cell"><span class="lab">mean time</span><span class="val" id="scoreTime">-</span></div>
+          <div class="cell"><span class="lab">Mean time</span><span class="val" id="scoreTime">-</span></div>
         </div>
         <div class="runtime" id="runtimeNote">GPU free · select a model to load</div>
       </div>
@@ -157,27 +175,29 @@
         <input id="bbox" type="text" placeholder="south,west,north,east" />
         <button id="useMapView" type="button" class="secondary" title="Copy current map bounds">Use map view</button>
       </div>
-      <p class="hint" id="mapBboxHint">map bbox: -</p>
+      <p class="hint" id="mapBboxHint">Current map bbox: -</p>
 
-      <button id="generate" type="button">Generate query</button>
-      <button id="stopBtn" type="button" class="stop" title="Abort running inference or Overpass query">Stop</button>
-      <button id="inspectBtn" type="button" class="secondary inspect" disabled>Inspect inference sequence</button>
-      <div id="inspectPanel" aria-live="polite"></div>
+      <button id="generateRun" type="button">Generate and run</button>
+      <button id="detailsToggle" type="button" class="see-details">See details</button>
 
-      <label for="query">OverpassQL (editable)</label>
-      <textarea id="query" spellcheck="false" placeholder='[out:json][timeout:25];
-node["amenity"="cafe"]({{bbox}});
+      <div id="detailsPanel">
+        <button id="generate" type="button">Generate query</button>
+        <button id="inspectBtn" type="button" class="secondary inspect" disabled>Inspect inference sequence</button>
+        <div id="inspectPanel" aria-live="polite"></div>
+        <label for="query">OverpassQL (editable)</label>
+        <textarea id="query" spellcheck="false" placeholder='[out:json][timeout:25];
+(node["amenity"="cafe"]({{bbox}});
+way["amenity"="cafe"]({{bbox}});
+);
 out;'></textarea>
+        <button id="run" type="button">Run on map</button>
+      </div>
 
       <div class="pair-row">
         <button id="confirmPair" type="button" class="confirm-pair" title="Confirm NL-query pair for RAG" disabled>✓</button>
         <button id="rejectPair" type="button" class="reject-pair" title="Reject NL-query pair" disabled>✗</button>
       </div>
 
-      <div class="btn-row">
-        <button id="run" type="button">Run on map</button>
-        <button id="generateRun" type="button" class="secondary">Generate &amp; run</button>
-      </div>
       <div class="status" id="status"></div>
       <p class="meta" id="health"></p>
     </aside>
@@ -191,6 +211,9 @@ out;'></textarea>
     let popup = null;
     let activeAbort = null;
     let lastTrace = null;
+    let detailsOpen = false;
+    let activeAction = null; // "generate" | "run" | "generateRun"
+    let activePhase = null; // "inference" | "running"
 
     const statusEl = document.getElementById("status");
     const queryEl = document.getElementById("query");
@@ -200,7 +223,8 @@ out;'></textarea>
     const generateBtn = document.getElementById("generate");
     const runBtn = document.getElementById("run");
     const generateRunBtn = document.getElementById("generateRun");
-    const stopBtn = document.getElementById("stopBtn");
+    const detailsToggle = document.getElementById("detailsToggle");
+    const detailsPanel = document.getElementById("detailsPanel");
     const inspectBtn = document.getElementById("inspectBtn");
     const inspectPanel = document.getElementById("inspectPanel");
     const confirmPairBtn = document.getElementById("confirmPair");
@@ -209,6 +233,14 @@ out;'></textarea>
     const modelSelect = document.getElementById("modelSelect");
     const methodSelect = document.getElementById("methodSelect");
     const runtimeNote = document.getElementById("runtimeNote");
+
+    const BTN_LABELS = {
+      generate: "Generate query",
+      run: "Run on map",
+      generateRun: "Generate and run",
+    };
+    const RAG_MCP_PREF = ["rag_mcp_k50", "rag_mcp_k40"];
+    const RAG_MCP_IDS = new Set(RAG_MCP_PREF);
 
     function fmtScore(v) {
       if (v === null || v === undefined || Number.isNaN(v)) return "-";
@@ -301,6 +333,64 @@ out;'></textarea>
       setStatus("Stopped");
     }
 
+    function stopLabel(phase) {
+      return phase === "running" ? "Stop running" : "Stop inference";
+    }
+
+    function clearStopStyles() {
+      for (const btn of [generateBtn, runBtn, generateRunBtn]) {
+        btn.classList.remove("is-stop");
+        if (btn === generateBtn) btn.textContent = BTN_LABELS.generate;
+        if (btn === runBtn) btn.textContent = BTN_LABELS.run;
+        if (btn === generateRunBtn) btn.textContent = BTN_LABELS.generateRun;
+      }
+    }
+
+    function applyStopStyle(action, phase) {
+      clearStopStyles();
+      const btn =
+        action === "generate" ? generateBtn :
+        action === "run" ? runBtn :
+        action === "generateRun" ? generateRunBtn : null;
+      if (!btn) return;
+      btn.classList.add("is-stop");
+      btn.textContent = stopLabel(phase);
+      btn.disabled = false;
+    }
+
+    function setPhase(phase) {
+      activePhase = phase;
+      if (busy && activeAction) applyStopStyle(activeAction, phase);
+    }
+
+    function setDetailsOpen(open) {
+      detailsOpen = !!open;
+      detailsPanel.classList.toggle("open", detailsOpen);
+      detailsToggle.textContent = detailsOpen ? "Hide details" : "See details";
+      syncGenerateEnabled();
+    }
+
+    function formatOverpassQL(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      if (s.includes("\n") && s.split("\n").filter((l) => l.trim()).length >= 3) return s;
+      let out = s
+        .replace(/\s+/g, " ")
+        .replace(/;\s*/g, ";\n")
+        .replace(/\(\s*(?=node|way|relation)/gi, "(\n")
+        .replace(/;\n(?=\))/g, ";\n")
+        .replace(/\n\)\s*;/g, "\n);")
+        .replace(/\)\s*;\s*/g, ");\n")
+        .replace(/out;\n>;\nout skel qt;/gi, "out;>;out skel qt;")
+        .replace(/out;\n>;\nout;/gi, "out;>;out;");
+      return out.replace(/\n{3,}/g, "\n\n").trim();
+    }
+
+    function setQueryText(q) {
+      queryEl.value = formatOverpassQL(q || "");
+      syncPairButtons();
+    }
+
     function setStatus(msg, isErr) {
       statusEl.textContent = msg || "";
       statusEl.className = "status" + (isErr ? " err" : "");
@@ -330,18 +420,42 @@ out;'></textarea>
     function syncGenerateEnabled() {
       const ready = !!(catalog && catalog.runtime && catalog.runtime.ready && selectedModel());
       const block = busy || switching || !ready;
-      generateBtn.disabled = block;
-      generateRunBtn.disabled = block;
-      runBtn.disabled = busy;
+      if (busy && activeAction === "generate") {
+        generateBtn.disabled = false;
+        generateRunBtn.disabled = true;
+        runBtn.disabled = true;
+      } else if (busy && activeAction === "run") {
+        runBtn.disabled = false;
+        generateBtn.disabled = true;
+        generateRunBtn.disabled = true;
+      } else if (busy && activeAction === "generateRun") {
+        generateRunBtn.disabled = false;
+        generateBtn.disabled = true;
+        runBtn.disabled = true;
+      } else {
+        generateBtn.disabled = block;
+        // Details mode: Generate and run is unclickable; use detail buttons instead
+        generateRunBtn.disabled = block || detailsOpen;
+        runBtn.disabled = busy;
+      }
+      detailsToggle.disabled = busy || switching;
       useMapViewBtn.disabled = busy;
       modelSelect.disabled = busy || switching;
       methodSelect.disabled = busy || switching || !selectedModel();
       syncPairButtons();
     }
 
-    function setBusy(on) {
-      busy = on;
-      stopBtn.classList.toggle("visible", !!on);
+    function setBusy(on, action, phase) {
+      busy = !!on;
+      if (!on) {
+        activeAction = null;
+        activePhase = null;
+        clearStopStyles();
+      } else {
+        activeAction = action || null;
+        activePhase = phase || "inference";
+        applyStopStyle(activeAction, activePhase);
+      }
       syncGenerateEnabled();
     }
 
@@ -350,31 +464,71 @@ out;'></textarea>
       return (catalog.models || []).find((m) => m.id === selectedModel()) || null;
     }
 
+    function pickRagMcpId(entry) {
+      for (const id of RAG_MCP_PREF) {
+        if (methodAvailable(entry, id)) return id;
+      }
+      return null;
+    }
+
+    function appendMethodOption(entry, m) {
+      const opt = document.createElement("option");
+      opt.value = m.id;
+      const base = m.label || m.id;
+      const ok = methodAvailable(entry, m.id);
+      if (!ok) {
+        opt.disabled = true;
+        opt.textContent = base + " (unavailable)";
+      } else {
+        const scores = (entry && entry.scores && entry.scores[m.id]) || {};
+        const isFt = m.id === "finetuned_lora" || m.id === "finetuned_lora_rag";
+        opt.textContent = isFt && !scoresTested(scores)
+          ? base
+          : base + " · " + methodMeta(scores);
+      }
+      opt.title = opt.textContent;
+      methodSelect.appendChild(opt);
+    }
+
+    function appendRagMcpOption(entry) {
+      const chosen = pickRagMcpId(entry);
+      const opt = document.createElement("option");
+      if (!chosen) {
+        opt.value = RAG_MCP_PREF[0];
+        opt.disabled = true;
+        opt.textContent = "RAG + MCP (unavailable)";
+      } else {
+        const k = chosen.endsWith("k50") ? "50" : "40";
+        opt.value = chosen;
+        const scores = (entry && entry.scores && entry.scores[chosen]) || {};
+        opt.textContent = "RAG + MCP (k = " + k + ") · " + methodMeta(scores);
+      }
+      opt.title = opt.textContent;
+      methodSelect.appendChild(opt);
+    }
+
     function updateMethodOptions() {
       const entry = currentModelEntry();
       const methods = (catalog && catalog.methods) || [];
       const prev = methodSelect.value;
       methodSelect.innerHTML = "";
+      let ragMcpInserted = false;
       for (const m of methods) {
-        const opt = document.createElement("option");
-        opt.value = m.id;
-        const base = m.label || m.id;
-        const ok = methodAvailable(entry, m.id);
-        if (!ok) {
-          opt.disabled = true;
-          opt.textContent = base + " (unavailable)";
-        } else {
-          const scores = (entry && entry.scores && entry.scores[m.id]) || {};
-          const isFt = m.id === "finetuned_lora" || m.id === "finetuned_lora_rag";
-          opt.textContent = isFt && !scoresTested(scores)
-            ? base
-            : base + " · " + methodMeta(scores);
+        if (RAG_MCP_IDS.has(m.id)) {
+          if (!ragMcpInserted) {
+            appendRagMcpOption(entry);
+            ragMcpInserted = true;
+          }
+          continue;
         }
-        opt.title = opt.textContent;
-        methodSelect.appendChild(opt);
+        appendMethodOption(entry, m);
       }
+      if (!ragMcpInserted) appendRagMcpOption(entry);
       if (prev && [...methodSelect.options].some((o) => o.value === prev && !o.disabled)) {
         methodSelect.value = prev;
+      } else if (RAG_MCP_IDS.has(prev)) {
+        const mcpOk = [...methodSelect.options].find((o) => RAG_MCP_IDS.has(o.value) && !o.disabled);
+        if (mcpOk) methodSelect.value = mcpOk.value;
       } else {
         const rag = [...methodSelect.options].find((o) => o.value === "rag_few_shot" && !o.disabled);
         const firstOk = [...methodSelect.options].find((o) => !o.disabled);
@@ -502,28 +656,33 @@ out;'></textarea>
 
     function updateMapBboxHint() {
       const s = currentBboxString();
-      mapBboxHint.textContent = s ? `map bbox: ${s}` : "map bbox: -";
+      mapBboxHint.textContent = s ? `Current map bbox: ${s}` : "Current map bbox: -";
     }
 
-    function panoramaxUrl(props) {
+    function panoramaxId(props) {
       if (!props) return null;
-      const keys = ["panoramax", "panoramax:id", "image", "wikimedia_commons"];
-      let raw = null;
+      const keys = ["panoramax", "panoramax:id", "panoramax:0", "panoramax:1"];
       for (const k of keys) {
-        if (props[k]) { raw = String(props[k]).trim(); break; }
+        if (props[k]) return String(props[k]).trim();
       }
-      if (!raw) {
-        for (const [k, v] of Object.entries(props)) {
-          if (/panoramax/i.test(k) && v) { raw = String(v).trim(); break; }
-        }
+      for (const [k, v] of Object.entries(props)) {
+        if (/^panoramax/i.test(k) && v) return String(v).trim();
       }
+      return null;
+    }
+
+    function panoramaxUrls(props) {
+      const raw = panoramaxId(props);
       if (!raw) return null;
-      if (/^https?:\/\//i.test(raw)) return raw;
-      // UUID-looking id → Panoramax API thumbnail
-      if (/^[0-9a-f-]{16,}$/i.test(raw)) {
-        return "https://api.panoramax.xyz/api/pictures/" + encodeURIComponent(raw) + "/sd.jpg";
+      if (/^https?:\/\//i.test(raw)) {
+        return { thumb: raw, view: raw };
       }
-      return "https://api.panoramax.xyz/api/pictures/" + encodeURIComponent(raw) + "/sd.jpg";
+      const id = raw.replace(/^.*\//, "");
+      return {
+        thumb: "https://api.panoramax.xyz/api/pictures/" + encodeURIComponent(id) + "/thumb.jpg",
+        sd: "https://api.panoramax.xyz/api/pictures/" + encodeURIComponent(id) + "/sd.jpg",
+        view: "https://api.panoramax.xyz/#focus=pic&pic=" + encodeURIComponent(id),
+      };
     }
 
     function osmTypeLetter(t) {
@@ -578,6 +737,19 @@ out;'></textarea>
       const osm = (props.osm_type || "?") + "/" + (props.osm_id || "?");
       const skip = new Set(["osm_type", "osm_id"]);
       const rows = [];
+      const pano = panoramaxUrls(props);
+      if (pano) {
+        const img = pano.thumb || pano.sd || pano.view;
+        const href = pano.view || pano.sd || img;
+        rows.push(
+          `<div class="popup-pano">` +
+          `<a class="pano-link" href="${escapeAttr(href)}" target="_blank" rel="noopener noreferrer">` +
+          `<img src="${escapeAttr(img)}" alt="Panoramax" loading="eager" ` +
+          `onerror="if(this.dataset.fallback){this.style.display='none';this.nextElementSibling.style.display='inline';}` +
+          `else{this.dataset.fallback='1';this.src='${escapeAttr(pano.sd || img)}';}" />` +
+          `<span style="display:none">Open in Panoramax</span></a></div>`
+        );
+      }
       rows.push(`<div class="popup-title">${escapeHtml(String(name))}</div>`);
       rows.push(`<div class="hint">OSM ${escapeHtml(osm)}</div>`);
       rows.push('<ul class="popup-props">');
@@ -586,18 +758,42 @@ out;'></textarea>
         rows.push(`<li><span class="k">${escapeHtml(k)}</span><span class="v">${escapeHtml(String(props[k]))}</span></li>`);
       }
       rows.push("</ul>");
-      const pano = panoramaxUrl(props);
-      if (pano) {
-        rows.push(
-          `<div class="popup-pano">` +
-          `<a href="${escapeAttr(pano)}" target="_blank" rel="noopener noreferrer">` +
-          `<img src="${escapeAttr(pano)}" alt="Panoramax" loading="lazy" ` +
-          `onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />` +
-          `<span style="display:none">Open Panoramax / image</span></a></div>`
-        );
-      }
       rows.push(featureLinksHtml(props, lngLat));
       return rows.join("");
+    }
+
+    function featureAnchor(f) {
+      const g = f && f.geometry;
+      if (!g) return null;
+      if (g.type === "Point") return g.coordinates;
+      if (g.type === "LineString" && g.coordinates && g.coordinates.length) {
+        return g.coordinates[Math.floor(g.coordinates.length / 2)];
+      }
+      if (g.type === "Polygon" && g.coordinates && g.coordinates[0] && g.coordinates[0].length) {
+        return g.coordinates[0][0];
+      }
+      if (g.type === "MultiPoint" && g.coordinates && g.coordinates.length) return g.coordinates[0];
+      return null;
+    }
+
+    function openFirstPanoramax(fc) {
+      for (const f of fc.features || []) {
+        const props = f.properties || {};
+        if (!panoramaxUrls(props)) continue;
+        const xy = featureAnchor(f);
+        if (!xy) continue;
+        const lngLat = { lng: xy[0], lat: xy[1] };
+        if (!popup) {
+          popup = new maplibregl.Popup({
+            maxWidth: "300px",
+            closeButton: true,
+            closeOnClick: false,
+          });
+        }
+        popup.setLngLat(lngLat).setHTML(popupHtml(props, lngLat)).addTo(map);
+        return true;
+      }
+      return false;
     }
 
     function escapeHtml(s) {
@@ -621,7 +817,13 @@ out;'></textarea>
         }
         const f = feats[0];
         const props = f.properties || {};
-        if (!popup) popup = new maplibregl.Popup({ maxWidth: "300px", closeButton: true });
+        if (!popup) {
+          popup = new maplibregl.Popup({
+            maxWidth: "300px",
+            closeButton: true,
+            closeOnClick: false,
+          });
+        }
         popup.setLngLat(e.lngLat).setHTML(popupHtml(props, e.lngLat)).addTo(map);
       });
     }
@@ -760,6 +962,7 @@ out;'></textarea>
         setStatus("Select a model first (None keeps the GPU free).", true);
         return null;
       }
+      setPhase("inference");
       setStatus("Generating…");
       const res = await fetch("/api/generate", {
         method: "POST",
@@ -781,7 +984,7 @@ out;'></textarea>
         setStatus(data.error || `Generate failed (${res.status})`, true);
         return null;
       }
-      queryEl.value = data.query || "";
+      setQueryText(data.query || "");
       setLastTrace(data.trace || null);
       if (!queryEl.value.trim()) {
         setStatus("Model returned an empty query.", true);
@@ -797,6 +1000,7 @@ out;'></textarea>
         setStatus("Enter or generate a query first.", true);
         return;
       }
+      setPhase("running");
       setStatus("Running…");
       const res = await fetch("/api/geojson", {
         method: "POST",
@@ -824,13 +1028,28 @@ out;'></textarea>
         ]);
         if (inspectPanel.classList.contains("open")) renderInspectPanel(lastTrace);
       }
-      setStatus(`${(fc.features || []).length} features - click a feature for tags / Panoramax`);
+      const n = (fc.features || []).length;
+      const showed = openFirstPanoramax(fc);
+      setStatus(
+        showed
+          ? `${n} features - Panoramax shown (click other features for tags)`
+          : `${n} features - click a feature for tags / Panoramax`
+      );
+    }
+
+    function actionButtonClick(action) {
+      if (busy && activeAction === action) {
+        onStop();
+        return true;
+      }
+      return false;
     }
 
     async function onGenerate() {
+      if (actionButtonClick("generate")) return;
       if (busy || switching) return;
       const ctl = beginAbortable();
-      setBusy(true);
+      setBusy(true, "generate", "inference");
       try {
         await generateQuery(ctl.signal);
       } catch (e) {
@@ -842,9 +1061,10 @@ out;'></textarea>
     }
 
     async function onRun() {
+      if (actionButtonClick("run")) return;
       if (busy) return;
       const ctl = beginAbortable();
-      setBusy(true);
+      setBusy(true, "run", "running");
       try {
         await run(ctl.signal);
       } catch (e) {
@@ -856,9 +1076,10 @@ out;'></textarea>
     }
 
     async function onGenerateRun() {
-      if (busy || switching) return;
+      if (actionButtonClick("generateRun")) return;
+      if (busy || switching || detailsOpen) return;
       const ctl = beginAbortable();
-      setBusy(true);
+      setBusy(true, "generateRun", "inference");
       try {
         const q = await generateQuery(ctl.signal);
         if (q && !ctl.signal.aborted) await run(ctl.signal);
@@ -910,11 +1131,16 @@ out;'></textarea>
     generateBtn.addEventListener("click", onGenerate);
     runBtn.addEventListener("click", onRun);
     generateRunBtn.addEventListener("click", onGenerateRun);
-    stopBtn.addEventListener("click", onStop);
+    detailsToggle.addEventListener("click", () => setDetailsOpen(!detailsOpen));
     confirmPairBtn.addEventListener("click", () => submitPairFeedback("confirm"));
     rejectPairBtn.addEventListener("click", () => submitPairFeedback("reject"));
     nlEl.addEventListener("input", syncPairButtons);
     queryEl.addEventListener("input", syncPairButtons);
+    queryEl.addEventListener("blur", () => {
+      const cur = queryEl.value;
+      const pretty = formatOverpassQL(cur);
+      if (pretty && pretty !== cur) queryEl.value = pretty;
+    });
     inspectBtn.addEventListener("click", () => {
       const open = !inspectPanel.classList.contains("open");
       inspectPanel.classList.toggle("open", open);
