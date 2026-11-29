@@ -25,7 +25,7 @@ submit.sh          ALAN Ollama ICL
 | **Cyto** | Paper Overpass+Nominatim, EX/OQS, 32B FT, MapLibre, **MCP** (GPU0). Do not kill GPU1 vLLM |
 | Laptop | Dev / docs |
 
-Ports: Overpass **4113**, Nominatim **4112**, MapLibre **4110**, Ollama **4116**, MCP tagging **4114**, Grab MCP **4115**, HF worker **4111**.
+Ports: MapLibre **4110**, Overpass **4111**, Nominatim **4112**, Convert **4113**, Ollama **4114**, HF worker **4115**, MCP tagging **4116**, Grab MCP **4117**.
 
 MapLibre **✓ / ✗** saves NL–OverpassQL pairs to `dataset/dataset.confirmed.*` or `dataset.rejected.*` (same line format as train). Confirmed pairs feed RAG in the UI only (`viz.include_confirmed_exemplars`); batch eval keeps `retrieval.include_confirmed: false`.
 
@@ -53,7 +53,7 @@ export DATA_ROOT=$HOME/osm-stack
 export OVERPASS_PAPER_DB=$DATA_ROOT/overpass-updated   # or overpass-paper
 export NOMINATIM_DATA=$DATA_ROOT/nominatim
 bash scripts/deploy.sh
-export OVERPASS_INTERPRETER_URL=http://127.0.0.1:4113/api/interpreter
+export OVERPASS_INTERPRETER_URL=http://127.0.0.1:4111/api/interpreter
 export OVERPASS_NOMINATIM_URL=http://127.0.0.1:4112/search
 export OVERPASS_CONVERT_URL=http://127.0.0.1:4113/api/convert
 export OVERPASS_CACHE_MAX_MB=8192

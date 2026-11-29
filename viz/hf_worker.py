@@ -2,7 +2,7 @@
 """Long-lived HF + optional LoRA generate worker for MapLibre FT methods.
 
 Usage:
-  python viz/hf_worker.py --base MODEL --adapter DIR --port 4111 [--load-in-4bit]
+  python viz/hf_worker.py --base MODEL --adapter DIR --port 4115 [--load-in-4bit]
 
 POST /generate  JSON {\"prompt\": \"...\", \"max_new_tokens\": 1024}
 GET  /health
@@ -153,7 +153,7 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--base", required=True)
     p.add_argument("--adapter", type=Path, default=None)
-    p.add_argument("--port", type=int, default=4111)
+    p.add_argument("--port", type=int, default=4115)
     p.add_argument("--load-in-4bit", action="store_true")
     p.add_argument("--host", default="127.0.0.1")
     args = p.parse_args()

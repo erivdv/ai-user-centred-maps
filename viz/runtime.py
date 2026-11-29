@@ -40,9 +40,8 @@ def method_entries(cfg: dict) -> list[dict]:
         {"id": "rag_few_shot", "label": "RAG few shot"},
         {"id": "rag_few_shot_k10", "label": "RAG few shot (k=10)"},
         {"id": "mcp", "label": "MCP (no RAG)"},
-        {"id": "rag_mcp", "label": "RAG + MCP"},
-        {"id": "rag_mcp_k10", "label": "RAG + MCP (k=10)"},
-        {"id": "rag_mcp_k20", "label": "RAG + MCP (k=20)"},
+        {"id": "rag_mcp_k40", "label": "RAG + MCP (k=40)"},
+        {"id": "rag_mcp_k50", "label": "RAG + MCP (k=50)"},
         {"id": "finetuned_lora", "label": "Fine-tuning"},
         {"id": "finetuned_lora_rag", "label": "Fine-tuning + RAG"},
     ]
@@ -114,13 +113,33 @@ def load_scores(cfg: dict, model_id: str | None, method: str) -> dict[str, float
     return out
 
 
+def summarize_model_scores(scores_by_method: dict[str, dict]) -> dict[str, float | None]:
+    """Best EXSOFT and inference-time range across methods with available scores."""
+    best_exsoft: float | None = None
+    times: list[float] = []
+    for scores in (scores_by_method or {}).values():
+        if not isinstance(scores, dict):
+            continue
+        exs = scores.get("EXSOFT")
+        if isinstance(exs, (int, float)):
+            best_exsoft = float(exs) if best_exsoft is None else max(best_exsoft, float(exs))
+        lat = scores.get("mean_inference_seconds")
+        if isinstance(lat, (int, float)):
+            times.append(float(lat))
+    return {
+        "best_EXSOFT": best_exsoft,
+        "time_min": min(times) if times else None,
+        "time_max": max(times) if times else None,
+    }
+
+
 def ollama_host_from_cfg(cfg: dict) -> str:
     viz = viz_section(cfg)
     host = (
         os.environ.get("OLLAMA_HOST")
         or os.environ.get("OVERPASS_OLLAMA_HOST")
         or viz.get("ollama_host")
-        or "http://127.0.0.1:4116"
+        or "http://127.0.0.1:4114"
     )
     if not str(host).startswith("http"):
         host = "http://" + str(host)
@@ -179,6 +198,7 @@ class RuntimeManager:
                     "ollama_tag": entry.get("ollama_tag") or mid,
                     "ft_available": ft_ok,
                     "scores": scores_by_method,
+                    "summary": summarize_model_scores(scores_by_method),
                 }
             )
         st = self.state()
@@ -459,7 +479,7 @@ class RuntimeManager:
     # ── HF worker ──────────────────────────────────────────────────────────
 
     def _hf_port(self) -> int:
-        return int(viz_section(self.cfg).get("hf_worker_port") or 4111)
+        return int(viz_section(self.cfg).get("hf_worker_port") or 4115)
 
     def _hf_url(self) -> str:
         return f"http://127.0.0.1:{self._hf_port()}"

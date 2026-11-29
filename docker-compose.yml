@@ -11,6 +11,8 @@ services:
     container_name: overpass-paper
     build: ./overpass/paper
     ports:
+      # 4111 = interpreter, 4113 = convert (same Overpass container)
+      - "127.0.0.1:4111:80"
       - "127.0.0.1:4113:80"
     volumes:
       - ${OVERPASS_PAPER_DB}:/db

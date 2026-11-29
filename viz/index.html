@@ -214,9 +214,36 @@ out;'></textarea>
       return Math.round(n) + "s";
     }
 
-    function scoreMeta(scores) {
+    function methodMeta(scores) {
       const s = scores || {};
-      return "OQS " + fmtScore(s.OQS) + " · " + fmtTime(s.mean_inference_seconds);
+      return "EXSOFT " + fmtScore(s.EXSOFT) + " · " + fmtTime(s.mean_inference_seconds);
+    }
+
+    function fmtTimeRange(tmin, tmax) {
+      if (tmin == null && tmax == null) return "—";
+      if (tmin == null) return fmtTime(tmax);
+      if (tmax == null || Math.abs(Number(tmax) - Number(tmin)) < 0.05) return fmtTime(tmin);
+      return fmtTime(tmin) + "–" + fmtTime(tmax);
+    }
+
+    function modelMeta(entry) {
+      const sum = (entry && entry.summary) || {};
+      let best = sum.best_EXSOFT;
+      let tmin = sum.time_min;
+      let tmax = sum.time_max;
+      if (best == null && entry && entry.scores) {
+        for (const s of Object.values(entry.scores)) {
+          if (s && s.EXSOFT != null && (best == null || Number(s.EXSOFT) > Number(best))) {
+            best = s.EXSOFT;
+          }
+          if (s && s.mean_inference_seconds != null) {
+            const t = Number(s.mean_inference_seconds);
+            if (tmin == null || t < tmin) tmin = t;
+            if (tmax == null || t > tmax) tmax = t;
+          }
+        }
+      }
+      return "best EXSOFT " + fmtScore(best) + " · " + fmtTimeRange(tmin, tmax);
     }
 
     function isAbortError(e) {
@@ -309,7 +336,7 @@ out;'></textarea>
         opt.value = m.id;
         const base = m.label || m.id;
         const scores = (entry && entry.scores && entry.scores[m.id]) || {};
-        opt.textContent = base + " — " + scoreMeta(scores);
+        opt.textContent = base + " — " + methodMeta(scores);
         const isFt = m.id === "finetuned_lora" || m.id === "finetuned_lora_rag";
         if (isFt && (!entry || !entry.ft_available)) {
           opt.disabled = true;
@@ -356,8 +383,7 @@ out;'></textarea>
       for (const m of models) {
         const opt = document.createElement("option");
         opt.value = m.id;
-        const scores = (m.scores && m.scores[method]) || {};
-        opt.textContent = m.id + " — " + scoreMeta(scores);
+        opt.textContent = m.id + " — " + modelMeta(m);
         modelSelect.appendChild(opt);
       }
       const rtModel = (c.runtime && c.runtime.model) || "";
@@ -865,14 +891,12 @@ out;'></textarea>
       await switchRuntime();
     });
     methodSelect.addEventListener("change", async () => {
-      // Refresh model option labels for the newly selected method's scores/time
+      // Model labels stay on best-EXSOFT / time-range (method-independent)
       if (catalog) {
-        const method = selectedMethod();
         for (const opt of modelSelect.options) {
           if (!opt.value) continue;
           const entry = (catalog.models || []).find((m) => m.id === opt.value);
-          const scores = (entry && entry.scores && entry.scores[method]) || {};
-          opt.textContent = opt.value + " — " + scoreMeta(scores);
+          opt.textContent = opt.value + " — " + modelMeta(entry);
         }
       }
       updateScores();

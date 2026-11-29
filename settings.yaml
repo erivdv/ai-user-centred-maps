@@ -6,7 +6,8 @@ generation:
   temperature: 0
   top_p: 1.0
   max_tokens: 2048
-  ollama_timeout_seconds: 600
+  # Large models / cold load on Cyto can exceed 10 minutes
+  ollama_timeout_seconds: 1800
 
 methods:
   zero_shot: {}
@@ -76,8 +77,8 @@ methods:
   finetuned_lora_rag: {}
 
 mcp:
-  tagging_schema_url: http://127.0.0.1:4114
-  osm_mcp_url: http://127.0.0.1:4115
+  tagging_schema_url: http://127.0.0.1:4116
+  osm_mcp_url: http://127.0.0.1:4117
   timeout_seconds: 45
   models:
     - qwen3.8:27b
@@ -155,7 +156,7 @@ overpass:
   health_check_every: 25
   backends:
     paper:
-      interpreter_url: http://127.0.0.1:4113/api/interpreter
+      interpreter_url: http://127.0.0.1:4111/api/interpreter
       request_delay_seconds: 0.5
 
 osm_disk:
@@ -166,8 +167,8 @@ osm_disk:
 viz:
   ai_model: null
   ai_method: rag_few_shot
-  ollama_host: http://127.0.0.1:4116
-  hf_worker_port: 4111
+  ollama_host: http://127.0.0.1:4114
+  hf_worker_port: 4115
   # Merge dataset.confirmed.* into RAG exemplars for the MapLibre UI only
   include_confirmed_exemplars: true
   score_split: dev
@@ -201,27 +202,22 @@ viz:
       label: RAG few shot (k=200)
     - id: mcp
       label: MCP (no RAG)
-    - id: rag_mcp
-      label: RAG + MCP
-    - id: rag_mcp_k10
-      label: RAG + MCP (k=10)
-    - id: rag_mcp_k20
-      label: RAG + MCP (k=20)
+    # Intended RAG+MCP ks for top-5 only (no k5/k10/k20 campaign methods)
+    - id: rag_mcp_k40
+      label: RAG + MCP (k=40)
+    - id: rag_mcp_k50
+      label: RAG + MCP (k=50)
     - id: finetuned_lora
       label: Fine-tuning
     - id: finetuned_lora_rag
       label: Fine-tuning + RAG
   models:
+    # Top-5 (FT adapters where available)
     - id: qwen3.8:27b
       ollama_tag: qwen3.8:27b
       ft_adapter: null
       hf_base: null
       ft_load_in_4bit: true
-    - id: qwen2.5-coder:14b
-      ollama_tag: qwen2.5-coder:14b
-      ft_adapter: checkpoints/lora/qwen2_5-coder_14b
-      hf_base: Qwen/Qwen2.5-Coder-14B-Instruct-AWQ
-      ft_load_in_4bit: false
     - id: qwen2.5-coder:32b
       ollama_tag: qwen2.5-coder:32b
       ft_adapter: checkpoints/lora/qwen2_5-coder_32b
@@ -232,18 +228,50 @@ viz:
       ft_adapter: null
       hf_base: null
       ft_load_in_4bit: true
+    - id: qwen2.5-coder:14b
+      ollama_tag: qwen2.5-coder:14b
+      ft_adapter: checkpoints/lora/qwen2_5-coder_14b
+      hf_base: Qwen/Qwen2.5-Coder-14B-Instruct-AWQ
+      ft_load_in_4bit: false
     - id: qwen2.5-coder:7b
       ollama_tag: qwen2.5-coder:7b
       ft_adapter: checkpoints/lora/qwen2_5-coder_7b
       hf_base: Qwen/Qwen2.5-Coder-7B-Instruct
       ft_load_in_4bit: true
+    # Additional Ollama tags (scores shown when results exist)
+    - id: gemma3:1b
+      ollama_tag: gemma3:1b
+    - id: qwen2.5-coder:1.5b
+      ollama_tag: qwen2.5-coder:1.5b
+    - id: qwen3:1.7b
+      ollama_tag: qwen3:1.7b
+    - id: llama3.2:3b
+      ollama_tag: llama3.2:3b
+    - id: qwen2.5-coder:3b
+      ollama_tag: qwen2.5-coder:3b
+    - id: phi4-mini:3.8b
+      ollama_tag: phi4-mini:3.8b
+    - id: openchat:7b
+      ollama_tag: openchat:7b
+    - id: starcoder2:7b
+      ollama_tag: starcoder2:7b
+    - id: llama3.1:8b
+      ollama_tag: llama3.1:8b
+    - id: MichelRosselli/apertus:8b-instruct-2509-q4_k_m
+      ollama_tag: MichelRosselli/apertus:8b-instruct-2509-q4_k_m
+    - id: qwen3.5:9b
+      ollama_tag: qwen3.5:9b
+    - id: starcoder2:15b
+      ollama_tag: starcoder2:15b
+    - id: deepseek-coder-v2:16b
+      ollama_tag: deepseek-coder-v2:16b
 
 environments:
   local:
-    ollama_host: http://localhost:4116
+    ollama_host: http://localhost:4114
     models: [llama3.2:3b]
   alan:
-    ollama_host: http://localhost:4116
+    ollama_host: http://localhost:4114
     models:
       - gemma3:1b
       - qwen2.5-coder:1.5b

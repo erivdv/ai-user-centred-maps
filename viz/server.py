@@ -645,6 +645,16 @@ def run_viz_server(
     print(f"Nominatim: {cfg['overpass'].get('nominatim_url')}")
     print(f"Convert:   {cfg['overpass'].get('convert_url')}")
     print(f"AI:        select in UI (Ollama @ {ai['ollama_host']}; FT via HF worker)")
+    try:
+        mcp = mcp_status(cfg)
+        tag_s = "ready" if mcp.get("tagging_schema_ok") else "DOWN"
+        grab_s = "ready" if mcp.get("osm_mcp_ok") else "DOWN"
+        print(f"MCP tag:   {mcp.get('tagging_schema_url')} ({tag_s})")
+        print(f"MCP grab:  {mcp.get('osm_mcp_url')} ({grab_s})")
+        if not (mcp.get("tagging_schema_ok") or mcp.get("osm_mcp_ok")):
+            print("MCP:       none up — rag_mcp* will draft-only; run bash scripts/start_mcp_servers.sh")
+    except Exception as exc:
+        print(f"MCP:       status check failed ({exc})")
     if pmtiles_path and pmtiles_js.is_file():
         print(f"Basemap:   local PMTiles -> {pmtiles_path}")
     elif pmtiles_path:

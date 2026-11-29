@@ -62,7 +62,7 @@ echo "    NOMINATIM_DATA=$NOMINATIM_DATA"
 docker compose -f docker-compose.local-eval.yml up -d --build
 
 echo "==> Overpass interpreter"
-curl -sS "http://127.0.0.1:4113/api/interpreter" \
+curl -sS "http://127.0.0.1:4111/api/interpreter" \
   --data-urlencode 'data=[out:json];node(1);out;' | head -c 400 || true
 echo
 echo "==> Overpass convert (OQS) — may return HTML or XML"
@@ -73,7 +73,7 @@ echo
 echo "Nominatim import (first boot) may take hours todays: docker logs -f nominatim-world"
 echo
 echo "Fully local MapLibre:"
-echo "  export OVERPASS_INTERPRETER_URL=http://127.0.0.1:4113/api/interpreter"
+echo "  export OVERPASS_INTERPRETER_URL=http://127.0.0.1:4111/api/interpreter"
 echo "  export OVERPASS_NOMINATIM_URL=http://127.0.0.1:4112/search"
 echo "  export OVERPASS_CONVERT_URL=http://127.0.0.1:4113/api/convert"
 echo "  export OVERPASS_CACHE_MAX_MB=8192"
