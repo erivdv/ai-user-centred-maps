@@ -105,6 +105,32 @@ def _scores_from_path(path: Path) -> dict[str, float | None] | None:
     return out
 
 
+def _score_name_candidates(
+    cfg: dict,
+    model_id: str,
+    method: str,
+    *,
+    aliases: list[str] | None = None,
+) -> list[str]:
+    """Resolve short UI ids (e.g. apertus:8b) to result-file model names."""
+    raws: list[str] = [model_id]
+    entry = find_model(cfg, model_id)
+    if entry:
+        for key in ("score_id", "ollama_tag"):
+            val = entry.get(key)
+            if val:
+                raws.append(str(val))
+    for a in aliases or []:
+        if a:
+            raws.append(str(a))
+    names: list[str] = []
+    for raw in raws:
+        name = score_model_name(raw, method)
+        if name not in names:
+            names.append(name)
+    return names
+
+
 def load_scores(
     cfg: dict,
     model_id: str | None,
@@ -123,23 +149,16 @@ def load_scores(
     viz = viz_section(cfg)
     split = str(viz.get("score_split") or "dev")
     source = str(viz.get("score_source") or "formalized")
-    names: list[str] = []
-    for raw in [model_id, *(aliases or [])]:
-        if not raw:
-            continue
-        name = score_model_name(str(raw), method)
-        if name not in names:
-            names.append(name)
-    for name in names:
+    best: dict[str, float | None] | None = None
+    for name in _score_name_candidates(cfg, model_id, method, aliases=aliases):
         path = summary_json_path(cfg, name, split, source=source, method=method)
         parsed = _scores_from_path(path)
-        if parsed is not None and (
-            parsed.get("EXSOFT") is not None or parsed.get("mean_inference_seconds") is not None
-        ):
+        if parsed is None:
+            continue
+        if parsed.get("EXSOFT") is not None or parsed.get("mean_inference_seconds") is not None:
             return parsed
-        if parsed is not None:
-            return parsed
-    return empty
+        best = parsed
+    return best if best is not None else empty
 
 
 def scores_tested(scores: dict | None) -> bool:

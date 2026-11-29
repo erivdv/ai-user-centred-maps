@@ -259,6 +259,8 @@ viz:
       ollama_tag: llama3.1:8b
     - id: apertus:8b
       ollama_tag: MichelRosselli/apertus:8b-instruct-2509-q4_k_m
+      # Results were written under the long Ollama tag; keep UI id short
+      score_id: MichelRosselli/apertus:8b-instruct-2509-q4_k_m
       label: apertus:8b
     - id: qwen3.5:9b
       ollama_tag: qwen3.5:9b
