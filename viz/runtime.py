@@ -81,7 +81,37 @@ def score_model_name(model_id: str, method: str) -> str:
     return model_id
 
 
-def load_scores(cfg: dict, model_id: str | None, method: str) -> dict[str, float | None]:
+def _scores_from_path(path: Path) -> dict[str, float | None] | None:
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    scores = data.get("scores") or {}
+    out: dict[str, float | None] = {
+        "OQS": None,
+        "EX": None,
+        "EXSOFT": None,
+        "mean_inference_seconds": None,
+    }
+    for k in ("OQS", "EX", "EXSOFT"):
+        v = scores.get(k)
+        if isinstance(v, (int, float)):
+            out[k] = float(v)
+    lat = data.get("mean_inference_seconds")
+    if isinstance(lat, (int, float)):
+        out["mean_inference_seconds"] = float(lat)
+    return out
+
+
+def load_scores(
+    cfg: dict,
+    model_id: str | None,
+    method: str,
+    *,
+    aliases: list[str] | None = None,
+) -> dict[str, float | None]:
     empty = {
         "OQS": None,
         "EX": None,
@@ -93,24 +123,30 @@ def load_scores(cfg: dict, model_id: str | None, method: str) -> dict[str, float
     viz = viz_section(cfg)
     split = str(viz.get("score_split") or "dev")
     source = str(viz.get("score_source") or "formalized")
-    name = score_model_name(model_id, method)
-    path = summary_json_path(cfg, name, split, source=source, method=method)
-    if not path.is_file():
-        return empty
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return empty
-    scores = data.get("scores") or {}
-    out = dict(empty)
-    for k in ("OQS", "EX", "EXSOFT"):
-        v = scores.get(k)
-        if isinstance(v, (int, float)):
-            out[k] = float(v)
-    lat = data.get("mean_inference_seconds")
-    if isinstance(lat, (int, float)):
-        out["mean_inference_seconds"] = float(lat)
-    return out
+    names: list[str] = []
+    for raw in [model_id, *(aliases or [])]:
+        if not raw:
+            continue
+        name = score_model_name(str(raw), method)
+        if name not in names:
+            names.append(name)
+    for name in names:
+        path = summary_json_path(cfg, name, split, source=source, method=method)
+        parsed = _scores_from_path(path)
+        if parsed is not None and (
+            parsed.get("EXSOFT") is not None or parsed.get("mean_inference_seconds") is not None
+        ):
+            return parsed
+        if parsed is not None:
+            return parsed
+    return empty
+
+
+def scores_tested(scores: dict | None) -> bool:
+    """True when formalized eval scores exist for this model/method."""
+    if not scores:
+        return False
+    return scores.get("EXSOFT") is not None
 
 
 def summarize_model_scores(scores_by_method: dict[str, dict]) -> dict[str, float | None]:
@@ -188,22 +224,35 @@ class RuntimeManager:
         models_out = []
         for entry in model_entries(self.cfg):
             mid = entry["id"]
+            tag = str(entry.get("ollama_tag") or mid)
+            aliases = [tag] if tag != mid else []
             ft_ok = ft_available(self.cfg, entry)
             scores_by_method = {
-                m["id"]: load_scores(self.cfg, mid, m["id"]) for m in methods
+                m["id"]: load_scores(self.cfg, mid, m["id"], aliases=aliases)
+                for m in methods
             }
+            tested_any = any(scores_tested(s) for s in scores_by_method.values()) or ft_ok
             models_out.append(
                 {
                     "id": mid,
                     "label": str(entry.get("label") or mid),
-                    "ollama_tag": entry.get("ollama_tag") or mid,
+                    "ollama_tag": tag,
                     "ft_available": ft_ok,
+                    "available": tested_any,
                     "scores": scores_by_method,
                     "summary": summarize_model_scores(scores_by_method),
                 }
             )
         st = self.state()
-        cur_scores = load_scores(self.cfg, st["model"], st["method"] or "")
+        cur_entry = find_model(self.cfg, st["model"])
+        cur_aliases = []
+        if cur_entry:
+            tag = str(cur_entry.get("ollama_tag") or "")
+            if tag and tag != st["model"]:
+                cur_aliases = [tag]
+        cur_scores = load_scores(
+            self.cfg, st["model"], st["method"] or "", aliases=cur_aliases
+        )
         return {
             "methods": methods,
             "models": models_out,
@@ -413,38 +462,15 @@ class RuntimeManager:
         ollama = Ollama.from_cfg(host, self.cfg)
         if ollama.up():
             return ollama
-        exe = shutil.which("ollama")
-        if not exe:
-            raise RuntimeError(
-                "Ollama is not installed (ollama binary not on PATH). "
-                "Install Ollama or start it elsewhere."
-            )
-        # ollama serve listens on OLLAMA_HOST (host:port, no scheme)
         listen = host.replace("https://", "").replace("http://", "").rstrip("/")
-        if self._ollama_proc is None or self._ollama_proc.poll() is not None:
-            env = os.environ.copy()
-            env["OLLAMA_HOST"] = listen
-            self._ollama_proc = subprocess.Popen(
-                [exe, "serve"],
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                start_new_session=True,
-                env=env,
-            )
-        deadline = time.time() + 120
-        while time.time() < deadline:
-            if ollama.up():
-                return ollama
-            if self._ollama_proc is not None and self._ollama_proc.poll() is not None:
-                raise RuntimeError(
-                    f"ollama serve exited while starting at {host} "
-                    f"(exit {self._ollama_proc.returncode}). "
-                    f"Start manually: OLLAMA_HOST={listen} ollama serve"
-                )
-            time.sleep(0.5)
+        # Do not auto-spawn: a failed background serve just confuses the UI.
+        # Start Ollama once on Cyto, then load models from MapLibre.
         raise RuntimeError(
-            f"Timed out waiting for ollama serve at {host}. "
-            f"Start it first: OLLAMA_HOST={listen} ollama serve"
+            f"Ollama is not reachable at {host}. Start it first:\n"
+            f"  mkdir -p ~/ai-user-centred-maps/logs\n"
+            f"  export OLLAMA_HOST={listen}\n"
+            f"  nohup ollama serve >~/ai-user-centred-maps/logs/ollama.out 2>&1 &\n"
+            f"  curl -sf http://{listen}/api/tags | head"
         )
 
     def _ensure_ollama_locked(self, tag: str) -> None:

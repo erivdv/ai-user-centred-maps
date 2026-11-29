@@ -31,6 +31,7 @@ from src.methods import RAG_METHODS, clear_retrieval_caches, retrieve_exemplar_r
 from src.overpass import Nominatim
 from viz.runtime import (
     RuntimeManager,
+    find_model,
     get_manager,
     load_scores,
     ollama_host_from_cfg,
@@ -574,6 +575,10 @@ class VizHandler(BaseHTTPRequestHandler):
                 extracted=extracted,
                 formalized=formalized,
             )
+            score_aliases = None
+            ment = find_model(self.cfg, model)
+            if ment and ment.get("ollama_tag") and ment.get("ollama_tag") != model:
+                score_aliases = [str(ment["ollama_tag"])]
             return self._json(
                 200,
                 {
@@ -581,7 +586,9 @@ class VizHandler(BaseHTTPRequestHandler):
                     "model": model,
                     "method": method,
                     "raw": pred.raw_output,
-                    "scores": load_scores(self.cfg, model, method),
+                    "scores": load_scores(
+                        self.cfg, model, method, aliases=score_aliases
+                    ),
                     "trace": trace,
                 },
             )

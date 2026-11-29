@@ -17,7 +17,7 @@
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
-    #app { display: grid; grid-template-columns: 420px 1fr; height: 100%; }
+    #app { display: grid; grid-template-columns: 480px 1fr; height: 100%; }
     aside {
       padding: 1rem 1.1rem; overflow: auto; background: var(--panel);
       border-right: 1px solid #35443a;
@@ -65,7 +65,11 @@
       color: var(--text); font-variant-numeric: tabular-nums;
     }
     .ai-panel .scores span { background: #243028; border-radius: 4px; padding: 0.25rem 0.35rem; text-align: center; }
-    .ai-panel .scores b { color: var(--muted); font-weight: 500; display: block; font-size: 0.68rem; }
+    .ai-panel .scores b { color: var(--muted); font-weight: 500; display: block; font-size: 0.62rem; }
+    .ai-panel select {
+      font-size: 0.74rem;
+      text-overflow: ellipsis;
+    }
     .runtime { font-size: 0.72rem; color: var(--muted); min-height: 1em; }
     .runtime.err { color: #f0a0a0; }
     .status { font-size: 0.8rem; color: var(--accent); min-height: 1.2em; }
@@ -136,7 +140,7 @@
           <span><b>OQS</b><span id="scoreOqs">-</span></span>
           <span><b>EX</b><span id="scoreEx">-</span></span>
           <span><b>EXSOFT</b><span id="scoreExsoft">-</span></span>
-          <span><b>Time</b><span id="scoreTime">-</span></span>
+          <span><b>Mean time</b><span id="scoreTime">-</span></span>
         </div>
         <div class="runtime" id="runtimeNote">GPU free · select a model to load</div>
       </div>
@@ -162,8 +166,8 @@ node["amenity"="cafe"]({{bbox}});
 out;'></textarea>
 
       <div class="pair-row">
-        <button id="confirmPair" type="button" class="confirm-pair" title="Confirm NL–query pair for RAG" disabled>✓</button>
-        <button id="rejectPair" type="button" class="reject-pair" title="Reject NL–query pair" disabled>✗</button>
+        <button id="confirmPair" type="button" class="confirm-pair" title="Confirm NL-query pair for RAG" disabled>✓</button>
+        <button id="rejectPair" type="button" class="reject-pair" title="Reject NL-query pair" disabled>✗</button>
       </div>
 
       <div class="btn-row">
@@ -214,6 +218,10 @@ out;'></textarea>
       return Math.round(n) + "s";
     }
 
+    function scoresTested(scores) {
+      return !!(scores && scores.EXSOFT != null);
+    }
+
     function methodMeta(scores) {
       const s = scores || {};
       return "EXSOFT " + fmtScore(s.EXSOFT) + " · " + fmtTime(s.mean_inference_seconds);
@@ -243,11 +251,19 @@ out;'></textarea>
           }
         }
       }
-      return "best EXSOFT " + fmtScore(best) + " · " + fmtTimeRange(tmin, tmax);
+      if (best == null && tmin == null && tmax == null) return "untested";
+      return "EXSOFT " + fmtScore(best) + " · " + fmtTimeRange(tmin, tmax);
     }
 
     function modelLabel(entry) {
       return (entry && (entry.label || entry.id)) || "";
+    }
+
+    function methodAvailable(entry, methodId) {
+      if (!methodId) return false;
+      const isFt = methodId === "finetuned_lora" || methodId === "finetuned_lora_rag";
+      if (isFt) return !!(entry && entry.ft_available);
+      return scoresTested(entry && entry.scores && entry.scores[methodId]);
     }
 
     function isAbortError(e) {
@@ -339,20 +355,26 @@ out;'></textarea>
         const opt = document.createElement("option");
         opt.value = m.id;
         const base = m.label || m.id;
-        const scores = (entry && entry.scores && entry.scores[m.id]) || {};
-        opt.textContent = base + " · " + methodMeta(scores);
-        const isFt = m.id === "finetuned_lora" || m.id === "finetuned_lora_rag";
-        if (isFt && (!entry || !entry.ft_available)) {
+        const ok = methodAvailable(entry, m.id);
+        if (!ok) {
           opt.disabled = true;
           opt.textContent = base + " (unavailable)";
+        } else {
+          const scores = (entry && entry.scores && entry.scores[m.id]) || {};
+          const isFt = m.id === "finetuned_lora" || m.id === "finetuned_lora_rag";
+          opt.textContent = isFt && !scoresTested(scores)
+            ? base
+            : base + " · " + methodMeta(scores);
         }
+        opt.title = opt.textContent;
         methodSelect.appendChild(opt);
       }
       if (prev && [...methodSelect.options].some((o) => o.value === prev && !o.disabled)) {
         methodSelect.value = prev;
       } else {
         const rag = [...methodSelect.options].find((o) => o.value === "rag_few_shot" && !o.disabled);
-        methodSelect.value = rag ? rag.value : (methodSelect.options[0] && methodSelect.options[0].value) || "";
+        const firstOk = [...methodSelect.options].find((o) => !o.disabled);
+        methodSelect.value = rag ? rag.value : (firstOk && firstOk.value) || "";
       }
     }
 
@@ -387,13 +409,23 @@ out;'></textarea>
       for (const m of models) {
         const opt = document.createElement("option");
         opt.value = m.id;
-        opt.textContent = modelLabel(m) + " · " + modelMeta(m);
+        const meta = modelMeta(m);
+        const label = modelLabel(m) + " · " + meta;
+        opt.textContent = label;
+        opt.title = label;
+        if (m.available === false) {
+          opt.disabled = true;
+          opt.textContent = modelLabel(m) + " (unavailable)";
+          opt.title = opt.textContent;
+        }
         modelSelect.appendChild(opt);
       }
+      const canSelect = (id) =>
+        !!(id && [...modelSelect.options].some((o) => o.value === id && !o.disabled));
       const rtModel = (c.runtime && c.runtime.model) || "";
-      if (rtModel && [...modelSelect.options].some((o) => o.value === rtModel)) {
+      if (canSelect(rtModel)) {
         modelSelect.value = rtModel;
-      } else if (prevModel && [...modelSelect.options].some((o) => o.value === prevModel)) {
+      } else if (canSelect(prevModel)) {
         modelSelect.value = prevModel;
       } else {
         modelSelect.value = "";
@@ -895,12 +927,20 @@ out;'></textarea>
       await switchRuntime();
     });
     methodSelect.addEventListener("change", async () => {
-      // Model labels stay on best-EXSOFT / time-range (method-independent)
+      // Model labels stay on EXSOFT / time-range (method-independent)
       if (catalog) {
         for (const opt of modelSelect.options) {
           if (!opt.value) continue;
           const entry = (catalog.models || []).find((m) => m.id === opt.value);
-          opt.textContent = modelLabel(entry) + " · " + modelMeta(entry);
+          if (!entry) continue;
+          if (entry.available === false) {
+            opt.disabled = true;
+            opt.textContent = modelLabel(entry) + " (unavailable)";
+          } else {
+            opt.disabled = false;
+            opt.textContent = modelLabel(entry) + " · " + modelMeta(entry);
+          }
+          opt.title = opt.textContent;
         }
       }
       updateScores();
