@@ -195,6 +195,7 @@ class RuntimeManager:
             models_out.append(
                 {
                     "id": mid,
+                    "label": str(entry.get("label") or mid),
                     "ollama_tag": entry.get("ollama_tag") or mid,
                     "ft_available": ft_ok,
                     "scores": scores_by_method,
@@ -418,19 +419,33 @@ class RuntimeManager:
                 "Ollama is not installed (ollama binary not on PATH). "
                 "Install Ollama or start it elsewhere."
             )
+        # ollama serve listens on OLLAMA_HOST (host:port, no scheme)
+        listen = host.replace("https://", "").replace("http://", "").rstrip("/")
         if self._ollama_proc is None or self._ollama_proc.poll() is not None:
+            env = os.environ.copy()
+            env["OLLAMA_HOST"] = listen
             self._ollama_proc = subprocess.Popen(
                 [exe, "serve"],
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
                 start_new_session=True,
+                env=env,
             )
-        deadline = time.time() + 60
+        deadline = time.time() + 120
         while time.time() < deadline:
             if ollama.up():
                 return ollama
+            if self._ollama_proc is not None and self._ollama_proc.poll() is not None:
+                raise RuntimeError(
+                    f"ollama serve exited while starting at {host} "
+                    f"(exit {self._ollama_proc.returncode}). "
+                    f"Start manually: OLLAMA_HOST={listen} ollama serve"
+                )
             time.sleep(0.5)
-        raise RuntimeError(f"Timed out waiting for ollama serve at {host}")
+        raise RuntimeError(
+            f"Timed out waiting for ollama serve at {host}. "
+            f"Start it first: OLLAMA_HOST={listen} ollama serve"
+        )
 
     def _ensure_ollama_locked(self, tag: str) -> None:
         ollama = self._ensure_ollama_serve_locked()

@@ -257,8 +257,9 @@ viz:
       ollama_tag: starcoder2:7b
     - id: llama3.1:8b
       ollama_tag: llama3.1:8b
-    - id: MichelRosselli/apertus:8b-instruct-2509-q4_k_m
+    - id: apertus:8b
       ollama_tag: MichelRosselli/apertus:8b-instruct-2509-q4_k_m
+      label: apertus:8b
     - id: qwen3.5:9b
       ollama_tag: qwen3.5:9b
     - id: starcoder2:15b
