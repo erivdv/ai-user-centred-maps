@@ -105,12 +105,27 @@ def _safe_fill(template: str, **fields: str) -> str:
     return out
 
 
+def _feedback_dir(dataset_dir: str, pair_feedback_dir: str = "") -> Path:
+    """Directory for MapLibre confirmed/rejected pairs (not OverpassNL train)."""
+    if pair_feedback_dir:
+        return Path(pair_feedback_dir)
+    return Path(dataset_dir).parent / "pair_feedback"
+
+
+def pair_feedback_dir_from_cfg(cfg: dict[str, Any]) -> str:
+    return str(cfg.get("pair_feedback_path") or (Path(cfg["root"]) / "pair_feedback"))
+
+
 @lru_cache(maxsize=8)
-def _train_examples(dataset_dir: str, include_confirmed: bool = False) -> tuple[Example, ...]:
+def _train_examples(
+    dataset_dir: str,
+    include_confirmed: bool = False,
+    pair_feedback_dir: str = "",
+) -> tuple[Example, ...]:
     base = tuple(load_split(Path(dataset_dir), "train"))
     if not include_confirmed:
         return base
-    extra = load_extra_split(Path(dataset_dir), "confirmed")
+    extra = load_extra_split(_feedback_dir(dataset_dir, pair_feedback_dir), "confirmed")
     if not extra:
         return base
     offset = len(base)
@@ -152,10 +167,13 @@ def _sbert_model(model_name: str):
 
 @lru_cache(maxsize=8)
 def _train_nl_embeddings(
-    dataset_dir: str, model_name: str, include_confirmed: bool = False
+    dataset_dir: str,
+    model_name: str,
+    include_confirmed: bool = False,
+    pair_feedback_dir: str = "",
 ) -> np.ndarray:
     """Embed train *NL* only (never gold OverpassQL). Shape (n_train, dim), L2-normalized."""
-    train = _train_examples(dataset_dir, include_confirmed)
+    train = _train_examples(dataset_dir, include_confirmed, pair_feedback_dir)
     texts = [ex.nl for ex in train]
     model = _sbert_model(model_name)
     emb = model.encode(
@@ -195,6 +213,7 @@ def fixed_exemplars(cfg: dict[str, Any], method: str) -> list[Example]:
         _train_examples(
             str(cfg["dataset_path"]),
             include_confirmed_from_cfg(cfg),
+            pair_feedback_dir_from_cfg(cfg),
         )
     )
     if k <= 0:
@@ -211,10 +230,12 @@ def _tokenize(text: str) -> list[str]:
 
 @lru_cache(maxsize=8)
 def _bm25_index(
-    dataset_dir: str, include_confirmed: bool = False
+    dataset_dir: str,
+    include_confirmed: bool = False,
+    pair_feedback_dir: str = "",
 ) -> tuple[list[dict[str, int]], list[int], dict[str, int], float]:
     """Return (tf_list, doc_len, df, avgdl) for train NL texts."""
-    train = _train_examples(dataset_dir, include_confirmed)
+    train = _train_examples(dataset_dir, include_confirmed, pair_feedback_dir)
     tfs: list[dict[str, int]] = []
     lengths: list[int] = []
     df: dict[str, int] = {}
@@ -238,8 +259,11 @@ def _bm25_scores(
     k1: float,
     b: float,
     include_confirmed: bool = False,
+    pair_feedback_dir: str = "",
 ) -> np.ndarray:
-    tfs, lengths, df, avgdl = _bm25_index(dataset_dir, include_confirmed)
+    tfs, lengths, df, avgdl = _bm25_index(
+        dataset_dir, include_confirmed, pair_feedback_dir
+    )
     n = len(tfs)
     q_terms = _tokenize(query_nl)
     scores = np.zeros(n, dtype=np.float32)
@@ -307,14 +331,17 @@ def retrieve_exemplar_records(
         return []
 
     dataset_dir = str(cfg["dataset_path"])
+    fb_dir = pair_feedback_dir_from_cfg(cfg)
     mc = method_cfg(cfg, method)
     model_name = str(mc.get("sbert_model") or DEFAULT_SBERT_MODEL)
     include_confirmed = include_confirmed_from_cfg(cfg)
-    train = _train_examples(dataset_dir, include_confirmed)
+    train = _train_examples(dataset_dir, include_confirmed, fb_dir)
     if not train:
         return []
 
-    train_emb = _train_nl_embeddings(dataset_dir, model_name, include_confirmed)
+    train_emb = _train_nl_embeddings(
+        dataset_dir, model_name, include_confirmed, fb_dir
+    )
     sbert = _sbert_model(model_name)
     q = sbert.encode(
         [query_nl],
@@ -333,6 +360,7 @@ def retrieve_exemplar_records(
             k1=float(hybrid.get("bm25_k1", 1.5)),
             b=float(hybrid.get("bm25_b", 0.75)),
             include_confirmed=include_confirmed,
+            pair_feedback_dir=fb_dir,
         )
         max_b = float(bm25.max()) if len(bm25) else 0.0
         bm25_n = (bm25 / max_b) if max_b > 0 else bm25

@@ -17,8 +17,10 @@ def load_settings() -> dict[str, Any]:
         cfg = yaml.safe_load(f)
 
     dataset_dir = cfg.get("dataset_dir", "./dataset")
+    pair_feedback_dir = cfg.get("pair_feedback_dir", "./pair_feedback")
     cfg["root"] = ROOT
     cfg["dataset_path"] = (ROOT / dataset_dir).resolve()
+    cfg["pair_feedback_path"] = (ROOT / pair_feedback_dir).resolve()
     cfg["cache_path"] = ROOT / "cache"
     cfg["results_path"] = ROOT / "results"
     cfg["queries_path"] = ROOT / "queries"

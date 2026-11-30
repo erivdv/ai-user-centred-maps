@@ -1,4 +1,5 @@
 cache/
+pair_feedback/
 .venv/
 **/__pycache__/
 *.pyc

@@ -549,7 +549,7 @@ class VizHandler(BaseHTTPRequestHandler):
 
         try:
             result = append_pair(
-                Path(self.cfg["dataset_path"]),
+                Path(self.cfg["pair_feedback_path"]),
                 name,
                 nl,
                 query,
@@ -574,7 +574,7 @@ class VizHandler(BaseHTTPRequestHandler):
                 "index": result.get("index"),
                 "skipped": bool(result.get("skipped")),
                 "reason": result.get("reason"),
-                "path_prefix": f"dataset/dataset.{name}",
+                "path_prefix": f"pair_feedback/dataset.{name}",
             },
         )
 

@@ -1,4 +1,6 @@
 dataset_dir: ./dataset
+# MapLibre ✓/✗ NL–QL pairs (confirmed → RAG in UI; rejected for logging)
+pair_feedback_dir: ./pair_feedback
 default_split: dev
 default_model: llama3.2:3b
 
@@ -175,7 +177,7 @@ viz:
   ai_method: rag_few_shot
   ollama_host: http://127.0.0.1:4114
   hf_worker_port: 4115
-  # Merge dataset.confirmed.* into RAG exemplars for the MapLibre UI only
+  # Merge pair_feedback/dataset.confirmed.* into RAG exemplars for MapLibre only
   include_confirmed_exemplars: true
   score_split: dev
   score_source: formalized

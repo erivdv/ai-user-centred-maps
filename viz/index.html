@@ -1276,10 +1276,10 @@ out;'></textarea>
           if (data.skipped) {
             setStatus("Already confirmed - duplicate skipped.");
           } else {
-            setStatus("Confirmed - added to dataset.confirmed.* (RAG exemplars).");
+            setStatus("Confirmed");
           }
         } else {
-          setStatus("Rejected - saved to dataset.rejected.*");
+          setStatus("Rejected");
         }
       } catch (e) {
         setStatus(String(e), true);
