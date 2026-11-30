@@ -86,6 +86,12 @@ mcp:
     - qwen2.5-coder:32b
     - qwen3-coder:30b
     - qwen2.5-coder:7b
+  rag_mcp_by_model:
+    "qwen3.8:27b": rag_mcp_k50
+    "qwen2.5-coder:14b": rag_mcp_k40
+    "qwen2.5-coder:32b": rag_mcp_k50
+    "qwen3-coder:30b": rag_mcp_k50
+    "qwen2.5-coder:7b": rag_mcp_k50
   refine:
     enabled: true
     require_extractable_tags: true
@@ -202,7 +208,7 @@ viz:
       label: RAG few shot (k = 200)
     - id: mcp
       label: MCP (no RAG)
-    # UI collapses these into one "RAG + MCP" option (prefer k=50, else k=40)
+    # UI collapses to one "RAG + MCP" option; k from mcp.rag_mcp_by_model
     - id: rag_mcp_k40
       label: RAG + MCP (k = 40)
     - id: rag_mcp_k50

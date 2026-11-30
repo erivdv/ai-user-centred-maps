@@ -240,8 +240,7 @@ out;'></textarea>
       run: "Run on map",
       generateRun: "Generate and run",
     };
-    const RAG_MCP_PREF = ["rag_mcp_k50", "rag_mcp_k40"];
-    const RAG_MCP_IDS = new Set(RAG_MCP_PREF);
+    const RAG_MCP_IDS = new Set(["rag_mcp_k40", "rag_mcp_k50"]);
 
     function fmtScore(v) {
       if (v === null || v === undefined || Number.isNaN(v)) return "-";
@@ -465,11 +464,15 @@ out;'></textarea>
       return (catalog.models || []).find((m) => m.id === selectedModel()) || null;
     }
 
-    function pickRagMcpId(entry) {
-      for (const id of RAG_MCP_PREF) {
-        if (methodAvailable(entry, id)) return id;
-      }
-      return null;
+    function ragMcpMethodId(entry) {
+      const raw = entry && entry.rag_mcp_method;
+      return raw && RAG_MCP_IDS.has(raw) ? raw : null;
+    }
+
+    function ragMcpKLabel(methodId) {
+      if (!methodId) return "?";
+      const m = /_k(\d+)$/.exec(methodId);
+      return m ? m[1] : "?";
     }
 
     function appendMethodOption(entry, m) {
@@ -492,17 +495,21 @@ out;'></textarea>
     }
 
     function appendRagMcpOption(entry) {
-      const chosen = pickRagMcpId(entry);
+      const chosen = ragMcpMethodId(entry);
       const opt = document.createElement("option");
       if (!chosen) {
-        opt.value = RAG_MCP_PREF[0];
+        opt.value = "rag_mcp_k50";
         opt.disabled = true;
         opt.textContent = "RAG + MCP (unavailable)";
       } else {
-        const k = chosen.endsWith("k50") ? "50" : "40";
+        const k = ragMcpKLabel(chosen);
         opt.value = chosen;
+        // Top-5 mapped models: enable this k even before scores exist
+        opt.disabled = false;
         const scores = (entry && entry.scores && entry.scores[chosen]) || {};
-        opt.textContent = "RAG + MCP (k = " + k + ") · " + methodMeta(scores);
+        opt.textContent = scoresTested(scores)
+          ? "RAG + MCP (k = " + k + ") · " + methodMeta(scores)
+          : "RAG + MCP (k = " + k + ")";
       }
       opt.title = opt.textContent;
       methodSelect.appendChild(opt);
@@ -684,14 +691,83 @@ out;'></textarea>
     function commonsCategoryUrls(catName) {
       const name = String(catName || "")
         .replace(/^Category:/i, "")
-        .trim()
-        .replace(/ /g, "_");
+        .trim();
       if (!name) return null;
+      const title = name.replace(/ /g, "_");
       return {
         thumb: null,
-        view: "https://commons.wikimedia.org/wiki/Category:" + encodeURIComponent(name),
+        view: "https://commons.wikimedia.org/wiki/Category:" + encodeURIComponent(title),
         label: "Wikimedia Commons category",
+        commonsCategory: name.startsWith("Category:") ? name : "Category:" + name,
       };
+    }
+
+    async function resolveWikidataImage(qid) {
+      const id = String(qid || "").trim();
+      if (!/^Q\d+$/i.test(id)) return null;
+      try {
+        const url =
+          "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=" +
+          encodeURIComponent(id) +
+          "&props=claims&format=json&origin=*";
+        const data = await fetch(url).then((r) => r.json());
+        const ent = (data && data.entities && (data.entities[id] || data.entities[id.toUpperCase()])) || null;
+        const file = ent && ent.claims && ent.claims.P18 && ent.claims.P18[0]
+          && ent.claims.P18[0].mainsnak && ent.claims.P18[0].mainsnak.datavalue
+          && ent.claims.P18[0].mainsnak.datavalue.value;
+        if (!file) return null;
+        const media = commonsFileUrls(file);
+        if (media) media.label = "Wikidata image";
+        return media;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function resolveCommonsCategoryImage(catTitle) {
+      const raw = String(catTitle || "").trim();
+      if (!raw) return null;
+      const title = /^Category:/i.test(raw) ? raw : "Category:" + raw;
+      try {
+        const url =
+          "https://commons.wikimedia.org/w/api.php?action=query" +
+          "&generator=categorymembers&gcmtype=file&gcmlimit=5" +
+          "&gcmtitle=" + encodeURIComponent(title) +
+          "&prop=imageinfo&iiprop=url&iiurlwidth=480&format=json&origin=*";
+        const data = await fetch(url).then((r) => r.json());
+        const pages = (data && data.query && data.query.pages) || {};
+        for (const page of Object.values(pages)) {
+          const info = page && page.imageinfo && page.imageinfo[0];
+          if (!info) continue;
+          const thumb = info.thumburl || info.url;
+          const view = info.descriptionurl || info.url;
+          if (thumb) {
+            return { thumb, view, label: "Wikimedia Commons" };
+          }
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function enrichPopupMedia(props) {
+      const slot = document.querySelector(".maplibregl-popup-content .popup-media-slot");
+      if (!slot || !props) return;
+      if (slot.querySelector("img")) return;
+      let media = null;
+      const wd = firstProp(props, ["wikidata"]);
+      if (wd) media = await resolveWikidataImage(wd);
+      if (!media || !media.thumb) {
+        const commons = firstProp(props, ["wikimedia_commons", "wikimedia_commons:0"]);
+        if (commons && /^Category:/i.test(commons)) {
+          media = await resolveCommonsCategoryImage(commons);
+        }
+      }
+      if (media && media.thumb) {
+        const tmp = document.createElement("div");
+        tmp.innerHTML = mediaHtml(media);
+        const pano = tmp.querySelector(".popup-pano");
+        slot.innerHTML = pano ? pano.innerHTML : tmp.innerHTML;
+      }
     }
 
     function mediaFromValue(raw) {
@@ -851,7 +927,17 @@ out;'></textarea>
       const skip = new Set(["osm_type", "osm_id"]);
       const rows = [];
       const media = featureImageMedia(props);
-      if (media) rows.push(mediaHtml(media));
+      const needsEnrich =
+        !!(props.wikidata || (props.wikimedia_commons && /^Category:/i.test(String(props.wikimedia_commons)))) &&
+        !(media && media.thumb);
+      if (media && media.thumb) {
+        rows.push(mediaHtml(media));
+      } else if (media || needsEnrich) {
+        const linkBit = media && !media.thumb ? mediaHtml(media) : "";
+        rows.push(
+          `<div class="popup-pano popup-media-slot">${linkBit || '<span class="hint">Loading image…</span>'}</div>`
+        );
+      }
       rows.push(`<div class="popup-title">${escapeHtml(String(name))}</div>`);
       rows.push(`<div class="hint">OSM ${escapeHtml(osm)}</div>`);
       rows.push('<ul class="popup-props">');
@@ -893,6 +979,7 @@ out;'></textarea>
           });
         }
         popup.setLngLat(e.lngLat).setHTML(popupHtml(props, e.lngLat)).addTo(map);
+        enrichPopupMedia(props);
       });
     }
 
@@ -1105,7 +1192,7 @@ out;'></textarea>
         if (inspectPanel.classList.contains("open")) renderInspectPanel(lastTrace);
       }
       const n = (fc.features || []).length;
-      setStatus(`${n} features - click a feature for tags / Panoramax`);
+      setStatus(`${n} features`);
     }
 
     function actionButtonClick(action) {

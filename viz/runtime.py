@@ -168,6 +168,18 @@ def scores_tested(scores: dict | None) -> bool:
     return scores.get("EXSOFT") is not None
 
 
+def rag_mcp_method_for_model(cfg: dict, model_id: str | None) -> str | None:
+    """Configured RAG+MCP method id for a top-5 model, else None."""
+    if not model_id:
+        return None
+    mapping = (cfg.get("mcp") or {}).get("rag_mcp_by_model") or {}
+    raw = mapping.get(model_id)
+    if not raw:
+        return None
+    mid = str(raw).strip()
+    return mid or None
+
+
 def summarize_model_scores(scores_by_method: dict[str, dict]) -> dict[str, float | None]:
     """Best EXSOFT and inference-time range across methods with available scores."""
     best_exsoft: float | None = None
@@ -251,6 +263,7 @@ class RuntimeManager:
                 for m in methods
             }
             tested_any = any(scores_tested(s) for s in scores_by_method.values()) or ft_ok
+            rag_mcp_method = rag_mcp_method_for_model(self.cfg, mid)
             models_out.append(
                 {
                     "id": mid,
@@ -258,6 +271,7 @@ class RuntimeManager:
                     "ollama_tag": tag,
                     "ft_available": ft_ok,
                     "available": tested_any,
+                    "rag_mcp_method": rag_mcp_method,
                     "scores": scores_by_method,
                     "summary": summarize_model_scores(scores_by_method),
                 }
