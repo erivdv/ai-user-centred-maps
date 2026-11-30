@@ -1,28 +1,5 @@
 #!/usr/bin/env python3
-"""Comparable latency bench on one Cyto GPU (subsample of DEV).
-
-Discovers finished generation files under queries/generations/{method}/ and
-queries/not_pursued/, skips MCP methods, runs a fixed-seed n-example timing
-pass (default 50 + warmup), and writes a JSON/CSV summary.
-
-Ollama methods use the same prompts as production gens. LoRA methods use HF
-(+ adapter) when checkpoints exist; otherwise they are skipped with a note.
-
-Examples (Cyto)::
-
-  # List work only
-  python scripts/bench_latency.py --dry-run
-
-  # Full bench (tmux recommended)
-  export CUDA_VISIBLE_DEVICES=0
-  export INFERENCE_GPU=cyto
-  export OLLAMA_HOST=http://127.0.0.1:4114
-  python scripts/bench_latency.py --n 50 --seed 42 --warmup 2
-
-  # Resume / subset
-  python scripts/bench_latency.py --resume
-  python scripts/bench_latency.py --methods zero_shot,few_shot,rag_few_shot_k25
-"""
+"""Comparable latency bench on one Cyto GPU (subsample of DEV)."""
 
 from __future__ import annotations
 
@@ -93,9 +70,19 @@ def _context_length_for_method(method: str) -> int:
         return 65536
     if method == "rag_few_shot_k100":
         return 32768
-    if method in ("rag_few_shot_k50", "rag_few_shot_k40"):
+    if method in (
+        "rag_few_shot_k50",
+        "rag_few_shot_k40",
+        "rag_mcp_k50",
+        "rag_mcp_k40",
+        "rag_mcp_k30",
+    ):
         return 16384
     return 8192
+
+
+def _is_mcp_method(method: str) -> bool:
+    return method == "mcp" or method.startswith("rag_mcp")
 
 
 def _read_model(path: Path) -> str | None:
@@ -118,7 +105,9 @@ def _read_model(path: Path) -> str | None:
     return None
 
 
-def _discover_jobs(cfg: dict[str, Any], split: str) -> list[Job]:
+def _discover_jobs(
+    cfg: dict[str, Any], split: str, *, include_mcp: bool = False
+) -> list[Job]:
     queries = Path(cfg["queries_path"])
     jobs: list[Job] = []
     seen: set[tuple[str, str]] = set()
@@ -129,7 +118,13 @@ def _discover_jobs(cfg: dict[str, Any], split: str) -> list[Job]:
             if not method_dir.is_dir():
                 continue
             method = method_dir.name
-            if method in SKIP_METHOD_DIRS or method.startswith("rag_mcp") or method == "mcp":
+            if method == "mean_inference_summary":
+                continue
+            if _is_mcp_method(method) and not include_mcp:
+                continue
+            if method in SKIP_METHOD_DIRS and not (
+                include_mcp and _is_mcp_method(method)
+            ):
                 continue
             for path in sorted(method_dir.glob(f"*_{split}.json")):
                 if path.name in SKIP_FILENAMES:
@@ -260,15 +255,26 @@ def _run_ollama_cell(
             note=note,
         )
 
-    # Warmup (discarded)
-    for i, idx in enumerate(indices[:warmup]):
-        ex = examples_by_idx[idx]
-        try:
-            _ = ollama.generate(
+    from src.infer import predict as infer_predict
+
+    use_full_predict = _is_mcp_method(method)
+
+    def _one(ex: Example) -> None:
+        if use_full_predict:
+            infer_predict(ex, job.model, ollama, cfg, gpu=gpu, method=method)
+        else:
+            gen = ollama.generate(
                 job.model,
                 build_prompt_for_example(ex, cfg, method=method, model=job.model),
                 cfg,
             )
+            _ = extract_query(gen.content)
+
+    # Warmup (discarded)
+    for i, idx in enumerate(indices[:warmup]):
+        ex = examples_by_idx[idx]
+        try:
+            _one(ex)
             print(f"  warmup {i+1}/{warmup} idx={idx} ok", flush=True)
         except Exception as exc:
             print(f"  warmup {i+1}/{warmup} idx={idx} FAIL {exc}", flush=True)
@@ -280,14 +286,8 @@ def _run_ollama_cell(
         ex = examples_by_idx[idx]
         try:
             t0 = time.perf_counter()
-            gen = ollama.generate(
-                job.model,
-                build_prompt_for_example(ex, cfg, method=method, model=job.model),
-                cfg,
-            )
+            _one(ex)
             elapsed = time.perf_counter() - t0
-            # Touch extract to match production path cost lightly
-            _ = extract_query(gen.content)
             times.append(round(elapsed, 4))
             print(f"  {j}/{len(timed_idx)} idx={idx} {elapsed:.2f}s", flush=True)
         except Exception as exc:
@@ -562,6 +562,11 @@ def main() -> None:
         action="store_true",
         help="Also discover incomplete *_dev.jsonl generation files",
     )
+    p.add_argument(
+        "--include-mcp",
+        action="store_true",
+        help="Include mcp / rag_mcp* cells; times full predict() (draft+tools+refine)",
+    )
     args = p.parse_args()
 
     cfg = load_settings()
@@ -575,12 +580,18 @@ def main() -> None:
         flush=True,
     )
 
-    jobs = _discover_jobs(cfg, args.split)
+    jobs = _discover_jobs(cfg, args.split, include_mcp=args.include_mcp)
     if args.include_jsonl:
         gen_root = Path(cfg["queries_path"]) / "generations"
         for method_dir in sorted(gen_root.iterdir()) if gen_root.is_dir() else []:
             method = method_dir.name
-            if method in SKIP_METHOD_DIRS or method in MCP_METHODS:
+            if method == "mean_inference_summary":
+                continue
+            if _is_mcp_method(method) and not args.include_mcp:
+                continue
+            if method in SKIP_METHOD_DIRS and not (
+                args.include_mcp and _is_mcp_method(method)
+            ):
                 continue
             for path in sorted(method_dir.glob(f"*_{args.split}.jsonl")):
                 model = _read_model(path)
@@ -604,7 +615,8 @@ def main() -> None:
     if args.skip_not_pursued:
         jobs = [j for j in jobs if j.backend != "not_pursued"]
 
-    print(f"Discovered {len(jobs)} cells (MCP excluded)", flush=True)
+    mcp_note = "MCP included (full predict)" if args.include_mcp else "MCP excluded"
+    print(f"Discovered {len(jobs)} cells ({mcp_note})", flush=True)
     for j in jobs:
         print(f"  [{j.backend}] {j.method} | {j.model} <- {j.source_path.name}", flush=True)
 
