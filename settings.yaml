@@ -89,9 +89,9 @@ mcp:
     - qwen3-coder:30b
     - qwen2.5-coder:7b
   rag_mcp_by_model:
-    "qwen3.8:27b": rag_mcp_k50
+    "qwen3.8:27b": rag_mcp_k40
     "qwen2.5-coder:14b": rag_mcp_k40
-    "qwen2.5-coder:32b": rag_mcp_k50
+    "qwen2.5-coder:32b": rag_mcp_k40
     "qwen3-coder:30b": rag_mcp_k50
     "qwen2.5-coder:7b": rag_mcp_k50
   refine:
