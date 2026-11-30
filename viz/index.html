@@ -774,10 +774,26 @@ out;'></textarea>
       if (!raw) return null;
       const v = String(raw).trim();
       if (!v) return null;
+      const wikiFile = v.match(
+        /(?:commons\.wikimedia\.org|upload\.wikimedia\.org|wikipedia\.org)\/wiki\/File:([^?#]+)/i
+      );
+      if (wikiFile) {
+        const media = commonsFileUrls(decodeURIComponent(wikiFile[1].replace(/_/g, " ")));
+        if (media) media.label = "Image";
+        return media;
+      }
+      const wikiCat = v.match(
+        /commons\.wikimedia\.org\/wiki\/Category:([^?#]+)/i
+      );
+      if (wikiCat) {
+        return commonsCategoryUrls(decodeURIComponent(wikiCat[1].replace(/_/g, " ")));
+      }
       if (/^https?:\/\//i.test(v)) {
-        const isImg = /\.(jpe?g|png|gif|webp|svg)(\?|$)/i.test(v) || /\/\/(upload\.)?wikimedia\.org\//i.test(v);
+        const isDirectUpload = /\/\/upload\.wikimedia\.org\//i.test(v);
+        const isImgExt = /\.(jpe?g|png|gif|webp|svg)(\?|$)/i.test(v);
+        const isWikiPage = /\/wiki\//i.test(v);
         return {
-          thumb: isImg || !/wikipedia|wikimedia\.org\/wiki\//i.test(v) ? v : null,
+          thumb: (isDirectUpload || (isImgExt && !isWikiPage)) ? v : null,
           view: v,
           label: "Image",
         };

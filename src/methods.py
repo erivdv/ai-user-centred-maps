@@ -116,6 +116,38 @@ def pair_feedback_dir_from_cfg(cfg: dict[str, Any]) -> str:
     return str(cfg.get("pair_feedback_path") or (Path(cfg["root"]) / "pair_feedback"))
 
 
+def _confirmed_fingerprint(pair_feedback_dir: str) -> str:
+    """mtime/size (or missing) for confirmed files — detects rm/edit without restart."""
+    d = Path(pair_feedback_dir) if pair_feedback_dir else None
+    if not d:
+        return ""
+    parts: list[str] = []
+    for suf in ("nl", "query", "bbox"):
+        p = d / f"dataset.confirmed.{suf}"
+        if p.is_file():
+            st = p.stat()
+            parts.append(f"{suf}:{st.st_mtime_ns}:{st.st_size}")
+        else:
+            parts.append(f"{suf}:missing")
+    return "|".join(parts)
+
+
+_feedback_cache_fp: str | None = None
+
+
+def ensure_feedback_caches_fresh(cfg: dict[str, Any] | None = None) -> None:
+    """Clear RAG caches when pair_feedback/dataset.confirmed.* changes or is deleted."""
+    global _feedback_cache_fp
+    if cfg is None:
+        return
+    if not include_confirmed_from_cfg(cfg):
+        return
+    fp = _confirmed_fingerprint(pair_feedback_dir_from_cfg(cfg))
+    if _feedback_cache_fp != fp:
+        clear_retrieval_caches()
+        _feedback_cache_fp = fp
+
+
 @lru_cache(maxsize=8)
 def _train_examples(
     dataset_dir: str,
@@ -148,9 +180,11 @@ def include_confirmed_from_cfg(cfg: dict[str, Any]) -> bool:
 
 def clear_retrieval_caches() -> None:
     """Drop in-process train / embedding / BM25 caches after confirmed pairs change."""
+    global _feedback_cache_fp
     _train_examples.cache_clear()
     _train_nl_embeddings.cache_clear()
     _bm25_index.cache_clear()
+    _feedback_cache_fp = None
 
 
 @lru_cache(maxsize=2)
@@ -208,6 +242,7 @@ def fixed_exemplars(cfg: dict[str, Any], method: str) -> list[Example]:
     Selection ignores gold_query: take train[0:k] in dataset order.
     The same k examples are reused for every eval NL.
     """
+    ensure_feedback_caches_fresh(cfg)
     k = resolve_retrieval_k(cfg, method)
     train = list(
         _train_examples(
@@ -326,6 +361,7 @@ def retrieve_exemplar_records(
     model: str | None = None,
 ) -> list[dict[str, Any]]:
     """Pick k train rows with similarity scores (for prompts + viz inspector)."""
+    ensure_feedback_caches_fresh(cfg)
     k = resolve_retrieval_k(cfg, method, model=model)
     if k <= 0 or not (query_nl or "").strip():
         return []
