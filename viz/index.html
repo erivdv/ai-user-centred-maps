@@ -121,7 +121,7 @@
     #map { width: 100%; height: 100%; }
     .maplibregl-popup-content {
       background: #1c2420; color: var(--text); border: 1px solid #3d5246;
-      border-radius: 8px; padding: 0.65rem 0.75rem; max-width: 280px;
+      border-radius: 8px; padding: 0.65rem 0.75rem; max-width: 320px;
       font-size: 0.8rem;
     }
     .maplibregl-popup-close-button { color: var(--muted); font-size: 1.1rem; }
@@ -131,8 +131,10 @@
     .popup-props .k { color: var(--muted); flex: 0 0 38%; word-break: break-all; }
     .popup-props .v { flex: 1; word-break: break-word; }
     .popup-pano { margin: 0 0 0.5rem; }
+    /* Full image visible (Shareish-style), not cropped */
     .popup-pano img {
-      display: block; width: 100%; max-height: 180px; object-fit: cover;
+      display: block; width: 100%; max-height: 280px; height: auto;
+      object-fit: contain; object-position: center;
       border-radius: 6px; border: 1px solid #3d5246;
       cursor: pointer; background: #111; pointer-events: auto;
     }
@@ -973,11 +975,41 @@ out;'></textarea>
       return escapeHtml(s).replace(/`/g, "&#96;");
     }
 
+    function ensurePopup() {
+      if (!popup) {
+        popup = new maplibregl.Popup({
+          maxWidth: "340px",
+          closeButton: true,
+          closeOnClick: true,
+        });
+      }
+      return popup;
+    }
+
+    function showFeaturePopup(feat, lngLat) {
+      const props = feat.properties || {};
+      ensurePopup().setLngLat(lngLat).setHTML(popupHtml(props, lngLat)).addTo(map);
+      enrichPopupMedia(props);
+    }
+
     function bindFeatureClicks() {
+      // Hover opens details (promotor UX); click still works as fallback.
       const layerIds = ["custom-fill", "custom-line", "custom-point"];
       for (const id of layerIds) {
-        map.on("mouseenter", id, () => { map.getCanvas().style.cursor = "pointer"; });
-        map.on("mouseleave", id, () => { map.getCanvas().style.cursor = ""; });
+        map.on("mouseenter", id, (e) => {
+          map.getCanvas().style.cursor = "pointer";
+          const feats = e.features || [];
+          if (!feats.length) return;
+          const f = feats[0];
+          const ll = f.geometry && f.geometry.type === "Point"
+            ? f.geometry.coordinates
+            : (e.lngLat ? [e.lngLat.lng, e.lngLat.lat] : null);
+          if (!ll) return;
+          showFeaturePopup(f, ll);
+        });
+        map.on("mouseleave", id, () => {
+          map.getCanvas().style.cursor = "";
+        });
       }
       map.on("click", (e) => {
         const feats = map.queryRenderedFeatures(e.point, { layers: layerIds.filter((id) => map.getLayer(id)) });
@@ -985,17 +1017,7 @@ out;'></textarea>
           if (popup) popup.remove();
           return;
         }
-        const f = feats[0];
-        const props = f.properties || {};
-        if (!popup) {
-          popup = new maplibregl.Popup({
-            maxWidth: "300px",
-            closeButton: false,
-            closeOnClick: true,
-          });
-        }
-        popup.setLngLat(e.lngLat).setHTML(popupHtml(props, e.lngLat)).addTo(map);
-        enrichPopupMedia(props);
+        showFeaturePopup(feats[0], e.lngLat);
       });
     }
 
@@ -1418,10 +1440,22 @@ out;'></textarea>
       map = new maplibregl.Map({
         container: "map",
         style,
-        center: [8.5, 47.4],
-        zoom: 7,
+        center: [5.5734, 50.6326],
+        zoom: 12,
       });
       map.addControl(new maplibregl.NavigationControl(), "top-right");
+      const geolocate = new maplibregl.GeolocateControl({
+        positionOptions: { enableHighAccuracy: true },
+        trackUserLocation: false,
+        showAccuracyCircle: true,
+        showUserLocation: true,
+      });
+      geolocate.on("error", (err) => {
+        const msg = (err && err.message) || "Geolocation unavailable or permission denied";
+        setStatus(msg + " — map stays on Liège.", true);
+      });
+      geolocate.on("geolocate", () => setStatus("Located"));
+      map.addControl(geolocate, "top-right");
       map.addControl(new maplibregl.ScaleControl({ maxWidth: 140, unit: "metric" }), "bottom-left");
       map.on("load", updateMapBboxHint);
       map.on("moveend", updateMapBboxHint);
