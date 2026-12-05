@@ -1,5 +1,5 @@
 {
-  "hardware_note": "Single-host Cyto latency subsample; not full DEV EX. Compare rankings on this file only — do not mix with ALAN gen times.",
+  "hardware_note": "Single-host Cyto latency subsample, not full DEV EX. Compare rankings on this file only - do not mix with ALAN gen times.",
   "n_timed": 50,
   "warmup": 2,
   "seed": 42,

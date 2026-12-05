@@ -64,11 +64,12 @@
     .pair-row button {
       width: 1.85rem; height: 1.85rem; flex: 0 0 1.85rem;
       margin-top: 0; padding: 0; border-radius: 4px;
-      font-size: 0.8rem; line-height: 1; font-weight: 700;
+      font-size: 1.05rem; line-height: 1; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
     }
-    button.confirm-pair { background: #2f5a42; border-color: #3f7a58; }
+    button.confirm-pair { background: #2f5a42; border-color: #3f7a58; color: #b8e0c8; }
     button.confirm-pair:hover:not(:disabled) { background: #3a6d50; }
-    button.reject-pair { background: #6b2a2a; border-color: #8f3a3a; }
+    button.reject-pair { background: #6b2a2a; border-color: #8f3a3a; color: #f0b4b4; }
     button.reject-pair:hover:not(:disabled) { background: #823333; }
     button.is-stop {
       background: #6b2a2a; border-color: #8f3a3a;
@@ -124,7 +125,7 @@
       border-radius: 8px; padding: 0.65rem 0.75rem; max-width: 320px;
       font-size: 0.8rem;
     }
-    .maplibregl-popup-close-button { color: var(--muted); font-size: 1.1rem; }
+    .maplibregl-popup-close-button { display: none; }
     .popup-title { font-weight: 650; margin-bottom: 0.35rem; }
     .popup-props { margin: 0; padding: 0; list-style: none; max-height: 160px; overflow: auto; }
     .popup-props li { display: flex; gap: 0.35rem; border-top: 1px solid #2a3830; padding: 0.2rem 0; }
@@ -197,8 +198,8 @@ out;'></textarea>
       </div>
 
       <div class="pair-row">
-        <button id="confirmPair" type="button" class="confirm-pair" title="Confirm NL-query pair for RAG" disabled>OK</button>
-        <button id="rejectPair" type="button" class="reject-pair" title="Reject NL-query pair" disabled>X</button>
+        <button id="confirmPair" type="button" class="confirm-pair" title="Confirm NL-query pair for RAG" aria-label="Confirm pair" disabled>✓</button>
+        <button id="rejectPair" type="button" class="reject-pair" title="Reject NL-query pair" aria-label="Reject pair" disabled>✗</button>
       </div>
 
       <div class="status" id="status"></div>
@@ -979,7 +980,7 @@ out;'></textarea>
       if (!popup) {
         popup = new maplibregl.Popup({
           maxWidth: "340px",
-          closeButton: true,
+          closeButton: false,
           closeOnClick: true,
         });
       }
