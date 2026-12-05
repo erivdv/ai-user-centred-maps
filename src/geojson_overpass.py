@@ -23,13 +23,58 @@ def ensure_out_geom(query: str) -> str:
     return q + "\nout geom;"
 
 
-def osm_json_to_geojson(payload: dict[str, Any]) -> dict[str, Any]:
+def _way_has_drawable_geom(el: dict[str, Any]) -> bool:
+    """True when a way/relation can be drawn as a line or polygon (not a lone point)."""
+    geom = el.get("geometry") or []
+    coords = [p for p in geom if "lat" in p and "lon" in p]
+    return len(coords) >= 2
+
+
+def _vertex_node_ids(elements: list[dict[str, Any]]) -> set[int]:
+    """Node ids that are only scaffolding for drawable ways/relations."""
+    ids: set[int] = set()
+    for el in elements:
+        etype = el.get("type")
+        if etype == "way" and _way_has_drawable_geom(el):
+            for nid in el.get("nodes") or []:
+                try:
+                    ids.add(int(nid))
+                except (TypeError, ValueError):
+                    continue
+        elif etype == "relation" and _way_has_drawable_geom(el):
+            for member in el.get("members") or []:
+                if member.get("type") != "node":
+                    continue
+                ref = member.get("ref")
+                try:
+                    ids.add(int(ref))
+                except (TypeError, ValueError):
+                    continue
+    return ids
+
+
+def osm_json_to_geojson(
+    payload: dict[str, Any],
+    *,
+    prefer_ways: bool = True,
+) -> dict[str, Any]:
+    """Convert Overpass JSON to GeoJSON."""
+    elements = list(payload.get("elements") or [])
+    hide_nodes = _vertex_node_ids(elements) if prefer_ways else set()
+
     features: list[dict[str, Any]] = []
-    for el in payload.get("elements") or []:
+    for el in elements:
         etype = el.get("type")
         eid = el.get("id")
         tags = el.get("tags") or {}
         props = {"osm_type": etype, "osm_id": eid, **tags}
+
+        if prefer_ways and etype == "node" and eid is not None:
+            try:
+                if int(eid) in hide_nodes:
+                    continue
+            except (TypeError, ValueError):
+                pass
 
         geom = None
         if etype == "node" and "lat" in el and "lon" in el:
