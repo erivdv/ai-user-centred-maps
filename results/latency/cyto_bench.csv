@@ -110,3 +110,14 @@ not_pursued/zero_shot,olmo-3.1:32b,not_pursued,ok,50,0,103.521,109.826,110.186,3
 not_pursued/zero_shot,olmo-3:7b,not_pursued,ok,50,0,32.105,33.106,33.755,10.957,33.903,8192,cyto,timed with zero_shot prompt; source under queries/not_pursued
 not_pursued/zero_shot,opencoder:8b,not_pursued,ok,50,0,14.821,15.1,15.815,1.94,17.924,8192,cyto,timed with zero_shot prompt; source under queries/not_pursued
 few_shot,deepseek-coder-v2:16b,ollama,ok,50,0,1.943,1.674,3.061,0.755,4.677,8192,cyto,
+mcp,qwen2.5-coder:14b,ollama,ok,50,0,19.522,21.102,34.818,1.79,40.572,8192,tesla,
+mcp,qwen2.5-coder:32b,ollama,ok,50,0,32.398,38.329,51.19,4.893,72.455,8192,tesla,
+mcp,qwen2.5-coder:7b,ollama,ok,50,0,14.977,2.197,31.031,0.438,33.42,8192,2080ti,
+mcp,qwen3-coder:30b,ollama,ok,50,0,15.142,4.442,37.559,0.99,93.853,8192,tesla,
+mcp,qwen3.8:27b,ollama,ok,50,0,96.082,84.633,150.983,45.728,201.923,8192,2080ti,
+rag_mcp_k40,qwen2.5-coder:14b,ollama,ok,50,0,28.155,34.949,38.444,6.573,49.043,16384,tesla,
+rag_mcp_k40,qwen2.5-coder:32b,ollama,ok,50,0,50.103,52.917,62.824,20.303,108.496,16384,tesla,
+rag_mcp_k40,qwen3.8:27b,ollama,ok,50,0,77.552,73.67,108.238,36.72,207.869,16384,2080ti,
+rag_mcp_k50,qwen2.5-coder:7b,ollama,ok,50,0,14.681,2.272,31.804,1.275,33.322,16384,2080ti,
+rag_mcp_k50,qwen3-coder:30b,ollama,ok,50,0,32.348,31.594,48.21,10.934,51.243,16384,tesla,
+zero_shot,starcoder2:7b,ollama,partial,48,2,6.182,1.485,13.548,0.122,13.699,8192,2080ti,
