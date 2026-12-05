@@ -16,11 +16,22 @@ DEFAULT_HEADERS = {
 
 
 def ensure_out_geom(query: str) -> str:
-    q = query.strip().rstrip(";")
-    q = re.sub(r"(;?\s*out\b[^;]*;?\s*)$", "", q, flags=re.I)
-    if not q.endswith(";"):
-        q += ";"
-    return q + "\nout geom;"
+    """Rewrite the query so the *current* selection is printed with geometry.
+
+    Strips the whole trailing output/recursion tail (``out ...``, ``>;``, ``<;``),
+    not only the last ``out``. Otherwise ``out body; >; out skel qt;`` leaves
+    ``>;`` in place, ``out geom`` applies only to member nodes, and the map shows
+    points with no LineStrings.
+    """
+    q = query.strip()
+    q = re.sub(
+        r"(?:\s*(?:out\b[^;]*;|>\s*;|<\s*;))+\s*$",
+        "",
+        q,
+        flags=re.IGNORECASE,
+    )
+    q = q.rstrip().rstrip(";")
+    return q + ";\nout geom;"
 
 
 def _way_has_drawable_geom(el: dict[str, Any]) -> bool:
