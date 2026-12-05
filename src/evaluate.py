@@ -74,7 +74,7 @@ def _chrf(pred: str, gold: str) -> float:
 
 
 def score_query_pair(pred: str, gold: str, converter: Any) -> Scores:
-    """OQS metrics only — needs XML converter (not interpreter / Nominatim)."""
+    """OQS metrics only - needs XML converter (not interpreter / Nominatim)."""
     em = _exact_match(pred, gold)
     chrf = _chrf(pred, gold)
     try:

@@ -425,7 +425,7 @@ def load_overpass_cache_file(cache_file: Path, *, repair: bool = False) -> dict[
             _validate_cache_dict(cache)
             out["cache"] = cache
             out["entries"] = len(cache)
-        except Exception as exc:  # noqa: BLE001 — any load failure means corrupt
+        except Exception as exc:  # noqa: BLE001 - any load failure means corrupt
             out["ok"] = False
             out["error"] = f"{type(exc).__name__}: {exc}"
             out["cache"] = None
@@ -573,7 +573,7 @@ def replace_nominatim(query: str, nominatim: Nominatim) -> tuple[str, dict[str, 
 
 
 def replace_overpass_turbo_shortcuts(query: str, nominatim: Nominatim, bbox: str | None = None) -> tuple[str, dict[str, str] | None]:
-    # replace_nominatim matches {{geocodeArea:…}} case-sensitively
+    # replace_nominatim matches {{geocodeArea:...}} case-sensitively
     query = (
         query.replace("{{GeocodeArea:", "{{geocodeArea:")
         .replace("{{NominatimArea:", "{{nominatimArea:")
@@ -619,7 +619,7 @@ def adjust_timeout(query: str, timeout: int = 300) -> str:
     return query
 
 
-# Bare area["tag"=…] is not a bound (planet area scan); need (area.set) / bbox / around / id.
+# Bare area["tag"=...] is not a bound (planet area scan); need (area.set) / bbox / around / id.
 _BBOX_RE = re.compile(
     r"\(\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*\)"
 )
@@ -640,7 +640,7 @@ _MAX_PRED_QUERY_CHARS = 4000
 def _has_reasonable_around(query: str) -> bool:
     for m in _AROUND_RE.finditer(query):
         if not m.group(0).rstrip().endswith(")"):
-            continue  # truncated → not a real bound
+            continue  # truncated -> not a real bound
         radius_s = m.group(1)
         if re.fullmatch(r"[0-9]+", radius_s) and len(radius_s) > 6:
             continue

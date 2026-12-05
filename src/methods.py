@@ -3,7 +3,7 @@
 Outputs go to ``queries/generations/{method}/``. Prompt text is shared
 (see ``resolve_prompt_path``): k / MCP only change retrieval, not the template file.
 
-Citations (see docs/CITATIONS.md):
+Citations:
   - zero_shot / few_shot: Staniek et al., Text-to-OverpassQL (TACL 2024)
   - rag_few_shot: Staniek et al. sBERT retrieval (Reimers & Gurevych 2019)
   - formalize: this repo (execution-oriented repair; OverpassNL EX/EXSOFT metrics)
@@ -46,10 +46,10 @@ ALAN_METHODS = (
     "rag_mcp_k50",
 )
 
-# Post-ALAN / needs paper Overpass (cyto) — documented, not default submit
+# Post-ALAN / needs paper Overpass (cyto) - documented, not default submit
 CYTO_METHODS = ("feedback",)
 
-# QLoRA fine-tunes — see FINETUNE.md
+# QLoRA fine-tunes - see FINETUNE.md
 FT_METHODS = ("finetuned_lora", "finetuned_lora_rag")
 
 # RAG methods that retrieve train NL exemplars (k from settings.methods.<name>.k)
@@ -74,7 +74,7 @@ RAG_METHODS = (
     "finetuned_lora_rag",
 )
 
-# MCP refine after draft (needs scripts/start_mcp_servers.sh)
+# MCP refine after draft (needs scripts/app/start_mcp_servers.sh)
 # mcp = zero-shot draft; rag_mcp* = RAG draft with k from settings
 MCP_METHODS = (
     "mcp",
@@ -98,7 +98,7 @@ def method_cfg(cfg: dict[str, Any], method: str) -> dict[str, Any]:
 
 
 def _safe_fill(template: str, **fields: str) -> str:
-    """Replace {name} placeholders without str.format (OverpassQL uses {{…}})."""
+    """Replace {name} placeholders without str.format (OverpassQL uses {{...}})."""
     out = template
     for key, value in fields.items():
         out = out.replace("{" + key + "}", value)
@@ -117,7 +117,7 @@ def pair_feedback_dir_from_cfg(cfg: dict[str, Any]) -> str:
 
 
 def _confirmed_fingerprint(pair_feedback_dir: str) -> str:
-    """mtime/size (or missing) for confirmed files — detects rm/edit without restart."""
+    """mtime/size (or missing) for confirmed files - detects rm/edit without restart."""
     d = Path(pair_feedback_dir) if pair_feedback_dir else None
     if not d:
         return ""
@@ -457,7 +457,7 @@ def retrieve_exemplars(
     Staniek et al. (TACL 2024): retrieve by sentence-BERT similarity on natural language
     inputs (Reimers & Gurevych 2019), not BLEU/Jaccard and never on gold OverpassQL.
 
-    Optional hybrid BM25 + MMR diversity from ``settings.yaml`` → ``retrieval``.
+    Optional hybrid BM25 + MMR diversity from ``settings.yaml`` -> ``retrieval``.
     """
     records = retrieve_exemplar_records(cfg, query_nl, method, model=model)
     return [
@@ -489,9 +489,9 @@ def resolve_prompt_path(cfg: dict[str, Any], method: str) -> Path:
     """Map methods to shared prompt files (k / MCP only change retrieval, not the template).
 
     Canonical templates under ``prompts/``:
-      - ``rag_few_shot.txt`` — ICL/RAG with ``{examples}`` (few_shot, all rag_*, FT+RAG, MCP drafts)
-      - ``zero_shot.txt`` — no exemplars (zero_shot, finetuned_lora)
-      - ``mcp_refine.txt`` — MCP rewrite only (used by mcp_agent, not here)
+      - ``rag_few_shot.txt`` - ICL/RAG with ``{examples}`` (few_shot, all rag_*, FT+RAG, MCP drafts)
+      - ``zero_shot.txt`` - no exemplars (zero_shot, finetuned_lora)
+      - ``mcp_refine.txt`` - MCP rewrite only (used by mcp_agent, not here)
     """
     root = Path(cfg["root"]) / "prompts"
     if method in (

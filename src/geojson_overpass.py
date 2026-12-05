@@ -37,7 +37,7 @@ def osm_json_to_geojson(payload: dict[str, Any]) -> dict[str, Any]:
         elif "geometry" in el and el["geometry"]:
             coords = [[p["lon"], p["lat"]] for p in el["geometry"] if "lat" in p and "lon" in p]
             if len(coords) >= 2:
-                # Closed ring on a way → Polygon
+                # Closed ring on a way -> Polygon
                 if coords[0] == coords[-1] and len(coords) >= 4 and etype == "way":
                     geom = {"type": "Polygon", "coordinates": [coords]}
                 else:

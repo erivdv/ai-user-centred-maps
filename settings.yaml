@@ -1,5 +1,5 @@
 dataset_dir: ./dataset
-# MapLibre ✓/✗ NL–QL pairs (confirmed → RAG in UI; rejected for logging)
+# MapLibre OK/X NL-QL pairs (confirmed -> RAG in UI; rejected for logging)
 pair_feedback_dir: ./pair_feedback
 default_split: dev
 default_model: llama3.2:3b
@@ -8,7 +8,6 @@ generation:
   temperature: 0
   top_p: 1.0
   max_tokens: 2048
-  # Large models / cold load on Cyto can exceed 10 minutes
   ollama_timeout_seconds: 1800
 
 methods:
@@ -114,7 +113,6 @@ mcp:
       paper_dry_run_timeout_seconds: 45
 
 retrieval:
-  # Batch infer/eval: paper train only. MapLibre sets true via viz.include_confirmed_exemplars.
   include_confirmed: false
   k_by_model: {}
   hybrid:
@@ -167,9 +165,10 @@ overpass:
       interpreter_url: http://127.0.0.1:4111/api/interpreter
       request_delay_seconds: 0.5
 
+# Overridden by DATA_ROOT / OVERPASS_PAPER_DB when set.
 osm_disk:
-  root: "D:/osm"
-  paper_db: "D:/osm/overpass-paper"
+  root: ~/osm-stack
+  paper_db: ~/osm-stack/overpass-paper
 
 
 viz:
@@ -177,7 +176,6 @@ viz:
   ai_method: rag_few_shot
   ollama_host: http://127.0.0.1:4114
   hf_worker_port: 4115
-  # Merge pair_feedback/dataset.confirmed.* into RAG exemplars for MapLibre only
   include_confirmed_exemplars: true
   score_split: dev
   score_source: formalized

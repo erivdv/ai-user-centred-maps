@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Formalize generation preds -> queries/formalized/{method}/"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from tqdm import tqdm
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from src.config import (
+    formalized_json_path,
+    generation_json_path,
+    generations_dir,
+    load_settings,
+    safe_model_name,
+)
+from src.formalize import formalize_query
+from src.infer import load_predictions, prediction_to_generation
+
+
+def _resolve_inputs(cfg: dict, args: argparse.Namespace, split: str) -> list[Path]:
+    gen_dir = generations_dir(cfg, args.method)
+    if args.model:
+        return [generation_json_path(cfg, args.model, split, method=args.method)]
+    return sorted(
+        p
+        for p in gen_dir.glob(f"*_{split}.json")
+        if p.is_file() and "not_pursued" not in p.parts
+    )
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description="Formalize predicted OverpassQL queries")
+    p.add_argument("--model", default=None)
+    p.add_argument("--method", default="zero_shot")
+    p.add_argument("--split", default=None, choices=["dev", "test"], help="default: settings default_split")
+    args = p.parse_args()
+
+    cfg = load_settings()
+    split = str(args.split or cfg.get("default_split", "dev"))
+    files = _resolve_inputs(cfg, args, split)
+    if not files:
+        sys.exit(f"No generation files found for method={args.method} split={split}")
+
+    for src in files:
+        if not src.exists():
+            print(f"SKIP missing: {src}")
+            continue
+
+        preds = load_predictions(src)
+        if not preds:
+            print(f"SKIP empty: {src}")
+            continue
+
+        model = preds[0].model
+        n_changed = 0
+        out_rows: list[dict] = []
+
+        for pred in tqdm(preds, desc=f"formalize [{safe_model_name(model)}]"):
+            fr = formalize_query(pred.pred_query, cfg=cfg)
+            if fr.changed:
+                n_changed += 1
+
+            row = prediction_to_generation(pred)
+            row["pred_query_raw"] = pred.pred_query
+            row["pred_query"] = fr.query
+            row["formalize_ops"] = fr.ops
+            row["formalize_changed"] = fr.changed
+            out_rows.append(row)
+
+        dest = formalized_json_path(cfg, model, split, method=args.method)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(json.dumps(out_rows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"Saved: {dest} (changed={n_changed}/{len(out_rows)})")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,4 +1,4 @@
-### LoRA on official AWQ-Int4 14B (pre-quantized — avoids bitsandbytes full-BF16 OOM)
+### LoRA on official AWQ-Int4 14B (pre-quantized - avoids bitsandbytes full-BF16 OOM)
 ### Cyto: CUDA_VISIBLE_DEVICES=0 llamafactory-cli train ft/llama_factory/qwen2_5_coder_14b_qlora.yaml
 ### Needs: uv pip install autoawq
 ### ALAN V100: same YAML if autoawq installs; else bitsandbytes path may OOM on 24GB

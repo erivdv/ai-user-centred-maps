@@ -1,7 +1,7 @@
 """HTTP clients for OSM MCP servers used by rag_mcp* methods.
 
-1) gander osm-tagging-schema-mcp (HTTP MCP / health) — tag validate & suggest
-2) GRABOSM/osm-mcp HTTP REST — Taginfo validate/stats + Overpass execute
+1) gander osm-tagging-schema-mcp (HTTP MCP / health) - tag validate & suggest
+2) GRABOSM/osm-mcp HTTP REST - Taginfo validate/stats + Overpass execute
 """
 
 from __future__ import annotations
@@ -145,7 +145,7 @@ class TaggingSchemaMcp:
                 continue
             except (requests.RequestException, RuntimeError, json.JSONDecodeError) as exc:
                 last_err = exc
-                # Stale session → reset and retry once on next call
+                # Stale session -> reset and retry once on next call
                 if "not initialized" in str(exc).lower() or "session" in str(exc).lower():
                     self._initialized = False
                     self._session_id = None
@@ -261,7 +261,7 @@ class GrabOsmMcp:
 
 
 def refine_cfg(cfg: dict[str, Any]) -> dict[str, Any]:
-    """``settings.yaml`` → ``mcp.refine`` (empty dict if absent)."""
+    """``settings.yaml`` -> ``mcp.refine`` (empty dict if absent)."""
     return dict((cfg.get("mcp") or {}).get("refine") or {})
 
 
@@ -363,7 +363,7 @@ def accept_mcp_refined(
             draft_ok = convert_query_ok(d, cfg, timeout=timeout) if d else False
             if draft_ok or not d:
                 return False, "convert_failed_refined"
-            # both fail — still prefer draft to avoid compounding rewrite damage
+            # both fail - still prefer draft to avoid compounding rewrite damage
             return False, "convert_failed_both"
 
     if accept.get("paper_dry_run"):
@@ -411,7 +411,7 @@ def collect_mcp_feedback(query: str, cfg: dict[str, Any]) -> str:
         if len(query) < 4000:
             ov = grab.overpass_query(query)
             n = _count_elements(ov)
-            lines.append(f"grab overpass/query element_count≈{n}: {_short(ov, 240)}")
+            lines.append(f"grab overpass/query element_count~{n}: {_short(ov, 240)}")
 
     return "\n".join(lines)
 

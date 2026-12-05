@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OverpassQL · MapLibre</title>
+  <title>OverpassQL | MapLibre</title>
   <link href="/vendor/maplibre-gl.css" rel="stylesheet" />
   <script src="/vendor/maplibre-gl.js"></script>
   <style>
@@ -167,11 +167,11 @@
           <div class="cell"><span class="lab">EXSOFT</span><span class="val" id="scoreExsoft">-</span></div>
           <div class="cell"><span class="lab">Mean time</span><span class="val" id="scoreTime">-</span></div>
         </div>
-        <div class="runtime" id="runtimeNote">GPU free · select a model to load</div>
+        <div class="runtime" id="runtimeNote">GPU free | select a model to load</div>
       </div>
 
       <label for="nl">Natural language</label>
-      <textarea id="nl" spellcheck="true" placeholder="Describe what to show on the map…"></textarea>
+      <textarea id="nl" spellcheck="true" placeholder="Describe what to show on the map..."></textarea>
 
       <label for="bbox">Bounding box (empty = current map view)</label>
       <div class="row">
@@ -197,8 +197,8 @@ out;'></textarea>
       </div>
 
       <div class="pair-row">
-        <button id="confirmPair" type="button" class="confirm-pair" title="Confirm NL-query pair for RAG" disabled>✓</button>
-        <button id="rejectPair" type="button" class="reject-pair" title="Reject NL-query pair" disabled>✗</button>
+        <button id="confirmPair" type="button" class="confirm-pair" title="Confirm NL-query pair for RAG" disabled>OK</button>
+        <button id="rejectPair" type="button" class="reject-pair" title="Reject NL-query pair" disabled>X</button>
       </div>
 
       <div class="status" id="status"></div>
@@ -262,7 +262,7 @@ out;'></textarea>
 
     function methodMeta(scores) {
       const s = scores || {};
-      return "EXSOFT " + fmtScore(s.EXSOFT) + " · " + fmtTime(s.mean_inference_seconds);
+      return "EXSOFT " + fmtScore(s.EXSOFT) + " | " + fmtTime(s.mean_inference_seconds);
     }
 
     function fmtTimeRange(tmin, tmax) {
@@ -290,7 +290,7 @@ out;'></textarea>
         }
       }
       if (best == null && tmin == null && tmax == null) return "untested";
-      return "Best EXSOFT " + fmtScore(best) + " · " + fmtTimeRange(tmin, tmax);
+      return "Best EXSOFT " + fmtScore(best) + " | " + fmtTimeRange(tmin, tmax);
     }
 
     function modelLabel(entry) {
@@ -490,7 +490,7 @@ out;'></textarea>
         const isFt = m.id === "finetuned_lora" || m.id === "finetuned_lora_rag";
         opt.textContent = isFt && !scoresTested(scores)
           ? base
-          : base + " · " + methodMeta(scores);
+          : base + " | " + methodMeta(scores);
       }
       opt.title = opt.textContent;
       methodSelect.appendChild(opt);
@@ -510,7 +510,7 @@ out;'></textarea>
         opt.disabled = false;
         const scores = (entry && entry.scores && entry.scores[chosen]) || {};
         opt.textContent = scoresTested(scores)
-          ? "RAG + MCP (k = " + k + ") · " + methodMeta(scores)
+          ? "RAG + MCP (k = " + k + ") | " + methodMeta(scores)
           : "RAG + MCP (k = " + k + ")";
       }
       opt.title = opt.textContent;
@@ -578,7 +578,7 @@ out;'></textarea>
         const opt = document.createElement("option");
         opt.value = m.id;
         const meta = modelMeta(m);
-        const label = modelLabel(m) + " · " + meta;
+        const label = modelLabel(m) + " | " + meta;
         opt.textContent = label;
         opt.title = label;
         if (m.available === false) {
@@ -608,11 +608,11 @@ out;'></textarea>
       updateScores();
       const rt = c.runtime || {};
       if (!rt.model) {
-        setRuntimeNote("GPU free · select a model to load");
+        setRuntimeNote("GPU free | select a model to load");
       } else if (rt.status === "loading") {
-        setRuntimeNote("Loading " + rt.model + " (" + (rt.backend || "…") + ")…");
+        setRuntimeNote("Loading " + rt.model + " (" + (rt.backend || "...") + ")...");
       } else if (rt.status === "ready") {
-        setRuntimeNote("Ready · " + rt.model + " · " + (rt.method || "") + " · " + (rt.backend || ""));
+        setRuntimeNote("Ready | " + rt.model + " | " + (rt.method || "") + " | " + (rt.backend || ""));
       } else if (rt.status === "error") {
         setRuntimeNote(rt.error || "Runtime error", true);
       } else {
@@ -627,7 +627,7 @@ out;'></textarea>
       syncGenerateEnabled();
       const model = selectedModel();
       const method = selectedMethod();
-      setRuntimeNote(model ? ("Loading " + model + "…") : "Freeing GPU…");
+      setRuntimeNote(model ? ("Loading " + model + "...") : "Freeing GPU...");
       try {
         const res = await fetch("/api/runtime", {
           method: "POST",
@@ -851,7 +851,7 @@ out;'></textarea>
         return mediaFromValue(commons);
       }
 
-      // 4) mapillary key → app link (no stable public thumb without API)
+      // 4) mapillary key -> app link (no stable public thumb without API)
       const mapillary = firstProp(props, ["mapillary", "mapillary:image"]);
       if (mapillary) {
         if (/^https?:\/\//i.test(mapillary)) {
@@ -953,7 +953,7 @@ out;'></textarea>
       } else if (media || needsEnrich) {
         const linkBit = media && !media.thumb ? mediaHtml(media) : "";
         rows.push(
-          `<div class="popup-pano popup-media-slot">${linkBit || '<span class="hint">Loading image…</span>'}</div>`
+          `<div class="popup-pano popup-media-slot">${linkBit || '<span class="hint">Loading image...</span>'}</div>`
         );
       }
       rows.push(`<div class="popup-title">${escapeHtml(String(name))}</div>`);
@@ -993,7 +993,7 @@ out;'></textarea>
     }
 
     function bindFeatureClicks() {
-      // Hover opens details (promotor UX); click still works as fallback.
+      // Hover opens details; click still works as fallback.
       const layerIds = ["custom-fill", "custom-line", "custom-point"];
       for (const id of layerIds) {
         map.on("mouseenter", id, (e) => {
@@ -1083,7 +1083,7 @@ out;'></textarea>
         parts.push(`<p class="empty">${escapeHtml(String(exemplars[0].error))}</p>`);
       } else {
         for (const ex of exemplars) {
-          const head = `#${ex.rank ?? "-"} · train index ${ex.index ?? "-"} · score ${ex.score ?? "-"}`;
+          const head = `#${ex.rank ?? "-"} | train index ${ex.index ?? "-"} | score ${ex.score ?? "-"}`;
           parts.push(`<pre>${escapeHtml(head)}\nNL: ${escapeHtml(String(ex.nl || ""))}\nQL: ${escapeHtml(String(ex.gold_query || "").slice(0, 400))}</pre>`);
         }
       }
@@ -1108,7 +1108,7 @@ out;'></textarea>
       const calls = mcp.calls || [];
       if (calls.length) {
         for (const c of calls) {
-          parts.push(`<pre>${escapeHtml((c.server || "?") + " · " + (c.tool || "?"))}\n${escapeHtml(String(c.summary || ""))}</pre>`);
+          parts.push(`<pre>${escapeHtml((c.server || "?") + " | " + (c.tool || "?"))}\n${escapeHtml(String(c.summary || ""))}</pre>`);
         }
       } else if ((mcp.steps || []).length) {
         for (const st of mcp.steps) {
@@ -1164,7 +1164,7 @@ out;'></textarea>
         return null;
       }
       setPhase("inference");
-      setStatus("Generating…");
+      setStatus("Generating...");
       const res = await fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1202,7 +1202,7 @@ out;'></textarea>
         return;
       }
       setPhase("running");
-      setStatus("Running…");
+      setStatus("Running...");
       const res = await fetch("/api/geojson", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1364,7 +1364,7 @@ out;'></textarea>
             opt.textContent = modelLabel(entry) + " (unavailable)";
           } else {
             opt.disabled = false;
-            opt.textContent = modelLabel(entry) + " · " + modelMeta(entry);
+            opt.textContent = modelLabel(entry) + " | " + modelMeta(entry);
           }
           opt.title = opt.textContent;
         }
@@ -1406,7 +1406,7 @@ out;'></textarea>
       } else if (health.ollama_ok === true) {
         healthBits.push("Ollama: ok");
       }
-      document.getElementById("health").textContent = healthBits.join(" · ");
+      document.getElementById("health").textContent = healthBits.join(" | ");
       if (health.initial_query) queryEl.value = health.initial_query;
 
       let useLocal = false;
@@ -1450,11 +1450,6 @@ out;'></textarea>
         showAccuracyCircle: true,
         showUserLocation: true,
       });
-      geolocate.on("error", (err) => {
-        const msg = (err && err.message) || "Geolocation unavailable or permission denied";
-        setStatus(msg + " — map stays on Liège.", true);
-      });
-      geolocate.on("geolocate", () => setStatus("Located"));
       map.addControl(geolocate, "top-right");
       map.addControl(new maplibregl.ScaleControl({ maxWidth: 140, unit: "metric" }), "bottom-left");
       map.on("load", updateMapBboxHint);

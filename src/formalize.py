@@ -37,7 +37,7 @@ _TRAILING_OUT = re.compile(
     re.I,
 )
 _AROUND_FILTER_RE = re.compile(
-    # Closed (around:R…) or truncated mid-stream (around:R without ')', common in model output
+    # Closed (around:R...) or truncated mid-stream (around:R without ')', common in model output
     r"\(\s*around\s*:\s*([0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)\s*(?:,[^)]*)?(?:\)|(?=[;\n]|$))",
     re.I,
 )
@@ -48,8 +48,8 @@ _AREA_NAME_TAG_RE = re.compile(
     r'\[\s*["\']name["\']\s*=\s*["\']([^"\']+)["\']\s*\]', re.I
 )
 _BARE_AREA_FILTER_RE = re.compile(r"\(\s*area\s*\)", re.I)
-# (?!\s*[\[(]) — do not inject mid tag-chain or before an existing filter (avoids
-# backtracking that inserted ({{bbox}}) between tags when (around:…) followed)
+# (?!\s*[\[(]) - do not inject mid tag-chain or before an existing filter (avoids
+# backtracking that inserted ({{bbox}}) between tags when (around:...) followed)
 _NWR_UNTETHERED_RE = re.compile(rf"\b(({_NWR})(?:\s*\[[^\]]*\])+)(?!\s*[\[(])", re.I)
 _GEOCODE_PIVOT_RE = re.compile(
     r"\{\{\s*geocodeArea\s*:[^}]+\}\}\s*->\s*\.(\w+)\s*;?", re.I
@@ -238,7 +238,7 @@ def _fix_bare_places(query: str, ops: list[str]) -> str:
 
 
 def _normalize_out_variants(query: str, ops: list[str]) -> str:
-    # Do not collapse existing `>;` / special outs — that drops child nodes and breaks EX
+    # Do not collapse existing `>;` / special outs - that drops child nodes and breaks EX
     q = _op(ops, "dedupe_out_stmt", query, re.sub(r"(?:out\s*;\s*){2,}$", "out;", query, flags=re.I))
     if _HAS_RECURSE.search(q) or _SPECIAL_OUT.search(q):
         return q
@@ -355,7 +355,7 @@ def _soften_bare_area(query: str, ops: list[str]) -> str:
         s = (m.group(2) or "").lower()
         return m.group(0) if s and s in used else ""
 
-    # Only log strip_unused_* when a pivot is actually removed — do not attribute
+    # Only log strip_unused_* when a pivot is actually removed - do not attribute
     # whitespace collapse (_collapse_ws) to this op (was a widespread false positive).
     q_sub, n_area = _AREA_STMT_RE.subn(_keep_used_area, q)
     if n_area and q_sub != q:

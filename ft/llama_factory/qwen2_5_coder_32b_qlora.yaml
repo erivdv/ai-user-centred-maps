@@ -1,4 +1,4 @@
-### LoRA on official AWQ-Int4 32B (pre-quantized — fits ~48GB Cyto; bnb QLoRA OOMs on load)
+### LoRA on official AWQ-Int4 32B (pre-quantized - fits ~48GB Cyto; bnb QLoRA OOMs on load)
 ### Cyto only: CUDA_VISIBLE_DEVICES=0 llamafactory-cli train ft/llama_factory/qwen2_5_coder_32b_qlora.yaml
 ### Needs: uv pip install autoawq
 

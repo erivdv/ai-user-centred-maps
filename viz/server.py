@@ -217,20 +217,25 @@ def _is_loopback_url(url: str | None) -> bool:
 
 
 def overpass_display_label(cfg: dict) -> str:
-    """Short label for UI: paper | updated | public."""
+    """UI label: paper | updated | public (from OVERPASS_BACKEND / OVERPASS_PAPER_DB)."""
     overpass = cfg.get("overpass") or {}
     url = str(overpass.get("interpreter_url") or "")
     if url and not _is_loopback_url(url):
         return "public"
-    backend = str(overpass.get("backend") or "").strip().lower()
+    backend = (
+        os.environ.get("OVERPASS_BACKEND")
+        or str(overpass.get("backend") or "")
+    ).strip().lower()
+    if backend == "updated":
+        return "updated"
+    if backend == "public":
+        return "public"
     db = (
         os.environ.get("OVERPASS_PAPER_DB")
         or str((cfg.get("osm_disk") or {}).get("paper_db") or "")
     ).lower().replace("\\", "/")
-    if "overpass-updated" in db or "/updated" in db or backend == "updated":
+    if "overpass-updated" in db or db.rstrip("/").endswith("/updated"):
         return "updated"
-    if backend == "public":
-        return "public"
     return "paper"
 
 
@@ -591,7 +596,7 @@ class VizHandler(BaseHTTPRequestHandler):
 
         mgr = get_manager()
         mgr.clear_cancel()
-        # Optional client override — switch runtime if needed
+        # Optional client override - switch runtime if needed
         req_model = body.get("model", mgr.model)
         req_method = body.get("method", mgr.method)
         if req_model is not None and str(req_model).strip().lower() in {"", "none", "null"}:
@@ -670,8 +675,8 @@ def run_viz_server(
     cfg = cfg_for_viz(load_settings())
     if not (VENDOR_DIR / "maplibre-gl.js").is_file():
         print(
-            "ERROR: missing viz/vendor/maplibre-gl.js — run:\n"
-            "  bash scripts/fetch_maplibre.sh",
+            "ERROR: missing viz/vendor/maplibre-gl.js - run:\n"
+            "  bash scripts/app/fetch_maplibre.sh",
             file=sys.stderr,
         )
         sys.exit(1)
@@ -681,7 +686,7 @@ def run_viz_server(
     if pmtiles_path and not pmtiles_js.is_file():
         print(
             "WARN: planet.pmtiles found but viz/vendor/pmtiles.js is missing.\n"
-            "  bash scripts/fetch_maplibre.sh\n"
+            "  bash scripts/app/fetch_maplibre.sh\n"
             "Falling back until pmtiles.js is vendored.",
             file=sys.stderr,
         )
@@ -715,7 +720,7 @@ def run_viz_server(
         print(f"MCP tag:   {mcp.get('tagging_schema_url')} ({tag_s})")
         print(f"MCP grab:  {mcp.get('osm_mcp_url')} ({grab_s})")
         if not (mcp.get("tagging_schema_ok") or mcp.get("osm_mcp_ok")):
-            print("MCP:       none up — rag_mcp* will draft-only; run bash scripts/start_mcp_servers.sh")
+            print("MCP:       none up - rag_mcp* will draft-only; run bash scripts/app/start_mcp_servers.sh")
     except Exception as exc:
         print(f"MCP:       status check failed ({exc})")
     if pmtiles_path and pmtiles_js.is_file():
@@ -724,7 +729,7 @@ def run_viz_server(
         print(f"Basemap:   incomplete (PMTiles present, need pmtiles.js): {pmtiles_path}")
     else:
         print("Basemap:   incomplete (no local planet.pmtiles)")
-    print("Waiting for requests (Ctrl+C to stop)…")
+    print("Waiting for requests (Ctrl+C to stop)...")
     if open_browser:
         webbrowser.open(url)
     try:

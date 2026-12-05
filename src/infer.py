@@ -47,7 +47,7 @@ class GenResult:
 
 
 def gpu_for_model(model: str) -> str:
-    """Size→partition heuristic (aligned with submit.sh)."""
+    """Size->partition heuristic (aligned with submit.sh)."""
     m = model.lower()
     if any(tag in m for tag in ("70b", "120b", "480b")):
         return "multi-gpu"
@@ -340,7 +340,7 @@ def done_indices(path: Path) -> set[int]:
     text = path.read_text(encoding="utf-8").strip()
     if not text:
         return set()
-    # .jsonl is NDJSON (each line starts with '{') — never json.loads the whole file.
+    # .jsonl is NDJSON (each line starts with '{') - never json.loads the whole file.
     if path.suffix == ".jsonl":
         out: set[int] = set()
         for line in text.splitlines():
@@ -370,7 +370,7 @@ def load_predictions(path: Path) -> list[Prediction]:
     text = path.read_text(encoding="utf-8").strip()
     if not text:
         return []
-    # .jsonl is NDJSON (each line starts with '{') — never json.loads the whole file.
+    # .jsonl is NDJSON (each line starts with '{') - never json.loads the whole file.
     if path.suffix == ".jsonl":
         preds = []
         for line in text.splitlines():
@@ -416,7 +416,7 @@ def finalize_generations(
     expected_count: int | None = None,
     split: str | None = None,
 ) -> Path:
-    """Convert incremental jsonl → wrapped JSON; delete jsonl when complete."""
+    """Convert incremental jsonl -> wrapped JSON; delete jsonl when complete."""
     preds = load_predictions(jsonl_path)
     if not preds and json_path.exists():
         return json_path
@@ -450,7 +450,7 @@ def majority_gpu(preds: list[Prediction]) -> str | None:
 
 
 def main(argv: list[str] | None = None) -> None:
-    """CLI: Ollama inference → queries/generations/{method}/{model}_{split}.json"""
+    """CLI: Ollama inference -> queries/generations/{method}/{model}_{split}.json"""
     import argparse
     import sys
 
@@ -502,7 +502,7 @@ def main(argv: list[str] | None = None) -> None:
         st = mcp_status(cfg)
         if not (st["tagging_schema_ok"] or st["osm_mcp_ok"]):
             print(
-                "WARN: MCP servers offline — falling back to draft only "
+                "WARN: MCP servers offline - falling back to draft only "
                 f"(no refine). status={st}",
                 flush=True,
             )

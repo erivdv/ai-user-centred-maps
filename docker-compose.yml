@@ -1,27 +1,43 @@
-# Desktop: paper Overpass ONLY (EX/EXSOFT). Public Nominatim + convert in settings.yaml.
-#
-#   $env:OVERPASS_PAPER_DB="C:\osm\overpass-paper\overpass_clone_db"
-#   docker compose up -d --build
-#
-# Keep OVERPASS_SPACE small on a PC. Large values + paper DB I/O freeze Windows.
-# Cyto (docker-compose.local-eval.yml) may use ~64 GiB.
+# Overpass + Nominatim.
+#   export DATA_ROOT=$HOME/osm-stack
+#   export OVERPASS_PAPER_DB=$DATA_ROOT/overpass-paper    # or overpass-updated
+#   export NOMINATIM_DATA=$DATA_ROOT/nominatim
+#   bash scripts/app/deploy.sh
 
 services:
   overpass:
     container_name: overpass-paper
     build: ./overpass/paper
     ports:
-      # 4111 = interpreter, 4113 = convert (same Overpass container)
       - "127.0.0.1:4111:80"
       - "127.0.0.1:4113:80"
     volumes:
-      - ${OVERPASS_PAPER_DB}:/db
+      - ${OVERPASS_PAPER_DB:?Set OVERPASS_PAPER_DB to your Overpass DB root}:/db
     environment:
       OVERPASS_META: attic
       OVERPASS_USE_AREAS: "true"
-      OVERPASS_SPACE: ${OVERPASS_SPACE:-2147483648}
+      OVERPASS_SPACE: ${OVERPASS_SPACE:-68719476736}
       OVERPASS_MAX_TIMEOUT: 1000s
       OVERPASS_ALLOW_DUPLICATE_QUERIES: ""
-    mem_limit: 3g
-    cpus: 2.0
+    restart: unless-stopped
+
+  nominatim:
+    container_name: nominatim-world
+    image: mediagis/nominatim:4.4
+    ports:
+      - "127.0.0.1:4112:8080"
+    environment:
+      PBF_PATH: /nominatim/data/planet-latest.osm.pbf
+      REPLICATION_URL: https://planet.openstreetmap.org/replication/day/
+      FREEZE: "true"
+      IMPORT_WIKIPEDIA: "false"
+      IMPORT_US_POSTCODES: "false"
+      IMPORT_GB_POSTCODES: "false"
+      IMPORT_STYLE: full
+      NOMINATIM_PASSWORD: ${NOMINATIM_PASSWORD:-changeme_nominatim}
+    volumes:
+      - ${NOMINATIM_DATA:?Set NOMINATIM_DATA}/postgres:/var/lib/postgresql/14/main
+      - ${NOMINATIM_DATA}/flatnode:/nominatim/flatnode
+      - ${NOMINATIM_DATA}/planet:/nominatim/data
+    shm_size: ${NOMINATIM_SHM:-16g}
     restart: unless-stopped

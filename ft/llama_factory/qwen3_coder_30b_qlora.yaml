@@ -1,5 +1,5 @@
 ### QLoRA on full Qwen3-Coder-30B-A3B-Instruct (MoE, bitsandbytes)
-### Do NOT use stelterlab/...-AWQ here — compressed-tensors Linear has no .weight → PEFT LoRA crashes.
+### Do NOT use stelterlab/...-AWQ here - compressed-tensors Linear has no .weight -> PEFT LoRA crashes.
 ### Run on Cyto (~48GB). ALAN V100 may still OOM at load.
 ### CUDA_VISIBLE_DEVICES=0 llamafactory-cli train ft/llama_factory/qwen3_coder_30b_qlora.yaml
 
