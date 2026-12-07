@@ -15,16 +15,27 @@ ARCH = ROOT / "archive" / "ungated_mcp" / "results" / "formalized"
 CYTO_CSV = ROOT / "results" / "latency" / "cyto_bench.csv"
 OUT_DIR = ROOT / "docs" / "Project_Definition__Master_Thesis_" / "images"
 
-# Table 1 (paper) DEV baselines — use everywhere in plots
+# Table 1 (paper) baselines — DEV for development plots, TEST for held-out plots
 T5_EX, T5_EXSOFT = 36.7, 47.0
 GPT4_EX, GPT4_EXSOFT = 40.4, 53.0
+T5_EX_TEST, T5_EXSOFT_TEST = 33.9, 46.3
+GPT4_EX_TEST, GPT4_EXSOFT_TEST = 38.9, 53.0
 
 MODEL_FILES = {
     "qwen3.8:27b": "qwen3_8_27b",
-    "qwen2.5-coder:7b": "qwen2_5-coder_7b",
-    "qwen2.5-coder:14b": "qwen2_5-coder_14b",
     "qwen2.5-coder:32b": "qwen2_5-coder_32b",
+    "qwen2.5-coder:14b": "qwen2_5-coder_14b",
     "qwen3-coder:30b": "qwen3-coder_30b",
+    "qwen2.5-coder:7b": "qwen2_5-coder_7b",
+}
+
+# Colourful palette consistent with multi-series thesis figures
+MODEL_COLORS = {
+    "qwen3.8:27b": "#e41a1c",
+    "qwen2.5-coder:32b": "#377eb8",
+    "qwen2.5-coder:14b": "#4daf4a",
+    "qwen3-coder:30b": "#984ea3",
+    "qwen2.5-coder:7b": "#ff7f00",
 }
 
 KS = [5, 10, 15, 20, 25, 30, 40, 50, 100, 150, 200]
@@ -60,104 +71,141 @@ def style_axes(ax) -> None:
     ax.grid(True, axis="y", alpha=0.35, linestyle="--")
 
 
-def plot_k_ablation() -> Path:
-    ks_27, ex_27, soft_27 = [], [], []
-    ks_7, ex_7, soft_7 = [], [], []
-    for k in KS:
-        s27 = load_scores(method_for_k(k), MODEL_FILES["qwen3.8:27b"])
-        if s27:
-            ks_27.append(k)
-            ex_27.append(s27["EX"])
-            soft_27.append(s27["EXSOFT"])
-        s7 = load_scores(method_for_k(k), MODEL_FILES["qwen2.5-coder:7b"])
-        if s7:
-            ks_7.append(k)
-            ex_7.append(s7["EX"])
-            soft_7.append(s7["EXSOFT"])
+def _series_for_metric(
+    metric: str, *, split: str = "dev"
+) -> dict[str, tuple[list[int], list[float]]]:
+    out: dict[str, tuple[list[int], list[float]]] = {}
+    for label, fname in MODEL_FILES.items():
+        xs: list[int] = []
+        ys: list[float] = []
+        for k in KS:
+            scores = load_scores(method_for_k(k), fname, split=split)
+            if scores is None:
+                continue
+            xs.append(k)
+            ys.append(float(scores[metric]))
+        if xs:
+            out[label] = (xs, ys)
+    return out
 
+
+def _plot_k_metric(
+    metric: str,
+    *,
+    split: str,
+    marker: str,
+    ylabel: str,
+    t5: float,
+    gpt4: float,
+    ylim: tuple[float, float],
+    out_name: str,
+) -> Path:
+    series = _series_for_metric(metric, split=split)
     fig, ax = plt.subplots(figsize=(9.2, 5.2))
-    ax.plot(ks_27, soft_27, "o-", color="#1b4f72", linewidth=2.2, markersize=6, label="27B EXSOFT")
-    ax.plot(ks_27, ex_27, "s--", color="#2874a6", linewidth=1.6, markersize=5, label="27B EX")
-    ax.plot(ks_7, soft_7, "o-", color="#196f3d", linewidth=1.8, markersize=5, label="7B EXSOFT")
-    ax.plot(ks_7, ex_7, "s--", color="#27ae60", linewidth=1.4, markersize=4, label="7B EX")
-    ax.axhline(T5_EXSOFT, color="#7b241c", linestyle=":", linewidth=1.4, label=f"OverpassT5 EXSOFT ({T5_EXSOFT})")
-    ax.axhline(GPT4_EXSOFT, color="#6c3483", linestyle="-.", linewidth=1.4, label=f"GPT-4 EXSOFT ({GPT4_EXSOFT})")
-    ax.axhline(T5_EX, color="#7b241c", linestyle=":", linewidth=0.9, alpha=0.55)
-    ax.axhline(GPT4_EX, color="#6c3483", linestyle="-.", linewidth=0.9, alpha=0.55)
-    # Annotate peaks
-    peak_ex_k = ks_27[int(np.argmax(ex_27))]
-    peak_soft_k = ks_27[int(np.argmax(soft_27))]
-    ax.annotate(
-        f"EX peak $k$={peak_ex_k}",
-        xy=(peak_ex_k, max(ex_27)),
-        xytext=(peak_ex_k + 18, max(ex_27) - 4),
-        fontsize=8,
-        arrowprops=dict(arrowstyle="->", color="#2874a6", lw=0.8),
-        color="#2874a6",
+    for label, (xs, ys) in series.items():
+        ax.plot(
+            xs,
+            ys,
+            f"{marker}-",
+            color=MODEL_COLORS[label],
+            linewidth=2.1,
+            markersize=5.5,
+            label=label,
+        )
+    ax.axhline(
+        t5,
+        color="#7b241c",
+        linestyle=":",
+        linewidth=1.6,
+        label=f"OverpassT5 ({t5})",
     )
-    ax.annotate(
-        f"EXSOFT peak $k$={peak_soft_k}",
-        xy=(peak_soft_k, max(soft_27)),
-        xytext=(peak_soft_k - 70, max(soft_27) + 2.5),
-        fontsize=8,
-        arrowprops=dict(arrowstyle="->", color="#1b4f72", lw=0.8),
-        color="#1b4f72",
+    ax.axhline(
+        gpt4,
+        color="#1a1a1a",
+        linestyle="-.",
+        linewidth=1.6,
+        label=f"GPT-4 ({gpt4})",
     )
     ax.set_xlabel("Retrieved exemplars $k$")
-    ax.set_ylabel("Accuracy (%)")
-    ax.set_title("RAG $k$-ablation on OverpassNL DEV (formalised)")
-    ax.set_xticks(KS)
-    ax.set_xticklabels([str(k) for k in KS], rotation=45, ha="right")
-    ax.set_ylim(28, 60)
+    ax.set_ylabel(ylabel)
+    scored_ks = sorted({k for xs, _ in series.values() for k in xs})
+    xticks = scored_ks if split == "test" and scored_ks else KS
+    ax.set_xticks(xticks)
+    ax.set_xticklabels([str(k) for k in xticks], rotation=45, ha="right")
+    ax.set_ylim(*ylim)
     style_axes(ax)
-    ax.legend(loc="lower right", fontsize=8, frameon=False)
+    ax.legend(loc="lower right", fontsize=8, frameon=False, ncol=2)
     fig.tight_layout()
-    out = OUT_DIR / "rag_k_ablation_curve.png"
+    out = OUT_DIR / out_name
     fig.savefig(out, dpi=200)
     plt.close(fig)
     return out
 
 
-def plot_k_oqs() -> Path:
-    ks, oqs_27, oqs_7 = [], [], []
-    for k in KS:
-        s27 = load_scores(method_for_k(k), MODEL_FILES["qwen3.8:27b"])
-        s7 = load_scores(method_for_k(k), MODEL_FILES["qwen2.5-coder:7b"])
-        if s27:
-            ks.append(k)
-            oqs_27.append(s27["OQS"])
-            oqs_7.append(s7["OQS"] if s7 else np.nan)
-    fig, ax = plt.subplots(figsize=(9.2, 4.6))
-    ax.plot(ks, oqs_27, "o-", color="#1b4f72", linewidth=2.0, label="27B OQS")
-    ax.plot(ks, oqs_7, "o-", color="#196f3d", linewidth=1.6, label="7B OQS")
-    ax.axhline(71.7, color="#7b241c", linestyle=":", linewidth=1.3, label="OverpassT5 OQS (71.7)")
-    ax.axhline(73.2, color="#6c3483", linestyle="-.", linewidth=1.3, label="GPT-4 OQS (73.2)")
-    ax.set_xlabel("Retrieved exemplars $k$")
-    ax.set_ylabel("OQS")
-    ax.set_title("Structural OQS vs retrieval depth $k$ (DEV)")
-    ax.set_xticks(KS)
-    ax.set_xticklabels([str(k) for k in KS], rotation=45, ha="right")
-    style_axes(ax)
-    ax.legend(loc="lower right", fontsize=8, frameon=False)
-    fig.tight_layout()
-    out = OUT_DIR / "rag_k_oqs_curve.png"
-    fig.savefig(out, dpi=200)
-    plt.close(fig)
-    return out
+def plot_k_exsoft() -> Path:
+    return _plot_k_metric(
+        "EXSOFT",
+        split="dev",
+        marker="o",
+        ylabel="EXSOFT (%)",
+        t5=T5_EXSOFT,
+        gpt4=GPT4_EXSOFT,
+        ylim=(38, 58),
+        out_name="rag_k_exsoft_curve.png",
+    )
+
+
+def plot_k_ex() -> Path:
+    return _plot_k_metric(
+        "EX",
+        split="dev",
+        marker="s",
+        ylabel="EX (%)",
+        t5=T5_EX,
+        gpt4=GPT4_EX,
+        ylim=(28, 48),
+        out_name="rag_k_ex_curve.png",
+    )
+
+
+def plot_k_exsoft_test() -> Path:
+    return _plot_k_metric(
+        "EXSOFT",
+        split="test",
+        marker="o",
+        ylabel="EXSOFT (%)",
+        t5=T5_EXSOFT_TEST,
+        gpt4=GPT4_EXSOFT_TEST,
+        ylim=(38, 58),
+        out_name="rag_k_exsoft_curve_test.png",
+    )
+
+
+def plot_k_ex_test() -> Path:
+    return _plot_k_metric(
+        "EX",
+        split="test",
+        marker="s",
+        ylabel="EX (%)",
+        t5=T5_EX_TEST,
+        gpt4=GPT4_EX_TEST,
+        ylim=(28, 48),
+        out_name="rag_k_ex_curve_test.png",
+    )
 
 
 def plot_mcp_flips() -> Path:
-    # Verified paired flips vs matched RAG on DEV for qwen3.8:27b
-    labels = ["ungated MCP $k$=5", "ungated MCP $k$=10"]
-    fixed = [45, 36]
-    broken = [119, 131]
-    unchanged = [836, 833]
+    # Verified paired flips vs matched RAG k=20 on DEV for qwen3.8:27b
+    labels = ["ungated MCP $k$=20"]
+    fixed = [19]
+    broken = [129]
+    unchanged = [852]
     x = np.arange(len(labels))
-    width = 0.55
-    fig, ax = plt.subplots(figsize=(7.5, 4.8))
-    b1 = ax.bar(x, fixed, width, label="Fixed ($0\\to1$)", color="#1e8449")
-    b2 = ax.bar(x, broken, width, bottom=fixed, label="Broken ($1\\to0$)", color="#922b21")
-    b3 = ax.bar(
+    width = 0.45
+    fig, ax = plt.subplots(figsize=(5.8, 4.8))
+    ax.bar(x, fixed, width, label="Fixed ($0\\to1$)", color="#1e8449")
+    ax.bar(x, broken, width, bottom=fixed, label="Broken ($1\\to0$)", color="#922b21")
+    ax.bar(
         x,
         unchanged,
         width,
@@ -171,7 +219,6 @@ def plot_mcp_flips() -> Path:
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
     ax.set_ylabel("Number of DEV examples ($N=1000$)")
-    ax.set_title("Paired EX flips: ungated MCP vs matched RAG (27B)")
     ax.set_ylim(0, 1100)
     style_axes(ax)
     ax.legend(loc="upper right", fontsize=8, frameon=False)
@@ -318,8 +365,10 @@ def plot_latency_mcp() -> Path:
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     outs = [
-        plot_k_ablation(),
-        plot_k_oqs(),
+        plot_k_exsoft(),
+        plot_k_ex(),
+        plot_k_exsoft_test(),
+        plot_k_ex_test(),
         plot_mcp_flips(),
         plot_mcp_vs_rag(),
         plot_latency_vs_k(),
