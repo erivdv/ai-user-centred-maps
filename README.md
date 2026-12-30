@@ -25,14 +25,6 @@ settings.yaml      config (paths via env - see below)
 
 OSM databases, Nominatim, and planet tiles live outside git (e.g. `/data/...` or `$DATA_ROOT`).
 
-## Machines
-
-| Host | Use |
-|------|-----|
-| **ALAN** | Bulk ICL (`./submit.sh` -> `scripts/cluster/`), 7B/14B FT, RAG k-ablation gens |
-| **Cyto** | Paper/updated Overpass + Nominatim, EX/OQS, 32B FT, MapLibre, **MCP** |
-| Any Linux | Infer + score a new model with Ollama/HF (no Slurm required) |
-
 Ports: MapLibre **4110**, Overpass **4111**, Nominatim **4112**, Convert **4113**, Ollama **4114**, HF worker **4115**, MCP tagging **4116**, Grab MCP **4117**.
 
 MapLibre **OK / X** saves NL-OverpassQL pairs under `pair_feedback/dataset.{confirmed,rejected}.*` (same line format as train). Confirmed pairs feed RAG in the UI only (`viz.include_confirmed_exemplars`); batch eval keeps `retrieval.include_confirmed: false`.
@@ -95,6 +87,5 @@ See [`scripts/README.md`](scripts/README.md). ALAN: `METHOD=rag_few_shot_k30 ./s
 
 - Best DEV EXSOFT: `rag_few_shot_k150` x `qwen3.8:27b` ~ **56.3%**
 - Best TEST EXSOFT: `rag_few_shot_k150` x `qwen3.8:27b` ~ **55.8%**
-- RAG k-ablation k in {5...200}; incomplete large-k under `archive/not_pursued/`
-- MCP refine gated (ungated underperformed RAG on DEV)
+- MCP refine gated
 - FT completed for 7B/14B/32B only

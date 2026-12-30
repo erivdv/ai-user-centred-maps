@@ -1215,6 +1215,10 @@ out;'></textarea>
         setStatus("Stopped");
         return;
       }
+      if (!(fc.features || []).length) {
+        ensureLayers({ type: "FeatureCollection", features: [] });
+        if (popup) popup.remove();
+      }
       if (fc.error && !(fc.features || []).length) {
         const err = fc.error;
         const msg = typeof err === "string"
